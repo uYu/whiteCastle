@@ -3,3 +3,6 @@ dist/
 *.tsbuildinfo
 artifacts/
 .DS_Store
+# Local delivery copies, workbook render diagnostics and duplicate archives.
+outputs/
+audits/*.zip

@@ -1,0 +1,3310 @@
+{
+  "number": 17,
+  "seed": 33016,
+  "difficulty": "normal",
+  "humanFirst": true,
+  "currentSha256": "1ba82d98288591ad38aaab088c3c71797daab0a2444899cb3fcd1d6acabc63d5",
+  "policy": "optimized-default",
+  "players": [
+    "new AI",
+    "new AI"
+  ],
+  "scores": [
+    51,
+    59
+  ],
+  "breakdown": [
+    {
+      "家族分": 7,
+      "钱币与印章": 1,
+      "剩余资源": 1,
+      "岁时影响力": 3,
+      "家臣": 20,
+      "武士": 12,
+      "园丁": 7
+    },
+    {
+      "家族分": 11,
+      "钱币与印章": 1,
+      "剩余资源": 0,
+      "岁时影响力": 0,
+      "家臣": 20,
+      "武士": 12,
+      "园丁": 15
+    }
+  ],
+  "winner": 1,
+  "below40": [],
+  "actions": 203,
+  "decisions": [
+    92,
+    109
+  ],
+  "nodes": [
+    8650426,
+    9039198
+  ],
+  "zeroSearch": [
+    79,
+    96
+  ],
+  "zeroSearchDefinition": "cached plans or a single forced legal action",
+  "decisionTimings": [
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 777.280999999959,
+      "cpuMs": 777.091,
+      "step": 0,
+      "phase": "draft",
+      "wallMs": 777.3894159999909,
+      "nodes": 769583,
+      "legalActionCount": 3,
+      "action": {
+        "type": "draft",
+        "index": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 0.0007909999694675207,
+      "cpuMs": 0.071,
+      "step": 1,
+      "phase": "resolve",
+      "wallMs": 0.06916700000874698,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "choose",
+        "index": 2
+      }
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 0.000707999977748841,
+      "cpuMs": 0.055,
+      "step": 2,
+      "phase": "resolve",
+      "wallMs": 0.05416599998716265,
+      "nodes": 0,
+      "legalActionCount": 6,
+      "action": {
+        "type": "trade",
+        "resource": "pearl"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 0.00045899994438514113,
+      "cpuMs": 0.049,
+      "step": 3,
+      "phase": "resolve",
+      "wallMs": 0.04795800003921613,
+      "nodes": 0,
+      "legalActionCount": 2,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 0.0004999999655410647,
+      "cpuMs": 0.046,
+      "step": 4,
+      "phase": "resolve",
+      "wallMs": 0.04620799998519942,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "resource",
+        "resource": "pearl"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 689.2710419999785,
+      "cpuMs": 689.367,
+      "step": 5,
+      "phase": "draft",
+      "wallMs": 689.3197090000031,
+      "nodes": 695264,
+      "legalActionCount": 2,
+      "action": {
+        "type": "draft",
+        "index": 1
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 0.000750000006519258,
+      "cpuMs": 0.072,
+      "step": 6,
+      "phase": "resolve",
+      "wallMs": 0.07000000000698492,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 0.0004160000244155526,
+      "cpuMs": 0.059,
+      "step": 7,
+      "phase": "resolve",
+      "wallMs": 0.057459000032395124,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 0.00041699997382238507,
+      "cpuMs": 0.055,
+      "step": 8,
+      "phase": "resolve",
+      "wallMs": 0.053792000049725175,
+      "nodes": 0,
+      "legalActionCount": 2,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 1846.1202919999487,
+      "cpuMs": 1846.138,
+      "step": 9,
+      "phase": "turn",
+      "wallMs": 1846.1776250000112,
+      "nodes": 1830401,
+      "legalActionCount": 47,
+      "action": {
+        "type": "place",
+        "color": "white",
+        "side": "right",
+        "space": "room1"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 0.000707999977748841,
+      "cpuMs": 0.142,
+      "step": 10,
+      "phase": "resolve",
+      "wallMs": 0.06712500000139698,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 0.0005419999943114817,
+      "cpuMs": 0.052,
+      "step": 11,
+      "phase": "resolve",
+      "wallMs": 0.051124999998137355,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 0.0005830000154674053,
+      "cpuMs": 0.05,
+      "step": 12,
+      "phase": "resolve",
+      "wallMs": 0.04962499998509884,
+      "nodes": 0,
+      "legalActionCount": 5,
+      "action": {
+        "type": "choose",
+        "index": 2
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 0.00045900000259280205,
+      "cpuMs": 0.047,
+      "step": 13,
+      "phase": "resolve",
+      "wallMs": 0.04558299999916926,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 0.0004579999949783087,
+      "cpuMs": 0.044,
+      "step": 14,
+      "phase": "resolve",
+      "wallMs": 0.0433750000083819,
+      "nodes": 0,
+      "legalActionCount": 6,
+      "action": {
+        "type": "pay"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 0.0006249999860301614,
+      "cpuMs": 0.11,
+      "step": 15,
+      "phase": "resolve",
+      "wallMs": 0.05404099996667355,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "gate"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 0.0005830000154674053,
+      "cpuMs": 0.044,
+      "step": 16,
+      "phase": "resolve",
+      "wallMs": 0.043917000002693385,
+      "nodes": 0,
+      "legalActionCount": 5,
+      "action": {
+        "type": "climb",
+        "courtier": 0,
+        "steps": 1,
+        "room": "room0"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 0.0004999999655410647,
+      "cpuMs": 0.048,
+      "step": 17,
+      "phase": "resolve",
+      "wallMs": 0.04725000000325963,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 0.0004159999662078917,
+      "cpuMs": 0.043,
+      "step": 18,
+      "phase": "resolve",
+      "wallMs": 0.04237500001909211,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 0.0005419999943114817,
+      "cpuMs": 0.045,
+      "step": 19,
+      "phase": "resolve",
+      "wallMs": 0.04450000001816079,
+      "nodes": 0,
+      "legalActionCount": 5,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 0.0005419999943114817,
+      "cpuMs": 0.046,
+      "step": 20,
+      "phase": "resolve",
+      "wallMs": 0.04449999995995313,
+      "nodes": 0,
+      "legalActionCount": 7,
+      "action": {
+        "type": "trade",
+        "resource": "food"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 0.0004159999662078917,
+      "cpuMs": 0.044,
+      "step": 21,
+      "phase": "resolve",
+      "wallMs": 0.043917000002693385,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 1,
+      "elapsedMs": 1720.0584159999853,
+      "cpuMs": 1720.086,
+      "step": 22,
+      "phase": "turn",
+      "wallMs": 1720.1073750000214,
+      "nodes": 1712882,
+      "legalActionCount": 36,
+      "action": {
+        "type": "place",
+        "color": "black",
+        "side": "right",
+        "space": "well"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 1,
+      "elapsedMs": 0.000750000006519258,
+      "cpuMs": 0.07,
+      "step": 23,
+      "phase": "resolve",
+      "wallMs": 0.06854200002271682,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 1,
+      "elapsedMs": 0.0005419999943114817,
+      "cpuMs": 0.059,
+      "step": 24,
+      "phase": "resolve",
+      "wallMs": 0.058625000005122274,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 2,
+      "elapsedMs": 1686.1523750000051,
+      "cpuMs": 1685.751,
+      "step": 25,
+      "phase": "turn",
+      "wallMs": 1686.2087080000201,
+      "nodes": 1660206,
+      "legalActionCount": 42,
+      "action": {
+        "type": "place",
+        "color": "coral",
+        "side": "left",
+        "space": "well"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 2,
+      "elapsedMs": 0.000708000035956502,
+      "cpuMs": 0.06,
+      "step": 26,
+      "phase": "resolve",
+      "wallMs": 0.05800000001909211,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 2,
+      "elapsedMs": 0.0004999999655410647,
+      "cpuMs": 0.049,
+      "step": 27,
+      "phase": "resolve",
+      "wallMs": 0.04824999999254942,
+      "nodes": 0,
+      "legalActionCount": 2,
+      "action": {
+        "type": "pay"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 2,
+      "elapsedMs": 0.0005410000449046493,
+      "cpuMs": 0.047,
+      "step": 28,
+      "phase": "resolve",
+      "wallMs": 0.045375000045169145,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 2,
+      "elapsedMs": 0.0004579999949783087,
+      "cpuMs": 0.046,
+      "step": 29,
+      "phase": "resolve",
+      "wallMs": 0.04304199997568503,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 3,
+      "elapsedMs": 1660.6926250000251,
+      "cpuMs": 1660.413,
+      "step": 30,
+      "phase": "turn",
+      "wallMs": 1660.7416659999872,
+      "nodes": 1612669,
+      "legalActionCount": 43,
+      "action": {
+        "type": "place",
+        "color": "coral",
+        "side": "right",
+        "space": "room0"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 3,
+      "elapsedMs": 0.000708000035956502,
+      "cpuMs": 0.065,
+      "step": 31,
+      "phase": "resolve",
+      "wallMs": 0.06320799997774884,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 3,
+      "elapsedMs": 0.0005419999943114817,
+      "cpuMs": 0.048,
+      "step": 32,
+      "phase": "resolve",
+      "wallMs": 0.04649999999674037,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "pay"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 3,
+      "elapsedMs": 0.0004579999949783087,
+      "cpuMs": 0.045,
+      "step": 33,
+      "phase": "resolve",
+      "wallMs": 0.04454099998110905,
+      "nodes": 0,
+      "legalActionCount": 2,
+      "action": {
+        "type": "gate"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 3,
+      "elapsedMs": 0.0005420000525191426,
+      "cpuMs": 0.045,
+      "step": 34,
+      "phase": "resolve",
+      "wallMs": 0.04416699998546392,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "climb",
+        "courtier": 0,
+        "steps": 1,
+        "room": "room1"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 3,
+      "elapsedMs": 0.0004999999655410647,
+      "cpuMs": 0.05,
+      "step": 35,
+      "phase": "resolve",
+      "wallMs": 0.04954199999338016,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 3,
+      "elapsedMs": 0.0004999999655410647,
+      "cpuMs": 0.045,
+      "step": 36,
+      "phase": "resolve",
+      "wallMs": 0.044292000005953014,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 3,
+      "elapsedMs": 0.00045900000259280205,
+      "cpuMs": 0.045,
+      "step": 37,
+      "phase": "resolve",
+      "wallMs": 0.04470900003798306,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 2
+      }
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 3,
+      "elapsedMs": 0.000417000032030046,
+      "cpuMs": 0.044,
+      "step": 38,
+      "phase": "resolve",
+      "wallMs": 0.04258299997309223,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 4,
+      "elapsedMs": 1663.279916999978,
+      "cpuMs": 1663.129,
+      "step": 39,
+      "phase": "turn",
+      "wallMs": 1663.3277499999967,
+      "nodes": 1607952,
+      "legalActionCount": 34,
+      "action": {
+        "type": "place",
+        "color": "white",
+        "side": "left",
+        "space": "room2"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 4,
+      "elapsedMs": 0.0009159999899566174,
+      "cpuMs": 0.065,
+      "step": 40,
+      "phase": "resolve",
+      "wallMs": 0.06354100001044571,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 4,
+      "elapsedMs": 0.0005830000154674053,
+      "cpuMs": 0.051,
+      "step": 41,
+      "phase": "resolve",
+      "wallMs": 0.051207999989856035,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "pay"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 4,
+      "elapsedMs": 0.0007909999694675207,
+      "cpuMs": 0.054,
+      "step": 42,
+      "phase": "resolve",
+      "wallMs": 0.05162499996367842,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "pay"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 4,
+      "elapsedMs": 0.0008749999688006938,
+      "cpuMs": 0.048,
+      "step": 43,
+      "phase": "resolve",
+      "wallMs": 0.04587500001071021,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "climb",
+        "courtier": 0,
+        "steps": 1,
+        "room": "room3"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 4,
+      "elapsedMs": 0.08212500001536682,
+      "cpuMs": 0.127,
+      "step": 44,
+      "phase": "resolve",
+      "wallMs": 0.12712499999906868,
+      "nodes": 78,
+      "legalActionCount": 4,
+      "action": {
+        "type": "resource",
+        "resource": "pearl"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 4,
+      "elapsedMs": 0.0004579999949783087,
+      "cpuMs": 0.043,
+      "step": 45,
+      "phase": "resolve",
+      "wallMs": 0.04208300000755116,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "resource",
+        "resource": "food"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 4,
+      "elapsedMs": 0.0003749999450519681,
+      "cpuMs": 0.042,
+      "step": 46,
+      "phase": "resolve",
+      "wallMs": 0.04170900001190603,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "resource",
+        "resource": "food"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 4,
+      "elapsedMs": 0.0004579999949783087,
+      "cpuMs": 0.042,
+      "step": 47,
+      "phase": "resolve",
+      "wallMs": 0.041917000024113804,
+      "nodes": 0,
+      "legalActionCount": 2,
+      "action": {
+        "type": "gate"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 5,
+      "elapsedMs": 1561.7626670000027,
+      "cpuMs": 1564.208,
+      "step": 48,
+      "phase": "turn",
+      "wallMs": 1561.8115410000319,
+      "nodes": 1487897,
+      "legalActionCount": 23,
+      "action": {
+        "type": "place",
+        "color": "coral",
+        "side": "left",
+        "space": "outside0"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 5,
+      "elapsedMs": 0.000750000006519258,
+      "cpuMs": 0.133,
+      "step": 49,
+      "phase": "resolve",
+      "wallMs": 0.06566700001712888,
+      "nodes": 0,
+      "legalActionCount": 5,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 5,
+      "elapsedMs": 0.0005419999943114817,
+      "cpuMs": 0.102,
+      "step": 50,
+      "phase": "resolve",
+      "wallMs": 0.053207999968435615,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 5,
+      "elapsedMs": 0.0004999999655410647,
+      "cpuMs": 0.12,
+      "step": 51,
+      "phase": "resolve",
+      "wallMs": 0.052416999998968095,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "pay"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 5,
+      "elapsedMs": 0.00041699997382238507,
+      "cpuMs": 0.045,
+      "step": 52,
+      "phase": "resolve",
+      "wallMs": 0.04358299996238202,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 5,
+      "elapsedMs": 0.000708000035956502,
+      "cpuMs": 0.053,
+      "step": 53,
+      "phase": "resolve",
+      "wallMs": 0.05199999996693805,
+      "nodes": 0,
+      "legalActionCount": 5,
+      "action": {
+        "type": "gate"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 5,
+      "elapsedMs": 0.0006250000442378223,
+      "cpuMs": 0.047,
+      "step": 54,
+      "phase": "resolve",
+      "wallMs": 0.04574999999022111,
+      "nodes": 0,
+      "legalActionCount": 7,
+      "action": {
+        "type": "climb",
+        "courtier": 0,
+        "steps": 1,
+        "room": "room3"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 5,
+      "elapsedMs": 0.44558299996424466,
+      "cpuMs": 0.705,
+      "step": 55,
+      "phase": "resolve",
+      "wallMs": 0.48929200001293793,
+      "nodes": 534,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 5,
+      "elapsedMs": 0.0004999999655410647,
+      "cpuMs": 0.043,
+      "step": 56,
+      "phase": "resolve",
+      "wallMs": 0.04158299998380244,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "pay"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 5,
+      "elapsedMs": 0.0006249999860301614,
+      "cpuMs": 0.043,
+      "step": 57,
+      "phase": "resolve",
+      "wallMs": 0.042707999993581325,
+      "nodes": 0,
+      "legalActionCount": 6,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 5,
+      "elapsedMs": 0.0005000000237487257,
+      "cpuMs": 0.043,
+      "step": 58,
+      "phase": "resolve",
+      "wallMs": 0.04137500002980232,
+      "nodes": 0,
+      "legalActionCount": 5,
+      "action": {
+        "type": "choose",
+        "index": 2
+      }
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 5,
+      "elapsedMs": 0.0004159999662078917,
+      "cpuMs": 0.041,
+      "step": 59,
+      "phase": "resolve",
+      "wallMs": 0.040250000020023435,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 5,
+      "elapsedMs": 0.0004160000244155526,
+      "cpuMs": 0.04,
+      "step": 60,
+      "phase": "resolve",
+      "wallMs": 0.04004200000781566,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "pay"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "elapsedMs": 978.3615419999696,
+      "cpuMs": 977.033,
+      "step": 62,
+      "phase": "turn",
+      "wallMs": 978.407583000022,
+      "nodes": 935608,
+      "legalActionCount": 47,
+      "action": {
+        "type": "place",
+        "color": "white",
+        "side": "left",
+        "space": "well"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "elapsedMs": 0.000708000035956502,
+      "cpuMs": 0.062,
+      "step": 63,
+      "phase": "resolve",
+      "wallMs": 0.060249999980442226,
+      "nodes": 0,
+      "legalActionCount": 6,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "elapsedMs": 0.0005419999943114817,
+      "cpuMs": 0.05,
+      "step": 64,
+      "phase": "resolve",
+      "wallMs": 0.04908299999078736,
+      "nodes": 0,
+      "legalActionCount": 5,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "elapsedMs": 0.0005000000237487257,
+      "cpuMs": 0.043,
+      "step": 65,
+      "phase": "resolve",
+      "wallMs": 0.04308400000445545,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "elapsedMs": 0.0004579999949783087,
+      "cpuMs": 0.041,
+      "step": 66,
+      "phase": "resolve",
+      "wallMs": 0.0406249999650754,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "trade",
+        "resource": "coin"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "elapsedMs": 0.0005000000237487257,
+      "cpuMs": 0.04,
+      "step": 67,
+      "phase": "resolve",
+      "wallMs": 0.039167000039014965,
+      "nodes": 0,
+      "legalActionCount": 2,
+      "action": {
+        "type": "pay"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "elapsedMs": 0.0004999999655410647,
+      "cpuMs": 0.041,
+      "step": 68,
+      "phase": "resolve",
+      "wallMs": 0.040333000011742115,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "elapsedMs": 0.00045900000259280205,
+      "cpuMs": 0.041,
+      "step": 69,
+      "phase": "resolve",
+      "wallMs": 0.040166999970097095,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 1,
+      "elapsedMs": 899.6005839999998,
+      "cpuMs": 899.61,
+      "step": 70,
+      "phase": "turn",
+      "wallMs": 899.6426670000073,
+      "nodes": 884022,
+      "legalActionCount": 46,
+      "action": {
+        "type": "place",
+        "color": "black",
+        "side": "right",
+        "space": "room4"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 1,
+      "elapsedMs": 0.0006669999565929174,
+      "cpuMs": 0.051,
+      "step": 71,
+      "phase": "resolve",
+      "wallMs": 0.05066599999554455,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "warrior",
+        "yard": 0
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 804.2006249999977,
+      "cpuMs": 804.396,
+      "step": 72,
+      "phase": "turn",
+      "wallMs": 804.3680000000168,
+      "nodes": 798784,
+      "legalActionCount": 43,
+      "action": {
+        "type": "place",
+        "color": "coral",
+        "side": "right",
+        "space": "outside0"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 0.0006669999565929174,
+      "cpuMs": 0.054,
+      "step": 73,
+      "phase": "resolve",
+      "wallMs": 0.05262499995296821,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 0.0006670000148005784,
+      "cpuMs": 0.044,
+      "step": 74,
+      "phase": "resolve",
+      "wallMs": 0.04258399998070672,
+      "nodes": 0,
+      "legalActionCount": 7,
+      "action": {
+        "type": "garden",
+        "index": 3
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 0.0004999999655410647,
+      "cpuMs": 0.041,
+      "step": 75,
+      "phase": "resolve",
+      "wallMs": 0.04066699999384582,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "pay"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 0.0005419999943114817,
+      "cpuMs": 0.042,
+      "step": 76,
+      "phase": "resolve",
+      "wallMs": 0.04095900000538677,
+      "nodes": 0,
+      "legalActionCount": 5,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 0.0005840000230818987,
+      "cpuMs": 0.041,
+      "step": 77,
+      "phase": "resolve",
+      "wallMs": 0.0394170000217855,
+      "nodes": 0,
+      "legalActionCount": 5,
+      "action": {
+        "type": "warrior",
+        "yard": 2
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 0.00045900000259280205,
+      "cpuMs": 0.042,
+      "step": 78,
+      "phase": "resolve",
+      "wallMs": 0.04166700004134327,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 0.0006670000148005784,
+      "cpuMs": 0.041,
+      "step": 79,
+      "phase": "resolve",
+      "wallMs": 0.040041000000201166,
+      "nodes": 0,
+      "legalActionCount": 7,
+      "action": {
+        "type": "castle",
+        "room": 2,
+        "row": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 0.0004579999949783087,
+      "cpuMs": 0.039,
+      "step": 80,
+      "phase": "resolve",
+      "wallMs": 0.03908300003968179,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "pay"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 0.0005829999572597444,
+      "cpuMs": 0.04,
+      "step": 81,
+      "phase": "resolve",
+      "wallMs": 0.04020799999125302,
+      "nodes": 0,
+      "legalActionCount": 6,
+      "action": {
+        "type": "gate"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 0.0005419999943114817,
+      "cpuMs": 0.04,
+      "step": 82,
+      "phase": "resolve",
+      "wallMs": 0.03937499999301508,
+      "nodes": 0,
+      "legalActionCount": 8,
+      "action": {
+        "type": "climb",
+        "courtier": 0,
+        "steps": 1,
+        "room": "daimyo"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 0.0005830000154674053,
+      "cpuMs": 0.044,
+      "step": 83,
+      "phase": "resolve",
+      "wallMs": 0.043707999982871115,
+      "nodes": 0,
+      "legalActionCount": 5,
+      "action": {
+        "type": "choose",
+        "index": 3
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 0.0005000000237487257,
+      "cpuMs": 0.044,
+      "step": 84,
+      "phase": "resolve",
+      "wallMs": 0.042541999951936305,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 0.00045900000259280205,
+      "cpuMs": 0.043,
+      "step": 85,
+      "phase": "resolve",
+      "wallMs": 0.04204199998639524,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 0.0004579999949783087,
+      "cpuMs": 0.043,
+      "step": 86,
+      "phase": "resolve",
+      "wallMs": 0.04220800002804026,
+      "nodes": 0,
+      "legalActionCount": 2,
+      "action": {
+        "type": "pay"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 0.0005000000237487257,
+      "cpuMs": 0.041,
+      "step": 87,
+      "phase": "resolve",
+      "wallMs": 0.040791000006720424,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "favor",
+        "index": 0
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 0.000417000032030046,
+      "cpuMs": 0.042,
+      "step": 88,
+      "phase": "resolve",
+      "wallMs": 0.04141700000036508,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 0.00041699997382238507,
+      "cpuMs": 0.041,
+      "step": 89,
+      "phase": "resolve",
+      "wallMs": 0.04045800003223121,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 3,
+      "elapsedMs": 486.55670800001826,
+      "cpuMs": 486.591,
+      "step": 90,
+      "phase": "turn",
+      "wallMs": 486.5973749999539,
+      "nodes": 467912,
+      "legalActionCount": 40,
+      "action": {
+        "type": "place",
+        "color": "coral",
+        "side": "left",
+        "space": "room0"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 3,
+      "elapsedMs": 0.0006249999860301614,
+      "cpuMs": 0.057,
+      "step": 91,
+      "phase": "resolve",
+      "wallMs": 0.05641700001433492,
+      "nodes": 0,
+      "legalActionCount": 8,
+      "action": {
+        "type": "choose",
+        "index": 2
+      }
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 3,
+      "elapsedMs": 0.0005829999572597444,
+      "cpuMs": 0.047,
+      "step": 92,
+      "phase": "resolve",
+      "wallMs": 0.04670899995835498,
+      "nodes": 0,
+      "legalActionCount": 7,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 3,
+      "elapsedMs": 0.0005830000154674053,
+      "cpuMs": 0.045,
+      "step": 93,
+      "phase": "resolve",
+      "wallMs": 0.04441600001882762,
+      "nodes": 0,
+      "legalActionCount": 6,
+      "action": {
+        "type": "pay"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 3,
+      "elapsedMs": 0.0005409999866969883,
+      "cpuMs": 0.043,
+      "step": 94,
+      "phase": "resolve",
+      "wallMs": 0.04229100001975894,
+      "nodes": 0,
+      "legalActionCount": 7,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 3,
+      "elapsedMs": 0.0005000000237487257,
+      "cpuMs": 0.041,
+      "step": 95,
+      "phase": "resolve",
+      "wallMs": 0.041040999989490956,
+      "nodes": 0,
+      "legalActionCount": 6,
+      "action": {
+        "type": "pay"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 3,
+      "elapsedMs": 0.0006249999860301614,
+      "cpuMs": 0.044,
+      "step": 96,
+      "phase": "resolve",
+      "wallMs": 0.04241699998965487,
+      "nodes": 0,
+      "legalActionCount": 7,
+      "action": {
+        "type": "gate"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 3,
+      "elapsedMs": 0.000707999977748841,
+      "cpuMs": 0.042,
+      "step": 97,
+      "phase": "resolve",
+      "wallMs": 0.04212500003632158,
+      "nodes": 0,
+      "legalActionCount": 9,
+      "action": {
+        "type": "climb",
+        "courtier": 1,
+        "steps": 1,
+        "room": "room1"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 3,
+      "elapsedMs": 0.1650000000372529,
+      "cpuMs": 0.225,
+      "step": 98,
+      "phase": "resolve",
+      "wallMs": 0.22383400000398979,
+      "nodes": 166,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 3,
+      "elapsedMs": 0.0005409999866969883,
+      "cpuMs": 0.046,
+      "step": 99,
+      "phase": "resolve",
+      "wallMs": 0.04587500001071021,
+      "nodes": 0,
+      "legalActionCount": 6,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 3,
+      "elapsedMs": 0.0005419999943114817,
+      "cpuMs": 0.043,
+      "step": 100,
+      "phase": "resolve",
+      "wallMs": 0.04237499996088445,
+      "nodes": 0,
+      "legalActionCount": 5,
+      "action": {
+        "type": "choose",
+        "index": 2
+      }
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 3,
+      "elapsedMs": 0.0004579999949783087,
+      "cpuMs": 0.041,
+      "step": 101,
+      "phase": "resolve",
+      "wallMs": 0.0412089999881573,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 3,
+      "elapsedMs": 0.0004579999949783087,
+      "cpuMs": 0.042,
+      "step": 102,
+      "phase": "resolve",
+      "wallMs": 0.04112499998882413,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "pay"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "elapsedMs": 883.5486249999958,
+      "cpuMs": 883.138,
+      "step": 103,
+      "phase": "turn",
+      "wallMs": 883.5928330000024,
+      "nodes": 848730,
+      "legalActionCount": 28,
+      "action": {
+        "type": "place",
+        "color": "white",
+        "side": "left",
+        "space": "room1"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "elapsedMs": 0.0008340000058524311,
+      "cpuMs": 0.058,
+      "step": 104,
+      "phase": "resolve",
+      "wallMs": 0.05604200001107529,
+      "nodes": 0,
+      "legalActionCount": 6,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "elapsedMs": 0.0005839999648742378,
+      "cpuMs": 0.047,
+      "step": 105,
+      "phase": "resolve",
+      "wallMs": 0.045833000040147454,
+      "nodes": 0,
+      "legalActionCount": 5,
+      "action": {
+        "type": "choose",
+        "index": 2
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "elapsedMs": 0.0004999999655410647,
+      "cpuMs": 0.046,
+      "step": 106,
+      "phase": "resolve",
+      "wallMs": 0.04295799997635186,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "elapsedMs": 0.0005410000449046493,
+      "cpuMs": 0.043,
+      "step": 107,
+      "phase": "resolve",
+      "wallMs": 0.04233399999793619,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "stop"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "elapsedMs": 0.00041699997382238507,
+      "cpuMs": 0.04,
+      "step": 108,
+      "phase": "resolve",
+      "wallMs": 0.0402909999829717,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "elapsedMs": 0.0004579999949783087,
+      "cpuMs": 0.044,
+      "step": 109,
+      "phase": "resolve",
+      "wallMs": 0.040333000011742115,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "pay"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "elapsedMs": 0.000707999977748841,
+      "cpuMs": 0.04,
+      "step": 110,
+      "phase": "resolve",
+      "wallMs": 0.0392920000012964,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "garden",
+        "index": 0
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "elapsedMs": 0.0004579999949783087,
+      "cpuMs": 0.042,
+      "step": 111,
+      "phase": "resolve",
+      "wallMs": 0.04237500001909211,
+      "nodes": 0,
+      "legalActionCount": 5,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "elapsedMs": 0.00041699997382238507,
+      "cpuMs": 0.044,
+      "step": 112,
+      "phase": "resolve",
+      "wallMs": 0.043292000016663224,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 2
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "elapsedMs": 0.00041699997382238507,
+      "cpuMs": 0.041,
+      "step": 113,
+      "phase": "resolve",
+      "wallMs": 0.04045799997402355,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "elapsedMs": 0.000375000003259629,
+      "cpuMs": 0.044,
+      "step": 114,
+      "phase": "resolve",
+      "wallMs": 0.04345800000010058,
+      "nodes": 0,
+      "legalActionCount": 1,
+      "action": {
+        "type": "stop"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "elapsedMs": 0.000375000003259629,
+      "cpuMs": 0.047,
+      "step": 115,
+      "phase": "resolve",
+      "wallMs": 0.04379199998220429,
+      "nodes": 0,
+      "legalActionCount": 1,
+      "action": {
+        "type": "stop"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 5,
+      "elapsedMs": 809.0330419999664,
+      "cpuMs": 809.062,
+      "step": 116,
+      "phase": "turn",
+      "wallMs": 809.0748329999624,
+      "nodes": 788078,
+      "legalActionCount": 20,
+      "action": {
+        "type": "place",
+        "color": "black",
+        "side": "left",
+        "space": "room3"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 5,
+      "elapsedMs": 0.000750000006519258,
+      "cpuMs": 0.062,
+      "step": 117,
+      "phase": "resolve",
+      "wallMs": 0.06012500001816079,
+      "nodes": 0,
+      "legalActionCount": 6,
+      "action": {
+        "type": "choose",
+        "index": 3
+      }
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 5,
+      "elapsedMs": 0.0005830000154674053,
+      "cpuMs": 0.049,
+      "step": 118,
+      "phase": "resolve",
+      "wallMs": 0.04595800000242889,
+      "nodes": 0,
+      "legalActionCount": 5,
+      "action": {
+        "type": "choose",
+        "index": 2
+      }
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 5,
+      "elapsedMs": 0.0005000000237487257,
+      "cpuMs": 0.046,
+      "step": 119,
+      "phase": "resolve",
+      "wallMs": 0.042625000001862645,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 5,
+      "elapsedMs": 0.000708000035956502,
+      "cpuMs": 0.043,
+      "step": 120,
+      "phase": "resolve",
+      "wallMs": 0.04295800003455952,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "pay"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 5,
+      "elapsedMs": 0.0007089999853633344,
+      "cpuMs": 0.042,
+      "step": 121,
+      "phase": "resolve",
+      "wallMs": 0.040333000011742115,
+      "nodes": 0,
+      "legalActionCount": 9,
+      "action": {
+        "type": "climb",
+        "courtier": 0,
+        "steps": 1,
+        "room": "daimyo"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 5,
+      "elapsedMs": 0.0004999999655410647,
+      "cpuMs": 0.044,
+      "step": 122,
+      "phase": "resolve",
+      "wallMs": 0.04316699999617413,
+      "nodes": 0,
+      "legalActionCount": 6,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 5,
+      "elapsedMs": 0.0005419999943114817,
+      "cpuMs": 0.046,
+      "step": 123,
+      "phase": "resolve",
+      "wallMs": 0.042459000018425286,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "pay"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 5,
+      "elapsedMs": 0.0005000000237487257,
+      "cpuMs": 0.041,
+      "step": 124,
+      "phase": "resolve",
+      "wallMs": 0.04066699999384582,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 5,
+      "elapsedMs": 0.0004579999949783087,
+      "cpuMs": 0.041,
+      "step": 125,
+      "phase": "resolve",
+      "wallMs": 0.04120799998054281,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 5,
+      "elapsedMs": 0.0005000000237487257,
+      "cpuMs": 0.041,
+      "step": 126,
+      "phase": "resolve",
+      "wallMs": 0.038875000027474016,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "favor",
+        "index": 2
+      }
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 5,
+      "elapsedMs": 0.0005000000237487257,
+      "cpuMs": 0.038,
+      "step": 127,
+      "phase": "resolve",
+      "wallMs": 0.03820900002028793,
+      "nodes": 0,
+      "legalActionCount": 6,
+      "action": {
+        "type": "gate"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "elapsedMs": 325.1645000000135,
+      "cpuMs": 325.202,
+      "step": 129,
+      "phase": "resolve",
+      "wallMs": 325.20945799996844,
+      "nodes": 316473,
+      "legalActionCount": 3,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "elapsedMs": 0.0007910000276751816,
+      "cpuMs": 0.062,
+      "step": 130,
+      "phase": "resolve",
+      "wallMs": 0.05987500003539026,
+      "nodes": 0,
+      "legalActionCount": 5,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "elapsedMs": 0.0005419999943114817,
+      "cpuMs": 0.053,
+      "step": 131,
+      "phase": "resolve",
+      "wallMs": 0.0521669999579899,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 2
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "elapsedMs": 0.0004579999949783087,
+      "cpuMs": 0.046,
+      "step": 132,
+      "phase": "resolve",
+      "wallMs": 0.0454170000157319,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "elapsedMs": 0.000375000003259629,
+      "cpuMs": 0.043,
+      "step": 133,
+      "phase": "resolve",
+      "wallMs": 0.042916999955195934,
+      "nodes": 0,
+      "legalActionCount": 1,
+      "action": {
+        "type": "stop"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "elapsedMs": 0.000375000003259629,
+      "cpuMs": 0.042,
+      "step": 134,
+      "phase": "resolve",
+      "wallMs": 0.04045799997402355,
+      "nodes": 0,
+      "legalActionCount": 2,
+      "action": {
+        "type": "pay"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "elapsedMs": 0.000417000032030046,
+      "cpuMs": 0.041,
+      "step": 135,
+      "phase": "resolve",
+      "wallMs": 0.03974999999627471,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "elapsedMs": 0.0005830000154674053,
+      "cpuMs": 0.039,
+      "step": 136,
+      "phase": "resolve",
+      "wallMs": 0.03891699999803677,
+      "nodes": 0,
+      "legalActionCount": 8,
+      "action": {
+        "type": "gate"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "elapsedMs": 0.0006249999860301614,
+      "cpuMs": 0.04,
+      "step": 137,
+      "phase": "resolve",
+      "wallMs": 0.03891699999803677,
+      "nodes": 0,
+      "legalActionCount": 10,
+      "action": {
+        "type": "climb",
+        "courtier": 1,
+        "steps": 1,
+        "room": "room2"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "elapsedMs": 0.04275000002235174,
+      "cpuMs": 0.086,
+      "step": 138,
+      "phase": "resolve",
+      "wallMs": 0.08508300001267344,
+      "nodes": 22,
+      "legalActionCount": 3,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "elapsedMs": 0.0004579999949783087,
+      "cpuMs": 0.042,
+      "step": 139,
+      "phase": "resolve",
+      "wallMs": 0.04149999999208376,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 228.38437499996508,
+      "cpuMs": 228.42,
+      "step": 140,
+      "phase": "turn",
+      "wallMs": 228.42599999997765,
+      "nodes": 221869,
+      "legalActionCount": 48,
+      "action": {
+        "type": "place",
+        "color": "white",
+        "side": "left",
+        "space": "outside0"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.0008329999982379377,
+      "cpuMs": 0.06,
+      "step": 141,
+      "phase": "resolve",
+      "wallMs": 0.05845800001407042,
+      "nodes": 0,
+      "legalActionCount": 9,
+      "action": {
+        "type": "choose",
+        "index": 3
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.0006670000148005784,
+      "cpuMs": 0.051,
+      "step": 142,
+      "phase": "resolve",
+      "wallMs": 0.04820900002960116,
+      "nodes": 0,
+      "legalActionCount": 8,
+      "action": {
+        "type": "choose",
+        "index": 2
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.0005830000154674053,
+      "cpuMs": 0.046,
+      "step": 143,
+      "phase": "resolve",
+      "wallMs": 0.044791000022087246,
+      "nodes": 0,
+      "legalActionCount": 7,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.0005830000154674053,
+      "cpuMs": 0.043,
+      "step": 144,
+      "phase": "resolve",
+      "wallMs": 0.04191699996590614,
+      "nodes": 0,
+      "legalActionCount": 6,
+      "action": {
+        "type": "pay"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.0005830000154674053,
+      "cpuMs": 0.04,
+      "step": 145,
+      "phase": "resolve",
+      "wallMs": 0.03991599997971207,
+      "nodes": 0,
+      "legalActionCount": 7,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.0007089999853633344,
+      "cpuMs": 0.042,
+      "step": 146,
+      "phase": "resolve",
+      "wallMs": 0.0402909999829717,
+      "nodes": 0,
+      "legalActionCount": 10,
+      "action": {
+        "type": "trade",
+        "resource": "food"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.0005829999572597444,
+      "cpuMs": 0.039,
+      "step": 147,
+      "phase": "resolve",
+      "wallMs": 0.03875000000698492,
+      "nodes": 0,
+      "legalActionCount": 7,
+      "action": {
+        "type": "garden",
+        "index": 5
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.0005419999943114817,
+      "cpuMs": 0.041,
+      "step": 148,
+      "phase": "resolve",
+      "wallMs": 0.03895900002680719,
+      "nodes": 0,
+      "legalActionCount": 2,
+      "action": {
+        "type": "pay"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.0005419999943114817,
+      "cpuMs": 0.039,
+      "step": 149,
+      "phase": "resolve",
+      "wallMs": 0.03837500000372529,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "warrior",
+        "yard": 1
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.0007090000435709953,
+      "cpuMs": 0.039,
+      "step": 150,
+      "phase": "resolve",
+      "wallMs": 0.0388329999987036,
+      "nodes": 0,
+      "legalActionCount": 9,
+      "action": {
+        "type": "climb",
+        "courtier": 2,
+        "steps": 1,
+        "room": "room2"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.023165999969933182,
+      "cpuMs": 0.068,
+      "step": 151,
+      "phase": "resolve",
+      "wallMs": 0.06533299997681752,
+      "nodes": 13,
+      "legalActionCount": 3,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.00045900000259280205,
+      "cpuMs": 0.042,
+      "step": 152,
+      "phase": "resolve",
+      "wallMs": 0.041333000001031905,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.0004580000531859696,
+      "cpuMs": 0.042,
+      "step": 153,
+      "phase": "resolve",
+      "wallMs": 0.037874999979976565,
+      "nodes": 0,
+      "legalActionCount": 2,
+      "action": {
+        "type": "trade",
+        "resource": "coin"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.0005830000154674053,
+      "cpuMs": 0.048,
+      "step": 154,
+      "phase": "resolve",
+      "wallMs": 0.04604200000176206,
+      "nodes": 0,
+      "legalActionCount": 2,
+      "action": {
+        "type": "gate"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 1,
+      "elapsedMs": 423.2547079999931,
+      "cpuMs": 423.288,
+      "step": 155,
+      "phase": "turn",
+      "wallMs": 423.29550000000745,
+      "nodes": 408609,
+      "legalActionCount": 29,
+      "action": {
+        "type": "place",
+        "color": "white",
+        "side": "left",
+        "space": "well"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 1,
+      "elapsedMs": 0.000666000007186085,
+      "cpuMs": 0.057,
+      "step": 156,
+      "phase": "resolve",
+      "wallMs": 0.05283399997279048,
+      "nodes": 0,
+      "legalActionCount": 6,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 1,
+      "elapsedMs": 0.0005419999943114817,
+      "cpuMs": 0.043,
+      "step": 157,
+      "phase": "resolve",
+      "wallMs": 0.04249999998137355,
+      "nodes": 0,
+      "legalActionCount": 5,
+      "action": {
+        "type": "choose",
+        "index": 3
+      }
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 1,
+      "elapsedMs": 0.00045900000259280205,
+      "cpuMs": 0.042,
+      "step": 158,
+      "phase": "resolve",
+      "wallMs": 0.04066699999384582,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 1,
+      "elapsedMs": 0.0004579999949783087,
+      "cpuMs": 0.041,
+      "step": 159,
+      "phase": "resolve",
+      "wallMs": 0.039875000016763806,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 1,
+      "elapsedMs": 0.000375000003259629,
+      "cpuMs": 0.041,
+      "step": 160,
+      "phase": "resolve",
+      "wallMs": 0.039250000030733645,
+      "nodes": 0,
+      "legalActionCount": 1,
+      "action": {
+        "type": "stop"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 1,
+      "elapsedMs": 0.0005420000525191426,
+      "cpuMs": 0.04,
+      "step": 161,
+      "phase": "resolve",
+      "wallMs": 0.03983299998799339,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 2
+      }
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 1,
+      "elapsedMs": 0.00041699997382238507,
+      "cpuMs": 0.039,
+      "step": 162,
+      "phase": "resolve",
+      "wallMs": 0.03820800001267344,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 2,
+      "elapsedMs": 412.29025000002,
+      "cpuMs": 412.095,
+      "step": 163,
+      "phase": "turn",
+      "wallMs": 412.33245799998986,
+      "nodes": 388099,
+      "legalActionCount": 21,
+      "action": {
+        "type": "place",
+        "color": "coral",
+        "side": "left",
+        "space": "well"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 2,
+      "elapsedMs": 0.0006670000148005784,
+      "cpuMs": 0.053,
+      "step": 164,
+      "phase": "resolve",
+      "wallMs": 0.0509580000070855,
+      "nodes": 0,
+      "legalActionCount": 6,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 2,
+      "elapsedMs": 0.0004999999655410647,
+      "cpuMs": 0.044,
+      "step": 165,
+      "phase": "resolve",
+      "wallMs": 0.042167000006884336,
+      "nodes": 0,
+      "legalActionCount": 5,
+      "action": {
+        "type": "choose",
+        "index": 2
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 2,
+      "elapsedMs": 0.00045900000259280205,
+      "cpuMs": 0.04,
+      "step": 166,
+      "phase": "resolve",
+      "wallMs": 0.03999999997904524,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 2,
+      "elapsedMs": 0.0004159999662078917,
+      "cpuMs": 0.041,
+      "step": 167,
+      "phase": "resolve",
+      "wallMs": 0.03979200002504513,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 2,
+      "elapsedMs": 0.0005409999866969883,
+      "cpuMs": 0.04,
+      "step": 168,
+      "phase": "resolve",
+      "wallMs": 0.039625000033993274,
+      "nodes": 0,
+      "legalActionCount": 2,
+      "action": {
+        "type": "pay"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 2,
+      "elapsedMs": 0.0004579999949783087,
+      "cpuMs": 0.039,
+      "step": 169,
+      "phase": "resolve",
+      "wallMs": 0.03883400000631809,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 2
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 2,
+      "elapsedMs": 0.0004160000244155526,
+      "cpuMs": 0.039,
+      "step": 170,
+      "phase": "resolve",
+      "wallMs": 0.037874999979976565,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 3,
+      "elapsedMs": 149.47241699998267,
+      "cpuMs": 149.503,
+      "step": 171,
+      "phase": "turn",
+      "wallMs": 149.5112080000108,
+      "nodes": 140856,
+      "legalActionCount": 34,
+      "action": {
+        "type": "place",
+        "color": "white",
+        "side": "right",
+        "space": "room1"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 3,
+      "elapsedMs": 0.0005830000154674053,
+      "cpuMs": 0.051,
+      "step": 172,
+      "phase": "resolve",
+      "wallMs": 0.05070799996610731,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 3,
+      "elapsedMs": 0.0004999999655410647,
+      "cpuMs": 0.077,
+      "step": 173,
+      "phase": "resolve",
+      "wallMs": 0.041790999996010214,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "pay"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 3,
+      "elapsedMs": 0.0006670000148005784,
+      "cpuMs": 0.082,
+      "step": 174,
+      "phase": "resolve",
+      "wallMs": 0.04112499998882413,
+      "nodes": 0,
+      "legalActionCount": 5,
+      "action": {
+        "type": "garden",
+        "index": 5
+      }
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 3,
+      "elapsedMs": 0.00041699997382238507,
+      "cpuMs": 0.081,
+      "step": 175,
+      "phase": "resolve",
+      "wallMs": 0.03950000001350418,
+      "nodes": 0,
+      "legalActionCount": 2,
+      "action": {
+        "type": "pay"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 3,
+      "elapsedMs": 0.0005000000237487257,
+      "cpuMs": 0.089,
+      "step": 176,
+      "phase": "resolve",
+      "wallMs": 0.03983399999560788,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "warrior",
+        "yard": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 3,
+      "elapsedMs": 0.0008750000270083547,
+      "cpuMs": 0.086,
+      "step": 177,
+      "phase": "resolve",
+      "wallMs": 0.04141700000036508,
+      "nodes": 0,
+      "legalActionCount": 10,
+      "action": {
+        "type": "gate"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 3,
+      "elapsedMs": 0.0006669999565929174,
+      "cpuMs": 0.076,
+      "step": 178,
+      "phase": "resolve",
+      "wallMs": 0.0400000000372529,
+      "nodes": 0,
+      "legalActionCount": 12,
+      "action": {
+        "type": "climb",
+        "courtier": 2,
+        "steps": 1,
+        "room": "room2"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 3,
+      "elapsedMs": 0.0004999999655410647,
+      "cpuMs": 0.042,
+      "step": 179,
+      "phase": "resolve",
+      "wallMs": 0.04141700000036508,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 3,
+      "elapsedMs": 0.00041699997382238507,
+      "cpuMs": 0.037,
+      "step": 180,
+      "phase": "resolve",
+      "wallMs": 0.03562500001862645,
+      "nodes": 0,
+      "legalActionCount": 1,
+      "action": {
+        "type": "stop"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 106.68966699996963,
+      "cpuMs": 106.786,
+      "step": 181,
+      "phase": "turn",
+      "wallMs": 106.72483299998567,
+      "nodes": 106366,
+      "legalActionCount": 19,
+      "action": {
+        "type": "place",
+        "color": "black",
+        "side": "right",
+        "space": "room4"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.000707999977748841,
+      "cpuMs": 0.051,
+      "step": 182,
+      "phase": "resolve",
+      "wallMs": 0.05049999995389953,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "warrior",
+        "yard": 1
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.0007089999853633344,
+      "cpuMs": 0.04,
+      "step": 183,
+      "phase": "resolve",
+      "wallMs": 0.03866699995705858,
+      "nodes": 0,
+      "legalActionCount": 12,
+      "action": {
+        "type": "climb",
+        "courtier": 3,
+        "steps": 1,
+        "room": "room2"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.0005419999943114817,
+      "cpuMs": 0.041,
+      "step": 184,
+      "phase": "resolve",
+      "wallMs": 0.04099999996833503,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.0005000000237487257,
+      "cpuMs": 0.037,
+      "step": 185,
+      "phase": "resolve",
+      "wallMs": 0.03629199997521937,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.0005419999943114817,
+      "cpuMs": 0.041,
+      "step": 186,
+      "phase": "resolve",
+      "wallMs": 0.03974999999627471,
+      "nodes": 0,
+      "legalActionCount": 7,
+      "action": {
+        "type": "choose",
+        "index": 2
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.0005000000237487257,
+      "cpuMs": 0.039,
+      "step": 187,
+      "phase": "resolve",
+      "wallMs": 0.03837499994551763,
+      "nodes": 0,
+      "legalActionCount": 6,
+      "action": {
+        "type": "choose",
+        "index": 2
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.0005000000237487257,
+      "cpuMs": 0.04,
+      "step": 188,
+      "phase": "resolve",
+      "wallMs": 0.037874999979976565,
+      "nodes": 0,
+      "legalActionCount": 5,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.00045900000259280205,
+      "cpuMs": 0.037,
+      "step": 189,
+      "phase": "resolve",
+      "wallMs": 0.03662500000791624,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.0005000000237487257,
+      "cpuMs": 0.039,
+      "step": 190,
+      "phase": "resolve",
+      "wallMs": 0.03729199996450916,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "pay"
+      }
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.0004579999949783087,
+      "cpuMs": 0.036,
+      "step": 191,
+      "phase": "resolve",
+      "wallMs": 0.035042000003159046,
+      "nodes": 0,
+      "legalActionCount": 2,
+      "action": {
+        "type": "stop"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 5,
+      "elapsedMs": 5.612124999985099,
+      "cpuMs": 5.648,
+      "step": 192,
+      "phase": "turn",
+      "wallMs": 5.647291999950539,
+      "nodes": 6551,
+      "legalActionCount": 22,
+      "action": {
+        "type": "place",
+        "color": "coral",
+        "side": "right",
+        "space": "outside1"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 5,
+      "elapsedMs": 0.0004579999949783087,
+      "cpuMs": 0.042,
+      "step": 193,
+      "phase": "resolve",
+      "wallMs": 0.040542000031564385,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 5,
+      "elapsedMs": 0.0012920000008307397,
+      "cpuMs": 0.054,
+      "step": 194,
+      "phase": "resolve",
+      "wallMs": 0.061624999972991645,
+      "nodes": 0,
+      "legalActionCount": 11,
+      "action": {
+        "type": "climb",
+        "courtier": 3,
+        "steps": 1,
+        "room": "room2"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 5,
+      "elapsedMs": 0.0007089999853633344,
+      "cpuMs": 0.055,
+      "step": 195,
+      "phase": "resolve",
+      "wallMs": 0.05308400001376867,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 5,
+      "elapsedMs": 0.0005830000154674053,
+      "cpuMs": 0.042,
+      "step": 196,
+      "phase": "resolve",
+      "wallMs": 0.040625000023283064,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 5,
+      "elapsedMs": 0.0006249999860301614,
+      "cpuMs": 0.044,
+      "step": 197,
+      "phase": "resolve",
+      "wallMs": 0.04375000001164153,
+      "nodes": 0,
+      "legalActionCount": 7,
+      "action": {
+        "type": "choose",
+        "index": 1
+      }
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 5,
+      "elapsedMs": 0.0005419999943114817,
+      "cpuMs": 0.04,
+      "step": 198,
+      "phase": "resolve",
+      "wallMs": 0.03966700000455603,
+      "nodes": 0,
+      "legalActionCount": 6,
+      "action": {
+        "type": "choose",
+        "index": 3
+      }
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 5,
+      "elapsedMs": 0.0005830000154674053,
+      "cpuMs": 0.04,
+      "step": 199,
+      "phase": "resolve",
+      "wallMs": 0.038041000021621585,
+      "nodes": 0,
+      "legalActionCount": 5,
+      "action": {
+        "type": "choose",
+        "index": 2
+      }
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 5,
+      "elapsedMs": 0.0005000000237487257,
+      "cpuMs": 0.038,
+      "step": 200,
+      "phase": "resolve",
+      "wallMs": 0.03729199996450916,
+      "nodes": 0,
+      "legalActionCount": 4,
+      "action": {
+        "type": "choose",
+        "index": 0
+      }
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 5,
+      "elapsedMs": 0.00045900000259280205,
+      "cpuMs": 0.038,
+      "step": 201,
+      "phase": "resolve",
+      "wallMs": 0.03629199997521937,
+      "nodes": 0,
+      "legalActionCount": 3,
+      "action": {
+        "type": "stop"
+      }
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 5,
+      "elapsedMs": 0.000417000032030046,
+      "cpuMs": 0.035,
+      "step": 202,
+      "phase": "resolve",
+      "wallMs": 0.03445799998007715,
+      "nodes": 0,
+      "legalActionCount": 1,
+      "action": {
+        "type": "stop"
+      }
+    }
+  ],
+  "macroTimesMs": {
+    "1/0/0": 1846.1266659998219,
+    "1/1/1": 1720.0597079999861,
+    "1/2/0": 1686.1545820000465,
+    "1/3/1": 1660.6967510000686,
+    "1/4/0": 1663.366497999872,
+    "1/5/1": 1562.2142489999533,
+    "2/0/1": 978.3652090000105,
+    "2/1/0": 899.6012509999564,
+    "2/2/1": 804.2096279999823,
+    "2/3/0": 486.72787199995946,
+    "2/4/1": 883.5547089998727,
+    "2/5/0": 809.0392920000595,
+    "3/0/0": 228.4153750000405,
+    "3/1/1": 423.2581670000218,
+    "3/2/0": 412.29370699997526,
+    "3/3/1": 149.47754299989901,
+    "3/4/0": 106.69508500001393,
+    "3/5/1": 5.618293000035919
+  },
+  "maxDiceActionMs": 1846.1266659998219,
+  "elapsedMs": 18215,
+  "replay": "audits/selfplay-normal-33000-1ba82d982885/replays/game-33016.json"
+}

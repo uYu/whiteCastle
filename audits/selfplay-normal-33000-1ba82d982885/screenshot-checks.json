@@ -1,0 +1,134 @@
+{
+  "samples": [
+    {
+      "sample": 1,
+      "number": 1,
+      "seed": 33000,
+      "fullPage": true,
+      "views": [
+        "screenshots/sample-01-blue-full.jpg",
+        "screenshots/sample-01-red-full.jpg",
+        "screenshots/sample-01-score-full.jpg"
+      ],
+      "scoreCellsVerified": 16,
+      "visualReview": "Each full-page image inspected: main board, selected personal board and terminal score visible; score dialog complete"
+    },
+    {
+      "sample": 2,
+      "number": 4,
+      "seed": 33003,
+      "fullPage": true,
+      "views": [
+        "screenshots/sample-02-blue-full.jpg",
+        "screenshots/sample-02-red-full.jpg",
+        "screenshots/sample-02-score-full.jpg"
+      ],
+      "scoreCellsVerified": 16,
+      "visualReview": "Each full-page image inspected: main board, selected personal board and terminal score visible; score dialog complete"
+    },
+    {
+      "sample": 3,
+      "number": 5,
+      "seed": 33004,
+      "fullPage": true,
+      "views": [
+        "screenshots/sample-03-blue-full.jpg",
+        "screenshots/sample-03-red-full.jpg",
+        "screenshots/sample-03-score-full.jpg"
+      ],
+      "scoreCellsVerified": 16,
+      "visualReview": "Each full-page image inspected: main board, selected personal board and terminal score visible; score dialog complete"
+    },
+    {
+      "sample": 4,
+      "number": 8,
+      "seed": 33007,
+      "fullPage": true,
+      "views": [
+        "screenshots/sample-04-blue-full.jpg",
+        "screenshots/sample-04-red-full.jpg",
+        "screenshots/sample-04-score-full.jpg"
+      ],
+      "scoreCellsVerified": 16,
+      "visualReview": "Each full-page image inspected: main board, selected personal board and terminal score visible; score dialog complete"
+    },
+    {
+      "sample": 5,
+      "number": 9,
+      "seed": 33008,
+      "fullPage": true,
+      "views": [
+        "screenshots/sample-05-blue-full.jpg",
+        "screenshots/sample-05-red-full.jpg",
+        "screenshots/sample-05-score-full.jpg"
+      ],
+      "scoreCellsVerified": 16,
+      "visualReview": "Each full-page image inspected: main board, selected personal board and terminal score visible; score dialog complete"
+    },
+    {
+      "sample": 6,
+      "number": 12,
+      "seed": 33011,
+      "fullPage": true,
+      "views": [
+        "screenshots/sample-06-blue-full.jpg",
+        "screenshots/sample-06-red-full.jpg",
+        "screenshots/sample-06-score-full.jpg"
+      ],
+      "scoreCellsVerified": 16,
+      "visualReview": "Each full-page image inspected: main board, selected personal board and terminal score visible; score dialog complete"
+    },
+    {
+      "sample": 7,
+      "number": 13,
+      "seed": 33012,
+      "fullPage": true,
+      "views": [
+        "screenshots/sample-07-blue-full.jpg",
+        "screenshots/sample-07-red-full.jpg",
+        "screenshots/sample-07-score-full.jpg"
+      ],
+      "scoreCellsVerified": 16,
+      "visualReview": "Each full-page image inspected: main board, selected personal board and terminal score visible; score dialog complete"
+    },
+    {
+      "sample": 8,
+      "number": 16,
+      "seed": 33015,
+      "fullPage": true,
+      "views": [
+        "screenshots/sample-08-blue-full.jpg",
+        "screenshots/sample-08-red-full.jpg",
+        "screenshots/sample-08-score-full.jpg"
+      ],
+      "scoreCellsVerified": 16,
+      "visualReview": "Each full-page image inspected: main board, selected personal board and terminal score visible; score dialog complete"
+    },
+    {
+      "sample": 9,
+      "number": 17,
+      "seed": 33016,
+      "fullPage": true,
+      "views": [
+        "screenshots/sample-09-blue-full.jpg",
+        "screenshots/sample-09-red-full.jpg",
+        "screenshots/sample-09-score-full.jpg"
+      ],
+      "scoreCellsVerified": 16,
+      "visualReview": "Each full-page image inspected: main board, selected personal board and terminal score visible; score dialog complete"
+    },
+    {
+      "sample": 10,
+      "number": 20,
+      "seed": 33019,
+      "fullPage": true,
+      "views": [
+        "screenshots/sample-10-blue-full.jpg",
+        "screenshots/sample-10-red-full.jpg",
+        "screenshots/sample-10-score-full.jpg"
+      ],
+      "scoreCellsVerified": 16,
+      "visualReview": "Each full-page image inspected: main board, selected personal board and terminal score visible; score dialog complete"
+    }
+  ]
+}

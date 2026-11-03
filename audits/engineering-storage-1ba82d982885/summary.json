@@ -1,0 +1,1227 @@
+{
+  "mode": "fixed-work-engineering",
+  "beforeHash": "0ae1bd21816db5eaf8cd3ed0d1810ad607b6f5d5946719b8c234757a3662bb61",
+  "afterHash": "1ba82d98288591ad38aaab088c3c71797daab0a2444899cb3fcd1d6acabc63d5",
+  "method": "Ten pre-existing game replays; every transition and score checked against TS. Ten round-two snapshots, one timed decision per build, alternating order, stopped search clock, original scenario and node limits. Complete action chains and initial node counts match. This is not new self-play or playing-strength acceptance.",
+  "screenshotProvenance": "Original full-page terminal screenshots from the saved games; reused only after exact transition and final-score replay validation. No newly played match is claimed.",
+  "count": 10,
+  "beforeMs": 25815.90124999999,
+  "afterMs": 12208.703250000002,
+  "speedup": 2.1145490001159613,
+  "beforeCpuMs": 25706.136,
+  "afterCpuMs": 11945.932,
+  "measurements": [
+    {
+      "seed": 10000,
+      "actor": 1,
+      "round": 2,
+      "turn": 1,
+      "step": 37,
+      "before": {
+        "wallMs": 2351.2695,
+        "cpuMs": 2387.329,
+        "nodes": 1015371,
+        "chain": [
+          {
+            "type": "place",
+            "color": "black",
+            "side": "left",
+            "space": "room4"
+          },
+          {
+            "type": "choose",
+            "index": 0
+          },
+          {
+            "type": "garden",
+            "index": 4
+          },
+          {
+            "type": "castle",
+            "room": 3,
+            "row": 0
+          },
+          {
+            "type": "choose",
+            "index": 1
+          },
+          {
+            "type": "trade",
+            "resource": "pearl"
+          },
+          {
+            "type": "choose",
+            "index": 0
+          }
+        ]
+      },
+      "after": {
+        "wallMs": 1227.5263329999998,
+        "cpuMs": 1241.731,
+        "nodes": 1015371,
+        "chain": [
+          {
+            "type": "place",
+            "color": "black",
+            "side": "left",
+            "space": "room4"
+          },
+          {
+            "type": "choose",
+            "index": 0
+          },
+          {
+            "type": "garden",
+            "index": 4
+          },
+          {
+            "type": "castle",
+            "room": 3,
+            "row": 0
+          },
+          {
+            "type": "choose",
+            "index": 1
+          },
+          {
+            "type": "trade",
+            "resource": "pearl"
+          },
+          {
+            "type": "choose",
+            "index": 0
+          }
+        ]
+      }
+    },
+    {
+      "seed": 10001,
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "step": 58,
+      "after": {
+        "wallMs": 991.4895000000006,
+        "cpuMs": 976.597,
+        "nodes": 808419,
+        "chain": [
+          {
+            "type": "place",
+            "color": "coral",
+            "side": "right",
+            "space": "room2"
+          },
+          {
+            "type": "choose",
+            "index": 1
+          },
+          {
+            "type": "pay"
+          },
+          {
+            "type": "garden",
+            "index": 2
+          },
+          {
+            "type": "castle",
+            "room": 4,
+            "row": 1
+          },
+          {
+            "type": "choose",
+            "index": 0
+          },
+          {
+            "type": "choose",
+            "index": 1
+          },
+          {
+            "type": "stop"
+          }
+        ]
+      },
+      "before": {
+        "wallMs": 2248.9471249999997,
+        "cpuMs": 2262.234,
+        "nodes": 808419,
+        "chain": [
+          {
+            "type": "place",
+            "color": "coral",
+            "side": "right",
+            "space": "room2"
+          },
+          {
+            "type": "choose",
+            "index": 1
+          },
+          {
+            "type": "pay"
+          },
+          {
+            "type": "garden",
+            "index": 2
+          },
+          {
+            "type": "castle",
+            "room": 4,
+            "row": 1
+          },
+          {
+            "type": "choose",
+            "index": 0
+          },
+          {
+            "type": "choose",
+            "index": 1
+          },
+          {
+            "type": "stop"
+          }
+        ]
+      }
+    },
+    {
+      "seed": 10002,
+      "actor": 1,
+      "round": 2,
+      "turn": 1,
+      "step": 61,
+      "before": {
+        "wallMs": 3043.287791999999,
+        "cpuMs": 2964.765,
+        "nodes": 1130354,
+        "chain": [
+          {
+            "type": "place",
+            "color": "coral",
+            "side": "right",
+            "space": "room0"
+          },
+          {
+            "type": "choose",
+            "index": 1
+          },
+          {
+            "type": "choose",
+            "index": 0
+          },
+          {
+            "type": "pay"
+          },
+          {
+            "type": "warrior",
+            "yard": 2
+          },
+          {
+            "type": "choose",
+            "index": 1
+          },
+          {
+            "type": "garden",
+            "index": 1
+          },
+          {
+            "type": "pay"
+          },
+          {
+            "type": "domain",
+            "color": "black"
+          },
+          {
+            "type": "choose",
+            "index": 0
+          },
+          {
+            "type": "choose",
+            "index": 0
+          },
+          {
+            "type": "pay"
+          },
+          {
+            "type": "climb",
+            "courtier": 0,
+            "steps": 1,
+            "room": "room4"
+          },
+          {
+            "type": "trade",
+            "resource": "coin"
+          },
+          {
+            "type": "choose",
+            "index": 0
+          },
+          {
+            "type": "choose",
+            "index": 1
+          },
+          {
+            "type": "choose",
+            "index": 0
+          },
+          {
+            "type": "stop"
+          }
+        ]
+      },
+      "after": {
+        "wallMs": 1217.9141250000011,
+        "cpuMs": 1216.822,
+        "nodes": 1130354,
+        "chain": [
+          {
+            "type": "place",
+            "color": "coral",
+            "side": "right",
+            "space": "room0"
+          },
+          {
+            "type": "choose",
+            "index": 1
+          },
+          {
+            "type": "choose",
+            "index": 0
+          },
+          {
+            "type": "pay"
+          },
+          {
+            "type": "warrior",
+            "yard": 2
+          },
+          {
+            "type": "choose",
+            "index": 1
+          },
+          {
+            "type": "garden",
+            "index": 1
+          },
+          {
+            "type": "pay"
+          },
+          {
+            "type": "domain",
+            "color": "black"
+          },
+          {
+            "type": "choose",
+            "index": 0
+          },
+          {
+            "type": "choose",
+            "index": 0
+          },
+          {
+            "type": "pay"
+          },
+          {
+            "type": "climb",
+            "courtier": 0,
+            "steps": 1,
+            "room": "room4"
+          },
+          {
+            "type": "trade",
+            "resource": "coin"
+          },
+          {
+            "type": "choose",
+            "index": 0
+          },
+          {
+            "type": "choose",
+            "index": 1
+          },
+          {
+            "type": "choose",
+            "index": 0
+          },
+          {
+            "type": "stop"
+          }
+        ]
+      }
+    },
+    {
+      "seed": 10013,
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "step": 45,
+      "after": {
+        "wallMs": 1217.0247500000005,
+        "cpuMs": 1217.764,
+        "nodes": 1190591,
+        "chain": [
+          {
+            "type": "place",
+            "color": "white",
+            "side": "right",
+            "space": "room4"
+          },
+          {
+            "type": "warrior",
+            "yard": 1
+          },
+          {
+            "type": "gate"
+          },
+          {
+            "type": "climb",
+            "courtier": 0,
+            "steps": 1,
+            "room": "room4"
+          },
+          {
+            "type": "choose",
+            "index": 1
+          },
+          {
+            "type": "choose",
+            "index": 1
+          },
+          {
+            "type": "choose",
+            "index": 0
+          },
+          {
+            "type": "stop"
+          }
+        ]
+      },
+      "before": {
+        "wallMs": 2432.985666999999,
+        "cpuMs": 2425.843,
+        "nodes": 1190591,
+        "chain": [
+          {
+            "type": "place",
+            "color": "white",
+            "side": "right",
+            "space": "room4"
+          },
+          {
+            "type": "warrior",
+            "yard": 1
+          },
+          {
+            "type": "gate"
+          },
+          {
+            "type": "climb",
+            "courtier": 0,
+            "steps": 1,
+            "room": "room4"
+          },
+          {
+            "type": "choose",
+            "index": 1
+          },
+          {
+            "type": "choose",
+            "index": 1
+          },
+          {
+            "type": "choose",
+            "index": 0
+          },
+          {
+            "type": "stop"
+          }
+        ]
+      }
+    },
+    {
+      "seed": 10014,
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "step": 40,
+      "before": {
+        "wallMs": 2009.0019169999978,
+        "cpuMs": 2000.962,
+        "nodes": 811504,
+        "chain": [
+          {
+            "type": "place",
+            "color": "coral",
+            "side": "left",
+            "space": "outside1"
+          },
+          {
+            "type": "trade",
+            "resource": "food"
+          },
+          {
+            "type": "choose",
+            "index": 0
+          },
+          {
+            "type": "choose",
+            "index": 0
+          },
+          {
+            "type": "choose",
+            "index": 0
+          },
+          {
+            "type": "trade",
+            "resource": "coin"
+          },
+          {
+            "type": "pay"
+          },
+          {
+            "type": "choose",
+            "index": 1
+          },
+          {
+            "type": "warrior",
+            "yard": 2
+          },
+          {
+            "type": "choose",
+            "index": 1
+          },
+          {
+            "type": "garden",
+            "index": 0
+          },
+          {
+            "type": "castle",
+            "room": 0,
+            "row": 0
+          }
+        ]
+      },
+      "after": {
+        "wallMs": 965.8011250000018,
+        "cpuMs": 966.214,
+        "nodes": 811504,
+        "chain": [
+          {
+            "type": "place",
+            "color": "coral",
+            "side": "left",
+            "space": "outside1"
+          },
+          {
+            "type": "trade",
+            "resource": "food"
+          },
+          {
+            "type": "choose",
+            "index": 0
+          },
+          {
+            "type": "choose",
+            "index": 0
+          },
+          {
+            "type": "choose",
+            "index": 0
+          },
+          {
+            "type": "trade",
+            "resource": "coin"
+          },
+          {
+            "type": "pay"
+          },
+          {
+            "type": "choose",
+            "index": 1
+          },
+          {
+            "type": "warrior",
+            "yard": 2
+          },
+          {
+            "type": "choose",
+            "index": 1
+          },
+          {
+            "type": "garden",
+            "index": 0
+          },
+          {
+            "type": "castle",
+            "room": 0,
+            "row": 0
+          }
+        ]
+      }
+    },
+    {
+      "seed": 10026,
+      "actor": 1,
+      "round": 2,
+      "turn": 1,
+      "step": 57,
+      "after": {
+        "wallMs": 671.9676670000008,
+        "cpuMs": 671.458,
+        "nodes": 631296,
+        "chain": [
+          {
+            "type": "place",
+            "color": "coral",
+            "side": "right",
+            "space": "room1"
+          }
+        ]
+      },
+      "before": {
+        "wallMs": 1404.6198750000003,
+        "cpuMs": 1394.053,
+        "nodes": 631296,
+        "chain": [
+          {
+            "type": "place",
+            "color": "coral",
+            "side": "right",
+            "space": "room1"
+          }
+        ]
+      }
+    },
+    {
+      "seed": 10027,
+      "actor": 1,
+      "round": 2,
+      "turn": 1,
+      "step": 77,
+      "before": {
+        "wallMs": 3691.1606250000004,
+        "cpuMs": 3663.333,
+        "nodes": 1555986,
+        "chain": [
+          {
+            "type": "place",
+            "color": "white",
+            "side": "right",
+            "space": "well"
+          },
+          {
+            "type": "choose",
+            "index": 2
+          },
+          {
+            "type": "choose",
+            "index": 0
+          }
+        ]
+      },
+      "after": {
+        "wallMs": 2049.8914579999982,
+        "cpuMs": 1819.313,
+        "nodes": 1555986,
+        "chain": [
+          {
+            "type": "place",
+            "color": "white",
+            "side": "right",
+            "space": "well"
+          },
+          {
+            "type": "choose",
+            "index": 2
+          },
+          {
+            "type": "choose",
+            "index": 0
+          }
+        ]
+      }
+    },
+    {
+      "seed": 10039,
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "step": 61,
+      "after": {
+        "wallMs": 1664.4516670000012,
+        "cpuMs": 1635.679,
+        "nodes": 1477234,
+        "chain": [
+          {
+            "type": "place",
+            "color": "coral",
+            "side": "right",
+            "space": "outside1"
+          },
+          {
+            "type": "choose",
+            "index": 0
+          },
+          {
+            "type": "gate"
+          },
+          {
+            "type": "climb",
+            "courtier": 0,
+            "steps": 1,
+            "room": "room4"
+          },
+          {
+            "type": "choose",
+            "index": 0
+          },
+          {
+            "type": "choose",
+            "index": 2
+          },
+          {
+            "type": "choose",
+            "index": 0
+          }
+        ]
+      },
+      "before": {
+        "wallMs": 3872.7207080000007,
+        "cpuMs": 3856.372,
+        "nodes": 1477234,
+        "chain": [
+          {
+            "type": "place",
+            "color": "coral",
+            "side": "right",
+            "space": "outside1"
+          },
+          {
+            "type": "choose",
+            "index": 0
+          },
+          {
+            "type": "gate"
+          },
+          {
+            "type": "climb",
+            "courtier": 0,
+            "steps": 1,
+            "room": "room4"
+          },
+          {
+            "type": "choose",
+            "index": 0
+          },
+          {
+            "type": "choose",
+            "index": 2
+          },
+          {
+            "type": "choose",
+            "index": 0
+          }
+        ]
+      }
+    },
+    {
+      "seed": 10040,
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "step": 72,
+      "before": {
+        "wallMs": 2244.427499999998,
+        "cpuMs": 2243.881,
+        "nodes": 995886,
+        "chain": [
+          {
+            "type": "place",
+            "color": "black",
+            "side": "right",
+            "space": "well"
+          },
+          {
+            "type": "trade",
+            "resource": "coin"
+          },
+          {
+            "type": "choose",
+            "index": 1
+          },
+          {
+            "type": "choose",
+            "index": 0
+          }
+        ]
+      },
+      "after": {
+        "wallMs": 1016.4012079999957,
+        "cpuMs": 1016.21,
+        "nodes": 995886,
+        "chain": [
+          {
+            "type": "place",
+            "color": "black",
+            "side": "right",
+            "space": "well"
+          },
+          {
+            "type": "trade",
+            "resource": "coin"
+          },
+          {
+            "type": "choose",
+            "index": 1
+          },
+          {
+            "type": "choose",
+            "index": 0
+          }
+        ]
+      }
+    },
+    {
+      "seed": 10041,
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "step": 51,
+      "after": {
+        "wallMs": 1186.2354170000035,
+        "cpuMs": 1184.144,
+        "nodes": 1119065,
+        "chain": [
+          {
+            "type": "place",
+            "color": "white",
+            "side": "right",
+            "space": "outside0"
+          },
+          {
+            "type": "trade",
+            "resource": "coin"
+          },
+          {
+            "type": "choose",
+            "index": 1
+          },
+          {
+            "type": "gate"
+          },
+          {
+            "type": "climb",
+            "courtier": 1,
+            "steps": 1,
+            "room": "room1"
+          },
+          {
+            "type": "choose",
+            "index": 1
+          },
+          {
+            "type": "choose",
+            "index": 1
+          },
+          {
+            "type": "choose",
+            "index": 3
+          },
+          {
+            "type": "choose",
+            "index": 1
+          },
+          {
+            "type": "pay"
+          },
+          {
+            "type": "choose",
+            "index": 0
+          }
+        ]
+      },
+      "before": {
+        "wallMs": 2517.480540999997,
+        "cpuMs": 2507.364,
+        "nodes": 1119065,
+        "chain": [
+          {
+            "type": "place",
+            "color": "white",
+            "side": "right",
+            "space": "outside0"
+          },
+          {
+            "type": "trade",
+            "resource": "coin"
+          },
+          {
+            "type": "choose",
+            "index": 1
+          },
+          {
+            "type": "gate"
+          },
+          {
+            "type": "climb",
+            "courtier": 1,
+            "steps": 1,
+            "room": "room1"
+          },
+          {
+            "type": "choose",
+            "index": 1
+          },
+          {
+            "type": "choose",
+            "index": 1
+          },
+          {
+            "type": "choose",
+            "index": 3
+          },
+          {
+            "type": "choose",
+            "index": 1
+          },
+          {
+            "type": "pay"
+          },
+          {
+            "type": "choose",
+            "index": 0
+          }
+        ]
+      }
+    }
+  ],
+  "games": [
+    {
+      "seed": 10000,
+      "seat": 1,
+      "actions": 174,
+      "scores": [
+        40,
+        39
+      ],
+      "breakdown": [
+        {
+          "家族分": 0,
+          "钱币与印章": 2,
+          "剩余资源": 4,
+          "岁时影响力": 3,
+          "家臣": 12,
+          "武士": 2,
+          "园丁": 17
+        },
+        {
+          "家族分": 12,
+          "钱币与印章": 1,
+          "剩余资源": 3,
+          "岁时影响力": 0,
+          "家臣": 11,
+          "武士": 2,
+          "园丁": 10
+        }
+      ],
+      "screenshot": "../screenshots/sample-01-10000-full.jpg",
+      "screenshotSha256": "ef2c7c772c3d1df195542f024449cd1b80d6db8bce4783c425b8f7533b56c439",
+      "scoreScreenshot": "../screenshots/sample-01-10000-score.jpg",
+      "replay": "replays/game-10000.json"
+    },
+    {
+      "seed": 10001,
+      "seat": 1,
+      "actions": 219,
+      "scores": [
+        38,
+        71
+      ],
+      "breakdown": [
+        {
+          "家族分": 5,
+          "钱币与印章": 1,
+          "剩余资源": 5,
+          "岁时影响力": 0,
+          "家臣": 10,
+          "武士": 4,
+          "园丁": 13
+        },
+        {
+          "家族分": 9,
+          "钱币与印章": 1,
+          "剩余资源": 4,
+          "岁时影响力": 3,
+          "家臣": 28,
+          "武士": 18,
+          "园丁": 8
+        }
+      ],
+      "screenshot": "../screenshots/sample-02-10001-full.jpg",
+      "screenshotSha256": "2f48fed01683b034b20c5d8a9f0c22d8a237c8dfef3c4f9bd2d81af5fd6adce7",
+      "scoreScreenshot": "../screenshots/sample-02-10001-score.jpg",
+      "replay": "replays/game-10001.json"
+    },
+    {
+      "seed": 10002,
+      "seat": 1,
+      "actions": 226,
+      "scores": [
+        34,
+        79
+      ],
+      "breakdown": [
+        {
+          "家族分": 0,
+          "钱币与印章": 2,
+          "剩余资源": 5,
+          "岁时影响力": 0,
+          "家臣": 0,
+          "武士": 0,
+          "园丁": 27
+        },
+        {
+          "家族分": 13,
+          "钱币与印章": 1,
+          "剩余资源": 1,
+          "岁时影响力": 3,
+          "家臣": 23,
+          "武士": 18,
+          "园丁": 20
+        }
+      ],
+      "screenshot": "../screenshots/sample-03-10002-full.jpg",
+      "screenshotSha256": "2a589190b6ddad6a0974a7b8799cf4b40e61119b0059e66f8aad0c9a73854823",
+      "scoreScreenshot": "../screenshots/sample-03-10002-score.jpg",
+      "replay": "replays/game-10002.json"
+    },
+    {
+      "seed": 10013,
+      "seat": 1,
+      "actions": 151,
+      "scores": [
+        20,
+        53
+      ],
+      "breakdown": [
+        {
+          "家族分": 0,
+          "钱币与印章": 2,
+          "剩余资源": 4,
+          "岁时影响力": 0,
+          "家臣": 0,
+          "武士": 0,
+          "园丁": 14
+        },
+        {
+          "家族分": 13,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 3,
+          "家臣": 15,
+          "武士": 6,
+          "园丁": 15
+        }
+      ],
+      "screenshot": "../screenshots/sample-04-10013-full.jpg",
+      "screenshotSha256": "ffb8d825d0490aa1f7ccd6e97a29016d3d656487a2d0ed10d3ffa5dd384ed26f",
+      "scoreScreenshot": "../screenshots/sample-04-10013-score.jpg",
+      "replay": "replays/game-10013.json"
+    },
+    {
+      "seed": 10014,
+      "seat": 1,
+      "actions": 225,
+      "scores": [
+        61,
+        68
+      ],
+      "breakdown": [
+        {
+          "家族分": 11,
+          "钱币与印章": 1,
+          "剩余资源": 2,
+          "岁时影响力": 3,
+          "家臣": 19,
+          "武士": 9,
+          "园丁": 16
+        },
+        {
+          "家族分": 10,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 6,
+          "家臣": 18,
+          "武士": 15,
+          "园丁": 18
+        }
+      ],
+      "screenshot": "../screenshots/sample-05-10014-full.jpg",
+      "screenshotSha256": "0c6c5f4fe961653be5aac0af785932493383893eee3af0fba0792269e8e49f9e",
+      "scoreScreenshot": "../screenshots/sample-05-10014-score.jpg",
+      "replay": "replays/game-10014.json"
+    },
+    {
+      "seed": 10026,
+      "seat": 1,
+      "actions": 185,
+      "scores": [
+        38,
+        64
+      ],
+      "breakdown": [
+        {
+          "家族分": 12,
+          "钱币与印章": 2,
+          "剩余资源": 5,
+          "岁时影响力": 0,
+          "家臣": 0,
+          "武士": 0,
+          "园丁": 19
+        },
+        {
+          "家族分": 15,
+          "钱币与印章": 1,
+          "剩余资源": 4,
+          "岁时影响力": 3,
+          "家臣": 17,
+          "武士": 12,
+          "园丁": 12
+        }
+      ],
+      "screenshot": "../screenshots/sample-06-10026-full.jpg",
+      "screenshotSha256": "ab0a44b7cf8430e6858c1ed6b1b1dcb39d6641c549780812c841d4f30d29b1e5",
+      "scoreScreenshot": "../screenshots/sample-06-10026-score.jpg",
+      "replay": "replays/game-10026.json"
+    },
+    {
+      "seed": 10027,
+      "seat": 1,
+      "actions": 237,
+      "scores": [
+        50,
+        65
+      ],
+      "breakdown": [
+        {
+          "家族分": 10,
+          "钱币与印章": 1,
+          "剩余资源": 2,
+          "岁时影响力": 3,
+          "家臣": 23,
+          "武士": 2,
+          "园丁": 9
+        },
+        {
+          "家族分": 9,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 3,
+          "家臣": 22,
+          "武士": 15,
+          "园丁": 15
+        }
+      ],
+      "screenshot": "../screenshots/sample-07-10027-full.jpg",
+      "screenshotSha256": "2ec5fd0bc9408433d631cacf6283aac060202ad51e33270d9c829188a2ad3bd2",
+      "scoreScreenshot": "../screenshots/sample-07-10027-score.jpg",
+      "replay": "replays/game-10027.json"
+    },
+    {
+      "seed": 10039,
+      "seat": 1,
+      "actions": 235,
+      "scores": [
+        70,
+        65
+      ],
+      "breakdown": [
+        {
+          "家族分": 16,
+          "钱币与印章": 0,
+          "剩余资源": 2,
+          "岁时影响力": 0,
+          "家臣": 20,
+          "武士": 21,
+          "园丁": 11
+        },
+        {
+          "家族分": 14,
+          "钱币与印章": 2,
+          "剩余资源": 2,
+          "岁时影响力": 3,
+          "家臣": 21,
+          "武士": 18,
+          "园丁": 5
+        }
+      ],
+      "screenshot": "../screenshots/sample-08-10039-full.jpg",
+      "screenshotSha256": "62d601157b98c32996afbd6853578390d4e26f5999455d68c5ce12ac6a48201b",
+      "scoreScreenshot": "../screenshots/sample-08-10039-score.jpg",
+      "replay": "replays/game-10039.json"
+    },
+    {
+      "seed": 10040,
+      "seat": 1,
+      "actions": 182,
+      "scores": [
+        25,
+        74
+      ],
+      "breakdown": [
+        {
+          "家族分": 0,
+          "钱币与印章": 0,
+          "剩余资源": 4,
+          "岁时影响力": 0,
+          "家臣": 0,
+          "武士": 0,
+          "园丁": 21
+        },
+        {
+          "家族分": 8,
+          "钱币与印章": 0,
+          "剩余资源": 2,
+          "岁时影响力": 3,
+          "家臣": 15,
+          "武士": 28,
+          "园丁": 18
+        }
+      ],
+      "screenshot": "../screenshots/sample-09-10040-full.jpg",
+      "screenshotSha256": "c8eb4c0a3be973b65e8247e73b0813b9878a13a6ce8db83eb4ce6e18f556d1a8",
+      "scoreScreenshot": "../screenshots/sample-09-10040-score.jpg",
+      "replay": "replays/game-10040.json"
+    },
+    {
+      "seed": 10041,
+      "seat": 1,
+      "actions": 179,
+      "scores": [
+        42,
+        50
+      ],
+      "breakdown": [
+        {
+          "家族分": 3,
+          "钱币与印章": 0,
+          "剩余资源": 3,
+          "岁时影响力": 0,
+          "家臣": 17,
+          "武士": 6,
+          "园丁": 13
+        },
+        {
+          "家族分": 10,
+          "钱币与印章": 0,
+          "剩余资源": 2,
+          "岁时影响力": 0,
+          "家臣": 18,
+          "武士": 15,
+          "园丁": 5
+        }
+      ],
+      "screenshot": "../screenshots/sample-10-10041-full.jpg",
+      "screenshotSha256": "1ad5842a2ac020c656a310154ccd5b03e773cc065287606cdf1da81350b0dded",
+      "scoreScreenshot": "../screenshots/sample-10-10041-score.jpg",
+      "replay": "replays/game-10041.json"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "mode": "default-self-play",
+  "currentSha256": "1ba82d98288591ad38aaab088c3c71797daab0a2444899cb3fcd1d6acabc63d5",
+  "difficulty": "normal",
+  "count": 20,
+  "firstSeed": 33000,
+  "lastSeed": 33019,
+  "timeControl": "Production default, real clock, original early stopping; one shared allowance per complete dice action",
+  "diceBudgetMs": 5000,
+  "selectionMethod": "Ten stratified samples chosen before play, alternating initial first-player parity where possible; no score filtering",
+  "samples": [
+    {
+      "sample": 1,
+      "number": 1,
+      "seed": 33000
+    },
+    {
+      "sample": 2,
+      "number": 4,
+      "seed": 33003
+    },
+    {
+      "sample": 3,
+      "number": 5,
+      "seed": 33004
+    },
+    {
+      "sample": 4,
+      "number": 8,
+      "seed": 33007
+    },
+    {
+      "sample": 5,
+      "number": 9,
+      "seed": 33008
+    },
+    {
+      "sample": 6,
+      "number": 12,
+      "seed": 33011
+    },
+    {
+      "sample": 7,
+      "number": 13,
+      "seed": 33012
+    },
+    {
+      "sample": 8,
+      "number": 16,
+      "seed": 33015
+    },
+    {
+      "sample": 9,
+      "number": 17,
+      "seed": 33016
+    },
+    {
+      "sample": 10,
+      "number": 20,
+      "seed": 33019
+    }
+  ]
+}

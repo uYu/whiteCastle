@@ -1,0 +1,167 @@
+{
+  "games": 20,
+  "player_records": 40,
+  "dice_actions": 360,
+  "decisions": 4153,
+  "scores": {
+    "n": 40,
+    "mean": 59.2,
+    "median": 58.5,
+    "min": 35,
+    "max": 78,
+    "sample_stddev": 10.851444427072652
+  },
+  "game_total_points": {
+    "n": 20,
+    "mean": 118.4,
+    "median": 117,
+    "min": 70,
+    "max": 147,
+    "sample_stddev": 18.73471306650333
+  },
+  "dice_core_ms": {
+    "n": 360,
+    "mean": 1092.6623701777753,
+    "median": 1128.1269185000565,
+    "min": 2.820207000011578,
+    "max": 4415.013417000126,
+    "sample_stddev": 717.147901262651
+  },
+  "dice_wall_ms": {
+    "n": 360,
+    "mean": 1093.4386293388907,
+    "median": 1129.021500999952,
+    "min": 3.112957999925129,
+    "max": 4462.060585000087,
+    "sample_stddev": 717.942486773334
+  },
+  "wins_player0": 9,
+  "wins_player1": 11,
+  "initial_first_wins": 9,
+  "tied_score_games": 2,
+  "total_nodes": 408789579,
+  "unit_counts": {
+    "courtiers": {
+      "n": 40,
+      "mean": 4.65,
+      "median": 5,
+      "min": 2,
+      "max": 5,
+      "sample_stddev": 0.7696152885095855
+    },
+    "inside_courtiers": {
+      "n": 40,
+      "mean": 3.525,
+      "median": 4,
+      "min": 1,
+      "max": 5,
+      "sample_stddev": 0.9604352645732548
+    },
+    "courtier_floor0": {
+      "n": 40,
+      "mean": 1.125,
+      "median": 1,
+      "min": 0,
+      "max": 3,
+      "sample_stddev": 0.7905694150420949
+    },
+    "courtier_floor1": {
+      "n": 40,
+      "mean": 2.1,
+      "median": 2,
+      "min": 0,
+      "max": 5,
+      "sample_stddev": 1.446481141359158
+    },
+    "courtier_floor2": {
+      "n": 40,
+      "mean": 0.3,
+      "median": 0,
+      "min": 0,
+      "max": 2,
+      "sample_stddev": 0.5163977794943222
+    },
+    "courtier_floor3": {
+      "n": 40,
+      "mean": 1.125,
+      "median": 1,
+      "min": 0,
+      "max": 3,
+      "sample_stddev": 0.6864064729836441
+    },
+    "warriors": {
+      "n": 40,
+      "mean": 2.9,
+      "median": 3,
+      "min": 0,
+      "max": 5,
+      "sample_stddev": 1.2969391975151658
+    },
+    "gardeners": {
+      "n": 40,
+      "mean": 2.375,
+      "median": 2,
+      "min": 1,
+      "max": 5,
+      "sample_stddev": 1.1477402547212903
+    }
+  },
+  "score_components": {
+    "家族分": {
+      "n": 40,
+      "mean": 5.625,
+      "median": 3.5,
+      "min": 0,
+      "max": 18,
+      "sample_stddev": 5.347836850013188
+    },
+    "钱币与印章": {
+      "n": 40,
+      "mean": 0.8,
+      "median": 1,
+      "min": 0,
+      "max": 3,
+      "sample_stddev": 0.8227533512074423
+    },
+    "剩余资源": {
+      "n": 40,
+      "mean": 1.575,
+      "median": 1,
+      "min": 0,
+      "max": 6,
+      "sample_stddev": 1.1742428002104817
+    },
+    "岁时影响力": {
+      "n": 40,
+      "mean": 1.95,
+      "median": 3,
+      "min": 0,
+      "max": 3,
+      "sample_stddev": 1.449137674618944
+    },
+    "家臣": {
+      "n": 40,
+      "mean": 20.475,
+      "median": 20,
+      "min": 11,
+      "max": 32,
+      "sample_stddev": 4.349992631882944
+    },
+    "武士": {
+      "n": 40,
+      "mean": 16.7,
+      "median": 15,
+      "min": 0,
+      "max": 36,
+      "sample_stddev": 8.864217899756241
+    },
+    "园丁": {
+      "n": 40,
+      "mean": 12.075,
+      "median": 12,
+      "min": 3,
+      "max": 25,
+      "sample_stddev": 5.341600163592584
+    }
+  }
+}

@@ -5,13 +5,14 @@ import {
   advance,
   DEFAULT_CONFIG,
   newGame,
+  legalActions,
   ranking,
   score,
   total,
 } from "../src/game/engine.ts";
 import { replay } from "../src/game/storage.ts";
 import { instantiateCore } from "../src/game/wasm/bridge.ts";
-import type { Action, Config, Save } from "../src/game/types.ts";
+import type { Action, Config, Game, Save } from "../src/game/types.ts";
 
 const count = Number(process.argv[2] ?? 50);
 const firstSeed = Number(process.argv[3] ?? 20000);
@@ -30,6 +31,42 @@ const runPath = `audits/selfplay-${difficulty}-${runSeed}-${currentSha256.slice(
 const directory = new URL(`${runPath}/`, root);
 for (const sub of ["games/", "replays/", "screenshots/"])
   mkdirSync(new URL(sub, directory), { recursive: true });
+const selectionPath = new URL("selection.json", directory);
+if (!existsSync(selectionPath)) {
+  const sampleCount = Math.min(10, runCount);
+  writeFileSync(
+    selectionPath,
+    JSON.stringify(
+      {
+        mode: "default-self-play",
+        currentSha256,
+        difficulty,
+        count: runCount,
+        firstSeed: runSeed,
+        lastSeed: runSeed + runCount - 1,
+        timeControl:
+          "Production default, real clock, original early stopping; one shared allowance per complete dice action",
+        diceBudgetMs:
+          difficulty === "hard" ? 8000 : difficulty === "normal" ? 5000 : null,
+        selectionMethod:
+          "Ten stratified samples chosen before play, alternating initial first-player parity where possible; no score filtering",
+        samples: Array.from({ length: sampleCount }, (_, i) => {
+          let index = Math.floor((i * runCount) / sampleCount);
+          const end = Math.floor(((i + 1) * runCount) / sampleCount);
+          if (index % 2 !== i % 2 && index + 1 < end) index++;
+          return { sample: i + 1, number: index + 1, seed: runSeed + index };
+        }),
+      },
+      null,
+      2,
+    ) + "\n",
+  );
+}
+writeFileSync(new URL("core.wasm", directory), bytes);
+writeFileSync(
+  new URL("wasm-build.json", directory),
+  readFileSync(new URL("native/wasm-build.json", root)),
+);
 for (let seed = firstSeed; seed < firstSeed + count; seed++) {
   assert.ok(
     !existsSync(new URL(`games/game-${seed}.json`, directory)),
@@ -59,6 +96,12 @@ for (let seed = firstSeed; seed < firstSeed + count; seed++) {
     turn: number;
     elapsedMs: number;
     cpuMs: number;
+    step: number;
+    phase: Game["phase"];
+    wallMs: number;
+    nodes: number;
+    legalActionCount: number;
+    action: Action;
   }> = [];
   const macro = new Map<string, number>();
   const decisions = [0, 0],
@@ -71,8 +114,11 @@ for (let seed = firstSeed; seed < firstSeed + count; seed++) {
     if (s.phase === "round") action = { type: "next" };
     else {
       const actor = s.actor;
+      const legalActionCount = legalActions(s).length;
       const cpuStart = process.cpuUsage();
+      const wallStart = performance.now();
       const result = cores[actor].choose(s);
+      const wallMs = performance.now() - wallStart;
       const cpuSpent = process.cpuUsage(cpuStart);
       action = result.action;
       decisions[actor]++;
@@ -93,6 +139,12 @@ for (let seed = firstSeed; seed < firstSeed + count; seed++) {
         turn: s.turn,
         elapsedMs: result.elapsedMs,
         cpuMs: (cpuSpent.user + cpuSpent.system) / 1000,
+        step: actions.length,
+        phase: s.phase,
+        wallMs,
+        nodes: result.nodes,
+        legalActionCount,
+        action,
       });
     }
     const reference = advance(s, action);
@@ -135,6 +187,7 @@ for (let seed = firstSeed; seed < firstSeed + count; seed++) {
     difficulty,
     humanFirst: config.humanFirst,
     currentSha256,
+    policy: "optimized-default",
     players: ["new AI", "new AI"],
     scores,
     breakdown,

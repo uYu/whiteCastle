@@ -1,0 +1,29 @@
+{
+  "initialCommit": "a90afdfd3ad1b2e7e5be6b199dd200d187cb6aaf",
+  "productionWasmSha256": "1ba82d98288591ad38aaab088c3c71797daab0a2444899cb3fcd1d6acabc63d5",
+  "diceBudgetMs": 5000,
+  "builds": [
+    {
+      "name": "before",
+      "sourceSha256": "698e6e1494136adcdc76204df84b2b25a67add928e802b457d296856961bfbfa",
+      "experimentalSourceSha256": "2787c05098138af36b583e4ffef35498d82baf85f7b7fd582916d40845b87679",
+      "wasmSha256": "cb89442c5e5a26ed76958bb5327190fab90676c0c69564906dfc17f86e4eaa9f"
+    },
+    {
+      "name": "after",
+      "sourceSha256": "6dfd03fb0a4b3c4d2a03af66a085ac6beba3bfd8e22f3b8124b7f1b4efaec1d0",
+      "experimentalSourceSha256": "852496de374e17a386d48db10845a72987bb2fa3dfa9835e487bd8866269a6bd",
+      "wasmSha256": "bd89f09025290b598a202af0386b7258fda93a667b98641370dc5e6840a82a67"
+    }
+  ],
+  "changesAppliedEqually": [
+    "Dice macro gets a fresh five seconds, excluding preceding draft",
+    "No top-level scenario or node early cap on dice searches",
+    "No 600ms reserve deducted from the primary search",
+    "Continuations reuse the remaining macro budget, with no renewed time grant",
+    "Unexpected continuation after expiry uses bounded one-step fallback",
+    "Forced sole-legal actions return immediately",
+    "Setup, round-end choices, rollout policy, candidate widths and local planning limits retained",
+    "Append completed scenario-batch count to diagnostics"
+  ]
+}

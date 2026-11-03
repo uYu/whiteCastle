@@ -12,8 +12,12 @@
     "build:wasm": "node scripts/build-wasm.mjs",
     "verify:wasm": "node scripts/verify-wasm.mjs",
     "build:native": "node scripts/build-native.mjs",
-    "test:native": "npm run build:native && node --experimental-strip-types scripts/check-native.ts",
+    "test:native": "npm run build:native && node scripts/build-native.mjs --test-storage && node --experimental-strip-types scripts/check-native.ts",
     "benchmark:ai": "node --experimental-strip-types scripts/benchmark-ai.ts",
+    "benchmark:engineering": "node --experimental-strip-types scripts/benchmark-engineering.ts",
+    "compare:equal-time": "node --experimental-strip-types scripts/compare-equal-time.ts",
+    "compare:equal-time:report": "node --experimental-strip-types scripts/report-equal-time.ts",
+    "compare:fixed-time:build": "node scripts/build-fixed-time.mjs",
     "benchmark:ai:summary": "node --experimental-strip-types scripts/aggregate-ai-benchmarks.ts",
     "selfplay:ai": "node --experimental-strip-types scripts/selfplay-ai.ts",
     "selfplay:ai:report": "node --experimental-strip-types scripts/report-selfplay-ai.ts"

@@ -615,10 +615,12 @@ export class NativeCore {
 }
 export async function instantiateCore(
   bytes: BufferSource,
+  // Fixed-work benchmarks inject a clock; production keeps real deadlines.
+  now: () => number = () => performance.now(),
 ): Promise<NativeCore> {
   const imports = {
     env: {
-      now: () => performance.now(),
+      now,
       emscripten_notify_memory_growth: () => {},
     },
     wasi_snapshot_preview1: {

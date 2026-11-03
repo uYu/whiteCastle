@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><base href="/"><meta name="viewport" content="width=device-width,initial-scale=1"><title>姬路城 · 对照终局</title></head><body><div id="root"></div><script type="module">
+const number = Number(new URL(location.href).searchParams.get('game'));
+if (!Number.isInteger(number) || number < 1) throw Error('Missing game number');
+const response = await fetch(new URL('replays/game-'+number+'.json', location.href));
+if (!response.ok) throw Error('Replay unavailable');
+const save = await response.json();
+if (save.version !== 1 || save.rulesVersion !== 2) throw Error('Unexpected replay format');
+localStorage.setItem('white-castle-save-v1', JSON.stringify(save));
+await import('/src/main.tsx');
+</script></body></html>

@@ -54,7 +54,7 @@ vector<int> list() {
     v.push_back(get());
   return v;
 }
-void putlist(const vector<int> &v) {
+template <class List> void putlist(const List &v) {
   put(v.size());
   for (int n : v)
     put(n);
@@ -138,11 +138,45 @@ struct Die {
 struct CourtPiece {
   int floor, room;
 };
+// These piece lists are bounded by the rules and the ABI validator. Keeping
+// their storage inside Player avoids three allocations on every state copy.
+template <class T, size_t Capacity> class PieceList {
+  std::array<T, Capacity> items{};
+  size_t length = 0;
+
+public:
+  size_t size() const { return length; }
+  bool empty() const { return length == 0; }
+  T *begin() { return items.data(); }
+  T *end() { return items.data() + length; }
+  const T *begin() const { return items.data(); }
+  const T *end() const { return items.data() + length; }
+  T &operator[](size_t i) { return items[i]; }
+  const T &operator[](size_t i) const { return items[i]; }
+  void push_back(const T &value) {
+    if (length == Capacity) {
+      invalid = true;
+      return;
+    }
+    items[length++] = value;
+  }
+  PieceList &operator=(const vector<T> &values) {
+    length = 0;
+    if (values.size() > Capacity) {
+      invalid = true;
+      return *this;
+    }
+    for (const auto &value : values)
+      push_back(value);
+    return *this;
+  }
+};
 struct Player {
   std::array<int, 6> res{};
   int influence = 0, arrival = 0, card = 0, start = -1, turns = 0;
-  vector<CourtPiece> court;
-  vector<int> garden, warrior, lantern;
+  PieceList<CourtPiece, 5> court;
+  PieceList<int, 5> garden, warrior;
+  vector<int> lantern;
 };
 struct State {
   uint32_t rng = 0, seed = 0;
@@ -209,7 +243,7 @@ int findEffect(int k, int a = 0, int b = 0) {
   invalid = true;
   return 0;
 }
-bool has(const vector<int> &v, int n) {
+template <class List> bool has(const List &v, int n) {
   return std::find(v.begin(), v.end(), n) != v.end();
 }
 uint32_t randomBits(State &s) {
@@ -738,14 +772,17 @@ double total(const State &s, int i) {
     v += n;
   return v;
 }
-double resourceValue(const Player &p, int r) {
+double resourceValueAt(int amount, int r) {
   if (r == 3)
-    return p.res[3] < 3 ? 1.15 : p.res[3] < 8 ? .65 : .22;
+    return amount < 3 ? 1.15 : amount < 8 ? .65 : .22;
   if (r == 4)
-    return p.res[4] < 2 ? 1.35 : p.res[4] < 4 ? .8 : .25;
+    return amount < 2 ? 1.35 : amount < 4 ? .8 : .25;
   if (r == 5)
     return 1;
-  return (r == 2 ? 1.8 : 1.3) * (p.res[r] < 2 ? 1.2 : p.res[r] < 5 ? .85 : .4);
+  return (r == 2 ? 1.8 : 1.3) * (amount < 2 ? 1.2 : amount < 5 ? .85 : .4);
+}
+double resourceValue(const Player &p, int r) {
+  return resourceValueAt(p.res[r], r);
 }
 double effectValue(const State &s, const Effect &e, const Player &p,
                    int depth = 0) {
@@ -939,11 +976,8 @@ double rolloutEvaluate(const State &s, int index) {
   int remaining = (3 - s.round) * 3 + 3 - p.turns;
   double resources = 0;
   for (int r = 0; r < 3; r++)
-    for (int i = 0; i < p.res[r]; i++) {
-      auto q = p;
-      q.res[r] = i;
-      resources += resourceValue(q, r);
-    }
+    for (int i = 0; i < p.res[r]; i++)
+      resources += resourceValueAt(i, r);
   double investment = p.warrior.size() * (3 - s.round) * .55;
   for (const auto &c : p.court)
     investment += c.floor == 0   ? 1.6
@@ -1090,11 +1124,57 @@ void rankNodes(vector<Node> &v) {
   std::stable_sort(v.begin(), v.end(),
                    [](const auto &a, const auto &b) { return a.v > b.v; });
 }
+// This set is only queried for membership, so its iteration order cannot
+// affect stable beam ordering. Retain its storage across planning calls and
+// start a new generation instead of allocating one hash node per position.
+class SearchKeySet {
+  vector<uint64_t> keys = vector<uint64_t>(2048);
+  vector<uint32_t> generations = vector<uint32_t>(2048);
+  uint32_t generation = 1;
+  size_t entries = 0;
+
+public:
+  void clear() {
+    entries = 0;
+    if (++generation == 0) {
+      std::fill(generations.begin(), generations.end(), 0);
+      generation = 1;
+    }
+  }
+  bool insert(uint64_t key) {
+    // Keep a free slot and grow rather than dropping positions at capacity.
+    if ((entries + 1) * 2 >= keys.size()) {
+      auto oldKeys = std::move(keys);
+      auto oldGenerations = std::move(generations);
+      uint32_t oldGeneration = generation;
+      keys = vector<uint64_t>(oldKeys.size() * 2);
+      generations = vector<uint32_t>(keys.size());
+      generation = 1;
+      entries = 0;
+      for (size_t i = 0; i < oldKeys.size(); i++)
+        if (oldGenerations[i] == oldGeneration)
+          insert(oldKeys[i]);
+    }
+    size_t slot = (key ^ (key >> 32)) & (keys.size() - 1);
+    while (generations[slot] == generation) {
+      if (keys[slot] == key)
+        return false;
+      slot = (slot + 1) & (keys.size() - 1);
+    }
+    keys[slot] = key;
+    generations[slot] = generation;
+    entries++;
+    return true;
+  }
+};
 // Complete atomic action chains before comparing turns. Deduplicate commuting
 // reward orders, and retain root diversity so one promising action cannot use
 // every beam slot before a longer combination has finished.
 vector<Node> planTurn(const State &start, int width, int count,
                       SearchBudget &budget, bool policy = false) {
+  // planTurn is nonrecursive; completed plans own their states and paths, so
+  // no reference to this scratch storage escapes a planning call.
+  static SearchKeySet seen;
   int index = start.actor;
   vector<Node> beam, finished;
   auto actions = useful(start);
@@ -1108,7 +1188,7 @@ vector<Node> planTurn(const State &start, int width, int count,
   Action fallback = beam.empty() ? Action{} : beam[0].root;
   for (int depth = 0; depth < 80 && !beam.empty(); depth++) {
     vector<Node> children;
-    std::unordered_set<uint64_t> seen;
+    seen.clear();
     for (auto &node : beam) {
       if (turnDone(node.s, start)) {
         node.v = policy ? rolloutEvaluate(node.s, index) -
@@ -1122,7 +1202,7 @@ vector<Node> planTurn(const State &start, int width, int count,
       for (const auto &a : useful(node.s)) {
         auto next = advance(node.s, a);
         budget.nodes++;
-        if (!seen.insert(positionHash(next)).second)
+        if (!seen.insert(positionHash(next)))
           continue;
         double v = (policy ? rolloutValue(next, index) : value(next, index)) -
                    (depth + 1) * .002;
@@ -1153,7 +1233,7 @@ vector<Node> planTurn(const State &start, int width, int count,
   }
   rankNodes(finished);
   vector<Node> result;
-  std::unordered_set<uint64_t> seen;
+  seen.clear();
   // Candidate generation must include action families, not twelve
   // near-identical ways to take income at the Well. Rollouts decide whether the
   // investment pays.
@@ -1162,7 +1242,7 @@ vector<Node> planTurn(const State &start, int width, int count,
     for (const auto &n : finished) {
       if (n.root.t != PlaceA || !destinations.insert(n.root.c).second)
         continue;
-      if (!seen.insert(positionHash(n.s)).second)
+      if (!seen.insert(positionHash(n.s)))
         continue;
       result.push_back(n);
       if (int(result.size()) >= count)
@@ -1172,7 +1252,7 @@ vector<Node> planTurn(const State &start, int width, int count,
   for (auto &n : finished) {
     if (int(result.size()) >= count)
       break;
-    if (!seen.insert(positionHash(n.s)).second)
+    if (!seen.insert(positionHash(n.s)))
       continue;
     // Prefer distinct first actions, preserving a second continuation only when
     // there are too few alternatives to fill the candidate set.
@@ -1298,7 +1378,7 @@ void remember(const State &source, const vector<Action> &path) {
   State n = sampleHidden(source, 0);
   for (const auto &a : path) {
     cached.keys.push_back(publicHash(n));
-    n = advance(n, a);
+    n = advance(std::move(n), a);
   }
 }
 bool rollout(State &s, SearchBudget &budget, int width, int index,
@@ -1309,7 +1389,7 @@ bool rollout(State &s, SearchBudget &budget, int width, int index,
     if (budget.exhausted())
       return false;
     if (s.phase == Round) {
-      s = advance(s, {NextA});
+      s = advance(std::move(s), {NextA});
       budget.nodes++;
       continue;
     }
@@ -1438,7 +1518,7 @@ Action search(const State &s, int difficulty, int &nodes) {
     State expected = sampleHidden(s, 0);
     for (const auto &a : trials.back().plan.path) {
       trials.back().keys.push_back(publicHash(expected));
-      expected = advance(expected, a);
+      expected = advance(std::move(expected), a);
     }
   }
   vector<size_t> active;
@@ -1456,7 +1536,7 @@ Action search(const State &s, int difficulty, int &nodes) {
         for (size_t j = 0; j < trials[i].plan.path.size(); j++) {
           if (publicHash(n) != trials[i].keys[j])
             break;
-          n = advance(n, trials[i].plan.path[j]);
+          n = advance(std::move(n), trials[i].plan.path[j]);
           nodes++;
         }
         if (!turnDone(n, s)) {

@@ -1,0 +1,73 @@
+{
+  "mode": "current-vs-initial-fixed-time",
+  "productionCurrentSha256": "1ba82d98288591ad38aaab088c3c71797daab0a2444899cb3fcd1d6acabc63d5",
+  "baselineSha256": "cb89442c5e5a26ed76958bb5327190fab90676c0c69564906dfc17f86e4eaa9f",
+  "currentSha256": "bd89f09025290b598a202af0386b7258fda93a667b98641370dc5e6840a82a67",
+  "pairs": 5,
+  "firstSeed": 32000,
+  "difficulty": "normal",
+  "diceBudgetMs": 5000,
+  "method": "Isolated test builds apply identical five-second dice-macro controls to both versions. Top-level scenario/node early caps removed; no primary reserve deduction or new budget for small choices. Forced sole-legal actions return immediately; expired unexpected branches use identical one-step fallback. Setup/round-end, widths and rollout policy retained. Real clock, sequential decisions, swapped seats and TS/both-C++ referees; production binaries unchanged.",
+  "samples": [
+    {
+      "sample": 1,
+      "number": 1,
+      "seed": 32000,
+      "currentSeat": 0
+    },
+    {
+      "sample": 2,
+      "number": 2,
+      "seed": 32000,
+      "currentSeat": 1
+    },
+    {
+      "sample": 3,
+      "number": 3,
+      "seed": 32001,
+      "currentSeat": 0
+    },
+    {
+      "sample": 4,
+      "number": 4,
+      "seed": 32001,
+      "currentSeat": 1
+    },
+    {
+      "sample": 5,
+      "number": 5,
+      "seed": 32002,
+      "currentSeat": 0
+    },
+    {
+      "sample": 6,
+      "number": 6,
+      "seed": 32002,
+      "currentSeat": 1
+    },
+    {
+      "sample": 7,
+      "number": 7,
+      "seed": 32003,
+      "currentSeat": 0
+    },
+    {
+      "sample": 8,
+      "number": 8,
+      "seed": 32003,
+      "currentSeat": 1
+    },
+    {
+      "sample": 9,
+      "number": 9,
+      "seed": 32004,
+      "currentSeat": 0
+    },
+    {
+      "sample": 10,
+      "number": 10,
+      "seed": 32004,
+      "currentSeat": 1
+    }
+  ]
+}

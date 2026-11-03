@@ -1,0 +1,72 @@
+{
+  "mode": "current-vs-initial-equal-budget",
+  "baselineSha256": "0ae1bd21816db5eaf8cd3ed0d1810ad607b6f5d5946719b8c234757a3662bb61",
+  "currentSha256": "1ba82d98288591ad38aaab088c3c71797daab0a2444899cb3fcd1d6acabc63d5",
+  "pairs": 10,
+  "firstSeed": 31000,
+  "difficulty": "normal",
+  "diceBudgetMs": 5000,
+  "method": "Same real wall-clock allowance per complete dice action; existing cached continuations share that allowance. Original scenario/node caps and early stopping are retained. Independent Wasm instances; sequential decisions in one process; TS referee and both C++ rule cores agree at every step. Identical seed/setup is played twice with versions swapping seats. No synthetic clock, bonus resources or score-floor acceptance.",
+  "samples": [
+    {
+      "sample": 1,
+      "number": 1,
+      "seed": 31000,
+      "currentSeat": 0
+    },
+    {
+      "sample": 2,
+      "number": 4,
+      "seed": 31001,
+      "currentSeat": 1
+    },
+    {
+      "sample": 3,
+      "number": 5,
+      "seed": 31002,
+      "currentSeat": 0
+    },
+    {
+      "sample": 4,
+      "number": 8,
+      "seed": 31003,
+      "currentSeat": 1
+    },
+    {
+      "sample": 5,
+      "number": 9,
+      "seed": 31004,
+      "currentSeat": 0
+    },
+    {
+      "sample": 6,
+      "number": 12,
+      "seed": 31005,
+      "currentSeat": 1
+    },
+    {
+      "sample": 7,
+      "number": 13,
+      "seed": 31006,
+      "currentSeat": 0
+    },
+    {
+      "sample": 8,
+      "number": 16,
+      "seed": 31007,
+      "currentSeat": 1
+    },
+    {
+      "sample": 9,
+      "number": 17,
+      "seed": 31008,
+      "currentSeat": 0
+    },
+    {
+      "sample": 10,
+      "number": 20,
+      "seed": 31009,
+      "currentSeat": 1
+    }
+  ]
+}

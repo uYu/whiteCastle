@@ -54,6 +54,30 @@ test("C++ ABI and malformed input are checked", () => {
   assert.ok(core.exports.run(0, -1, 1) < 0);
   assert.ok(core.exports.run(4, 1, 1) < 0);
 });
+test("five-piece storage preserves every entry and rejects a sixth piece", () => {
+  const s = resolve({ kind: "resource", n: 1 });
+  for (const p of s.players) {
+    p.courtiers = [
+      { floor: 0, room: "gate" },
+      { floor: 1, room: "room0" },
+      { floor: 1, room: "room2" },
+      { floor: 2, room: "room3" },
+      { floor: 3, room: "daimyo" },
+    ];
+    p.gardeners = [0, 1, 2, 3, 4];
+    p.warriors = [0, 1, 2, 0, 1];
+  }
+  compare(s);
+  step(s, { type: "resource", resource: "food" });
+  for (const field of ["courtiers", "gardeners", "warriors"] as const) {
+    const oversized = structuredClone(s);
+    if (field === "courtiers")
+      oversized.players[0].courtiers.push({ floor: 0, room: "gate" });
+    else oversized.players[0][field].push(0);
+    assert.throws(() => core.actions(oversized), /核心拒绝操作/);
+    compare(s);
+  }
+});
 test("C++ / TS complete games agree at every step, including logs and rerolls", () => {
   let checked = 0;
   for (let seed = 0; seed < 16; seed++) {

@@ -17,6 +17,12 @@ import {
 const core = await instantiateCore(
   readFileSync(new URL("../src/game/wasm/white-castle.wasm", import.meta.url)),
 );
+const storageTest = spawnSync(join(tmpdir(), "white-castle-storage-test"), [], {
+  encoding: "utf8",
+});
+if (storageTest.error) throw storageTest.error;
+assert.equal(storageTest.status, 0, storageTest.stderr);
+console.log(storageTest.stdout.trim());
 const requests: string[] = [],
   expected: number[][] = [];
 for (let seed = 800; seed < 804; seed++) {

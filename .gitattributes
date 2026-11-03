@@ -1,0 +1,2 @@
+# Store CSV as normalized text while retaining standard CRLF on checkout.
+*.csv text eol=crlf

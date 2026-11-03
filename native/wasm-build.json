@@ -2,8 +2,8 @@
   "abi": 1,
   "source": "native/white_castle.cpp",
   "target": "src/game/wasm/white-castle.wasm",
-  "sourceSha256": "698e6e1494136adcdc76204df84b2b25a67add928e802b457d296856961bfbfa",
-  "wasmSha256": "0ae1bd21816db5eaf8cd3ed0d1810ad607b6f5d5946719b8c234757a3662bb61",
+  "sourceSha256": "6dfd03fb0a4b3c4d2a03af66a085ac6beba3bfd8e22f3b8124b7f1b4efaec1d0",
+  "wasmSha256": "1ba82d98288591ad38aaab088c3c71797daab0a2444899cb3fcd1d6acabc63d5",
   "compiler": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 4.0.18 (fae107463db4d20a276a27ede393048deaeebf76)",
   "flags": [
     "-std=c++20",

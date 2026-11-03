@@ -1,3 +1,9 @@
+import {
+  completedDiceReview,
+  confirmDiceReview,
+  undoDiceReview,
+} from "./game/turn-review.ts";
+import { createPortal } from "react-dom";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { TabletopInteraction } from "./components/TabletopInteraction.tsx";
 import {
@@ -25,23 +31,28 @@ import {
   Flag,
   HelpCircle,
 } from "lucide-react";
-import type { Action, Card, Color, Config, Game, Save } from "./game/types.ts";
+import type {
+  Action,
+  Card,
+  Color,
+  Config,
+  Game,
+  Option,
+  Save,
+} from "./game/types.ts";
 import {
   DEFAULT_CONFIG,
   advance,
-  getDie,
   legalOptions,
   newGame,
   prompt,
   ranking,
   score,
-  spaceName,
   total,
 } from "./game/runtime.ts";
 import {
   DAIMYO,
   STARTING,
-  COLOR_NAME,
   DIPLOMATS,
   GARDENS,
   LABEL,
@@ -57,6 +68,8 @@ import {
   parseSave,
   replay,
 } from "./game/storage.ts";
+import { GameLogLine } from "./components/GameLogLine.tsx";
+import { ActionOption } from "./components/ActionOption.tsx";
 import { Crest, EffectLine, Glyph } from "./components/Art.tsx";
 import {
   OriginalBoard,
@@ -67,6 +80,19 @@ import type { Inspection } from "./components/OriginalBoard.tsx";
 import { art, gardenArt, startingArt } from "./game/art.ts";
 import { Rules } from "./components/Rules.tsx";
 import { StartingDraft } from "./components/StartingDraft.tsx";
+function actionAnchor(action: Action) {
+  return action.type === "place"
+    ? action.space
+    : action.type === "garden"
+      ? `garden-${action.index}`
+      : action.type === "warrior"
+        ? `yard-${action.yard}`
+        : action.type === "climb"
+          ? action.room
+          : action.type === "gate"
+            ? "gate"
+            : null;
+}
 function initial() {
   try {
     const raw = localStorage.getItem(SAVE_KEY);
@@ -86,7 +112,12 @@ function initial() {
         };
       }
       const save = parseSave(raw);
-      return { save, game: replay(save), error: "", legacySave: null };
+      const game = replay(save);
+      if (save.config.confirmRewardsAfterStep === undefined) {
+        save.config.confirmRewardsAfterStep = game.steps;
+        game.config.confirmRewardsAfterStep = game.steps;
+      }
+      return { save, game, error: "", legacySave: null };
     }
   } catch {
     return {
@@ -162,15 +193,27 @@ function CardFace({
     </div>
   );
 }
-function ResourceBar({ game, index }: { game: Game; index: number }) {
+function ResourceBar({
+  game,
+  index,
+  summary = false,
+}: {
+  game: Game;
+  index: number;
+  summary?: boolean;
+}) {
   const p = game.players[index];
   return (
-    <div className="resources">
+    <div
+      className={`resources ${summary ? "summary-resources" : ""}`}
+      aria-label={summary ? `${p.name}当前资源` : undefined}
+    >
       {(["food", "iron", "pearl", "coin", "seal"] as const).map((r) => (
         <span
           key={r}
           className={`resource r-${r}`}
           data-resource-anchor={`${index}-${r}`}
+          data-resource-motion-target={summary ? `${index}-${r}` : undefined}
           title={`${LABEL[r]}${r === "coin" ? "" : r === "seal" ? "，上限 5" : "，上限 7"}`}
         >
           <Glyph kind={r} size={19} />
@@ -201,9 +244,25 @@ function App() {
     [speed, setSpeed] = useState(1),
     [sound, setSound] = useState(false),
     [busy, setBusy] = useState(false),
+    [aiReview, setAIReview] = useState<{
+      before: Game;
+      option: Option;
+      log: string[];
+    } | null>(null),
+    [lastOperation, setLastOperation] = useState<{
+      game: Game;
+      save: Save;
+    } | null>(null),
+    [currentOperation, setCurrentOperation] = useState<{
+      game: Game;
+      save: Save;
+    } | null>(null),
+    [actionHost, setActionHost] = useState<HTMLDivElement | null>(null),
+    [interactionReset, setInteractionReset] = useState(0),
     [aiReport, setAIReport] = useState(""),
     [config, setConfig] = useState<Config>({
       ...DEFAULT_CONFIG,
+      confirmRewardsAfterStep: 0,
       seed: Math.floor(Date.now() % 1000000),
     }),
     [viewPlayer, setViewPlayer] = useState(0),
@@ -224,14 +283,31 @@ function App() {
     [game, save, historyIndex],
   );
   const options = useMemo(() => (shown ? legalOptions(shown) : []), [shown]);
+  const pendingConfirmation = save?.pendingConfirmation;
   const playable =
     !!shown &&
     save?.rulesVersion === RULES_VERSION &&
     historyIndex === null &&
     !pause &&
+    !aiReview &&
+    !pendingConfirmation &&
     shown.players[shown.actor].human &&
     shown.phase !== "over";
   const active = shown?.players[shown.actor];
+  const currentUndoReason =
+    historyIndex !== null
+      ? "回放中不能撤回，请先返回对局。"
+      : selected || currentOperation || pendingConfirmation
+        ? ""
+        : game?.phase === "turn" && game.players[game.actor].human && !aiReview
+          ? "还没有开始本次骰子行动，请先选择并放置骰子。"
+          : "当前没有可撤回的本次行动。";
+  const lastUndoReason =
+    historyIndex !== null
+      ? "回放中不能撤回，请先返回对局。"
+      : lastOperation
+        ? ""
+        : "当前没有可撤回的上一步操作。已确认或已撤回的操作不能再次撤回。";
   function chime() {
     if (!sound) return;
     try {
@@ -257,14 +333,44 @@ function App() {
     }
   }
   function act(action: Action) {
-    if (!game || !save || save.rulesVersion !== RULES_VERSION) return;
+    if (
+      !game ||
+      !save ||
+      save.rulesVersion !== RULES_VERSION ||
+      save.pendingConfirmation
+    )
+      return;
     try {
       const next = advance(game, action);
+      const confirmation = completedDiceReview(save, game, next, action);
+      if (game.players[game.actor].human) {
+        setLastOperation({ game, save });
+        if (action.type === "place") setCurrentOperation({ game, save });
+        if (
+          next.actor !== game.actor ||
+          next.turn !== game.turn ||
+          next.phase === "over"
+        )
+          setCurrentOperation(null);
+      } else {
+        setViewPlayer(game.actor);
+        const option = legalOptions(game).find(
+          (o) => JSON.stringify(o.action) === JSON.stringify(action),
+        );
+        setAIReview({
+          before: game,
+          option: option ?? { action, label: "AI 行动" },
+          log: next.log.slice(game.log.length),
+        });
+      }
       const motion = resourceFlights(game, next, action);
       if (motion.length)
         setFlights((previous) => [...previous, ...motion].slice(-24));
       setGame(next);
-      setSave(append(save, action));
+      setSave({
+        ...append(save, action),
+        ...(confirmation ? { pendingConfirmation: confirmation } : {}),
+      });
       setSelected(null);
       setNotice("");
       chime();
@@ -304,6 +410,8 @@ function App() {
       !game ||
       save?.rulesVersion !== RULES_VERSION ||
       historyIndex !== null ||
+      aiReview ||
+      pendingConfirmation ||
       pause ||
       modal ||
       game.phase === "over" ||
@@ -360,7 +468,7 @@ function App() {
       cancelled = true;
       clearTimeout(timeout);
     };
-  }, [game, pause, modal, speed, historyIndex]);
+  }, [game, pause, modal, speed, historyIndex, aiReview, pendingConfirmation]);
   useEffect(() => {
     if (!notice) return;
     const t = setTimeout(() => setNotice(""), 7000);
@@ -386,6 +494,9 @@ function App() {
     }
     const gameConfig: Config = { ...config, yardSetup: "random" };
     const state = newGame(gameConfig);
+    setAIReview(null);
+    setLastOperation(null);
+    setCurrentOperation(null);
     setGame(state);
     setSave({
       version: 1,
@@ -399,24 +510,73 @@ function App() {
     setHistoryIndex(null);
     setViewPlayer(0);
   }
-  function undo() {
-    if (!save || !game) return;
-    for (let i = save.actions.length - 1; i >= 0; i--) {
-      const prev = replay(save, i);
-      if (prev.players[prev.actor].human) {
-        setSave({ ...save, actions: save.actions.slice(0, i) });
-        setGame(prev);
-        setHistoryIndex(null);
-        setSelected(null);
-        setNotice("已撤回至你的上一步。");
-        return;
-      }
+  function undo(current = false) {
+    const reason = current ? currentUndoReason : lastUndoReason;
+    if (reason) {
+      setNotice(reason);
+      return;
     }
+    if (current && pendingConfirmation) {
+      undoTurn();
+      return;
+    }
+    if (current && selected) {
+      setSelected(null);
+      setInteractionReset((n) => n + 1);
+      return;
+    }
+    const snapshot = current ? currentOperation : lastOperation;
+    if (!snapshot || historyIndex !== null) return;
+    ++requestId.current;
+    setAIReview(null);
+    setBusy(false);
+    setSave(snapshot.save);
+    setGame(snapshot.game);
+    setLastOperation(null);
+    setCurrentOperation(null);
+    setSelected(null);
+    setFlights([]);
+    setInteractionReset((n) => n + 1);
+    setNotice(
+      current
+        ? "已撤回当前骰子行动。"
+        : "已撤回最后一个操作；不能连续撤回更早的操作。",
+    );
+  }
+  function confirmTurn() {
+    if (!save?.pendingConfirmation) return;
+    setSave(confirmDiceReview(save));
+    setLastOperation(null);
+    setCurrentOperation(null);
+  }
+  function undoTurn() {
+    if (!save?.pendingConfirmation) return;
+    ++requestId.current;
+    const restored = undoDiceReview(save);
+    setGame(replay(restored));
+    setSave(restored);
+    setAIReview(null);
+    setBusy(false);
+    setLastOperation(null);
+    setCurrentOperation(null);
+    setSelected(null);
+    setViewPlayer(0);
+    setFlights([]);
+    setInteractionReset((n) => n + 1);
+    setNotice("已撤回本次骰子行动，可以重新选择骰子。");
   }
   async function importFile(file: File) {
     try {
       const next = parseSave(await file.text());
-      setGame(replay(next));
+      setAIReview(null);
+      setLastOperation(null);
+      setCurrentOperation(null);
+      const restored = replay(next);
+      if (next.config.confirmRewardsAfterStep === undefined) {
+        next.config.confirmRewardsAfterStep = restored.steps;
+        restored.config.confirmRewardsAfterStep = restored.steps;
+      }
+      setGame(restored);
       setSave(next);
       setHistoryIndex(null);
       setPause(false);
@@ -558,6 +718,8 @@ function App() {
     <TabletopInteraction
       game={shown}
       options={options}
+      actionHost={actionHost}
+      resetToken={interactionReset}
       enabled={playable && !modal}
       diceSelected={!!selected}
       onAction={act}
@@ -711,7 +873,7 @@ function App() {
                 </span>
               ))}
             </div>
-            <div className="game-tools">
+            <nav className="game-tools" aria-label="对局工具">
               <button
                 className="icon-button"
                 title={pause ? "继续对局" : "暂停 AI"}
@@ -719,15 +881,27 @@ function App() {
                 onClick={() => setPause(!pause)}
               >
                 {pause ? <Play size={16} /> : <Pause size={16} />}
+                <span>{pause ? "继续对局" : "暂停对局"}</span>
               </button>
               <button
                 className="icon-button"
-                title="撤回你的上一步"
-                aria-label="撤回你的上一步"
-                onClick={undo}
-                disabled={!save?.actions.length || historyIndex !== null}
+                title="撤回当前操作（当前骰子行动）"
+                aria-label="撤回当前操作"
+                onClick={() => undo(true)}
+                aria-disabled={!!currentUndoReason}
               >
                 <RotateCcw size={16} />
+                <span>撤回本次</span>
+              </button>
+              <button
+                className="icon-button"
+                title="撤回最后一个操作（仅一次）"
+                aria-label="撤回最后一个操作"
+                onClick={() => undo()}
+                aria-disabled={!!lastUndoReason}
+              >
+                <ArrowLeft size={16} />
+                <span>撤回一步</span>
               </button>
               <button
                 className={`icon-button ${historyIndex !== null ? "active" : ""}`}
@@ -739,6 +913,7 @@ function App() {
                 }}
               >
                 <History size={17} />
+                <span>回放</span>
               </button>
               <button
                 className="icon-button"
@@ -746,8 +921,9 @@ function App() {
                 onClick={() => setSound(!sound)}
               >
                 {sound ? <Volume2 size={16} /> : <VolumeX size={16} />}
+                <span>{sound ? "关闭音效" : "开启音效"}</span>
               </button>
-            </div>
+            </nav>
           </div>
           {historyIndex !== null && save && (
             <div className="replay-bar">
@@ -783,10 +959,117 @@ function App() {
               <button onClick={() => setHistoryIndex(null)}>返回对局</button>
             </div>
           )}
+          {pendingConfirmation &&
+            historyIndex === null &&
+            actionHost &&
+            createPortal(
+              <aside
+                className="tabletop-action-guide turn-confirmation"
+                aria-label="确认本次行动"
+              >
+                <div className="action-guide-heading" aria-live="polite">
+                  <span className="action-guide-step">你的行动已完成</span>
+                  <strong>确认本次骰子行动</strong>
+                  <p>
+                    本次行动及连锁奖励已全部结算。确认后继续对局，也可以撤回本次行动重新选择。
+                  </p>
+                </div>
+                <div className="action-guide-choices turn-confirmation-buttons">
+                  <button className="primary" onClick={confirmTurn}>
+                    确认行动 <Check size={16} />
+                  </button>
+                  <button onClick={undoTurn}>
+                    <RotateCcw size={16} /> 撤回本次行动
+                  </button>
+                </div>
+              </aside>,
+              actionHost,
+            )}
+          {aiReview &&
+            historyIndex === null &&
+            actionHost &&
+            createPortal(
+              <aside
+                className="tabletop-action-guide ai-action-review"
+                aria-label="AI 行动展示"
+              >
+                <div className="action-guide-heading" aria-live="polite">
+                  <span className="action-guide-step">赤松家 · 刚刚执行</span>
+                  <strong>
+                    {aiReview.option.action.type === "place"
+                      ? "取骰并放置"
+                      : "行动结果"}
+                  </strong>
+                  {aiReview.option.detail &&
+                    ![
+                      "place",
+                      "choose",
+                      "pay",
+                      "gate",
+                      "climb",
+                      "domain",
+                      "castle",
+                    ].includes(aiReview.option.action.type) && (
+                      <p>{aiReview.option.detail}</p>
+                    )}
+                </div>
+                <div className="action-guide-choices">
+                  <ActionOption
+                    game={aiReview.before}
+                    option={aiReview.option}
+                  />
+                </div>
+                {aiReview.option.action.type !== "place" &&
+                  !!aiReview.log.length && (
+                    <ul>
+                      {aiReview.log.map((line, i) => (
+                        <li key={i}>
+                          <GameLogLine text={line} />
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                <div className="action-guide-footer">
+                  <span>版图已更新，点击后继续</span>
+                  {actionAnchor(aiReview.option.action) && (
+                    <button
+                      onClick={() => {
+                        document
+                          .querySelector(`[data-ai-review="true"]`)
+                          ?.scrollIntoView({
+                            block: "center",
+                            behavior: "smooth",
+                          });
+                      }}
+                    >
+                      定位 AI 行动 ↑
+                    </button>
+                  )}
+                  <button
+                    onClick={() => {
+                      setAIReview(null);
+                      setViewPlayer(shown.actor);
+                    }}
+                    disabled={pause}
+                  >
+                    {shown.phase === "over"
+                      ? "查看终局"
+                      : shown.players[shown.actor].human
+                        ? "看清了，开始我的操作"
+                        : "看清了，继续 AI 下一步"}{" "}
+                    →
+                  </button>
+                </div>
+              </aside>,
+              actionHost,
+            )}
           <div className="play-layout">
             <div className="table-column">
               <OriginalBoard
                 game={shown}
+                reviewAction={
+                  historyIndex === null ? aiReview?.option.action : undefined
+                }
                 selected={selected}
                 playable={playable}
                 onSelect={(selection) =>
@@ -847,24 +1130,27 @@ function App() {
                     key={i}
                     className={`player-summary p${i} ${shown.actor === i && shown.phase !== "over" ? "is-turn" : ""}`}
                   >
-                    <Crest size={37} red={i === 1} />
-                    <div>
-                      <b>
-                        {p.name}
-                        <span>{p.human ? "你" : "AI"}</span>
-                      </b>
-                      <small>
-                        {p.turns} / 3 次落骰 · 影响力 {p.influence}
-                      </small>
+                    <div className="player-summary-heading">
+                      <Crest size={37} red={i === 1} />
+                      <div>
+                        <b>
+                          {p.name}
+                          <span>{p.human ? "你" : "AI"}</span>
+                        </b>
+                        <small>
+                          {p.turns} / 3 次落骰 · 影响力 {p.influence}
+                        </small>
+                      </div>
+                      <button
+                        title="查看计分明细"
+                        onClick={() => setModal("score")}
+                        className="point-total"
+                      >
+                        {total(shown, i)}
+                        <small>预计分</small>
+                      </button>
                     </div>
-                    <button
-                      title="查看计分明细"
-                      onClick={() => setModal("score")}
-                      className="point-total"
-                    >
-                      {total(shown, i)}
-                      <small>预计分</small>
-                    </button>
+                    <ResourceBar game={shown} index={i} summary />
                   </div>
                 ))}
               </div>
@@ -873,15 +1159,17 @@ function App() {
                   <span className={`status-dot ${busy ? "pulse" : ""}`} />
                   {historyIndex !== null
                     ? "回放中"
-                    : pause
-                      ? "对局已暂停"
-                      : shown.phase === "over"
-                        ? "终局"
-                        : shown.phase === "round"
-                          ? "轮末结算"
-                          : active?.human
-                            ? "轮到你了"
-                            : "电脑回合"}
+                    : pendingConfirmation
+                      ? "等待你确认"
+                      : pause
+                        ? "对局已暂停"
+                        : shown.phase === "over"
+                          ? "终局"
+                          : shown.phase === "round"
+                            ? "轮末结算"
+                            : active?.human
+                              ? "轮到你了"
+                              : "电脑回合"}
                   <span>
                     {shown.phase === "over"
                       ? "終"
@@ -889,14 +1177,14 @@ function App() {
                     / 09
                   </span>
                 </div>
-                <h2>{pause ? "稍作歇息" : prompt(shown)}</h2>
-                {shown.phase === "turn" && (
-                  <p>
-                    {selected
-                      ? `已选${COLOR_NAME[selected.color]} ${getDie(shown, selected.color, selected.side)?.value}。点击发光格位放骰。`
-                      : "左端取骰点亮灯笼，右端取骰通常能获得更多钱币。"}
-                  </p>
-                )}
+                <div className="action-panel-host" ref={setActionHost} />
+                {!pendingConfirmation &&
+                  !aiReview &&
+                  (historyIndex !== null ||
+                    pause ||
+                    ["draft", "round", "over"].includes(shown.phase)) && (
+                    <h2>{pause ? "稍作歇息" : prompt(shown)}</h2>
+                  )}
                 {busy && (
                   <div className="thinking-row">
                     <span />
@@ -905,110 +1193,63 @@ function App() {
                     <small>赤松家正在运筹…</small>
                   </div>
                 )}
-                {shown.phase === "over" ? (
-                  <div className="over-summary">
-                    <Flag size={30} />
-                    <h3>
-                      {ranking(shown)[0] === 0
-                        ? "青岚家名，留于白城。"
-                        : "赤松家胜，再谋一局。"}
-                    </h3>
-                    <p>
-                      {total(shown, 0)} : {total(shown, 1)}
-                    </p>
-                    <button
-                      className="primary"
-                      onClick={() => setModal("score")}
-                    >
-                      查看最终计分 <ChevronRight size={15} />
-                    </button>
-                    <button
-                      className="text-button"
-                      onClick={() => setModal("new")}
-                    >
-                      再开一局
-                    </button>
-                  </div>
-                ) : shown.phase === "round" ? (
-                  <>
-                    <div className="round-note">
-                      先手已更新。仅桥上仍有骰子的庭园触发；新放置的园丁不会在本阶段再次触发。
-                    </div>
-                    <button
-                      className="primary"
-                      disabled={historyIndex !== null}
-                      onClick={() => act({ type: "next" })}
-                    >
-                      结算庭园 <ArrowRight size={16} />
-                    </button>
-                  </>
-                ) : pause ? (
-                  <button className="primary" onClick={() => setPause(false)}>
-                    继续对局 <Play size={15} />
-                  </button>
-                ) : shown.phase === "draft" ? (
-                  <StartingDraft
-                    game={shown}
-                    options={actions}
-                    enabled={playable}
-                    onAction={act}
-                    onInspect={inspect}
-                  />
-                ) : shown.phase === "turn" ? (
-                  <>
-                    <div className="selection-guide">
-                      <span className={selected ? "complete" : "active"}>
-                        <b>{selected ? <Check size={12} /> : 1}</b>选择桥边骰子
-                      </span>
-                      <i />
-                      <span className={selected ? "active" : ""}>
-                        <b>2</b>放入行动格位
-                      </span>
-                    </div>
-                    {selected && (
-                      <div className="placement-options">
-                        {actions
-                          .filter(
-                            (o) =>
-                              o.action.type === "place" &&
-                              o.action.color === selected.color &&
-                              o.action.side === selected.side,
-                          )
-                          .map((o, i) => (
-                            <button
-                              key={i}
-                              disabled={!playable}
-                              onClick={() => act(o.action)}
-                            >
-                              <span>
-                                {o.action.type === "place" &&
-                                  spaceName(shown, o.action.space)}
-                              </span>
-                              <small>{o.detail}</small>
-                              <ChevronRight size={13} />
-                            </button>
-                          ))}
-                      </div>
-                    )}
-                  </>
-                ) : (
-                  <div className="decision-options">
-                    {actions.map((o, i) => (
+                {!pendingConfirmation &&
+                  !aiReview &&
+                  (shown.phase === "over" ? (
+                    <div className="over-summary">
+                      <Flag size={30} />
+                      <h3>
+                        {ranking(shown)[0] === 0
+                          ? "青岚家名，留于白城。"
+                          : "赤松家胜，再谋一局。"}
+                      </h3>
+                      <p>
+                        {total(shown, 0)} : {total(shown, 1)}
+                      </p>
                       <button
-                        key={i}
-                        className={
-                          o.action.type === "stop" ? "skip-option" : ""
-                        }
-                        disabled={!playable}
-                        onClick={() => act(o.action)}
+                        className="primary"
+                        onClick={() => setModal("score")}
                       >
-                        <span>{o.label}</span>
-                        {o.detail && <small>{o.detail}</small>}
-                        {o.action.type !== "stop" && <ChevronRight size={15} />}
+                        查看最终计分 <ChevronRight size={15} />
                       </button>
-                    ))}
-                  </div>
-                )}
+                      <button
+                        className="text-button"
+                        onClick={() => setModal("new")}
+                      >
+                        再开一局
+                      </button>
+                    </div>
+                  ) : shown.phase === "round" ? (
+                    <>
+                      <div className="round-note">
+                        先手已更新。仅桥上仍有骰子的庭园触发；新放置的园丁不会在本阶段再次触发。
+                      </div>
+                      <button
+                        className="primary"
+                        disabled={
+                          historyIndex !== null ||
+                          !!aiReview ||
+                          !!pendingConfirmation ||
+                          pause
+                        }
+                        onClick={() => act({ type: "next" })}
+                      >
+                        结算庭园 <ArrowRight size={16} />
+                      </button>
+                    </>
+                  ) : pause ? (
+                    <button className="primary" onClick={() => setPause(false)}>
+                      继续对局 <Play size={15} />
+                    </button>
+                  ) : shown.phase === "draft" ? (
+                    <StartingDraft
+                      game={shown}
+                      options={actions}
+                      enabled={playable}
+                      onAction={act}
+                      onInspect={inspect}
+                    />
+                  ) : null)}
               </section>
               <section className="exchange-panel">
                 <div className="section-mini-title">
@@ -1058,7 +1299,9 @@ function App() {
                         <span className="log-index">
                           {String(shown.log.length - i).padStart(2, "0")}
                         </span>
-                        <p>{line}</p>
+                        <p>
+                          <GameLogLine text={line} />
+                        </p>
                       </li>
                     ))}
                 </ol>

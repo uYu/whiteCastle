@@ -25,7 +25,33 @@ export function parseSave(raw: string): Save {
     v.actions.length > 10000
   )
     throw Error("不是有效的姬路城存档");
-  replay(v);
+  const pending = v.pendingConfirmation;
+  if (
+    pending !== undefined &&
+    (!Number.isInteger(pending?.start) ||
+      !Number.isInteger(pending?.end) ||
+      pending.start < 0 ||
+      pending.start >= v.actions.length ||
+      pending.end !== v.actions.length ||
+      v.actions[pending.start]?.type !== "place")
+  )
+    throw Error("行动确认记录无效");
+  const state = replay(v);
+  if (pending) {
+    const before = replay(v, pending.start);
+    const last = replay(v, v.actions.length - 1);
+    if (
+      !before.players[before.actor].human ||
+      before.phase !== "turn" ||
+      before.actor !== last.actor ||
+      state.round !== before.round ||
+      state.turn !== before.turn + 1 ||
+      v.actions
+        .slice(pending.start + 1)
+        .some((action: Action) => action.type === "place")
+    )
+      throw Error("行动确认范围无效");
+  }
   return v as Save;
 }
 export function append(save: Save, action: Action): Save {

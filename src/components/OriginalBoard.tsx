@@ -23,8 +23,9 @@ import {
   startingBack,
   actionBack,
 } from "../game/art.ts";
-import { DieFace, EffectLine, Glyph } from "./Art.tsx";
+import { DieFace, Glyph } from "./Art.tsx";
 import { ReservePieces, useTabletop } from "./TabletopInteraction.tsx";
+import { cardRowBounds } from "../game/card-layout.ts";
 import { lanternHistory, pieceActions } from "../game/tabletop.ts";
 import { yardFaceFor } from "../game/yards.ts";
 export type Inspection = {
@@ -136,9 +137,7 @@ export function OriginalCard({
           const active =
             activeRows.includes(row) ||
             rowActions.some((target) => target.row === row);
-          const top =
-              card.tier === 2 ? (row === 0 ? 0 : 66.67) : (row * 100) / 3,
-            height = card.tier === 2 ? (row === 0 ? 66.67 : 33.33) : 100 / 3;
+          const { top, height } = cardRowBounds(card, row);
           const action = rowActions.find((target) => target.row === row);
           return active ? (
             <button
@@ -170,6 +169,13 @@ export function OriginalCard({
               key={i}
               {...table.tip(`${COLOR_NAME[c]}骰标`, describe(card.rows[i]))}
               title={`${COLOR_NAME[c]}骰标：${describe(card.rows[i])}`}
+              style={
+                card.tier === 2
+                  ? {
+                      top: `${cardRowBounds(card, i).top + cardRowBounds(card, i).height / 2}%`,
+                    }
+                  : undefined
+              }
               className={`original-die-tile ${c} ${activeRows.includes(i) || rowActions.some((row) => row.row === i) ? "tile-active" : ""}`}
             >
               <DieFace color={c} value={1} size={18} />
@@ -234,6 +240,7 @@ function CourtPieces({
 
 export function OriginalBoard({
   game: s,
+  reviewAction,
   selected,
   playable,
   onSelect,
@@ -241,6 +248,7 @@ export function OriginalBoard({
   onInspect,
 }: {
   game: Game;
+  reviewAction?: Action;
   selected: { color: Color; side: "left" | "right" } | null;
   playable: boolean;
   onSelect: (selection: { color: Color; side: "left" | "right" }) => void;
@@ -331,6 +339,11 @@ export function OriginalBoard({
       <button
         className={`physical-slot ${enabled ? "can-place" : ""} ${placed ? "has-die" : ""}`}
         data-motion-anchor={id}
+        data-ai-review={
+          reviewAction?.type === "place" && reviewAction.space === id
+            ? "true"
+            : undefined
+        }
         style={at(x, y)}
         disabled={!enabled}
         onClick={() =>
@@ -343,10 +356,8 @@ export function OriginalBoard({
             : spaceName(s, id)
         }
       >
-        {placed ? (
+        {placed && (
           <DieFace value={placed.value} color={placed.color} size={40} />
-        ) : (
-          <span className="physical-slot-base">{spaceValue(id)}</span>
         )}
         {enabled && (
           <span className={`physical-difference ${diff < 0 ? "negative" : ""}`}>
@@ -403,38 +414,6 @@ export function OriginalBoard({
         </div>
       </div>
       <ReservePieces />
-      {focused &&
-        !table.held &&
-        s.phase === "resolve" &&
-        options.some((option) =>
-          ["choose", "pay", "stop"].includes(option.action.type),
-        ) && (
-          <div className="on-table-chain-choices">
-            {options
-              .filter((option) =>
-                ["choose", "pay", "stop"].includes(option.action.type),
-              )
-              .map((option, index) => (
-                <button
-                  key={index}
-                  {...table.target(option.action, option.label, option.detail)}
-                  className={
-                    option.action.type === "stop" ? "chain-finish" : ""
-                  }
-                >
-                  {option.action.type === "choose" &&
-                  (s.pending[0]?.kind === "group" ||
-                    s.pending[0]?.kind === "choice") ? (
-                    <EffectLine
-                      effect={s.pending[0].effects[option.action.index]}
-                    />
-                  ) : (
-                    option.label
-                  )}
-                </button>
-              ))}
-          </div>
-        )}
       <div className="original-board-scroll">
         <div
           className="original-board-stage"
@@ -588,6 +567,12 @@ export function OriginalBoard({
                   ),
                 }}
                 data-motion-anchor={`garden-${index}`}
+                data-ai-review={
+                  reviewAction?.type === "garden" &&
+                  reviewAction.index === index
+                    ? "true"
+                    : undefined
+                }
                 {...(option && playable
                   ? table.target(
                       option.action,
@@ -650,13 +635,26 @@ export function OriginalBoard({
                       : []
                   }
                 />
-                <span className="physical-room-members">
+                <span
+                  className="physical-room-members"
+                  data-ai-review={
+                    reviewAction?.type === "climb" &&
+                    reviewAction.room === room.id
+                      ? "true"
+                      : undefined
+                  }
+                >
                   <CourtPieces game={s} room={room.id} playable={playable} />
                 </span>
               </div>
             );
           })}
           <div
+            data-ai-review={
+              reviewAction?.type === "climb" && reviewAction.room === "daimyo"
+                ? "true"
+                : undefined
+            }
             className={`physical-daimyo ${options.some((option) => option.action.type === "favor") ? "is-actionable" : ""}`}
             style={at(42.0, 26.4, 13.4, 12.6)}
           >
@@ -752,6 +750,11 @@ export function OriginalBoard({
                 className={`physical-yard-hit ${option && playable ? "can-deploy" : ""}`}
                 style={at(pos.x, pos.y, pos.w, pos.h)}
                 data-motion-anchor={`yard-${yard}`}
+                data-ai-review={
+                  reviewAction?.type === "warrior" && reviewAction.yard === yard
+                    ? "true"
+                    : undefined
+                }
                 {...(option && playable
                   ? table.target(
                       option.action,
@@ -788,6 +791,7 @@ export function OriginalBoard({
             style={at(64.1, 96.0)}
             title="城门家臣，每位终局 1 分"
             data-motion-anchor="gate"
+            data-ai-review={reviewAction?.type === "gate" ? "true" : undefined}
           >
             <CourtPieces game={s} room="gate" playable={playable} />
           </span>

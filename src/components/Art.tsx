@@ -216,7 +216,7 @@ export function EffectLine({
           {effect.n}
           <Glyph kind={effect.resource} size={16} />
         </span>
-        <i>›</i>
+        <i>→</i>
         <EffectLine effect={effect.effect} compact={compact} />
       </span>
     );
@@ -239,7 +239,17 @@ export function EffectLine({
     >
       {"n" in effect && <b>{effect.n}</b>}
       <Glyph
-        kind={effect.kind === "gain" ? effect.resource : effect.kind}
+        kind={
+          effect.kind === "gain"
+            ? effect.resource
+            : effect.kind === "castle"
+              ? effect.light
+                ? "light-action"
+                : effect.color
+                  ? `${effect.color}-die`
+                  : "any-die"
+              : effect.kind
+        }
         size={compact ? 18 : 21}
       />
       {!compact && (

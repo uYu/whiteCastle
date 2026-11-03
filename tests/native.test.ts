@@ -231,3 +231,45 @@ test("original starting cards award all setup money once and the banner resource
   for (const clan of ["courtier", "gardener", "warrior"] as const)
     assert.deepEqual(START_CARD(clan).lantern, { kind: "influence", n: 1 });
 });
+
+test("human confirms the last group reward; legacy games and AI keep automatic settlement", () => {
+  for (const actor of [0, 1]) {
+    let s = resolve(group(G("coin", 1), G("iron", 1)));
+    s.players[actor].iron = 0;
+    s.actor = actor;
+    s.config.confirmRewardsAfterStep = 0;
+    s = step(s, { type: "choose", index: 0 });
+    if (actor === 0) {
+      assert.equal(s.pending[0].kind, "group");
+      assert.equal(s.players[actor].iron, 0);
+      compare(s);
+      s = step(s, { type: "choose", index: 0 });
+    }
+    assert.equal(s.players[actor].iron, 1);
+  }
+  const legacy = resolve(group(G("coin", 1), G("iron", 1)));
+  legacy.players[0].iron = 0;
+  assert.equal(step(legacy, { type: "choose", index: 0 }).players[0].iron, 1);
+});
+
+test("confirmation begins after the saved step boundary and retains single-choice effects", () => {
+  let s = resolve(group(G("coin", 1), G("iron", 1)));
+  s.config.confirmRewardsAfterStep = 1;
+  s.players[0].iron = 0;
+  s = step(s, { type: "choose", index: 0 });
+  assert.equal(s.players[0].iron, 1);
+  s.phase = "resolve";
+  s.actor = 0;
+  s.pending = [
+    {
+      kind: "choice",
+      effects: [G("coin", 1), { kind: "choice", effects: [G("iron", 1)] }],
+    },
+    { kind: "endTurn" },
+  ];
+  s = step(s, { type: "choose", index: 1 });
+  assert.equal(s.pending[0].kind, "choice");
+  compare(s);
+  s = step(s, { type: "choose", index: 0 });
+  assert.equal(s.players[0].iron, 2);
+});

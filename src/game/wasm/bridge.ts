@@ -360,6 +360,13 @@ export class Codec {
     );
     global.push(favorIds.length, ...favorIds, wellIds.length, ...wellIds);
     domainIds.forEach((ids) => global.push(ids.length, ...ids));
+    if (s.config.confirmRewardsAfterStep !== undefined) {
+      global[0] = 2; // Extended input only; legacy saves keep their exact protocol.
+      v.push(
+        s.config.confirmRewardsAfterStep,
+        s.players.reduce((mask, p, i) => mask | (p.human ? 1 << i : 0), 0),
+      );
+    }
     return [...global, ...v];
   }
   decodeTask(r: Reader): Task {

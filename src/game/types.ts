@@ -79,6 +79,7 @@ export type Config = {
   difficulty: "easy" | "normal" | "hard";
   humanFirst: boolean;
   yardSetup?: "random" | "intro";
+  confirmRewardsAfterStep?: number;
 };
 export type Game = {
   version: 1;
@@ -126,4 +127,5 @@ export type Save = {
   rulesVersion: 2;
   config: Config;
   actions: Action[];
+  pendingConfirmation?: { start: number; end: number };
 };

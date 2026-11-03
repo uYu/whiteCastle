@@ -8,7 +8,8 @@ import {
 } from "../src/game/engine.ts";
 import { pieceActions, lanternHistory } from "../src/game/tabletop.ts";
 import type { Game, Option } from "../src/game/types.ts";
-import { STEWARDS, G } from "../src/game/data.ts";
+import { cardRowBounds } from "../src/game/card-layout.ts";
+import { DIPLOMATS, STEWARDS, G } from "../src/game/data.ts";
 function court(): Game {
   const s = newGame(DEFAULT_CONFIG);
   s.phase = "resolve";
@@ -90,4 +91,33 @@ test("lantern display recovers the actual starting card and retired action cards
     ["start-warrior", "s5"],
   );
   assert.equal(history.retired[1].lantern.kind, "gain");
+});
+
+test("diplomat focus frames follow each printed 1/3–2/3 layout", () => {
+  const upperLarge = new Set(["d3", "d4", "d6", "d10"]);
+  for (const card of DIPLOMATS) {
+    const first = cardRowBounds(card, 0);
+    const second = cardRowBounds(card, 1);
+    assert.equal(first.top, 0, card.id);
+    assert.equal(
+      first.height,
+      (upperLarge.has(card.id) ? 2 / 3 : 1 / 3) * 100,
+      card.id,
+    );
+    assert.equal(second.top, first.height, card.id);
+    assert.ok(Math.abs(second.top + second.height - 100) < 1e-10, card.id);
+  }
+  // Both have a light upper action; artwork gives it different heights.
+  assert.equal(cardRowBounds(DIPLOMATS[0], 0).height, (1 / 3) * 100);
+  assert.equal(cardRowBounds(DIPLOMATS[2], 0).height, (2 / 3) * 100);
+});
+
+test("steward and starting card focus frames retain equal thirds", () => {
+  const cards = [...STEWARDS, newGame(DEFAULT_CONFIG).players[0].card];
+  for (const card of cards) {
+    for (let row = 0; row < 3; row++) {
+      assert.equal(cardRowBounds(card, row).top, (row / 3) * 100);
+      assert.equal(cardRowBounds(card, row).height, (1 / 3) * 100);
+    }
+  }
 });

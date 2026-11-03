@@ -5044,3 +5044,68 @@ small {
     grid-row: 1/4;
   }
 }
+
+/* Card choices keep the printed symbol order: cost → action. */
+.action-guide-choices .effect-line,
+.on-table-chain-choices .effect-line,
+.decision-options .effect-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 20px;
+}
+.action-guide-choices .original-glyph,
+.on-table-chain-choices .original-glyph,
+.decision-options .original-glyph {
+  height: 32px !important;
+  width: 32px !important;
+}
+.action-symbol-option {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.action-symbol-option > small {
+  font-size: 12px;
+}
+
+.ai-action-review ul {
+  margin: 8px 0 14px;
+  padding-left: 22px;
+  max-height: 25vh;
+  overflow-y: auto;
+  line-height: 1.7;
+}
+.ai-action-review .action-guide-footer button {
+  font-weight: 700;
+  padding: 10px;
+}
+
+[data-ai-review="true"] {
+  outline: 4px solid #d8953e !important;
+  outline-offset: 4px;
+  box-shadow:
+    0 0 0 7px #fff4cb,
+    0 0 24px #db9138 !important;
+  opacity: 1 !important;
+  z-index: 10;
+}
+
+.inline-die-symbol {
+  display: inline-flex;
+  vertical-align: middle;
+  margin: 0 3px;
+}
+.placement-symbols {
+  gap: 14px;
+}
+.placement-symbols .effect-line {
+  flex-wrap: wrap;
+}
+.placement-coin-change {
+  color: #947140;
+}
+.decision-panel > p .die-face {
+  vertical-align: middle;
+}

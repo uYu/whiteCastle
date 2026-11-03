@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import type {
   CSSProperties,
@@ -7,10 +8,10 @@ import type {
 import type { Action, Clan, Game, Option } from "../game/types.ts";
 import type { HeldPiece } from "../game/tabletop.ts";
 import { actionKey, pieceActions, pieceKey } from "../game/tabletop.ts";
-import { CLAN_NAME, LABEL } from "../game/data.ts";
+import { CLAN_NAME } from "../game/data.ts";
 import { prompt } from "../game/runtime.ts";
 import { Meeple } from "./Meeple.tsx";
-import { EffectLine, Glyph } from "./Art.tsx";
+import { ActionOption } from "./ActionOption.tsx";
 
 type Tip = {
   title: string;
@@ -54,6 +55,8 @@ export function TabletopInteraction({
   options,
   enabled,
   diceSelected,
+  resetToken,
+  actionHost,
   onAction,
   children,
 }: {
@@ -61,6 +64,8 @@ export function TabletopInteraction({
   options: Option[];
   enabled: boolean;
   diceSelected: boolean;
+  resetToken?: number;
+  actionHost?: HTMLElement | null;
   onAction: (a: Action) => void;
   children: ReactNode;
 }) {
@@ -101,7 +106,7 @@ export function TabletopInteraction({
   useEffect(() => {
     setSelection(null);
     setTip(null);
-  }, [game?.steps, enabled]);
+  }, [game?.steps, enabled, resetToken]);
   useEffect(() => {
     const move = (event: PointerEvent) => {
       lastPointer.current = { x: event.clientX, y: event.clientY };
@@ -236,29 +241,6 @@ export function TabletopInteraction({
     "aria-label": label,
     onClick: (event: React.MouseEvent<HTMLElement>) => perform(action, event),
   });
-  function dockAction(resource: string): Action | undefined {
-    if (!game || !enabled) return;
-    const task = game.pending[0];
-    if (
-      task?.kind === "resource" &&
-      ["food", "iron", "pearl"].includes(resource)
-    )
-      return options.find(
-        (o) => o.action.type === "resource" && o.action.resource === resource,
-      )?.action;
-    if (task?.kind === "pay" && task.resource === resource)
-      return options.find((o) => o.action.type === "pay")?.action;
-    if (task?.kind === "influence" && resource === "seal")
-      return options.find((o) => o.action.type === "pay")?.action;
-    if (task?.kind === "group" || task?.kind === "choice") {
-      const index = task.effects.findIndex(
-        (effect) => effect.kind === "gain" && effect.resource === resource,
-      );
-      return options.find(
-        (o) => o.action.type === "choose" && o.action.index === index,
-      )?.action;
-    }
-  }
   const value: Interaction = {
     held,
     focused,
@@ -274,9 +256,11 @@ export function TabletopInteraction({
   return (
     <Context.Provider value={value}>
       {children}
-      {enabled && game && ["turn", "resolve"].includes(game.phase) && (
-        <ActionGuide diceSelected={diceSelected} />
-      )}
+      {enabled &&
+        game &&
+        actionHost &&
+        ["turn", "resolve"].includes(game.phase) &&
+        createPortal(<ActionGuide diceSelected={diceSelected} />, actionHost)}
       {held && (
         <div
           className="tabletop-held-ghost"
@@ -316,32 +300,6 @@ export function TabletopInteraction({
           </div>
         </div>
       )}
-      {focused && game && (
-        <div className="tabletop-resource-dock">
-          <span className="dock-player">{game.players[game.actor].name}</span>
-          {(["food", "iron", "pearl", "coin", "seal"] as const).map(
-            (resource) => (
-              <button
-                key={resource}
-                className={dockAction(resource) ? "is-resource-choice" : ""}
-                {...(dockAction(resource)
-                  ? target(dockAction(resource)!, `选择${LABEL[resource]}`)
-                  : tooltip(
-                      LABEL[resource],
-                      `当前 ${game.players[game.actor][resource]}`,
-                    ))}
-                data-resource-motion-target={`${game.actor}-${resource}`}
-                title={LABEL[resource]}
-              >
-                <Glyph kind={resource} size={23} />
-                <b key={game.players[game.actor][resource]}>
-                  {game.players[game.actor][resource]}
-                </b>
-              </button>
-            ),
-          )}
-        </div>
-      )}
     </Context.Provider>
   );
 }
@@ -352,22 +310,24 @@ function ActionGuide({ diceSelected }: { diceSelected: boolean }) {
   const task = game.pending[0];
   const resolving = game.phase === "resolve";
   const choices = resolving
-    ? table.options.filter((o) =>
-        ["choose", "pay", "resource", "stop"].includes(o.action.type),
-      )
+    ? table.options.filter((o) => o.action.type !== "trade")
     : [];
   const instruction = table.held
-    ? `已拿起${CLAN_NAME[table.held.kind]}，点击或拖到发光目的地；Esc 可放回。`
+    ? table.held.kind === "courtier" && table.held.index === null
+      ? "点击发光城门，支付 2 钱币派出家臣；也可直接点击下方图标。Esc 可放回。"
+      : `已拿起${CLAN_NAME[table.held.kind]}，点击或拖到发光目的地；Esc 可放回。`
     : !resolving
       ? diceSelected
         ? "第二步：点击发光骰位放置，旁边会显示要交或获得的钱币。"
         : "第一步：点选任意桥的左端或右端骰子。左端还能触发灯笼奖励。"
       : task?.kind === "group"
-        ? `还有 ${task.effects.length} 项待结算，直接点击下方奖励选择顺序。`
+        ? task.effects.length === 1
+          ? "点击下方牌面图标，领取最后一项奖励。"
+          : `还有 ${task.effects.length} 项待结算，直接点击下方奖励选择顺序。`
         : task?.kind === "choice"
           ? "从下方选择一项奖励。完成后会自动进入下一步。"
           : task?.kind === "court"
-            ? "先拿起待命区或城内的家臣，再点击发光目的地；谒见和晋升各至多一次。"
+            ? "点击下方「2 钱币 → 家臣」派家臣到城门；晋升另付 2 / 5 珍珠母。也可拿起家臣后选择目的地，谒见与晋升各至多一次。"
             : task?.kind === "gardener" || task?.kind === "warrior"
               ? `拿起待命${CLAN_NAME[task.kind]}，再点发光位置放下，费用会自动结算。`
               : task?.kind === "influence"
@@ -435,12 +395,7 @@ function ActionGuide({ diceSelected }: { diceSelected: boolean }) {
               className={option.action.type === "stop" ? "guide-skip" : ""}
               {...table.target(option.action, option.label, option.detail)}
             >
-              {option.action.type === "choose" &&
-              (task?.kind === "group" || task?.kind === "choice") ? (
-                <EffectLine effect={task.effects[option.action.index]} />
-              ) : (
-                option.label
-              )}
+              <ActionOption game={game} option={option} />
             </button>
           ))}
         </div>
@@ -475,7 +430,10 @@ export function ReservePieces() {
           className={`reserve-pick ${tabletop.held?.kind === kind && tabletop.held.index === null ? "is-held" : ""}`}
         >
           <Meeple player={tabletop.game!.actor} kind={kind} size={25} />
-          <span>拿起{CLAN_NAME[kind]}</span>
+          <span>
+            拿起{CLAN_NAME[kind]}
+            {kind === "courtier" && " · 到城门支付 2 钱币"}
+          </span>
         </button>
       ))}
       <span>

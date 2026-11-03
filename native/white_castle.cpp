@@ -179,6 +179,7 @@ struct Player {
   vector<int> lantern;
 };
 struct State {
+  int confirmRewardsAfterStep = -1, confirmRewardsMask = 0;
   uint32_t rng = 0, seed = 0;
   int round = 1, phase = Draft, actor = 0, turn = 0, steps = 0, clock = 0;
   vector<int> order, draft, starts;
@@ -456,7 +457,8 @@ void normalize(State &s) {
         eraseFront(s);
         break;
       }
-      if (t.kids.size() == 1) {
+      if (t.kids.size() == 1 && !(s.confirmRewardsAfterStep >= 0 &&
+          s.steps > s.confirmRewardsAfterStep && (s.confirmRewardsMask & (1 << s.actor)))) {
         eraseFront(s);
         pushId(s, t.kids[0]);
         break;
@@ -1837,10 +1839,17 @@ int run(int op, int length, int difficulty) {
   if (length < 1 || length > CAP || op < 0 || op > 3 || difficulty < 0 ||
       difficulty > 2)
     return -1;
-  if (get() != 1)
+  int inputVersion = get();
+  if (inputVersion != 1 && inputVersion != 2)
     return -2;
   readGlobals();
   State s = readState();
+  if (inputVersion == 2) {
+    s.confirmRewardsAfterStep = get();
+    s.confirmRewardsMask = get();
+    if (s.confirmRewardsAfterStep < 0 || s.confirmRewardsMask < 0 || s.confirmRewardsMask > 3)
+      return -3;
+  }
   if (invalid || !check(s))
     return -3;
   if (op == 0) {

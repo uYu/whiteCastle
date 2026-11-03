@@ -447,7 +447,7 @@
   border-right: 1px solid #d9ca9d;
   padding-right: 10px;
 }
-.tabletop-resource-dock > button {
+.tabletop-resource-dock > .dock-resource {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -458,7 +458,7 @@
   color: #5a674a;
   font-size: 18px;
 }
-.tabletop-resource-dock > button > b {
+.tabletop-resource-dock > .dock-resource > b {
   font-family: Georgia, serif;
   min-width: 13px;
   animation: resource-number-pop 0.45s ease-out;
@@ -708,7 +708,7 @@
     gap: 8px;
     padding: 8px 10px;
   }
-  .tabletop-resource-dock > button {
+  .tabletop-resource-dock > .dock-resource {
     font-size: 16px;
     gap: 4px;
   }
@@ -753,11 +753,11 @@
     justify-content: space-between;
     padding: 8px;
   }
-  .tabletop-resource-dock > button > .original-glyph {
+  .tabletop-resource-dock > .dock-resource > .original-glyph {
     width: 21px !important;
     height: 21px !important;
   }
-  .tabletop-resource-dock > button {
+  .tabletop-resource-dock > .dock-resource {
     font-size: 16px;
     min-width: 33px;
   }
@@ -1229,4 +1229,247 @@
 .draft-select-pair:disabled {
   opacity: 0.5;
   cursor: default;
+}
+
+/* One command area, with a separate vertical tool rail on the left. */
+.game-shell {
+  padding-left: 76px;
+}
+.game-tools {
+  position: fixed;
+  left: 12px;
+  top: 110px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid #d6d0ba;
+  border-radius: 10px;
+  background: #fff9eaf5;
+  box-shadow: 0 3px 16px #273b2b16;
+}
+.game-tools .icon-button {
+  width: 32px;
+  height: 32px;
+}
+.tabletop-action-guide {
+  width: min(680px, calc(100vw - 110px));
+}
+.turn-confirmation-buttons {
+  gap: 12px;
+}
+.turn-confirmation-buttons > button {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+}
+.turn-confirmation-buttons > .primary {
+  background: #46634c;
+  color: #fff9e9;
+  border-color: #46634c;
+}
+@media (max-width: 760px) {
+  .game-shell {
+    padding-left: 60px;
+  }
+  .game-tools {
+    left: 6px;
+    top: 90px;
+    padding: 5px;
+    gap: 6px;
+  }
+  .tabletop-action-guide {
+    left: 60px;
+    right: 10px;
+    width: auto;
+  }
+}
+
+/* The sidebar owns the only action area, including confirmation and AI review. */
+.action-panel-host .tabletop-action-guide {
+  position: static;
+  inset: auto;
+  width: 100%;
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.decision-panel:has(.action-panel-host) {
+  min-height: 0;
+}
+.action-panel-host .action-guide-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.action-panel-host .action-guide-heading strong {
+  font-size: 19px;
+  line-height: 1.5;
+}
+.action-panel-host .action-guide-heading p {
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+}
+.action-panel-host .action-guide-choices {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin-top: 12px;
+  gap: 9px;
+  max-height: 48vh;
+  overflow-y: auto;
+}
+.action-panel-host .action-guide-choices > button {
+  width: 100%;
+  min-height: 46px;
+  margin: 0;
+  text-align: left;
+}
+.action-panel-host .action-guide-footer {
+  flex-wrap: wrap;
+  margin-top: 10px;
+  gap: 8px;
+}
+.action-panel-host .action-guide-footer > span {
+  display: none;
+}
+.action-panel-host .action-guide-footer > button {
+  margin: 0;
+  text-align: left;
+}
+.action-panel-host .ai-action-review .action-guide-footer {
+  flex-direction: column;
+  align-items: stretch;
+}
+.action-panel-host .ai-action-review .action-guide-footer > button {
+  width: 100%;
+}
+@media (min-width: 901px) {
+  .game-sidebar {
+    position: sticky;
+    top: 16px;
+    align-self: start;
+  }
+}
+
+/* Compact icon-over-label tools keep the board wide without hiding text. */
+.game-shell {
+  padding-left: 94px;
+}
+.game-tools {
+  left: 8px;
+  padding: 4px;
+  gap: 4px;
+}
+.game-tools .icon-button {
+  width: 56px;
+  height: 50px;
+  padding: 5px 4px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+.game-tools .icon-button > span {
+  display: inline;
+  white-space: nowrap;
+  font-size: 10px;
+  line-height: 1.4;
+}
+.game-tools .icon-button > svg {
+  flex-shrink: 0;
+}
+.player-summary {
+  display: block;
+}
+.player-summary-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.player-summary-heading > div {
+  flex: 1;
+  min-width: 0;
+}
+.player-summary .summary-resources {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+  margin: 12px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px solid #d9dcc9;
+  border-bottom: 0;
+}
+.player-summary .summary-resources > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+.player-summary .summary-resources small {
+  display: none;
+}
+.player-summary .summary-resources b {
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  gap: 0;
+}
+.player-summary .summary-resources .original-glyph {
+  height: 19px;
+  max-width: 23px;
+}
+@media (max-width: 760px) {
+  .game-shell {
+    padding-left: 86px;
+  }
+  .game-tools {
+    left: 5px;
+    padding: 5px;
+  }
+  .game-tools .icon-button {
+    width: 54px;
+    gap: 4px;
+  }
+  .game-tools .icon-button > span {
+    font-size: 10px;
+  }
+}
+
+/* Unavailable undo controls explain themselves only when activated. */
+.game-tools .icon-button[aria-disabled="true"] {
+  opacity: 0.3;
+  cursor: default;
+  pointer-events: auto;
+}
+.game-tools .icon-button[aria-disabled="true"]:hover {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Diplomat dice labels share the printed row geometry with the focus frame. */
+.original-die-tiles.tiles-2 {
+  top: 0;
+  height: 100%;
+  padding: 0;
+}
+.original-die-tiles.tiles-2 > .original-die-tile {
+  position: absolute;
+  left: 0;
+  transform: translateY(-50%);
 }

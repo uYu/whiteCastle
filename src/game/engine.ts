@@ -105,6 +105,9 @@ export function newGame(config: Config = DEFAULT_CONFIG): Game {
     !Number.isSafeInteger(config.seed) ||
     !["easy", "normal", "hard"].includes(config.difficulty) ||
     typeof config.humanFirst !== "boolean" ||
+    (config.confirmRewardsAfterStep !== undefined &&
+      (!Number.isSafeInteger(config.confirmRewardsAfterStep) ||
+        config.confirmRewardsAfterStep < 0)) ||
     (config.yardSetup !== undefined &&
       !["random", "intro"].includes(config.yardSetup))
   )
@@ -543,7 +546,14 @@ function normalize(s: Game) {
           s.pending.shift();
           break;
         }
-        if (t.effects.length === 1) {
+        if (
+          t.effects.length === 1 &&
+          !(
+            p.human &&
+            s.config.confirmRewardsAfterStep !== undefined &&
+            s.steps > s.config.confirmRewardsAfterStep
+          )
+        ) {
           s.pending.shift();
           push(s, t.effects[0]);
           break;

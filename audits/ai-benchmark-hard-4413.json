@@ -1,0 +1,76 @@
+{
+  "backend": "C++ / WebAssembly",
+  "difficulty": "hard",
+  "pairs": 3,
+  "firstSeed": 4413,
+  "baselineSha256": "99a1cd96fb41fd7cb9864ddf8ce3877d492a48c63831d72fdf82b3e90742f789",
+  "currentSha256": "ea45162f3598f50694d8d6a4acbe8b3368c1cee602238c42afbf98d9e427c412",
+  "games": [
+    {
+      "seed": 4413,
+      "seat": 0,
+      "score": 52,
+      "baselineScore": 38,
+      "won": true,
+      "steps": 153
+    },
+    {
+      "seed": 4413,
+      "seat": 1,
+      "score": 42,
+      "baselineScore": 48,
+      "won": false,
+      "steps": 189
+    },
+    {
+      "seed": 4414,
+      "seat": 0,
+      "score": 70,
+      "baselineScore": 50,
+      "won": true,
+      "steps": 208
+    },
+    {
+      "seed": 4414,
+      "seat": 1,
+      "score": 53,
+      "baselineScore": 46,
+      "won": true,
+      "steps": 179
+    },
+    {
+      "seed": 4415,
+      "seat": 0,
+      "score": 65,
+      "baselineScore": 46,
+      "won": true,
+      "steps": 209
+    },
+    {
+      "seed": 4415,
+      "seat": 1,
+      "score": 47,
+      "baselineScore": 49,
+      "won": false,
+      "steps": 181
+    }
+  ],
+  "wins": 4,
+  "losses": 2,
+  "winRate": 0.6666666666666666,
+  "meanScore": 54.833333333333336,
+  "meanBaselineScore": 46.166666666666664,
+  "scoreFloor": 40,
+  "minScore": 42,
+  "belowFloor": [],
+  "passRate": 1,
+  "decisions": 552,
+  "cachedDecisions": 475,
+  "maxDiceActionMs": 7400.1,
+  "nodes": 111092071,
+  "latencyMs": {
+    "median": 0,
+    "p95": 4499.3,
+    "max": 7400.1
+  }
+}

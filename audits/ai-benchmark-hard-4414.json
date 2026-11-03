@@ -1,0 +1,57 @@
+{
+  "difficulty": "hard",
+  "pairs": 2,
+  "firstSeed": 4414,
+  "baselineSha256": "99a1cd96fb41fd7cb9864ddf8ce3877d492a48c63831d72fdf82b3e90742f789",
+  "currentSha256": "ed3915b42c764f1075ccae9b6548a289692cf3bc3daa27698def83863627d22c",
+  "games": [
+    {
+      "seed": 4414,
+      "seat": 0,
+      "score": 47,
+      "baselineScore": 40,
+      "won": true,
+      "steps": 165
+    },
+    {
+      "seed": 4414,
+      "seat": 1,
+      "score": 56,
+      "baselineScore": 53,
+      "won": true,
+      "steps": 184
+    },
+    {
+      "seed": 4415,
+      "seat": 0,
+      "score": 40,
+      "baselineScore": 48,
+      "won": false,
+      "steps": 177
+    },
+    {
+      "seed": 4415,
+      "seat": 1,
+      "score": 64,
+      "baselineScore": 51,
+      "won": true,
+      "steps": 197
+    }
+  ],
+  "wins": 3,
+  "losses": 1,
+  "winRate": 0.75,
+  "meanScore": 51.75,
+  "meanBaselineScore": 48,
+  "scoreFloor": 40,
+  "minScore": 40,
+  "belowFloor": [],
+  "passRate": 1,
+  "decisions": 360,
+  "nodes": 13129906,
+  "latencyMs": {
+    "median": 0,
+    "p95": 472.2,
+    "max": 774.7
+  }
+}

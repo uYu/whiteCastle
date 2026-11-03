@@ -1,0 +1,28 @@
+{
+  "seed": 10004,
+  "difficulty": "normal",
+  "seat": 0,
+  "score": 91,
+  "opponentScore": 34,
+  "breakdown": {
+    "家族分": 21,
+    "钱币与印章": 1,
+    "剩余资源": 2,
+    "岁时影响力": 3,
+    "家臣": 22,
+    "武士": 36,
+    "园丁": 6
+  },
+  "opponentBreakdown": {
+    "家族分": 4,
+    "钱币与印章": 1,
+    "剩余资源": 4,
+    "岁时影响力": 0,
+    "家臣": 15,
+    "武士": 6,
+    "园丁": 4
+  },
+  "replay": "audits/replays/0ae1bd21816d/ai-normal-10004-0.json",
+  "screenshot": "audits/screenshots/best-10004-91-full.jpg",
+  "scoreScreenshot": "audits/screenshots/best-10004-91-score.jpg"
+}

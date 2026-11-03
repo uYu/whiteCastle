@@ -1,0 +1,3165 @@
+{
+  "date": "2026-11-03",
+  "backend": "C++ / WebAssembly",
+  "difficulty": "normal",
+  "currentSha256": "0ae1bd21816db5eaf8cd3ed0d1810ad607b6f5d5946719b8c234757a3662bb61",
+  "baselineSha256": "99a1cd96fb41fd7cb9864ddf8ce3877d492a48c63831d72fdf82b3e90742f789",
+  "sources": [
+    "audits/ai-benchmark-normal-10000.json",
+    "audits/ai-benchmark-normal-10013.json",
+    "audits/ai-benchmark-normal-10026.json",
+    "audits/ai-benchmark-normal-10039.json"
+  ],
+  "games": 104,
+  "target": 40,
+  "passed": false,
+  "atLeast40": 102,
+  "belowFloor": [
+    {
+      "seed": 10000,
+      "seat": 1,
+      "score": 39,
+      "baselineScore": 40,
+      "won": false,
+      "steps": 174,
+      "breakdown": {
+        "家族分": 12,
+        "钱币与印章": 1,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 11,
+        "武士": 2,
+        "园丁": 10
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 2,
+        "剩余资源": 4,
+        "岁时影响力": 3,
+        "家臣": 12,
+        "武士": 2,
+        "园丁": 17
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10000-1.json"
+    },
+    {
+      "seed": 10012,
+      "seat": 1,
+      "score": 38,
+      "baselineScore": 44,
+      "won": false,
+      "steps": 146,
+      "breakdown": {
+        "家族分": 8,
+        "钱币与印章": 1,
+        "剩余资源": 1,
+        "岁时影响力": 0,
+        "家臣": 14,
+        "武士": 6,
+        "园丁": 8
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 1,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 16,
+        "武士": 6,
+        "园丁": 19
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10012-1.json"
+    }
+  ],
+  "minimum": 38,
+  "mean": 63.02884615384615,
+  "maximum": 91,
+  "baselineMean": 43.22115384615385,
+  "wins": 91,
+  "losses": 13,
+  "decisions": 11359,
+  "cachedDecisions": 9884,
+  "cachedDecisionsDefinition": "Requests with zero expanded nodes: cached plans or a single forced legal action.",
+  "maxDiceActionMs": 4402.2,
+  "lowestGames": [
+    {
+      "seed": 10012,
+      "seat": 1,
+      "score": 38,
+      "baselineScore": 44,
+      "won": false,
+      "steps": 146,
+      "breakdown": {
+        "家族分": 8,
+        "钱币与印章": 1,
+        "剩余资源": 1,
+        "岁时影响力": 0,
+        "家臣": 14,
+        "武士": 6,
+        "园丁": 8
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 1,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 16,
+        "武士": 6,
+        "园丁": 19
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10012-1.json"
+    },
+    {
+      "seed": 10000,
+      "seat": 1,
+      "score": 39,
+      "baselineScore": 40,
+      "won": false,
+      "steps": 174,
+      "breakdown": {
+        "家族分": 12,
+        "钱币与印章": 1,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 11,
+        "武士": 2,
+        "园丁": 10
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 2,
+        "剩余资源": 4,
+        "岁时影响力": 3,
+        "家臣": 12,
+        "武士": 2,
+        "园丁": 17
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10000-1.json"
+    },
+    {
+      "seed": 10024,
+      "seat": 1,
+      "score": 41,
+      "baselineScore": 36,
+      "won": true,
+      "steps": 156,
+      "breakdown": {
+        "家族分": 0,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 17,
+        "武士": 12,
+        "园丁": 10
+      },
+      "baselineBreakdown": {
+        "家族分": 1,
+        "钱币与印章": 1,
+        "剩余资源": 4,
+        "岁时影响力": 0,
+        "家臣": 9,
+        "武士": 6,
+        "园丁": 15
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10024-1.json"
+    },
+    {
+      "seed": 10007,
+      "seat": 0,
+      "score": 47,
+      "baselineScore": 38,
+      "won": true,
+      "steps": 155,
+      "breakdown": {
+        "家族分": 13,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 18,
+        "武士": 6,
+        "园丁": 8
+      },
+      "baselineBreakdown": {
+        "家族分": 7,
+        "钱币与印章": 0,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 12,
+        "武士": 0,
+        "园丁": 16
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10007-0.json"
+    },
+    {
+      "seed": 10011,
+      "seat": 0,
+      "score": 47,
+      "baselineScore": 53,
+      "won": false,
+      "steps": 168,
+      "breakdown": {
+        "家族分": 4,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 17,
+        "武士": 15,
+        "园丁": 9
+      },
+      "baselineBreakdown": {
+        "家族分": 6,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 12,
+        "武士": 15,
+        "园丁": 18
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10011-0.json"
+    },
+    {
+      "seed": 10015,
+      "seat": 0,
+      "score": 49,
+      "baselineScore": 37,
+      "won": true,
+      "steps": 171,
+      "breakdown": {
+        "家族分": 0,
+        "钱币与印章": 5,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 20,
+        "武士": 16,
+        "园丁": 6
+      },
+      "baselineBreakdown": {
+        "家族分": 5,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 15,
+        "武士": 4,
+        "园丁": 11
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10015-0.json"
+    },
+    {
+      "seed": 10020,
+      "seat": 0,
+      "score": 49,
+      "baselineScore": 29,
+      "won": true,
+      "steps": 153,
+      "breakdown": {
+        "家族分": 5,
+        "钱币与印章": 1,
+        "剩余资源": 0,
+        "岁时影响力": 0,
+        "家臣": 21,
+        "武士": 9,
+        "园丁": 13
+      },
+      "baselineBreakdown": {
+        "家族分": 2,
+        "钱币与印章": 1,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 0,
+        "武士": 0,
+        "园丁": 23
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10020-0.json"
+    },
+    {
+      "seed": 10022,
+      "seat": 1,
+      "score": 49,
+      "baselineScore": 22,
+      "won": true,
+      "steps": 135,
+      "breakdown": {
+        "家族分": 7,
+        "钱币与印章": 1,
+        "剩余资源": 1,
+        "岁时影响力": 0,
+        "家臣": 13,
+        "武士": 18,
+        "园丁": 9
+      },
+      "baselineBreakdown": {
+        "家族分": 2,
+        "钱币与印章": 0,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 0,
+        "武士": 0,
+        "园丁": 17
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10022-1.json"
+    },
+    {
+      "seed": 10029,
+      "seat": 0,
+      "score": 49,
+      "baselineScore": 47,
+      "won": true,
+      "steps": 184,
+      "breakdown": {
+        "家族分": 14,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 15,
+        "武士": 8,
+        "园丁": 7
+      },
+      "baselineBreakdown": {
+        "家族分": 10,
+        "钱币与印章": 1,
+        "剩余资源": 4,
+        "岁时影响力": 0,
+        "家臣": 15,
+        "武士": 4,
+        "园丁": 13
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10029-0.json"
+    },
+    {
+      "seed": 10003,
+      "seat": 1,
+      "score": 50,
+      "baselineScore": 43,
+      "won": true,
+      "steps": 185,
+      "breakdown": {
+        "家族分": 9,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 20,
+        "武士": 8,
+        "园丁": 11
+      },
+      "baselineBreakdown": {
+        "家族分": 7,
+        "钱币与印章": 0,
+        "剩余资源": 5,
+        "岁时影响力": 3,
+        "家臣": 18,
+        "武士": 0,
+        "园丁": 10
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10003-1.json"
+    }
+  ],
+  "scoreDetails": [
+    {
+      "seed": 10000,
+      "seat": 0,
+      "score": 63,
+      "baselineScore": 48,
+      "won": true,
+      "steps": 204,
+      "breakdown": {
+        "家族分": 15,
+        "钱币与印章": 0,
+        "剩余资源": 0,
+        "岁时影响力": 3,
+        "家臣": 15,
+        "武士": 6,
+        "园丁": 24
+      },
+      "baselineBreakdown": {
+        "家族分": 3,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 18,
+        "武士": 12,
+        "园丁": 10
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10000-0.json"
+    },
+    {
+      "seed": 10000,
+      "seat": 1,
+      "score": 39,
+      "baselineScore": 40,
+      "won": false,
+      "steps": 174,
+      "breakdown": {
+        "家族分": 12,
+        "钱币与印章": 1,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 11,
+        "武士": 2,
+        "园丁": 10
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 2,
+        "剩余资源": 4,
+        "岁时影响力": 3,
+        "家臣": 12,
+        "武士": 2,
+        "园丁": 17
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10000-1.json"
+    },
+    {
+      "seed": 10001,
+      "seat": 0,
+      "score": 80,
+      "baselineScore": 28,
+      "won": true,
+      "steps": 229,
+      "breakdown": {
+        "家族分": 18,
+        "钱币与印章": 1,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 25,
+        "武士": 18,
+        "园丁": 13
+      },
+      "baselineBreakdown": {
+        "家族分": 2,
+        "钱币与印章": 1,
+        "剩余资源": 4,
+        "岁时影响力": 3,
+        "家臣": 7,
+        "武士": 0,
+        "园丁": 11
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10001-0.json"
+    },
+    {
+      "seed": 10001,
+      "seat": 1,
+      "score": 71,
+      "baselineScore": 38,
+      "won": true,
+      "steps": 219,
+      "breakdown": {
+        "家族分": 9,
+        "钱币与印章": 1,
+        "剩余资源": 4,
+        "岁时影响力": 3,
+        "家臣": 28,
+        "武士": 18,
+        "园丁": 8
+      },
+      "baselineBreakdown": {
+        "家族分": 5,
+        "钱币与印章": 1,
+        "剩余资源": 5,
+        "岁时影响力": 0,
+        "家臣": 10,
+        "武士": 4,
+        "园丁": 13
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10001-1.json"
+    },
+    {
+      "seed": 10002,
+      "seat": 0,
+      "score": 66,
+      "baselineScore": 32,
+      "won": true,
+      "steps": 199,
+      "breakdown": {
+        "家族分": 11,
+        "钱币与印章": 3,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 21,
+        "武士": 12,
+        "园丁": 14
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 2,
+        "剩余资源": 5,
+        "岁时影响力": 0,
+        "家臣": 0,
+        "武士": 0,
+        "园丁": 25
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10002-0.json"
+    },
+    {
+      "seed": 10002,
+      "seat": 1,
+      "score": 79,
+      "baselineScore": 34,
+      "won": true,
+      "steps": 226,
+      "breakdown": {
+        "家族分": 13,
+        "钱币与印章": 1,
+        "剩余资源": 1,
+        "岁时影响力": 3,
+        "家臣": 23,
+        "武士": 18,
+        "园丁": 20
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 2,
+        "剩余资源": 5,
+        "岁时影响力": 0,
+        "家臣": 0,
+        "武士": 0,
+        "园丁": 27
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10002-1.json"
+    },
+    {
+      "seed": 10003,
+      "seat": 0,
+      "score": 54,
+      "baselineScore": 46,
+      "won": true,
+      "steps": 184,
+      "breakdown": {
+        "家族分": 8,
+        "钱币与印章": 1,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 25,
+        "武士": 15,
+        "园丁": 0
+      },
+      "baselineBreakdown": {
+        "家族分": 7,
+        "钱币与印章": 0,
+        "剩余资源": 3,
+        "岁时影响力": 3,
+        "家臣": 22,
+        "武士": 4,
+        "园丁": 7
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10003-0.json"
+    },
+    {
+      "seed": 10003,
+      "seat": 1,
+      "score": 50,
+      "baselineScore": 43,
+      "won": true,
+      "steps": 185,
+      "breakdown": {
+        "家族分": 9,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 20,
+        "武士": 8,
+        "园丁": 11
+      },
+      "baselineBreakdown": {
+        "家族分": 7,
+        "钱币与印章": 0,
+        "剩余资源": 5,
+        "岁时影响力": 3,
+        "家臣": 18,
+        "武士": 0,
+        "园丁": 10
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10003-1.json"
+    },
+    {
+      "seed": 10004,
+      "seat": 0,
+      "score": 91,
+      "baselineScore": 34,
+      "won": true,
+      "steps": 222,
+      "breakdown": {
+        "家族分": 21,
+        "钱币与印章": 1,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 22,
+        "武士": 36,
+        "园丁": 6
+      },
+      "baselineBreakdown": {
+        "家族分": 4,
+        "钱币与印章": 1,
+        "剩余资源": 4,
+        "岁时影响力": 0,
+        "家臣": 15,
+        "武士": 6,
+        "园丁": 4
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10004-0.json"
+    },
+    {
+      "seed": 10004,
+      "seat": 1,
+      "score": 79,
+      "baselineScore": 38,
+      "won": true,
+      "steps": 181,
+      "breakdown": {
+        "家族分": 14,
+        "钱币与印章": 0,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 18,
+        "武士": 32,
+        "园丁": 12
+      },
+      "baselineBreakdown": {
+        "家族分": 8,
+        "钱币与印章": 1,
+        "剩余资源": 4,
+        "岁时影响力": 0,
+        "家臣": 0,
+        "武士": 0,
+        "园丁": 25
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10004-1.json"
+    },
+    {
+      "seed": 10005,
+      "seat": 0,
+      "score": 58,
+      "baselineScore": 39,
+      "won": true,
+      "steps": 199,
+      "breakdown": {
+        "家族分": 16,
+        "钱币与印章": 0,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 15,
+        "武士": 4,
+        "园丁": 20
+      },
+      "baselineBreakdown": {
+        "家族分": 4,
+        "钱币与印章": 0,
+        "剩余资源": 4,
+        "岁时影响力": 3,
+        "家臣": 11,
+        "武士": 2,
+        "园丁": 15
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10005-0.json"
+    },
+    {
+      "seed": 10005,
+      "seat": 1,
+      "score": 56,
+      "baselineScore": 37,
+      "won": true,
+      "steps": 195,
+      "breakdown": {
+        "家族分": 7,
+        "钱币与印章": 0,
+        "剩余资源": 3,
+        "岁时影响力": 3,
+        "家臣": 18,
+        "武士": 12,
+        "园丁": 13
+      },
+      "baselineBreakdown": {
+        "家族分": 8,
+        "钱币与印章": 1,
+        "剩余资源": 6,
+        "岁时影响力": 0,
+        "家臣": 0,
+        "武士": 0,
+        "园丁": 22
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10005-1.json"
+    },
+    {
+      "seed": 10006,
+      "seat": 0,
+      "score": 68,
+      "baselineScore": 59,
+      "won": true,
+      "steps": 210,
+      "breakdown": {
+        "家族分": 14,
+        "钱币与印章": 1,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 18,
+        "武士": 18,
+        "园丁": 15
+      },
+      "baselineBreakdown": {
+        "家族分": 10,
+        "钱币与印章": 1,
+        "剩余资源": 5,
+        "岁时影响力": 0,
+        "家臣": 12,
+        "武士": 18,
+        "园丁": 13
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10006-0.json"
+    },
+    {
+      "seed": 10006,
+      "seat": 1,
+      "score": 64,
+      "baselineScore": 65,
+      "won": false,
+      "steps": 208,
+      "breakdown": {
+        "家族分": 12,
+        "钱币与印章": 0,
+        "剩余资源": 1,
+        "岁时影响力": 0,
+        "家臣": 18,
+        "武士": 18,
+        "园丁": 15
+      },
+      "baselineBreakdown": {
+        "家族分": 9,
+        "钱币与印章": 1,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 12,
+        "武士": 18,
+        "园丁": 22
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10006-1.json"
+    },
+    {
+      "seed": 10007,
+      "seat": 0,
+      "score": 47,
+      "baselineScore": 38,
+      "won": true,
+      "steps": 155,
+      "breakdown": {
+        "家族分": 13,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 18,
+        "武士": 6,
+        "园丁": 8
+      },
+      "baselineBreakdown": {
+        "家族分": 7,
+        "钱币与印章": 0,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 12,
+        "武士": 0,
+        "园丁": 16
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10007-0.json"
+    },
+    {
+      "seed": 10007,
+      "seat": 1,
+      "score": 54,
+      "baselineScore": 29,
+      "won": true,
+      "steps": 165,
+      "breakdown": {
+        "家族分": 14,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 18,
+        "武士": 12,
+        "园丁": 5
+      },
+      "baselineBreakdown": {
+        "家族分": 2,
+        "钱币与印章": 1,
+        "剩余资源": 5,
+        "岁时影响力": 0,
+        "家臣": 0,
+        "武士": 0,
+        "园丁": 21
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10007-1.json"
+    },
+    {
+      "seed": 10008,
+      "seat": 0,
+      "score": 66,
+      "baselineScore": 49,
+      "won": true,
+      "steps": 230,
+      "breakdown": {
+        "家族分": 23,
+        "钱币与印章": 0,
+        "剩余资源": 1,
+        "岁时影响力": 3,
+        "家臣": 19,
+        "武士": 4,
+        "园丁": 16
+      },
+      "baselineBreakdown": {
+        "家族分": 10,
+        "钱币与印章": 0,
+        "剩余资源": 1,
+        "岁时影响力": 3,
+        "家臣": 17,
+        "武士": 4,
+        "园丁": 14
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10008-0.json"
+    },
+    {
+      "seed": 10008,
+      "seat": 1,
+      "score": 57,
+      "baselineScore": 46,
+      "won": true,
+      "steps": 227,
+      "breakdown": {
+        "家族分": 12,
+        "钱币与印章": 0,
+        "剩余资源": 4,
+        "岁时影响力": 3,
+        "家臣": 21,
+        "武士": 12,
+        "园丁": 5
+      },
+      "baselineBreakdown": {
+        "家族分": 8,
+        "钱币与印章": 1,
+        "剩余资源": 4,
+        "岁时影响力": 0,
+        "家臣": 14,
+        "武士": 0,
+        "园丁": 19
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10008-1.json"
+    },
+    {
+      "seed": 10009,
+      "seat": 0,
+      "score": 51,
+      "baselineScore": 53,
+      "won": false,
+      "steps": 176,
+      "breakdown": {
+        "家族分": 4,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 18,
+        "武士": 15,
+        "园丁": 12
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 0,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 17,
+        "武士": 18,
+        "园丁": 15
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10009-0.json"
+    },
+    {
+      "seed": 10009,
+      "seat": 1,
+      "score": 56,
+      "baselineScore": 35,
+      "won": true,
+      "steps": 177,
+      "breakdown": {
+        "家族分": 5,
+        "钱币与印章": 1,
+        "剩余资源": 0,
+        "岁时影响力": 0,
+        "家臣": 20,
+        "武士": 20,
+        "园丁": 10
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 0,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 6,
+        "武士": 10,
+        "园丁": 16
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10009-1.json"
+    },
+    {
+      "seed": 10010,
+      "seat": 0,
+      "score": 73,
+      "baselineScore": 55,
+      "won": true,
+      "steps": 218,
+      "breakdown": {
+        "家族分": 11,
+        "钱币与印章": 1,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 20,
+        "武士": 20,
+        "园丁": 16
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 2,
+        "剩余资源": 4,
+        "岁时影响力": 3,
+        "家臣": 25,
+        "武士": 12,
+        "园丁": 9
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10010-0.json"
+    },
+    {
+      "seed": 10010,
+      "seat": 1,
+      "score": 65,
+      "baselineScore": 53,
+      "won": true,
+      "steps": 204,
+      "breakdown": {
+        "家族分": 1,
+        "钱币与印章": 2,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 22,
+        "武士": 25,
+        "园丁": 13
+      },
+      "baselineBreakdown": {
+        "家族分": 10,
+        "钱币与印章": 2,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 32,
+        "武士": 6,
+        "园丁": 0
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10010-1.json"
+    },
+    {
+      "seed": 10011,
+      "seat": 0,
+      "score": 47,
+      "baselineScore": 53,
+      "won": false,
+      "steps": 168,
+      "breakdown": {
+        "家族分": 4,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 17,
+        "武士": 15,
+        "园丁": 9
+      },
+      "baselineBreakdown": {
+        "家族分": 6,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 12,
+        "武士": 15,
+        "园丁": 18
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10011-0.json"
+    },
+    {
+      "seed": 10011,
+      "seat": 1,
+      "score": 53,
+      "baselineScore": 40,
+      "won": true,
+      "steps": 202,
+      "breakdown": {
+        "家族分": 5,
+        "钱币与印章": 1,
+        "剩余资源": 1,
+        "岁时影响力": 3,
+        "家臣": 21,
+        "武士": 15,
+        "园丁": 7
+      },
+      "baselineBreakdown": {
+        "家族分": 6,
+        "钱币与印章": 1,
+        "剩余资源": 5,
+        "岁时影响力": 0,
+        "家臣": 10,
+        "武士": 3,
+        "园丁": 15
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10011-1.json"
+    },
+    {
+      "seed": 10012,
+      "seat": 0,
+      "score": 61,
+      "baselineScore": 38,
+      "won": true,
+      "steps": 168,
+      "breakdown": {
+        "家族分": 0,
+        "钱币与印章": 0,
+        "剩余资源": 1,
+        "岁时影响力": 0,
+        "家臣": 20,
+        "武士": 20,
+        "园丁": 20
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 0,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 3,
+        "武士": 5,
+        "园丁": 27
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10012-0.json"
+    },
+    {
+      "seed": 10012,
+      "seat": 1,
+      "score": 38,
+      "baselineScore": 44,
+      "won": false,
+      "steps": 146,
+      "breakdown": {
+        "家族分": 8,
+        "钱币与印章": 1,
+        "剩余资源": 1,
+        "岁时影响力": 0,
+        "家臣": 14,
+        "武士": 6,
+        "园丁": 8
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 1,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 16,
+        "武士": 6,
+        "园丁": 19
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10012-1.json"
+    },
+    {
+      "seed": 10013,
+      "seat": 0,
+      "score": 63,
+      "baselineScore": 25,
+      "won": true,
+      "steps": 183,
+      "breakdown": {
+        "家族分": 12,
+        "钱币与印章": 1,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 12,
+        "武士": 16,
+        "园丁": 17
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 2,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 6,
+        "武士": 0,
+        "园丁": 14
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10013-0.json"
+    },
+    {
+      "seed": 10013,
+      "seat": 1,
+      "score": 53,
+      "baselineScore": 20,
+      "won": true,
+      "steps": 151,
+      "breakdown": {
+        "家族分": 13,
+        "钱币与印章": 0,
+        "剩余资源": 1,
+        "岁时影响力": 3,
+        "家臣": 15,
+        "武士": 6,
+        "园丁": 15
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 2,
+        "剩余资源": 4,
+        "岁时影响力": 0,
+        "家臣": 0,
+        "武士": 0,
+        "园丁": 14
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10013-1.json"
+    },
+    {
+      "seed": 10014,
+      "seat": 0,
+      "score": 62,
+      "baselineScore": 56,
+      "won": true,
+      "steps": 208,
+      "breakdown": {
+        "家族分": 17,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 15,
+        "武士": 2,
+        "园丁": 23
+      },
+      "baselineBreakdown": {
+        "家族分": 8,
+        "钱币与印章": 1,
+        "剩余资源": 3,
+        "岁时影响力": 3,
+        "家臣": 15,
+        "武士": 8,
+        "园丁": 18
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10014-0.json"
+    },
+    {
+      "seed": 10014,
+      "seat": 1,
+      "score": 68,
+      "baselineScore": 61,
+      "won": true,
+      "steps": 225,
+      "breakdown": {
+        "家族分": 10,
+        "钱币与印章": 0,
+        "剩余资源": 1,
+        "岁时影响力": 6,
+        "家臣": 18,
+        "武士": 15,
+        "园丁": 18
+      },
+      "baselineBreakdown": {
+        "家族分": 11,
+        "钱币与印章": 1,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 19,
+        "武士": 9,
+        "园丁": 16
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10014-1.json"
+    },
+    {
+      "seed": 10015,
+      "seat": 0,
+      "score": 49,
+      "baselineScore": 37,
+      "won": true,
+      "steps": 171,
+      "breakdown": {
+        "家族分": 0,
+        "钱币与印章": 5,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 20,
+        "武士": 16,
+        "园丁": 6
+      },
+      "baselineBreakdown": {
+        "家族分": 5,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 15,
+        "武士": 4,
+        "园丁": 11
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10015-0.json"
+    },
+    {
+      "seed": 10015,
+      "seat": 1,
+      "score": 59,
+      "baselineScore": 39,
+      "won": true,
+      "steps": 179,
+      "breakdown": {
+        "家族分": 18,
+        "钱币与印章": 0,
+        "剩余资源": 0,
+        "岁时影响力": 3,
+        "家臣": 19,
+        "武士": 4,
+        "园丁": 15
+      },
+      "baselineBreakdown": {
+        "家族分": 9,
+        "钱币与印章": 2,
+        "剩余资源": 3,
+        "岁时影响力": 3,
+        "家臣": 14,
+        "武士": 4,
+        "园丁": 4
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10015-1.json"
+    },
+    {
+      "seed": 10016,
+      "seat": 0,
+      "score": 54,
+      "baselineScore": 29,
+      "won": true,
+      "steps": 174,
+      "breakdown": {
+        "家族分": 10,
+        "钱币与印章": 1,
+        "剩余资源": 1,
+        "岁时影响力": 0,
+        "家臣": 27,
+        "武士": 8,
+        "园丁": 7
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 1,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 14,
+        "武士": 4,
+        "园丁": 8
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10016-0.json"
+    },
+    {
+      "seed": 10016,
+      "seat": 1,
+      "score": 55,
+      "baselineScore": 43,
+      "won": true,
+      "steps": 171,
+      "breakdown": {
+        "家族分": 9,
+        "钱币与印章": 1,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 20,
+        "武士": 16,
+        "园丁": 7
+      },
+      "baselineBreakdown": {
+        "家族分": 1,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 16,
+        "武士": 6,
+        "园丁": 18
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10016-1.json"
+    },
+    {
+      "seed": 10017,
+      "seat": 0,
+      "score": 65,
+      "baselineScore": 28,
+      "won": true,
+      "steps": 167,
+      "breakdown": {
+        "家族分": 15,
+        "钱币与印章": 0,
+        "剩余资源": 0,
+        "岁时影响力": 3,
+        "家臣": 24,
+        "武士": 6,
+        "园丁": 17
+      },
+      "baselineBreakdown": {
+        "家族分": 8,
+        "钱币与印章": 1,
+        "剩余资源": 5,
+        "岁时影响力": 0,
+        "家臣": 0,
+        "武士": 0,
+        "园丁": 14
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10017-0.json"
+    },
+    {
+      "seed": 10017,
+      "seat": 1,
+      "score": 53,
+      "baselineScore": 28,
+      "won": true,
+      "steps": 149,
+      "breakdown": {
+        "家族分": 12,
+        "钱币与印章": 1,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 23,
+        "武士": 0,
+        "园丁": 12
+      },
+      "baselineBreakdown": {
+        "家族分": 4,
+        "钱币与印章": 1,
+        "剩余资源": 4,
+        "岁时影响力": 0,
+        "家臣": 0,
+        "武士": 0,
+        "园丁": 19
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10017-1.json"
+    },
+    {
+      "seed": 10018,
+      "seat": 0,
+      "score": 80,
+      "baselineScore": 27,
+      "won": true,
+      "steps": 168,
+      "breakdown": {
+        "家族分": 10,
+        "钱币与印章": 0,
+        "剩余资源": 1,
+        "岁时影响力": 3,
+        "家臣": 27,
+        "武士": 20,
+        "园丁": 19
+      },
+      "baselineBreakdown": {
+        "家族分": 1,
+        "钱币与印章": 1,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 14,
+        "武士": 4,
+        "园丁": 5
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10018-0.json"
+    },
+    {
+      "seed": 10018,
+      "seat": 1,
+      "score": 65,
+      "baselineScore": 25,
+      "won": true,
+      "steps": 164,
+      "breakdown": {
+        "家族分": 8,
+        "钱币与印章": 1,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 25,
+        "武士": 12,
+        "园丁": 17
+      },
+      "baselineBreakdown": {
+        "家族分": 4,
+        "钱币与印章": 3,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 3,
+        "武士": 2,
+        "园丁": 10
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10018-1.json"
+    },
+    {
+      "seed": 10019,
+      "seat": 0,
+      "score": 59,
+      "baselineScore": 51,
+      "won": true,
+      "steps": 218,
+      "breakdown": {
+        "家族分": 17,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 23,
+        "武士": 4,
+        "园丁": 10
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 23,
+        "武士": 8,
+        "园丁": 15
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10019-0.json"
+    },
+    {
+      "seed": 10019,
+      "seat": 1,
+      "score": 80,
+      "baselineScore": 59,
+      "won": true,
+      "steps": 245,
+      "breakdown": {
+        "家族分": 12,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 6,
+        "家臣": 27,
+        "武士": 28,
+        "园丁": 5
+      },
+      "baselineBreakdown": {
+        "家族分": 4,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 20,
+        "武士": 18,
+        "园丁": 15
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10019-1.json"
+    },
+    {
+      "seed": 10020,
+      "seat": 0,
+      "score": 49,
+      "baselineScore": 29,
+      "won": true,
+      "steps": 153,
+      "breakdown": {
+        "家族分": 5,
+        "钱币与印章": 1,
+        "剩余资源": 0,
+        "岁时影响力": 0,
+        "家臣": 21,
+        "武士": 9,
+        "园丁": 13
+      },
+      "baselineBreakdown": {
+        "家族分": 2,
+        "钱币与印章": 1,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 0,
+        "武士": 0,
+        "园丁": 23
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10020-0.json"
+    },
+    {
+      "seed": 10020,
+      "seat": 1,
+      "score": 53,
+      "baselineScore": 53,
+      "won": false,
+      "steps": 180,
+      "breakdown": {
+        "家族分": 5,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 18,
+        "武士": 18,
+        "园丁": 10
+      },
+      "baselineBreakdown": {
+        "家族分": 2,
+        "钱币与印章": 0,
+        "剩余资源": 1,
+        "岁时影响力": 0,
+        "家臣": 17,
+        "武士": 15,
+        "园丁": 18
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10020-1.json"
+    },
+    {
+      "seed": 10021,
+      "seat": 0,
+      "score": 84,
+      "baselineScore": 51,
+      "won": true,
+      "steps": 261,
+      "breakdown": {
+        "家族分": 18,
+        "钱币与印章": 2,
+        "剩余资源": 4,
+        "岁时影响力": 3,
+        "家臣": 23,
+        "武士": 24,
+        "园丁": 10
+      },
+      "baselineBreakdown": {
+        "家族分": 4,
+        "钱币与印章": 2,
+        "剩余资源": 4,
+        "岁时影响力": 3,
+        "家臣": 12,
+        "武士": 4,
+        "园丁": 22
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10021-0.json"
+    },
+    {
+      "seed": 10021,
+      "seat": 1,
+      "score": 80,
+      "baselineScore": 51,
+      "won": true,
+      "steps": 239,
+      "breakdown": {
+        "家族分": 14,
+        "钱币与印章": 0,
+        "剩余资源": 3,
+        "岁时影响力": 3,
+        "家臣": 20,
+        "武士": 18,
+        "园丁": 22
+      },
+      "baselineBreakdown": {
+        "家族分": 9,
+        "钱币与印章": 1,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 17,
+        "武士": 4,
+        "园丁": 15
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10021-1.json"
+    },
+    {
+      "seed": 10022,
+      "seat": 0,
+      "score": 60,
+      "baselineScore": 23,
+      "won": true,
+      "steps": 152,
+      "breakdown": {
+        "家族分": 10,
+        "钱币与印章": 1,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 19,
+        "武士": 20,
+        "园丁": 7
+      },
+      "baselineBreakdown": {
+        "家族分": 2,
+        "钱币与印章": 0,
+        "剩余资源": 4,
+        "岁时影响力": 0,
+        "家臣": 6,
+        "武士": 1,
+        "园丁": 10
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10022-0.json"
+    },
+    {
+      "seed": 10022,
+      "seat": 1,
+      "score": 49,
+      "baselineScore": 22,
+      "won": true,
+      "steps": 135,
+      "breakdown": {
+        "家族分": 7,
+        "钱币与印章": 1,
+        "剩余资源": 1,
+        "岁时影响力": 0,
+        "家臣": 13,
+        "武士": 18,
+        "园丁": 9
+      },
+      "baselineBreakdown": {
+        "家族分": 2,
+        "钱币与印章": 0,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 0,
+        "武士": 0,
+        "园丁": 17
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10022-1.json"
+    },
+    {
+      "seed": 10023,
+      "seat": 0,
+      "score": 71,
+      "baselineScore": 45,
+      "won": true,
+      "steps": 207,
+      "breakdown": {
+        "家族分": 20,
+        "钱币与印章": 0,
+        "剩余资源": 0,
+        "岁时影响力": 0,
+        "家臣": 16,
+        "武士": 12,
+        "园丁": 23
+      },
+      "baselineBreakdown": {
+        "家族分": 6,
+        "钱币与印章": 0,
+        "剩余资源": 0,
+        "岁时影响力": 0,
+        "家臣": 15,
+        "武士": 6,
+        "园丁": 18
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10023-0.json"
+    },
+    {
+      "seed": 10023,
+      "seat": 1,
+      "score": 66,
+      "baselineScore": 37,
+      "won": true,
+      "steps": 227,
+      "breakdown": {
+        "家族分": 18,
+        "钱币与印章": 0,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 21,
+        "武士": 9,
+        "园丁": 15
+      },
+      "baselineBreakdown": {
+        "家族分": 2,
+        "钱币与印章": 2,
+        "剩余资源": 4,
+        "岁时影响力": 0,
+        "家臣": 10,
+        "武士": 8,
+        "园丁": 11
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10023-1.json"
+    },
+    {
+      "seed": 10024,
+      "seat": 0,
+      "score": 65,
+      "baselineScore": 39,
+      "won": true,
+      "steps": 197,
+      "breakdown": {
+        "家族分": 1,
+        "钱币与印章": 1,
+        "剩余资源": 0,
+        "岁时影响力": 0,
+        "家臣": 15,
+        "武士": 30,
+        "园丁": 18
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 0,
+        "剩余资源": 4,
+        "岁时影响力": 3,
+        "家臣": 22,
+        "武士": 0,
+        "园丁": 10
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10024-0.json"
+    },
+    {
+      "seed": 10024,
+      "seat": 1,
+      "score": 41,
+      "baselineScore": 36,
+      "won": true,
+      "steps": 156,
+      "breakdown": {
+        "家族分": 0,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 17,
+        "武士": 12,
+        "园丁": 10
+      },
+      "baselineBreakdown": {
+        "家族分": 1,
+        "钱币与印章": 1,
+        "剩余资源": 4,
+        "岁时影响力": 0,
+        "家臣": 9,
+        "武士": 6,
+        "园丁": 15
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10024-1.json"
+    },
+    {
+      "seed": 10025,
+      "seat": 0,
+      "score": 56,
+      "baselineScore": 46,
+      "won": true,
+      "steps": 188,
+      "breakdown": {
+        "家族分": 12,
+        "钱币与印章": 0,
+        "剩余资源": 1,
+        "岁时影响力": 3,
+        "家臣": 12,
+        "武士": 1,
+        "园丁": 27
+      },
+      "baselineBreakdown": {
+        "家族分": 3,
+        "钱币与印章": 1,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 14,
+        "武士": 8,
+        "园丁": 18
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10025-0.json"
+    },
+    {
+      "seed": 10025,
+      "seat": 1,
+      "score": 69,
+      "baselineScore": 26,
+      "won": true,
+      "steps": 192,
+      "breakdown": {
+        "家族分": 26,
+        "钱币与印章": 1,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 14,
+        "武士": 6,
+        "园丁": 17
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 3,
+        "剩余资源": 5,
+        "岁时影响力": 0,
+        "家臣": 0,
+        "武士": 0,
+        "园丁": 18
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10025-1.json"
+    },
+    {
+      "seed": 10026,
+      "seat": 0,
+      "score": 54,
+      "baselineScore": 50,
+      "won": true,
+      "steps": 204,
+      "breakdown": {
+        "家族分": 13,
+        "钱币与印章": 1,
+        "剩余资源": 1,
+        "岁时影响力": 3,
+        "家臣": 24,
+        "武士": 12,
+        "园丁": 0
+      },
+      "baselineBreakdown": {
+        "家族分": 4,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 17,
+        "武士": 12,
+        "园丁": 15
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10026-0.json"
+    },
+    {
+      "seed": 10026,
+      "seat": 1,
+      "score": 64,
+      "baselineScore": 38,
+      "won": true,
+      "steps": 185,
+      "breakdown": {
+        "家族分": 15,
+        "钱币与印章": 1,
+        "剩余资源": 4,
+        "岁时影响力": 3,
+        "家臣": 17,
+        "武士": 12,
+        "园丁": 12
+      },
+      "baselineBreakdown": {
+        "家族分": 12,
+        "钱币与印章": 2,
+        "剩余资源": 5,
+        "岁时影响力": 0,
+        "家臣": 0,
+        "武士": 0,
+        "园丁": 19
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10026-1.json"
+    },
+    {
+      "seed": 10027,
+      "seat": 0,
+      "score": 66,
+      "baselineScore": 48,
+      "won": true,
+      "steps": 258,
+      "breakdown": {
+        "家族分": 11,
+        "钱币与印章": 1,
+        "剩余资源": 0,
+        "岁时影响力": 0,
+        "家臣": 18,
+        "武士": 21,
+        "园丁": 15
+      },
+      "baselineBreakdown": {
+        "家族分": 2,
+        "钱币与印章": 2,
+        "剩余资源": 4,
+        "岁时影响力": 6,
+        "家臣": 23,
+        "武士": 2,
+        "园丁": 9
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10027-0.json"
+    },
+    {
+      "seed": 10027,
+      "seat": 1,
+      "score": 65,
+      "baselineScore": 50,
+      "won": true,
+      "steps": 237,
+      "breakdown": {
+        "家族分": 9,
+        "钱币与印章": 0,
+        "剩余资源": 1,
+        "岁时影响力": 3,
+        "家臣": 22,
+        "武士": 15,
+        "园丁": 15
+      },
+      "baselineBreakdown": {
+        "家族分": 10,
+        "钱币与印章": 1,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 23,
+        "武士": 2,
+        "园丁": 9
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10027-1.json"
+    },
+    {
+      "seed": 10028,
+      "seat": 0,
+      "score": 70,
+      "baselineScore": 48,
+      "won": true,
+      "steps": 212,
+      "breakdown": {
+        "家族分": 16,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 30,
+        "武士": 12,
+        "园丁": 7
+      },
+      "baselineBreakdown": {
+        "家族分": 9,
+        "钱币与印章": 0,
+        "剩余资源": 4,
+        "岁时影响力": 0,
+        "家臣": 18,
+        "武士": 4,
+        "园丁": 13
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10028-0.json"
+    },
+    {
+      "seed": 10028,
+      "seat": 1,
+      "score": 65,
+      "baselineScore": 21,
+      "won": true,
+      "steps": 155,
+      "breakdown": {
+        "家族分": 10,
+        "钱币与印章": 0,
+        "剩余资源": 0,
+        "岁时影响力": 0,
+        "家臣": 27,
+        "武士": 12,
+        "园丁": 16
+      },
+      "baselineBreakdown": {
+        "家族分": 4,
+        "钱币与印章": 3,
+        "剩余资源": 5,
+        "岁时影响力": 0,
+        "家臣": 0,
+        "武士": 0,
+        "园丁": 9
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10028-1.json"
+    },
+    {
+      "seed": 10029,
+      "seat": 0,
+      "score": 49,
+      "baselineScore": 47,
+      "won": true,
+      "steps": 184,
+      "breakdown": {
+        "家族分": 14,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 15,
+        "武士": 8,
+        "园丁": 7
+      },
+      "baselineBreakdown": {
+        "家族分": 10,
+        "钱币与印章": 1,
+        "剩余资源": 4,
+        "岁时影响力": 0,
+        "家臣": 15,
+        "武士": 4,
+        "园丁": 13
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10029-0.json"
+    },
+    {
+      "seed": 10029,
+      "seat": 1,
+      "score": 65,
+      "baselineScore": 53,
+      "won": true,
+      "steps": 217,
+      "breakdown": {
+        "家族分": 16,
+        "钱币与印章": 0,
+        "剩余资源": 1,
+        "岁时影响力": 3,
+        "家臣": 21,
+        "武士": 12,
+        "园丁": 12
+      },
+      "baselineBreakdown": {
+        "家族分": 2,
+        "钱币与印章": 1,
+        "剩余资源": 3,
+        "岁时影响力": 3,
+        "家臣": 17,
+        "武士": 9,
+        "园丁": 18
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10029-1.json"
+    },
+    {
+      "seed": 10030,
+      "seat": 0,
+      "score": 63,
+      "baselineScore": 38,
+      "won": true,
+      "steps": 178,
+      "breakdown": {
+        "家族分": 6,
+        "钱币与印章": 1,
+        "剩余资源": 1,
+        "岁时影响力": 3,
+        "家臣": 18,
+        "武士": 12,
+        "园丁": 22
+      },
+      "baselineBreakdown": {
+        "家族分": 3,
+        "钱币与印章": 1,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 23,
+        "武士": 4,
+        "园丁": 5
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10030-0.json"
+    },
+    {
+      "seed": 10030,
+      "seat": 1,
+      "score": 61,
+      "baselineScore": 41,
+      "won": true,
+      "steps": 169,
+      "breakdown": {
+        "家族分": 11,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 16,
+        "武士": 24,
+        "园丁": 5
+      },
+      "baselineBreakdown": {
+        "家族分": 6,
+        "钱币与印章": 0,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 22,
+        "武士": 0,
+        "园丁": 10
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10030-1.json"
+    },
+    {
+      "seed": 10031,
+      "seat": 0,
+      "score": 68,
+      "baselineScore": 28,
+      "won": true,
+      "steps": 190,
+      "breakdown": {
+        "家族分": 4,
+        "钱币与印章": 1,
+        "剩余资源": 3,
+        "岁时影响力": 3,
+        "家臣": 12,
+        "武士": 24,
+        "园丁": 21
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 2,
+        "剩余资源": 5,
+        "岁时影响力": 0,
+        "家臣": 0,
+        "武士": 0,
+        "园丁": 21
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10031-0.json"
+    },
+    {
+      "seed": 10031,
+      "seat": 1,
+      "score": 55,
+      "baselineScore": 70,
+      "won": false,
+      "steps": 214,
+      "breakdown": {
+        "家族分": 2,
+        "钱币与印章": 0,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 16,
+        "武士": 18,
+        "园丁": 16
+      },
+      "baselineBreakdown": {
+        "家族分": 2,
+        "钱币与印章": 1,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 15,
+        "武士": 32,
+        "园丁": 18
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10031-1.json"
+    },
+    {
+      "seed": 10032,
+      "seat": 0,
+      "score": 64,
+      "baselineScore": 53,
+      "won": true,
+      "steps": 197,
+      "breakdown": {
+        "家族分": 10,
+        "钱币与印章": 0,
+        "剩余资源": 1,
+        "岁时影响力": 3,
+        "家臣": 21,
+        "武士": 12,
+        "园丁": 17
+      },
+      "baselineBreakdown": {
+        "家族分": 9,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 19,
+        "武士": 4,
+        "园丁": 19
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10032-0.json"
+    },
+    {
+      "seed": 10032,
+      "seat": 1,
+      "score": 60,
+      "baselineScore": 46,
+      "won": true,
+      "steps": 198,
+      "breakdown": {
+        "家族分": 18,
+        "钱币与印章": 0,
+        "剩余资源": 0,
+        "岁时影响力": 3,
+        "家臣": 15,
+        "武士": 4,
+        "园丁": 20
+      },
+      "baselineBreakdown": {
+        "家族分": 6,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 23,
+        "武士": 0,
+        "园丁": 15
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10032-1.json"
+    },
+    {
+      "seed": 10033,
+      "seat": 0,
+      "score": 71,
+      "baselineScore": 37,
+      "won": true,
+      "steps": 163,
+      "breakdown": {
+        "家族分": 8,
+        "钱币与印章": 1,
+        "剩余资源": 1,
+        "岁时影响力": 3,
+        "家臣": 25,
+        "武士": 12,
+        "园丁": 21
+      },
+      "baselineBreakdown": {
+        "家族分": 4,
+        "钱币与印章": 1,
+        "剩余资源": 4,
+        "岁时影响力": 0,
+        "家臣": 14,
+        "武士": 2,
+        "园丁": 12
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10033-0.json"
+    },
+    {
+      "seed": 10033,
+      "seat": 1,
+      "score": 62,
+      "baselineScore": 40,
+      "won": true,
+      "steps": 160,
+      "breakdown": {
+        "家族分": 5,
+        "钱币与印章": 0,
+        "剩余资源": 0,
+        "岁时影响力": 0,
+        "家臣": 25,
+        "武士": 15,
+        "园丁": 17
+      },
+      "baselineBreakdown": {
+        "家族分": 2,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 11,
+        "武士": 0,
+        "园丁": 25
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10033-1.json"
+    },
+    {
+      "seed": 10034,
+      "seat": 0,
+      "score": 69,
+      "baselineScore": 38,
+      "won": true,
+      "steps": 185,
+      "breakdown": {
+        "家族分": 5,
+        "钱币与印章": 1,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 20,
+        "武士": 28,
+        "园丁": 10
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 0,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 9,
+        "武士": 9,
+        "园丁": 17
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10034-0.json"
+    },
+    {
+      "seed": 10034,
+      "seat": 1,
+      "score": 61,
+      "baselineScore": 37,
+      "won": true,
+      "steps": 171,
+      "breakdown": {
+        "家族分": 6,
+        "钱币与印章": 1,
+        "剩余资源": 1,
+        "岁时影响力": 0,
+        "家臣": 20,
+        "武士": 24,
+        "园丁": 9
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 2,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 14,
+        "武士": 10,
+        "园丁": 9
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10034-1.json"
+    },
+    {
+      "seed": 10035,
+      "seat": 0,
+      "score": 61,
+      "baselineScore": 29,
+      "won": true,
+      "steps": 184,
+      "breakdown": {
+        "家族分": 4,
+        "钱币与印章": 1,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 15,
+        "武士": 30,
+        "园丁": 6
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 0,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 12,
+        "武士": 3,
+        "园丁": 11
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10035-0.json"
+    },
+    {
+      "seed": 10035,
+      "seat": 1,
+      "score": 64,
+      "baselineScore": 46,
+      "won": true,
+      "steps": 175,
+      "breakdown": {
+        "家族分": 6,
+        "钱币与印章": 0,
+        "剩余资源": 0,
+        "岁时影响力": 3,
+        "家臣": 15,
+        "武士": 35,
+        "园丁": 5
+      },
+      "baselineBreakdown": {
+        "家族分": 4,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 24,
+        "武士": 6,
+        "园丁": 10
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10035-1.json"
+    },
+    {
+      "seed": 10036,
+      "seat": 0,
+      "score": 52,
+      "baselineScore": 44,
+      "won": true,
+      "steps": 178,
+      "breakdown": {
+        "家族分": 8,
+        "钱币与印章": 0,
+        "剩余资源": 1,
+        "岁时影响力": 0,
+        "家臣": 21,
+        "武士": 12,
+        "园丁": 10
+      },
+      "baselineBreakdown": {
+        "家族分": 6,
+        "钱币与印章": 0,
+        "剩余资源": 3,
+        "岁时影响力": 3,
+        "家臣": 14,
+        "武士": 6,
+        "园丁": 12
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10036-0.json"
+    },
+    {
+      "seed": 10036,
+      "seat": 1,
+      "score": 64,
+      "baselineScore": 30,
+      "won": true,
+      "steps": 180,
+      "breakdown": {
+        "家族分": 19,
+        "钱币与印章": 0,
+        "剩余资源": 1,
+        "岁时影响力": 3,
+        "家臣": 15,
+        "武士": 4,
+        "园丁": 22
+      },
+      "baselineBreakdown": {
+        "家族分": 4,
+        "钱币与印章": 1,
+        "剩余资源": 5,
+        "岁时影响力": 0,
+        "家臣": 10,
+        "武士": 0,
+        "园丁": 10
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10036-1.json"
+    },
+    {
+      "seed": 10037,
+      "seat": 0,
+      "score": 61,
+      "baselineScore": 51,
+      "won": true,
+      "steps": 198,
+      "breakdown": {
+        "家族分": 17,
+        "钱币与印章": 0,
+        "剩余资源": 1,
+        "岁时影响力": 3,
+        "家臣": 23,
+        "武士": 4,
+        "园丁": 13
+      },
+      "baselineBreakdown": {
+        "家族分": 8,
+        "钱币与印章": 0,
+        "剩余资源": 3,
+        "岁时影响力": 3,
+        "家臣": 15,
+        "武士": 2,
+        "园丁": 20
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10037-0.json"
+    },
+    {
+      "seed": 10037,
+      "seat": 1,
+      "score": 76,
+      "baselineScore": 40,
+      "won": true,
+      "steps": 204,
+      "breakdown": {
+        "家族分": 9,
+        "钱币与印章": 1,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 20,
+        "武士": 16,
+        "园丁": 25
+      },
+      "baselineBreakdown": {
+        "家族分": 8,
+        "钱币与印章": 2,
+        "剩余资源": 4,
+        "岁时影响力": 0,
+        "家臣": 18,
+        "武士": 0,
+        "园丁": 8
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10037-1.json"
+    },
+    {
+      "seed": 10038,
+      "seat": 0,
+      "score": 65,
+      "baselineScore": 43,
+      "won": true,
+      "steps": 207,
+      "breakdown": {
+        "家族分": 0,
+        "钱币与印章": 4,
+        "剩余资源": 3,
+        "岁时影响力": 3,
+        "家臣": 15,
+        "武士": 35,
+        "园丁": 5
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 2,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 12,
+        "武士": 12,
+        "园丁": 15
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10038-0.json"
+    },
+    {
+      "seed": 10038,
+      "seat": 1,
+      "score": 53,
+      "baselineScore": 64,
+      "won": false,
+      "steps": 219,
+      "breakdown": {
+        "家族分": 1,
+        "钱币与印章": 1,
+        "剩余资源": 1,
+        "岁时影响力": 0,
+        "家臣": 18,
+        "武士": 25,
+        "园丁": 7
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 2,
+        "剩余资源": 3,
+        "岁时影响力": 3,
+        "家臣": 20,
+        "武士": 24,
+        "园丁": 12
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10038-1.json"
+    },
+    {
+      "seed": 10039,
+      "seat": 0,
+      "score": 59,
+      "baselineScore": 54,
+      "won": true,
+      "steps": 212,
+      "breakdown": {
+        "家族分": 14,
+        "钱币与印章": 0,
+        "剩余资源": 4,
+        "岁时影响力": 0,
+        "家臣": 17,
+        "武士": 18,
+        "园丁": 6
+      },
+      "baselineBreakdown": {
+        "家族分": 14,
+        "钱币与印章": 0,
+        "剩余资源": 4,
+        "岁时影响力": 0,
+        "家臣": 16,
+        "武士": 14,
+        "园丁": 6
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10039-0.json"
+    },
+    {
+      "seed": 10039,
+      "seat": 1,
+      "score": 65,
+      "baselineScore": 70,
+      "won": false,
+      "steps": 235,
+      "breakdown": {
+        "家族分": 14,
+        "钱币与印章": 2,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 21,
+        "武士": 18,
+        "园丁": 5
+      },
+      "baselineBreakdown": {
+        "家族分": 16,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 20,
+        "武士": 21,
+        "园丁": 11
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10039-1.json"
+    },
+    {
+      "seed": 10040,
+      "seat": 0,
+      "score": 53,
+      "baselineScore": 39,
+      "won": true,
+      "steps": 164,
+      "breakdown": {
+        "家族分": 10,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 21,
+        "武士": 15,
+        "园丁": 5
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 0,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 16,
+        "武士": 2,
+        "园丁": 18
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10040-0.json"
+    },
+    {
+      "seed": 10040,
+      "seat": 1,
+      "score": 74,
+      "baselineScore": 25,
+      "won": true,
+      "steps": 182,
+      "breakdown": {
+        "家族分": 8,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 15,
+        "武士": 28,
+        "园丁": 18
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 0,
+        "剩余资源": 4,
+        "岁时影响力": 0,
+        "家臣": 0,
+        "武士": 0,
+        "园丁": 21
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10040-1.json"
+    },
+    {
+      "seed": 10041,
+      "seat": 0,
+      "score": 55,
+      "baselineScore": 48,
+      "won": true,
+      "steps": 201,
+      "breakdown": {
+        "家族分": 1,
+        "钱币与印章": 0,
+        "剩余资源": 3,
+        "岁时影响力": 3,
+        "家臣": 20,
+        "武士": 16,
+        "园丁": 12
+      },
+      "baselineBreakdown": {
+        "家族分": 3,
+        "钱币与印章": 0,
+        "剩余资源": 4,
+        "岁时影响力": 0,
+        "家臣": 9,
+        "武士": 12,
+        "园丁": 20
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10041-0.json"
+    },
+    {
+      "seed": 10041,
+      "seat": 1,
+      "score": 50,
+      "baselineScore": 42,
+      "won": true,
+      "steps": 179,
+      "breakdown": {
+        "家族分": 10,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 18,
+        "武士": 15,
+        "园丁": 5
+      },
+      "baselineBreakdown": {
+        "家族分": 3,
+        "钱币与印章": 0,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 17,
+        "武士": 6,
+        "园丁": 13
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10041-1.json"
+    },
+    {
+      "seed": 10042,
+      "seat": 0,
+      "score": 71,
+      "baselineScore": 75,
+      "won": false,
+      "steps": 233,
+      "breakdown": {
+        "家族分": 9,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 20,
+        "武士": 24,
+        "园丁": 16
+      },
+      "baselineBreakdown": {
+        "家族分": 11,
+        "钱币与印章": 1,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 27,
+        "武士": 24,
+        "园丁": 7
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10042-0.json"
+    },
+    {
+      "seed": 10042,
+      "seat": 1,
+      "score": 66,
+      "baselineScore": 74,
+      "won": false,
+      "steps": 232,
+      "breakdown": {
+        "家族分": 9,
+        "钱币与印章": 1,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 27,
+        "武士": 24,
+        "园丁": 0
+      },
+      "baselineBreakdown": {
+        "家族分": 11,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 25,
+        "武士": 18,
+        "园丁": 15
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10042-1.json"
+    },
+    {
+      "seed": 10043,
+      "seat": 0,
+      "score": 74,
+      "baselineScore": 51,
+      "won": true,
+      "steps": 182,
+      "breakdown": {
+        "家族分": 0,
+        "钱币与印章": 0,
+        "剩余资源": 0,
+        "岁时影响力": 0,
+        "家臣": 25,
+        "武士": 35,
+        "园丁": 14
+      },
+      "baselineBreakdown": {
+        "家族分": 1,
+        "钱币与印章": 2,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 17,
+        "武士": 21,
+        "园丁": 5
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10043-0.json"
+    },
+    {
+      "seed": 10043,
+      "seat": 1,
+      "score": 78,
+      "baselineScore": 44,
+      "won": true,
+      "steps": 199,
+      "breakdown": {
+        "家族分": 0,
+        "钱币与印章": 3,
+        "剩余资源": 1,
+        "岁时影响力": 3,
+        "家臣": 29,
+        "武士": 35,
+        "园丁": 7
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 1,
+        "剩余资源": 4,
+        "岁时影响力": 0,
+        "家臣": 17,
+        "武士": 9,
+        "园丁": 13
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10043-1.json"
+    },
+    {
+      "seed": 10044,
+      "seat": 0,
+      "score": 67,
+      "baselineScore": 51,
+      "won": true,
+      "steps": 209,
+      "breakdown": {
+        "家族分": 19,
+        "钱币与印章": 1,
+        "剩余资源": 3,
+        "岁时影响力": 3,
+        "家臣": 23,
+        "武士": 4,
+        "园丁": 14
+      },
+      "baselineBreakdown": {
+        "家族分": 5,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 22,
+        "武士": 12,
+        "园丁": 10
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10044-0.json"
+    },
+    {
+      "seed": 10044,
+      "seat": 1,
+      "score": 79,
+      "baselineScore": 54,
+      "won": true,
+      "steps": 254,
+      "breakdown": {
+        "家族分": 10,
+        "钱币与印章": 2,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 23,
+        "武士": 28,
+        "园丁": 11
+      },
+      "baselineBreakdown": {
+        "家族分": 6,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 23,
+        "武士": 8,
+        "园丁": 15
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10044-1.json"
+    },
+    {
+      "seed": 10045,
+      "seat": 0,
+      "score": 91,
+      "baselineScore": 46,
+      "won": true,
+      "steps": 205,
+      "breakdown": {
+        "家族分": 3,
+        "钱币与印章": 2,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 22,
+        "武士": 40,
+        "园丁": 22
+      },
+      "baselineBreakdown": {
+        "家族分": 1,
+        "钱币与印章": 2,
+        "剩余资源": 1,
+        "岁时影响力": 0,
+        "家臣": 17,
+        "武士": 8,
+        "园丁": 17
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10045-0.json"
+    },
+    {
+      "seed": 10045,
+      "seat": 1,
+      "score": 71,
+      "baselineScore": 54,
+      "won": true,
+      "steps": 204,
+      "breakdown": {
+        "家族分": 7,
+        "钱币与印章": 2,
+        "剩余资源": 0,
+        "岁时影响力": 0,
+        "家臣": 23,
+        "武士": 8,
+        "园丁": 31
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 1,
+        "剩余资源": 0,
+        "岁时影响力": 0,
+        "家臣": 17,
+        "武士": 12,
+        "园丁": 24
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10045-1.json"
+    },
+    {
+      "seed": 10046,
+      "seat": 0,
+      "score": 68,
+      "baselineScore": 33,
+      "won": true,
+      "steps": 174,
+      "breakdown": {
+        "家族分": 6,
+        "钱币与印章": 1,
+        "剩余资源": 1,
+        "岁时影响力": 3,
+        "家臣": 20,
+        "武士": 24,
+        "园丁": 13
+      },
+      "baselineBreakdown": {
+        "家族分": 2,
+        "钱币与印章": 2,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 14,
+        "武士": 4,
+        "园丁": 9
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10046-0.json"
+    },
+    {
+      "seed": 10046,
+      "seat": 1,
+      "score": 63,
+      "baselineScore": 45,
+      "won": true,
+      "steps": 206,
+      "breakdown": {
+        "家族分": 11,
+        "钱币与印章": 2,
+        "剩余资源": 0,
+        "岁时影响力": 3,
+        "家臣": 28,
+        "武士": 12,
+        "园丁": 7
+      },
+      "baselineBreakdown": {
+        "家族分": 2,
+        "钱币与印章": 1,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 17,
+        "武士": 4,
+        "园丁": 18
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10046-1.json"
+    },
+    {
+      "seed": 10047,
+      "seat": 0,
+      "score": 76,
+      "baselineScore": 28,
+      "won": true,
+      "steps": 191,
+      "breakdown": {
+        "家族分": 2,
+        "钱币与印章": 2,
+        "剩余资源": 1,
+        "岁时影响力": 3,
+        "家臣": 22,
+        "武士": 25,
+        "园丁": 21
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 0,
+        "剩余资源": 4,
+        "岁时影响力": 0,
+        "家臣": 6,
+        "武士": 0,
+        "园丁": 18
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10047-0.json"
+    },
+    {
+      "seed": 10047,
+      "seat": 1,
+      "score": 64,
+      "baselineScore": 36,
+      "won": true,
+      "steps": 177,
+      "breakdown": {
+        "家族分": 3,
+        "钱币与印章": 0,
+        "剩余资源": 0,
+        "岁时影响力": 0,
+        "家臣": 22,
+        "武士": 30,
+        "园丁": 9
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 15,
+        "武士": 2,
+        "园丁": 14
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10047-1.json"
+    },
+    {
+      "seed": 10048,
+      "seat": 0,
+      "score": 51,
+      "baselineScore": 38,
+      "won": true,
+      "steps": 146,
+      "breakdown": {
+        "家族分": 2,
+        "钱币与印章": 1,
+        "剩余资源": 0,
+        "岁时影响力": 0,
+        "家臣": 18,
+        "武士": 20,
+        "园丁": 10
+      },
+      "baselineBreakdown": {
+        "家族分": 2,
+        "钱币与印章": 0,
+        "剩余资源": 0,
+        "岁时影响力": 0,
+        "家臣": 14,
+        "武士": 6,
+        "园丁": 16
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10048-0.json"
+    },
+    {
+      "seed": 10048,
+      "seat": 1,
+      "score": 50,
+      "baselineScore": 51,
+      "won": false,
+      "steps": 174,
+      "breakdown": {
+        "家族分": 2,
+        "钱币与印章": 2,
+        "剩余资源": 1,
+        "岁时影响力": 3,
+        "家臣": 12,
+        "武士": 24,
+        "园丁": 6
+      },
+      "baselineBreakdown": {
+        "家族分": 2,
+        "钱币与印章": 0,
+        "剩余资源": 1,
+        "岁时影响力": 0,
+        "家臣": 16,
+        "武士": 12,
+        "园丁": 20
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10048-1.json"
+    },
+    {
+      "seed": 10049,
+      "seat": 0,
+      "score": 79,
+      "baselineScore": 52,
+      "won": true,
+      "steps": 267,
+      "breakdown": {
+        "家族分": 14,
+        "钱币与印章": 2,
+        "剩余资源": 1,
+        "岁时影响力": 3,
+        "家臣": 16,
+        "武士": 16,
+        "园丁": 27
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 4,
+        "剩余资源": 4,
+        "岁时影响力": 3,
+        "家臣": 15,
+        "武士": 8,
+        "园丁": 18
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10049-0.json"
+    },
+    {
+      "seed": 10049,
+      "seat": 1,
+      "score": 70,
+      "baselineScore": 49,
+      "won": true,
+      "steps": 235,
+      "breakdown": {
+        "家族分": 5,
+        "钱币与印章": 1,
+        "剩余资源": 0,
+        "岁时影响力": 0,
+        "家臣": 16,
+        "武士": 24,
+        "园丁": 24
+      },
+      "baselineBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 4,
+        "剩余资源": 4,
+        "岁时影响力": 3,
+        "家臣": 15,
+        "武士": 8,
+        "园丁": 15
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10049-1.json"
+    },
+    {
+      "seed": 10050,
+      "seat": 0,
+      "score": 76,
+      "baselineScore": 53,
+      "won": true,
+      "steps": 221,
+      "breakdown": {
+        "家族分": 17,
+        "钱币与印章": 0,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 21,
+        "武士": 18,
+        "园丁": 17
+      },
+      "baselineBreakdown": {
+        "家族分": 11,
+        "钱币与印章": 1,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 12,
+        "武士": 6,
+        "园丁": 20
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10050-0.json"
+    },
+    {
+      "seed": 10050,
+      "seat": 1,
+      "score": 52,
+      "baselineScore": 59,
+      "won": false,
+      "steps": 208,
+      "breakdown": {
+        "家族分": 9,
+        "钱币与印章": 1,
+        "剩余资源": 4,
+        "岁时影响力": 3,
+        "家臣": 18,
+        "武士": 9,
+        "园丁": 8
+      },
+      "baselineBreakdown": {
+        "家族分": 12,
+        "钱币与印章": 0,
+        "剩余资源": 5,
+        "岁时影响力": 0,
+        "家臣": 18,
+        "武士": 6,
+        "园丁": 18
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10050-1.json"
+    },
+    {
+      "seed": 10051,
+      "seat": 0,
+      "score": 78,
+      "baselineScore": 43,
+      "won": true,
+      "steps": 220,
+      "breakdown": {
+        "家族分": 19,
+        "钱币与印章": 0,
+        "剩余资源": 0,
+        "岁时影响力": 3,
+        "家臣": 20,
+        "武士": 18,
+        "园丁": 18
+      },
+      "baselineBreakdown": {
+        "家族分": 4,
+        "钱币与印章": 0,
+        "剩余资源": 1,
+        "岁时影响力": 0,
+        "家臣": 14,
+        "武士": 4,
+        "园丁": 20
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10051-0.json"
+    },
+    {
+      "seed": 10051,
+      "seat": 1,
+      "score": 53,
+      "baselineScore": 51,
+      "won": true,
+      "steps": 204,
+      "breakdown": {
+        "家族分": 12,
+        "钱币与印章": 2,
+        "剩余资源": 1,
+        "岁时影响力": 0,
+        "家臣": 13,
+        "武士": 21,
+        "园丁": 4
+      },
+      "baselineBreakdown": {
+        "家族分": 2,
+        "钱币与印章": 0,
+        "剩余资源": 4,
+        "岁时影响力": 0,
+        "家臣": 6,
+        "武士": 12,
+        "园丁": 27
+      },
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10051-1.json"
+    }
+  ]
+}

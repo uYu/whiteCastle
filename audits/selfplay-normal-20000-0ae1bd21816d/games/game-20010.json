@@ -1,0 +1,1348 @@
+{
+  "number": 11,
+  "seed": 20010,
+  "difficulty": "normal",
+  "humanFirst": true,
+  "currentSha256": "0ae1bd21816db5eaf8cd3ed0d1810ad607b6f5d5946719b8c234757a3662bb61",
+  "players": [
+    "new AI",
+    "new AI"
+  ],
+  "scores": [
+    42,
+    74
+  ],
+  "breakdown": [
+    {
+      "家族分": 2,
+      "钱币与印章": 0,
+      "剩余资源": 1,
+      "岁时影响力": 0,
+      "家臣": 18,
+      "武士": 6,
+      "园丁": 15
+    },
+    {
+      "家族分": 16,
+      "钱币与印章": 2,
+      "剩余资源": 2,
+      "岁时影响力": 3,
+      "家臣": 27,
+      "武士": 12,
+      "园丁": 12
+    }
+  ],
+  "winner": 1,
+  "below40": [],
+  "actions": 214,
+  "decisions": [
+    72,
+    140
+  ],
+  "nodes": [
+    8724065,
+    9004276
+  ],
+  "zeroSearch": [
+    61,
+    125
+  ],
+  "zeroSearchDefinition": "cached plans or a single forced legal action",
+  "decisionTimings": [
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 1501.8245839998126
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 0.0008330000564455986
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 0.0003750007599592209
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 1425.6089580003172
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 0.0013749999925494194
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 0.0005419999361038208
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 0.0005419999361038208
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 0.00045800022780895233
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 2974.4397090002894
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 0.001542000100016594
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 0.0009590005502104759
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 0.000583999790251255
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "elapsedMs": 0.0166249992325902
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 1,
+      "elapsedMs": 3944.053375000134
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 1,
+      "elapsedMs": 0.0009160004556179047
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 1,
+      "elapsedMs": 0.000582999549806118
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 1,
+      "elapsedMs": 0.0005420008674263954
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 1,
+      "elapsedMs": 0.0005840007215738297
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 1,
+      "elapsedMs": 0.00045899953693151474
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 1,
+      "elapsedMs": 0.000583999790251255
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 1,
+      "elapsedMs": 0.07925000041723251
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 1,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 1,
+      "elapsedMs": 0.00045800022780895233
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 1,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 2,
+      "elapsedMs": 4403.6225000005215
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 2,
+      "elapsedMs": 0.004124999977648258
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 2,
+      "elapsedMs": 0.0032919999212026596
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 3,
+      "elapsedMs": 4400.047792000696
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 3,
+      "elapsedMs": 0.0007079998031258583
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 3,
+      "elapsedMs": 0.000582999549806118
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 3,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 3,
+      "elapsedMs": 0.0006670001894235611
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 3,
+      "elapsedMs": 0.0006670001894235611
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 3,
+      "elapsedMs": 0.13525000028312206
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 3,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 3,
+      "elapsedMs": 0.0006249994039535522
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 3,
+      "elapsedMs": 0.00045800022780895233
+    },
+    {
+      "actor": 0,
+      "round": 1,
+      "turn": 4,
+      "elapsedMs": 3745.64158400055
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 5,
+      "elapsedMs": 2389.7362910006195
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 5,
+      "elapsedMs": 0.0019589997828006744
+    },
+    {
+      "actor": 1,
+      "round": 1,
+      "turn": 5,
+      "elapsedMs": 0.0005830004811286926
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "elapsedMs": 2396.276291999966
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "elapsedMs": 0.0010830005630850792
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "elapsedMs": 0.0005419999361038208
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "elapsedMs": 0.0006249994039535522
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "elapsedMs": 0.0006670001894235611
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "elapsedMs": 0.0005830004811286926
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "elapsedMs": 0.0005419999361038208
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "elapsedMs": 0.00045800022780895233
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "elapsedMs": 0.00045899953693151474
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "elapsedMs": 0.0004169996827840805
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "elapsedMs": 0.0004579992964863777
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "elapsedMs": 0.00045800022780895233
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "elapsedMs": 0.00037499982863664627
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 1,
+      "elapsedMs": 2981.2454169997945
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 1,
+      "elapsedMs": 0.0007500005885958672
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 1,
+      "elapsedMs": 0.0005419999361038208
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 1,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 1,
+      "elapsedMs": 0.0005409996956586838
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 1,
+      "elapsedMs": 0.000499999150633812
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 1,
+      "elapsedMs": 0.00045800022780895233
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 1,
+      "elapsedMs": 0.00037499982863664627
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 1,
+      "elapsedMs": 0.0027920007705688477
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 2790.2427500002086
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 0.0007920004427433014
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 0.00045899953693151474
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 0.0007500005885958672
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 0.0006250003352761269
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 0.0005419999361038208
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 0.0007500005885958672
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 0.0007919995114207268
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 0.25995799992233515
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 0.0005420008674263954
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 0.0005409996956586838
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "elapsedMs": 0.0004170006141066551
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 3,
+      "elapsedMs": 2796.4912910005078
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 3,
+      "elapsedMs": 0.0007920004427433014
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 3,
+      "elapsedMs": 0.0007919995114207268
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 3,
+      "elapsedMs": 0.0006670001894235611
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 3,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 3,
+      "elapsedMs": 0.000583999790251255
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 3,
+      "elapsedMs": 0.00045800022780895233
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 3,
+      "elapsedMs": 0.0004160003736615181
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "elapsedMs": 2215.6888330001384
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "elapsedMs": 0.0007089991122484207
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "elapsedMs": 0.0008330000564455986
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "elapsedMs": 0.0007090000435709953
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "elapsedMs": 0.4646669998764992
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "elapsedMs": 0.0006249994039535522
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "elapsedMs": 0.0005419999361038208
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "elapsedMs": 0.00045900046825408936
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "elapsedMs": 0.0009169997647404671
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "elapsedMs": 0.0006659999489784241
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 5,
+      "elapsedMs": 1710.8767090002075
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 5,
+      "elapsedMs": 0.0006659999489784241
+    },
+    {
+      "actor": 0,
+      "round": 2,
+      "turn": 5,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "elapsedMs": 898.1688750004396
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "elapsedMs": 0.0012079998850822449
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "elapsedMs": 0.000582999549806118
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "elapsedMs": 0.0005830004811286926
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "elapsedMs": 0.00045900046825408936
+    },
+    {
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 1384.3476670002565
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.0007499996572732925
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.0010000001639127731
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.0007910002022981644
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.0006669992581009865
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.0005419999361038208
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.0005830004811286926
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.0005419999361038208
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.0005419999361038208
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.0009169997647404671
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.0006659999489784241
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.0005419999361038208
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.0005419999361038208
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.000499999150633812
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.000582999549806118
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.000582999549806118
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.0004169996827840805
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "elapsedMs": 0.00045800022780895233
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 1,
+      "elapsedMs": 624.3242079997435
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 1,
+      "elapsedMs": 0.00091599952429533
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 1,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 1,
+      "elapsedMs": 0.0006670001894235611
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 1,
+      "elapsedMs": 0.0005419999361038208
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 1,
+      "elapsedMs": 0.0009170006960630417
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 1,
+      "elapsedMs": 0.0008749999105930328
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 1,
+      "elapsedMs": 0.0006250003352761269
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 1,
+      "elapsedMs": 0.0006250003352761269
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 1,
+      "elapsedMs": 0.0005840007215738297
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 1,
+      "elapsedMs": 0.0005830004811286926
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 1,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 1,
+      "elapsedMs": 0.0007090000435709953
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 1,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 1,
+      "elapsedMs": 0.0008749999105930328
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 1,
+      "elapsedMs": 0.0008330000564455986
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 1,
+      "elapsedMs": 0.000582999549806118
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 1,
+      "elapsedMs": 0.0005419999361038208
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 1,
+      "elapsedMs": 0.0006250003352761269
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 1,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "elapsedMs": 406.4516670005396
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "elapsedMs": 0.0009170006960630417
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "elapsedMs": 0.0005830004811286926
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "elapsedMs": 0.000583999790251255
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "elapsedMs": 0.0006249994039535522
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "elapsedMs": 0.0005419999361038208
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "elapsedMs": 0.0005409996956586838
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "elapsedMs": 0.0005419999361038208
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "elapsedMs": 0.0008749999105930328
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "elapsedMs": 0.000582999549806118
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "elapsedMs": 0.003750000149011612
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "elapsedMs": 0.00091599952429533
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "elapsedMs": 0.0007080007344484329
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "elapsedMs": 0.0005410006269812584
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "elapsedMs": 0.0005419999361038208
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "elapsedMs": 0.0022499999031424522
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "elapsedMs": 0.0017499998211860657
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 3,
+      "elapsedMs": 694.0009169997647
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 3,
+      "elapsedMs": 0.000833999365568161
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 3,
+      "elapsedMs": 0.0005419999361038208
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 3,
+      "elapsedMs": 0.0005419999361038208
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 3,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 3,
+      "elapsedMs": 0.0005830004811286926
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 3,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 363.75495900027454
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.0009999992325901985
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.0007080007344484329
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.000583999790251255
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.0005419999361038208
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.0005419999361038208
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.00091599952429533
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.0007919995114207268
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.000583999790251255
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.000582999549806118
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.000582999549806118
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.0008749999105930328
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.0006249994039535522
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.000499999150633812
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.0007090000435709953
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.000583999790251255
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.00045800022780895233
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.0006250003352761269
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.0005409996956586838
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.0004579992964863777
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.000582999549806118
+    },
+    {
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "elapsedMs": 0.00045899953693151474
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 5,
+      "elapsedMs": 9.64204200077802
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 5,
+      "elapsedMs": 0.0007090000435709953
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 5,
+      "elapsedMs": 0.0014580003917217255
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 5,
+      "elapsedMs": 0.0010000001639127731
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 5,
+      "elapsedMs": 0.0007500005885958672
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 5,
+      "elapsedMs": 0.0006250003352761269
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 5,
+      "elapsedMs": 0.000582999549806118
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 5,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 5,
+      "elapsedMs": 0.00045900046825408936
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 5,
+      "elapsedMs": 0.0005000000819563866
+    },
+    {
+      "actor": 0,
+      "round": 3,
+      "turn": 5,
+      "elapsedMs": 0.00045900046825408936
+    }
+  ],
+  "macroTimesMs": {
+    "1/0/0": 2974.4594189999625,
+    "1/1/1": 3944.1377510018647,
+    "1/2/0": 4403.62991700042,
+    "1/3/1": 4400.187750000507,
+    "1/4/0": 3745.64158400055,
+    "1/5/1": 2389.7388330008835,
+    "2/0/1": 2396.284958999604,
+    "2/1/0": 2981.2518750000745,
+    "2/2/1": 2790.5099180024117,
+    "2/3/0": 2796.495500001125,
+    "2/4/1": 2216.158959998749,
+    "2/5/0": 1710.8778750002384,
+    "3/0/1": 1384.3592919977382,
+    "3/1/0": 624.3367090020329,
+    "3/2/1": 406.46891600079834,
+    "3/3/0": 694.0044179996476,
+    "3/4/1": 363.76970999501646,
+    "3/5/0": 9.649085002951324
+  },
+  "maxDiceActionMs": 4403.62991700042,
+  "elapsedMs": 44418,
+  "replay": "audits/selfplay-normal-20000-0ae1bd21816d/replays/game-20010.json"
+}

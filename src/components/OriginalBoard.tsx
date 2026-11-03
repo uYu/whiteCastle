@@ -1,0 +1,1070 @@
+import { useState } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { Maximize2, Minus, Plus, Search } from "lucide-react";
+import type { Action, Card, Color, Effect, Game } from "../game/types.ts";
+import {
+  COLORS,
+  COLOR_NAME,
+  CLAN_NAME,
+  LABEL,
+  describe,
+} from "../game/data.ts";
+import {
+  getDie,
+  placementReason,
+  spaceName,
+  spaceValue,
+} from "../game/runtime.ts";
+import {
+  art,
+  artAspect,
+  cardArt,
+  gardenArt,
+  startingBack,
+  actionBack,
+} from "../game/art.ts";
+import { DieFace, EffectLine, Glyph } from "./Art.tsx";
+import { ReservePieces, useTabletop } from "./TabletopInteraction.tsx";
+import { lanternHistory, pieceActions } from "../game/tabletop.ts";
+import { yardFaceFor } from "../game/yards.ts";
+export type Inspection = {
+  title: string;
+  image: string;
+  description?: string;
+  effects?: Effect[];
+};
+const at = (
+  left: number,
+  top: number,
+  width?: number,
+  height?: number,
+): CSSProperties => ({
+  left: `${left}%`,
+  top: `${top}%`,
+  ...(width ? { width: `${width}%` } : {}),
+  ...(height ? { height: `${height}%` } : {}),
+});
+import { Meeple } from "./Meeple.tsx";
+export { Meeple } from "./Meeple.tsx";
+function OriginalLanternBack({ name }: { name: string }) {
+  const ratio = artAspect(name);
+  return (
+    <svg
+      className="original-lantern-back"
+      viewBox={`0 0 1 ${ratio}`}
+      style={{ aspectRatio: 1 / ratio }}
+      aria-hidden="true"
+    >
+      <image
+        href={art(name)}
+        width={ratio}
+        height="1"
+        transform={`translate(0 ${ratio}) rotate(-90)`}
+      />
+    </svg>
+  );
+}
+function PieceGroup({
+  counts,
+  kind = "courtier",
+}: {
+  counts: number[];
+  kind?: string;
+}) {
+  return (
+    <span className="physical-piece-group">
+      {counts.flatMap((count, player) =>
+        Array.from({ length: count }, (_, i) => (
+          <Meeple key={`${player}-${i}`} player={player} kind={kind} />
+        )),
+      )}
+    </span>
+  );
+}
+export function OriginalCard({
+  card,
+  colors,
+  compact = false,
+  onInspect,
+  rowActions = [],
+  activeRows = [],
+}: {
+  card: Card;
+  colors?: Color[];
+  compact?: boolean;
+  onInspect?: (i: Inspection) => void;
+  rowActions?: { row: number; action: Action; label: string }[];
+  activeRows?: number[];
+}) {
+  const table = useTabletop();
+  const hasRows = activeRows.length > 0 || rowActions.length > 0;
+  return (
+    <div
+      className={`original-card ${compact ? "compact" : ""} card-${card.tier} ${hasRows ? "has-row-focus" : ""}`}
+      style={{
+        aspectRatio:
+          card.tier === 0
+            ? artAspect(card.id.replace("start-", "start-action-"))
+            : artAspect(
+                card.id.replace(/^s/, "steward-").replace(/^d/, "diplomat-"),
+              ),
+      }}
+    >
+      <button
+        className="original-card-image"
+        {...table.tip(
+          card.name,
+          card.rows.map(describe).join("；"),
+          cardArt(card.id),
+        )}
+        title={`${card.name} · 点击放大`}
+        onClick={() =>
+          onInspect?.({
+            title: card.name,
+            image: cardArt(card.id),
+            effects: card.rows,
+            description: `${card.tier === 0 ? "起始行动卡" : card.tier === 1 ? "执事 · 第一层" : "外交官 · 第二层"}。翻入灯笼区后：${describe(card.lantern)}`,
+          })
+        }
+        aria-label={`${card.name}，${card.rows.map(describe).join("；")}，点击放大`}
+      >
+        <img src={cardArt(card.id)} alt={card.name} draggable={false} />
+        {onInspect && <Search className="card-magnify" size={13} />}
+      </button>
+      {hasRows &&
+        card.rows.map((effect, row) => {
+          const active =
+            activeRows.includes(row) ||
+            rowActions.some((target) => target.row === row);
+          const top =
+              card.tier === 2 ? (row === 0 ? 0 : 66.67) : (row * 100) / 3,
+            height = card.tier === 2 ? (row === 0 ? 66.67 : 33.33) : 100 / 3;
+          const action = rowActions.find((target) => target.row === row);
+          return active ? (
+            <button
+              key={row}
+              className={`original-row-target ${action ? "clickable-row" : ""}`}
+              style={{ top: `${top}%`, height: `${height}%` }}
+              {...(action
+                ? table.target(action.action, action.label, describe(effect))
+                : table.tip("本次骰子触发此行", describe(effect)))}
+              disabled={!action}
+              data-row={row}
+            >
+              <img
+                src={cardArt(card.id)}
+                alt=""
+                style={{
+                  height: `${10000 / height}%`,
+                  top: `${(-top * 100) / height}%`,
+                }}
+              />
+              <span className="row-focus-outline" />
+            </button>
+          ) : null;
+        })}
+      {colors && (
+        <div className={`original-die-tiles tiles-${card.tier}`}>
+          {colors.map((c, i) => (
+            <span
+              key={i}
+              {...table.tip(`${COLOR_NAME[c]}骰标`, describe(card.rows[i]))}
+              title={`${COLOR_NAME[c]}骰标：${describe(card.rows[i])}`}
+              className={`original-die-tile ${c} ${activeRows.includes(i) || rowActions.some((row) => row.row === i) ? "tile-active" : ""}`}
+            >
+              <DieFace color={c} value={1} size={18} />
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+function CourtPieces({
+  game: s,
+  room,
+  playable,
+}: {
+  game: Game;
+  room: string;
+  playable: boolean;
+}) {
+  const table = useTabletop();
+  return (
+    <span className="physical-piece-group interactive-courtiers">
+      {s.players.flatMap((player, owner) =>
+        player.courtiers
+          .map((courtier, index) => {
+            if (courtier.room !== room) return null;
+            const piece = { kind: "courtier" as const, index },
+              can =
+                owner === s.actor &&
+                playable &&
+                pieceActions(piece, table.options).length > 0,
+              isHeld =
+                can &&
+                table.held?.kind === "courtier" &&
+                table.held.index === index;
+            return (
+              <button
+                key={`${owner}-${index}`}
+                className={`physical-person ${can ? "can-pick" : ""} ${isHeld ? "is-held" : ""}`}
+                data-piece-player={owner}
+                data-piece-index={index}
+                {...(can
+                  ? table.source(
+                      piece,
+                      `${player.name}家臣 ${index + 1}`,
+                      `位于${courtier.floor === 0 ? "城门" : `${courtier.floor}层`}，点选后选择发光房间晋升。`,
+                    )
+                  : table.tip(
+                      `${player.name} · 家臣 ${index + 1}`,
+                      `${courtier.floor === 0 ? "城门" : `${courtier.floor}层`}；当前不能移动。`,
+                    ))}
+              >
+                <Meeple player={owner} kind="courtier" size={28} />
+              </button>
+            );
+          })
+          .filter(Boolean),
+      )}
+    </span>
+  );
+}
+
+export function OriginalBoard({
+  game: s,
+  selected,
+  playable,
+  onSelect,
+  onAction,
+  onInspect,
+}: {
+  game: Game;
+  selected: { color: Color; side: "left" | "right" } | null;
+  playable: boolean;
+  onSelect: (selection: { color: Color; side: "left" | "right" }) => void;
+  onAction: (a: Action) => void;
+  onInspect: (i: Inspection) => void;
+}) {
+  const [zoom, setZoom] = useState(1);
+  const table = useTabletop();
+  const focused = table.focused;
+  const currentActions = table.held
+    ? pieceActions(table.held, optionsFromGame())
+    : [];
+  function optionsFromGame() {
+    return table.options;
+  }
+  function matchingRows(card: Card, room: number) {
+    const rows: { row: number; action: Action; label: string }[] = [];
+    if (!playable) return rows;
+    const task = s.pending[0];
+    for (const option of optionsFromGame()) {
+      if (option.action.type === "castle" && option.action.room === room)
+        rows.push({
+          row: option.action.row,
+          action: option.action,
+          label: option.label,
+        });
+      else if (
+        option.action.type === "choose" &&
+        task?.kind === "group" &&
+        task.label === `${s.rooms[room].name} · 行动顺序`
+      ) {
+        const effect = task.effects[option.action.index];
+        card.rows.forEach((row, i) => {
+          if (JSON.stringify(row) === JSON.stringify(effect))
+            rows.push({ row: i, action: option.action, label: option.label });
+        });
+      }
+    }
+    return rows;
+  }
+  const destinationRooms = [
+    { id: "room0", name: "松之间", x: 47.8, y: 66, w: 5.9, h: 15.9 },
+    { id: "room1", name: "竹之间", x: 70.0, y: 66, w: 5.8, h: 15.9 },
+    { id: "room2", name: "梅之间", x: 92.4, y: 66, w: 6.1, h: 15.9 },
+    { id: "room3", name: "鹤之间", x: 53.5, y: 45.5, w: 6.7, h: 15.9 },
+    { id: "room4", name: "月之间", x: 75.8, y: 45.5, w: 5.2, h: 15.9 },
+    { id: "daimyo", name: "大名居室", x: 57.3, y: 26.5, w: 10.9, h: 11.3 },
+  ];
+
+  const options = table.options;
+  const find = (type: Action["type"], key: string, value: number) =>
+    options.find(
+      (o) =>
+        o.action.type === type &&
+        (o.action as unknown as Record<string, unknown>)[key] === value,
+    );
+  const slots = [
+    { id: "room0", x: 36.3, y: 74.4 },
+    { id: "room1", x: 58.0, y: 74.4 },
+    { id: "room2", x: 80.7, y: 74.4 },
+    { id: "room3", x: 40.8, y: 53.8 },
+    { id: "room4", x: 63.2, y: 53.8 },
+    { id: "well", x: 28.0, y: 93.0 },
+    { id: "outside0", x: 83.5, y: 94.7 },
+    { id: "outside1", x: 94.1, y: 94.7 },
+  ];
+  const roomCards = [
+    { x: 42.1, y: 65.3, w: 6.5, h: 17.5 },
+    { x: 64.1, y: 65.3, w: 6.5, h: 17.5 },
+    { x: 86.8, y: 65.3, w: 6.5, h: 17.5 },
+    { x: 46.7, y: 45.1, w: 6.5, h: 17.5 },
+    { x: 69.2, y: 45.1, w: 6.5, h: 17.5 },
+  ];
+  const influenceX = [
+    18.5, 21.9, 24.6, 27.3, 30, 32.7, 39.4, 42.1, 44.8, 47.5, 50.1, 56.9, 59.6,
+    62.3, 65, 71.5, 74.2, 76.9, 79.6, 82.3, 85,
+  ];
+  function Slot({ id, x, y }: { id: string; x: number; y: number }) {
+    const placed = s.occupied[id],
+      reason = selected
+        ? placementReason(s, selected.color, selected.side, id)
+        : null,
+      enabled = playable && s.phase === "turn" && selected && !reason;
+    const diff = selected
+      ? getDie(s, selected.color, selected.side)!.value - spaceValue(id)
+      : 0;
+    return (
+      <button
+        className={`physical-slot ${enabled ? "can-place" : ""} ${placed ? "has-die" : ""}`}
+        data-motion-anchor={id}
+        style={at(x, y)}
+        disabled={!enabled}
+        onClick={() =>
+          selected && onAction({ type: "place", ...selected, space: id })
+        }
+        aria-label={`${spaceName(s, id)}，基准 ${spaceValue(id)}${selected ? (reason ? "，" + reason : `，${diff >= 0 ? "获得" : "支付"} ${Math.abs(diff)} 钱币`) : ""}`}
+        title={
+          selected
+            ? (reason ?? `放骰：${diff >= 0 ? "+" : ""}${diff} 钱币`)
+            : spaceName(s, id)
+        }
+      >
+        {placed ? (
+          <DieFace value={placed.value} color={placed.color} size={40} />
+        ) : (
+          <span className="physical-slot-base">{spaceValue(id)}</span>
+        )}
+        {enabled && (
+          <span className={`physical-difference ${diff < 0 ? "negative" : ""}`}>
+            {diff >= 0 ? "+" : ""}
+            {diff}
+            <Glyph kind="coin" size={13} />
+          </span>
+        )}
+      </button>
+    );
+  }
+  return (
+    <section
+      className={`original-table ${focused ? "interaction-focus" : ""} ${table.held ? "holding-piece" : ""}`}
+      aria-label="姬路城原版版图"
+    >
+      <div className="original-table-toolbar">
+        <span>
+          <i className="green-dot" />
+          姬路城 · 原版版图
+        </span>
+        <div>
+          <button
+            aria-label="缩小版图"
+            disabled={zoom === 1}
+            onClick={() => setZoom(Math.max(1, zoom - 0.25))}
+          >
+            <Minus size={13} />
+          </button>
+          <span>{Math.round(zoom * 100)}%</span>
+          <button
+            aria-label="放大版图"
+            disabled={zoom >= 2}
+            onClick={() => setZoom(Math.min(2, zoom + 0.25))}
+          >
+            <Plus size={13} />
+          </button>
+          <button aria-label="适应版图" onClick={() => setZoom(1)}>
+            <Maximize2 size={13} />
+          </button>
+          <button
+            className="board-view-art"
+            onClick={() =>
+              onInspect({
+                title: "姬路城 · 原版主版图",
+                image: art("board-main"),
+                description:
+                  "左侧三桥与庭园，中间三层城楼，右侧演武场，下方御菊井、城门与城外行动。版图美术：Joan Guardiet / Devir。",
+              })
+            }
+          >
+            查看大图
+          </button>
+        </div>
+      </div>
+      <ReservePieces />
+      {focused &&
+        !table.held &&
+        s.phase === "resolve" &&
+        options.some((option) =>
+          ["choose", "pay", "stop"].includes(option.action.type),
+        ) && (
+          <div className="on-table-chain-choices">
+            {options
+              .filter((option) =>
+                ["choose", "pay", "stop"].includes(option.action.type),
+              )
+              .map((option, index) => (
+                <button
+                  key={index}
+                  {...table.target(option.action, option.label, option.detail)}
+                  className={
+                    option.action.type === "stop" ? "chain-finish" : ""
+                  }
+                >
+                  {option.action.type === "choose" &&
+                  (s.pending[0]?.kind === "group" ||
+                    s.pending[0]?.kind === "choice") ? (
+                    <EffectLine
+                      effect={s.pending[0].effects[option.action.index]}
+                    />
+                  ) : (
+                    option.label
+                  )}
+                </button>
+              ))}
+          </div>
+        )}
+      <div className="original-board-scroll">
+        <div
+          className="original-board-stage"
+          style={{ width: `${zoom * 100}%` }}
+        >
+          <img
+            className="original-board-background"
+            src={art("board-main")}
+            alt="姬路城主版图：三桥、庭园、城楼、演武场和岁时轨道"
+            draggable={false}
+          />
+          {focused && <div className="tabletop-shade" aria-hidden="true" />}
+          {destinationRooms.map((destination) => {
+            const action = currentActions.find(
+              (a) => a.type === "climb" && a.room === destination.id,
+            );
+            if (!action || action.type !== "climb") return null;
+            return (
+              <button
+                key={destination.id}
+                className="meeple-room-target"
+                style={at(
+                  destination.x,
+                  destination.y,
+                  destination.w,
+                  destination.h,
+                )}
+                {...table.target(
+                  action,
+                  `放下家臣至${destination.name}`,
+                  `晋升 ${action.steps} 层，支付 ${action.steps === 1 ? 2 : 5} 珍珠母`,
+                )}
+                data-motion-anchor={destination.id}
+              >
+                <span>
+                  {destination.name}
+                  <small>{action.steps === 1 ? 2 : 5} 珍珠母</small>
+                </span>
+              </button>
+            );
+          })}
+          {table.held?.kind === "courtier" &&
+            table.held.index === null &&
+            currentActions.some((a) => a.type === "gate") && (
+              <button
+                className="meeple-gate-target"
+                style={at(56, 89, 18, 10)}
+                {...table.target(
+                  { type: "gate" },
+                  "放下家臣到城门",
+                  "支付 2 钱币，之后仍可晋升一次。",
+                )}
+              >
+                <span>城门 · 2 钱币</span>
+              </button>
+            )}
+          {s.players.map((p, i) => (
+            <span
+              key={`score-${i}`}
+              className={`board-score-token p${i}`}
+              style={at(
+                p.point === 0
+                  ? 1 + i * 1.3
+                  : Math.max(1, ((p.point - 1) % 40) * 2.5 + 1),
+                2.1 + i * 0.3,
+              )}
+              title={`${p.name} · 已得 ${p.point} 家族分`}
+            >
+              <Glyph kind="point" size={20} />
+              <b>{p.point}</b>
+            </span>
+          ))}
+          {s.order.map((player, i) => (
+            <span
+              key={player}
+              className={`order-wood-token p${player}`}
+              style={at(3.1 + i * 3.4, 17.7 - i * 3.5)}
+              title={`第 ${i + 1} 手：${s.players[player].name}`}
+            >
+              <Glyph kind="influence" size={20} />
+            </span>
+          ))}
+          {s.players.map((p, i) => (
+            <span
+              key={`inf-${i}`}
+              className={`influence-wood-token p${i}`}
+              style={at(
+                influenceX[p.influence] + (i === 1 ? 0.6 : 0),
+                15.4 + (i === 1 ? -0.8 : 0),
+              )}
+              title={`${p.name}影响力 ${p.influence}`}
+            >
+              {p.influence}
+            </span>
+          ))}
+          <span
+            className="board-round-marker"
+            style={at(94.3, 9.9 + (s.round - 1) * 4.8)}
+          >
+            {["壱", "弐", "参"][s.round - 1]}
+          </span>
+          {COLORS.map((color, bridge) => (
+            <div
+              key={color}
+              className={`physical-bridge ${color}`}
+              style={at(2.25, 26.7 + bridge * 26.7, 15, 5.5)}
+            >
+              {[0, 1, 2].map((pos) => {
+                const die = s.bridges[color].find((d) => d.position === pos);
+                const side = pos === 0 ? "left" : "right";
+                const can = !!die && getDie(s, color, side)?.id === die.id;
+                return (
+                  <button
+                    key={pos}
+                    className={`physical-bridge-die ${selected?.color === color && selected.side === side && can ? "chosen" : ""} ${playable && s.phase === "turn" && can ? "pickable-die" : ""}`}
+                    disabled={!playable || s.phase !== "turn" || !can}
+                    onClick={() => onSelect({ color, side })}
+                    aria-label={
+                      die
+                        ? `${COLOR_NAME[color]}桥${pos === 0 ? "左" : pos === 2 ? "右" : "中"}侧骰子 ${die.value}${pos === 0 ? "，灯笼奖励" : ""}`
+                        : "空位"
+                    }
+                    title={
+                      die
+                        ? `${die.value} 点${pos === 0 ? " · 点亮灯笼" : ""}`
+                        : "空位"
+                    }
+                  >
+                    {die ? (
+                      <DieFace color={color} value={die.value} size={40} />
+                    ) : (
+                      <span className="vacant-die" />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          ))}
+          {s.gardens.map((g, index) => {
+            const bridge = COLORS.indexOf(g.bridge),
+              isPlant = g.type === "plant",
+              option = find("garden", "index", index);
+            return (
+              <button
+                key={g.id}
+                className={`physical-garden ${option && playable ? "can-deploy" : ""}`}
+                style={{
+                  ...at(isPlant ? 8.9 : 0.9, 35.9 + bridge * 26.7, 7.05),
+                  aspectRatio: artAspect(
+                    `garden-${g.type}-${g.id.replace(/\D/g, "")}`,
+                  ),
+                }}
+                data-motion-anchor={`garden-${index}`}
+                {...(option && playable
+                  ? table.target(
+                      option.action,
+                      g.name,
+                      `${g.cost} 粮食；${describe(g.effect)}`,
+                    )
+                  : table.tip(
+                      g.name,
+                      `${g.cost} 粮食 · 终局 ${g.points} 分`,
+                      gardenArt(g.id),
+                    ))}
+                onClick={(event) =>
+                  option && playable
+                    ? table.perform(option.action, event)
+                    : onInspect({
+                        title: g.name,
+                        image: gardenArt(g.id),
+                        effects: [g.effect],
+                        description: `${isPlant ? "植栽庭园" : "枯山水庭园"} · 放置支付 ${g.cost} 粮食，终局 ${g.points} 分。桥上留骰时在前两轮轮末触发。`,
+                      })
+                }
+                aria-label={`${g.name}，${g.cost} 粮食，终局 ${g.points} 分，${describe(g.effect)}`}
+              >
+                <img src={gardenArt(g.id)} alt={g.name} draggable={false} />
+                <PieceGroup
+                  counts={s.players.map((p) =>
+                    Number(p.gardeners.includes(index)),
+                  )}
+                  kind="gardener"
+                />
+              </button>
+            );
+          })}
+          {s.rooms.map((room, i) => {
+            const pos = roomCards[i];
+            return (
+              <div
+                key={room.id}
+                className={`physical-room-card ${(selected && s.phase === "turn" && room.colors.includes(selected.color) && placementReason(s, selected.color, selected.side, room.id) === null) || matchingRows(room.card, i).length ? "is-actionable" : ""}`}
+                style={at(pos.x, pos.y, pos.w)}
+              >
+                <OriginalCard
+                  card={room.card}
+                  colors={room.colors}
+                  onInspect={onInspect}
+                  rowActions={matchingRows(room.card, i)}
+                  activeRows={
+                    selected &&
+                    s.phase === "turn" &&
+                    room.colors.includes(selected.color) &&
+                    placementReason(
+                      s,
+                      selected.color,
+                      selected.side,
+                      room.id,
+                    ) === null
+                      ? room.colors.flatMap((color, row) =>
+                          color === selected.color ? [row] : [],
+                        )
+                      : []
+                  }
+                />
+                <span className="physical-room-members">
+                  <CourtPieces game={s} room={room.id} playable={playable} />
+                </span>
+              </div>
+            );
+          })}
+          <div
+            className={`physical-daimyo ${options.some((option) => option.action.type === "favor") ? "is-actionable" : ""}`}
+            style={at(42.0, 26.4, 13.4, 12.6)}
+          >
+            <button
+              onClick={() =>
+                onInspect({
+                  title: `大名 ${s.daimyo.id}`,
+                  image: art(`daimyo-${s.daimyo.id}`),
+                  effects: s.daimyo.effects,
+                  description:
+                    "晋升至顶层先触发灯笼，再选择一个空的恩惠位。全部被占满仍可到顶层得 10 分。",
+                })
+              }
+            >
+              <img
+                src={art(`daimyo-${s.daimyo.id}`)}
+                alt={`大名卡 ${s.daimyo.id}`}
+              />
+            </button>
+            {options
+              .filter((option) => option.action.type === "favor")
+              .map(
+                (option) =>
+                  option.action.type === "favor" && (
+                    <button
+                      key={option.action.index}
+                      className="physical-favor-choice"
+                      style={{ left: `${option.action.index * 33.33}%` }}
+                      {...table.target(
+                        option.action,
+                        option.label,
+                        "占据此恩惠位并领取奖励",
+                      )}
+                    />
+                  ),
+              )}
+            <div className="physical-favor-tokens">
+              {s.daimyo.taken.map((player, i) => (
+                <span key={i}>
+                  {player !== null && <Meeple player={player} />}
+                </span>
+              ))}
+            </div>
+          </div>
+          <span className="top-floor-members" style={at(58, 34)}>
+            <PieceGroup
+              counts={s.players.map((p) =>
+                Math.max(
+                  0,
+                  p.courtiers.filter((c) => c.floor === 3).length -
+                    s.daimyo.taken.filter((n) => n === s.players.indexOf(p))
+                      .length,
+                ),
+              )}
+            />
+          </span>
+          {slots.map((slot) => (
+            <Slot key={slot.id} {...slot} />
+          ))}
+          {[
+            { x: 74.4, y: 28.3, yard: 2, effect: 0 },
+            { x: 80.8, y: 28.3, yard: 2, effect: 1 },
+            { x: 89.9, y: 28.3, yard: 1, effect: 0 },
+            { x: 89.9, y: 48.5, yard: 0, effect: 0 },
+          ].map((slot) => {
+            const yard = s.yards[slot.yard];
+            const effect = yard.effects[slot.effect];
+            const face = yardFaceFor(effect);
+            return (
+              face && (
+                <img
+                  key={`${slot.yard}-${slot.effect}`}
+                  className="physical-yard-tile"
+                  data-yard={slot.yard}
+                  data-yard-effect={slot.effect}
+                  style={at(slot.x, slot.y, 3.8, 7.0)}
+                  src={art(face.id)}
+                  alt={`${yard.cost} 铁演武场板块：${describe(effect)}`}
+                />
+              )
+            );
+          })}
+          {[
+            { x: 81.6, y: 44.3, w: 17.6, h: 17.4 },
+            { x: 85.6, y: 24.5, w: 13.6, h: 16.7 },
+            { x: 73.0, y: 24.5, w: 12.5, h: 16.7 },
+          ].map((pos, yard) => {
+            const option = find("warrior", "yard", yard),
+              y = s.yards[yard];
+            return (
+              <button
+                key={yard}
+                className={`physical-yard-hit ${option && playable ? "can-deploy" : ""}`}
+                style={at(pos.x, pos.y, pos.w, pos.h)}
+                data-motion-anchor={`yard-${yard}`}
+                {...(option && playable
+                  ? table.target(
+                      option.action,
+                      `${y.cost} 铁演武场`,
+                      y.effects.map(describe).join("；"),
+                    )
+                  : table.tip(
+                      `${y.cost} 铁演武场`,
+                      y.effects.map(describe).join("；"),
+                    ))}
+                onClick={(event) =>
+                  option && playable
+                    ? table.perform(option.action, event)
+                    : onInspect({
+                        title: `${y.cost} 铁演武场`,
+                        image: art("board-main"),
+                        effects: y.effects,
+                        description: `放置支付 ${y.cost} 铁。终局每位武士得 ${y.value} × 城内家臣数 分。`,
+                      })
+                }
+                aria-label={`${y.cost} 铁演武场，${y.effects.map(describe).join("，")}`}
+              >
+                <PieceGroup
+                  counts={s.players.map(
+                    (p) => p.warriors.filter((n) => n === yard).length,
+                  )}
+                  kind="warrior"
+                />
+              </button>
+            );
+          })}
+          <span
+            className="physical-gate-members"
+            style={at(64.1, 96.0)}
+            title="城门家臣，每位终局 1 分"
+            data-motion-anchor="gate"
+          >
+            <CourtPieces game={s} room="gate" playable={playable} />
+          </span>
+          {s.well.map((effect, index) => (
+            <button
+              key={index}
+              type="button"
+              className={`physical-well-tile ${playable && selected && s.phase === "turn" && !placementReason(s, selected.color, selected.side, "well") ? "well-available" : ""}`}
+              style={at(36.6, 89.7 + index * 5.45, 2.4)}
+              aria-label={`御菊井奖励板块 ${11 + index}：${describe(effect)}`}
+              {...table.tip(
+                `御菊井 · ${describe(effect)}`,
+                `每次执行御菊井行动，获得 1 大名印章，并领取两个板块的奖励：${s.well.map(describe).join("、")}。`,
+              )}
+            >
+              <span
+                className={`well-tile-icon icon-${effect.kind === "gain" ? effect.resource : effect.kind}`}
+              >
+                <Glyph
+                  kind={effect.kind === "gain" ? effect.resource : effect.kind}
+                  size={25}
+                />
+              </span>
+              {"n" in effect && effect.n !== 1 && <b>{effect.n}</b>}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="original-board-hint">
+        <span>点选骰子后放到发光骰位；米宝可点选或拖放，悬停查看提示。</span>
+        <span>
+          双人 · 不可叠骰 <small>© Devir · Joan Guardiet</small>
+        </span>
+      </div>
+    </section>
+  );
+}
+export function OriginalDomain({
+  game: s,
+  player,
+  selected,
+  playable,
+  onAction,
+  onInspect,
+  children,
+}: {
+  game: Game;
+  player: number;
+  selected: { color: Color; side: "left" | "right" } | null;
+  playable: boolean;
+  onAction: (a: Action) => void;
+  onInspect: (i: Inspection) => void;
+  children?: ReactNode;
+}) {
+  const p = s.players[player];
+  const table = useTabletop(),
+    history = lanternHistory(s, player);
+  const task = s.pending[0];
+  const lanternChoice = (effect: Effect) => {
+    if (
+      !table.enabled ||
+      player !== s.actor ||
+      task?.kind !== "group" ||
+      !task.label?.startsWith("灯笼奖励")
+    )
+      return;
+    return table.options.find(
+      (option) =>
+        option.action.type === "choose" &&
+        JSON.stringify(task.effects[option.action.index]) ===
+          JSON.stringify(effect),
+    );
+  };
+  return (
+    <div
+      className={`original-domain-wrap ${table.focused ? "interaction-focus" : ""}`}
+    >
+      <div className="original-domain-stage">
+        <img
+          className="original-domain-background"
+          src={art("domain-board")}
+          alt="原版个人领地：印章、资源轨道、族人三行和行动卡"
+        />
+        {table.focused && <div className="tabletop-shade" aria-hidden="true" />}
+        {Array.from({ length: p.seal }, (_, i) => (
+          <span
+            key={i}
+            className="domain-seal-token"
+            style={at(5.8 + i * 10.2, 7.7)}
+          >
+            <Glyph kind="seal" size={31} />
+          </span>
+        ))}
+        {(["food", "iron", "pearl"] as const).map((r, i) => (
+          <span
+            key={r}
+            className={`resource-wood-cube cube-${r}`}
+            style={at(10.0 + i * 8.2, 81.0 - p[r] * 7.0)}
+            title={`${LABEL[r]} ${p[r]}`}
+            {...table.tip(
+              LABEL[r],
+              `当前 ${p[r]} / 7。${r === "food" ? "用于放置园丁。" : r === "iron" ? "用于放置武士。" : "用于家臣晋升。"}`,
+            )}
+          >
+            {p[r]}
+          </span>
+        ))}
+        {COLORS.map((color, row) => {
+          const count =
+              row === 0
+                ? p.courtiers.length
+                : row === 1
+                  ? p.gardeners.length
+                  : p.warriors.length,
+            kind = row === 0 ? "courtier" : row === 1 ? "gardener" : "warrior";
+          const id = `domain-${color}`,
+            placed = s.occupied[`${player}-${id}`],
+            enabled =
+              player === 0 &&
+              playable &&
+              s.phase === "turn" &&
+              selected &&
+              placementReason(s, selected.color, selected.side, id) === null;
+          const bonus = table.options.find(
+            (option) =>
+              option.action.type === "domain" && option.action.color === color,
+          );
+          return (
+            <div key={color} className="domain-member-line">
+              <button
+                className={`physical-domain-die ${enabled || (player === s.actor && playable && bonus) ? "can-place" : ""}`}
+                {...(bonus && player === s.actor
+                  ? table.target(
+                      bonus.action,
+                      `激活${COLOR_NAME[color]}领地行`,
+                      bonus.detail,
+                    )
+                  : table.tip(
+                      `${COLOR_NAME[color]}领地行`,
+                      "同色骰子放置后获得露出的资源，再执行行动卡对应行。",
+                    ))}
+                style={at(38.3, 24.5 + row * 17.3, 7.5, 11.0)}
+                disabled={
+                  !enabled && !(bonus && player === s.actor && playable)
+                }
+                onClick={(event) => {
+                  if (bonus && player === s.actor && playable)
+                    table.perform(bonus.action, event);
+                  else if (selected && enabled)
+                    onAction({ type: "place", ...selected, space: id });
+                }}
+                aria-label={`${COLOR_NAME[color]}领地行，基准 6`}
+              >
+                {placed && (
+                  <DieFace
+                    color={placed.color}
+                    value={placed.value}
+                    size={44}
+                  />
+                )}
+              </button>
+              <span
+                className="domain-role-tag"
+                style={at(43.4, 32.3 + row * 17.3)}
+              >
+                {CLAN_NAME[kind]}
+                <small>{5 - count} 待命</small>
+              </span>
+              {Array.from({ length: 5 - count }, (_, i) => (
+                <button
+                  className={`domain-wood-member ${player === s.actor && i === 0 && playable && pieceActions({ kind, index: null }, table.options).length ? "can-pick" : ""}`}
+                  {...(player === s.actor && i === 0
+                    ? table.source(
+                        { kind, index: null },
+                        `${p.name}待命${CLAN_NAME[kind]}`,
+                        `${CLAN_NAME[kind]} · 剩余 ${5 - count} 位。${kind === "courtier" ? "支付2钱币进入城门；晋升消耗珍珠母。" : kind === "gardener" ? "消耗粮食进入庭园。" : "消耗铁进入演武场。"}`,
+                      )
+                    : table.tip(
+                        `${p.name} · ${CLAN_NAME[kind]}`,
+                        `剩余 ${5 - count} 位，须从本行最左侧开始派遣。`,
+                      ))}
+                  style={at(51.5 + (i + count) * 5.0, 24.5 + row * 17.3)}
+                  key={i}
+                >
+                  <Meeple player={player} kind={kind} size={36} />
+                </button>
+              ))}
+            </div>
+          );
+        })}
+        <div className="domain-original-action" style={at(80.9, 17.0, 18.4)}>
+          <OriginalCard card={p.card} onInspect={onInspect} />
+        </div>
+        <div
+          className="domain-lantern-display physical-lantern-cards"
+          style={at(45.5, 75.5, 51, 24)}
+        >
+          {history.starting && (
+            <button
+              className={`lantern-start-card is-face-down ${lanternChoice(history.starting.lantern) ? "lantern-can-resolve" : ""}`}
+              data-card-face="back"
+              style={{
+                aspectRatio:
+                  (history.retired.length ? 0.38 : 1) /
+                  artAspect(startingBack(history.starting.id)),
+              }}
+              aria-label={`已翻面 · 起始资源卡 · ${history.starting.name}`}
+              onClick={(event) => {
+                const choice = lanternChoice(history.starting!.lantern);
+                if (choice) table.perform(choice.action, event);
+                else
+                  onInspect({
+                    title: `已翻面 · ${history.starting!.name}`,
+                    image: art(startingBack(history.starting!.id)),
+                    effects: [history.starting!.lantern],
+                    description:
+                      "开局领取正面的全部资源、钱币和印章。翻面后，灯笼只获得横幅上的奖励。",
+                  });
+              }}
+              {...table.tip(
+                "已翻面 · 起始资源卡 · " + history.starting.name,
+                `灯笼奖励：${describe(history.starting.lantern)}${lanternChoice(history.starting.lantern) ? "；点击此牌结算。" : "；起始资源不再重复领取。"}`,
+              )}
+            >
+              <OriginalLanternBack name={startingBack(history.starting.id)} />
+            </button>
+          )}
+          {history.retired.map((card, index) => (
+            <button
+              className={`lantern-retired-card back-${card.tier} ${lanternChoice(card.lantern) ? "lantern-can-resolve" : ""}`}
+              data-card-face="back"
+              style={{
+                aspectRatio:
+                  (index < history.retired.length - 1 ? 0.38 : 1) /
+                  artAspect(actionBack(card.tier)),
+              }}
+              aria-label={`已翻面 · ${card.name}，灯笼奖励：${describe(card.lantern)}`}
+              key={`${card.id}-${index}`}
+              onClick={(event) => {
+                const choice = lanternChoice(card.lantern);
+                if (choice) table.perform(choice.action, event);
+                else
+                  onInspect({
+                    title: `已翻面 · ${card.name}`,
+                    image: art(actionBack(card.tier)),
+                    effects: [card.lantern],
+                    description:
+                      "这张旧行动卡已收入灯笼区，之后每次灯笼触发获得露出的奖励。",
+                  });
+              }}
+              {...table.tip(
+                `已翻面 · ${card.name}`,
+                describe(card.lantern),
+                art(actionBack(card.tier)),
+              )}
+            >
+              <OriginalLanternBack name={actionBack(card.tier)} />
+            </button>
+          ))}
+          {history.starting?.decree && (
+            <span
+              className="lantern-decree-card"
+              {...table.tip(
+                "起始诏令",
+                `每次灯笼额外获得 1 ${LABEL[history.starting.decree]}`,
+              )}
+            >
+              <span>诏令</span>
+              <Glyph kind={history.starting.decree} size={23} />
+            </span>
+          )}
+          <span className="physical-lantern-caption">
+            <Glyph kind="lantern" size={14} /> 灯笼区 · 底部奖励全部触发
+          </span>
+        </div>
+      </div>
+      {children}
+    </div>
+  );
+}

@@ -1,0 +1,152 @@
+{
+  "rawOutlierCount": 24,
+  "thresholdMs": 10000,
+  "sampleMethod": "First recorded outlier in each ten-second duration bucket; independent fresh-core decision remeasurement.",
+  "note": "Original matches, actions, scores and raw wall-clock timings are preserved. Remeasurements diagnose timing only and do not replace played games.",
+  "results": [
+    {
+      "seed": 20000,
+      "actor": 1,
+      "round": 2,
+      "turn": 1,
+      "actionIndex": 67,
+      "originalElapsedMs": 941041.61925,
+      "remeasuredWallMs": 2917.495417,
+      "remeasuredNativeMs": 2915.915375,
+      "remeasuredCpuMs": 2959.6,
+      "nodes": 1209061,
+      "originalAction": {
+        "type": "place",
+        "color": "white",
+        "side": "left",
+        "space": "room0"
+      },
+      "remeasuredAction": {
+        "type": "place",
+        "color": "coral",
+        "side": "right",
+        "space": "well"
+      }
+    },
+    {
+      "seed": 20001,
+      "actor": 0,
+      "round": 1,
+      "turn": 3,
+      "actionIndex": 24,
+      "originalElapsedMs": 779243.9249590001,
+      "remeasuredWallMs": 4400.5719579999995,
+      "remeasuredNativeMs": 4400.036209,
+      "remeasuredCpuMs": 3848.057,
+      "nodes": 1875889,
+      "originalAction": {
+        "type": "place",
+        "color": "coral",
+        "side": "right",
+        "space": "room4"
+      },
+      "remeasuredAction": {
+        "type": "place",
+        "color": "coral",
+        "side": "right",
+        "space": "room4"
+      }
+    },
+    {
+      "seed": 20002,
+      "actor": 0,
+      "round": 1,
+      "turn": 2,
+      "actionIndex": 20,
+      "originalElapsedMs": 204673.10504199984,
+      "remeasuredWallMs": 3460.494458,
+      "remeasuredNativeMs": 3457.100292,
+      "remeasuredCpuMs": 3359.217,
+      "nodes": 1563777,
+      "originalAction": {
+        "type": "place",
+        "color": "coral",
+        "side": "right",
+        "space": "room4"
+      },
+      "remeasuredAction": {
+        "type": "place",
+        "color": "coral",
+        "side": "right",
+        "space": "room4"
+      }
+    },
+    {
+      "seed": 20004,
+      "actor": 1,
+      "round": 2,
+      "turn": 1,
+      "actionIndex": 53,
+      "originalElapsedMs": 905643.4108330002,
+      "remeasuredWallMs": 3084.6605830000008,
+      "remeasuredNativeMs": 3083.6582080000007,
+      "remeasuredCpuMs": 3058.922,
+      "nodes": 1241527,
+      "originalAction": {
+        "type": "place",
+        "color": "coral",
+        "side": "left",
+        "space": "outside0"
+      },
+      "remeasuredAction": {
+        "type": "place",
+        "color": "coral",
+        "side": "right",
+        "space": "outside0"
+      }
+    },
+    {
+      "seed": 20005,
+      "actor": 1,
+      "round": 1,
+      "turn": 4,
+      "actionIndex": 30,
+      "originalElapsedMs": 1042919.43775,
+      "remeasuredWallMs": 3274.435792000002,
+      "remeasuredNativeMs": 3274.026708999998,
+      "remeasuredCpuMs": 3233.873,
+      "nodes": 1468593,
+      "originalAction": {
+        "type": "place",
+        "color": "coral",
+        "side": "right",
+        "space": "room3"
+      },
+      "remeasuredAction": {
+        "type": "place",
+        "color": "coral",
+        "side": "left",
+        "space": "outside0"
+      }
+    },
+    {
+      "seed": 20006,
+      "actor": 0,
+      "round": 1,
+      "turn": 2,
+      "actionIndex": 16,
+      "originalElapsedMs": 191541.40299999947,
+      "remeasuredWallMs": 3625.0357089999998,
+      "remeasuredNativeMs": 3624.7142080000012,
+      "remeasuredCpuMs": 3526.515,
+      "nodes": 1700285,
+      "originalAction": {
+        "type": "place",
+        "color": "coral",
+        "side": "left",
+        "space": "domain-coral"
+      },
+      "remeasuredAction": {
+        "type": "place",
+        "color": "coral",
+        "side": "right",
+        "space": "domain-coral"
+      }
+    }
+  ]
+}

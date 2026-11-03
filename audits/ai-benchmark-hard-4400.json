@@ -1,0 +1,341 @@
+{
+  "difficulty": "hard",
+  "pairs": 20,
+  "firstSeed": 4400,
+  "baselineSha256": "99a1cd96fb41fd7cb9864ddf8ce3877d492a48c63831d72fdf82b3e90742f789",
+  "currentSha256": "5cdb4330a08c80bf9de586bd5b4cded215ef5972dce1bf99413597e1724ce917",
+  "games": [
+    {
+      "seed": 4400,
+      "seat": 0,
+      "score": 50,
+      "baselineScore": 34,
+      "won": true,
+      "steps": 153
+    },
+    {
+      "seed": 4400,
+      "seat": 1,
+      "score": 54,
+      "baselineScore": 51,
+      "won": true,
+      "steps": 188
+    },
+    {
+      "seed": 4401,
+      "seat": 0,
+      "score": 53,
+      "baselineScore": 56,
+      "won": false,
+      "steps": 218
+    },
+    {
+      "seed": 4401,
+      "seat": 1,
+      "score": 49,
+      "baselineScore": 49,
+      "won": true,
+      "steps": 205
+    },
+    {
+      "seed": 4402,
+      "seat": 0,
+      "score": 63,
+      "baselineScore": 37,
+      "won": true,
+      "steps": 206
+    },
+    {
+      "seed": 4402,
+      "seat": 1,
+      "score": 77,
+      "baselineScore": 47,
+      "won": true,
+      "steps": 243
+    },
+    {
+      "seed": 4403,
+      "seat": 0,
+      "score": 69,
+      "baselineScore": 59,
+      "won": true,
+      "steps": 207
+    },
+    {
+      "seed": 4403,
+      "seat": 1,
+      "score": 51,
+      "baselineScore": 45,
+      "won": true,
+      "steps": 184
+    },
+    {
+      "seed": 4404,
+      "seat": 0,
+      "score": 63,
+      "baselineScore": 39,
+      "won": true,
+      "steps": 174
+    },
+    {
+      "seed": 4404,
+      "seat": 1,
+      "score": 51,
+      "baselineScore": 55,
+      "won": false,
+      "steps": 172
+    },
+    {
+      "seed": 4405,
+      "seat": 0,
+      "score": 54,
+      "baselineScore": 62,
+      "won": false,
+      "steps": 196
+    },
+    {
+      "seed": 4405,
+      "seat": 1,
+      "score": 74,
+      "baselineScore": 75,
+      "won": false,
+      "steps": 270
+    },
+    {
+      "seed": 4406,
+      "seat": 0,
+      "score": 48,
+      "baselineScore": 50,
+      "won": false,
+      "steps": 191
+    },
+    {
+      "seed": 4406,
+      "seat": 1,
+      "score": 60,
+      "baselineScore": 68,
+      "won": false,
+      "steps": 211
+    },
+    {
+      "seed": 4407,
+      "seat": 0,
+      "score": 71,
+      "baselineScore": 44,
+      "won": true,
+      "steps": 205
+    },
+    {
+      "seed": 4407,
+      "seat": 1,
+      "score": 42,
+      "baselineScore": 47,
+      "won": false,
+      "steps": 179
+    },
+    {
+      "seed": 4408,
+      "seat": 0,
+      "score": 47,
+      "baselineScore": 43,
+      "won": true,
+      "steps": 159
+    },
+    {
+      "seed": 4408,
+      "seat": 1,
+      "score": 65,
+      "baselineScore": 42,
+      "won": true,
+      "steps": 185
+    },
+    {
+      "seed": 4409,
+      "seat": 0,
+      "score": 44,
+      "baselineScore": 55,
+      "won": false,
+      "steps": 171
+    },
+    {
+      "seed": 4409,
+      "seat": 1,
+      "score": 59,
+      "baselineScore": 47,
+      "won": true,
+      "steps": 180
+    },
+    {
+      "seed": 4410,
+      "seat": 0,
+      "score": 48,
+      "baselineScore": 41,
+      "won": true,
+      "steps": 152
+    },
+    {
+      "seed": 4410,
+      "seat": 1,
+      "score": 46,
+      "baselineScore": 51,
+      "won": false,
+      "steps": 143
+    },
+    {
+      "seed": 4411,
+      "seat": 0,
+      "score": 61,
+      "baselineScore": 45,
+      "won": true,
+      "steps": 182
+    },
+    {
+      "seed": 4411,
+      "seat": 1,
+      "score": 37,
+      "baselineScore": 45,
+      "won": false,
+      "steps": 157
+    },
+    {
+      "seed": 4412,
+      "seat": 0,
+      "score": 80,
+      "baselineScore": 59,
+      "won": true,
+      "steps": 256
+    },
+    {
+      "seed": 4412,
+      "seat": 1,
+      "score": 43,
+      "baselineScore": 68,
+      "won": false,
+      "steps": 212
+    },
+    {
+      "seed": 4413,
+      "seat": 0,
+      "score": 30,
+      "baselineScore": 48,
+      "won": false,
+      "steps": 154
+    },
+    {
+      "seed": 4413,
+      "seat": 1,
+      "score": 50,
+      "baselineScore": 46,
+      "won": true,
+      "steps": 178
+    },
+    {
+      "seed": 4414,
+      "seat": 0,
+      "score": 63,
+      "baselineScore": 46,
+      "won": true,
+      "steps": 192
+    },
+    {
+      "seed": 4414,
+      "seat": 1,
+      "score": 46,
+      "baselineScore": 46,
+      "won": true,
+      "steps": 176
+    },
+    {
+      "seed": 4415,
+      "seat": 0,
+      "score": 35,
+      "baselineScore": 34,
+      "won": true,
+      "steps": 155
+    },
+    {
+      "seed": 4415,
+      "seat": 1,
+      "score": 53,
+      "baselineScore": 45,
+      "won": true,
+      "steps": 182
+    },
+    {
+      "seed": 4416,
+      "seat": 0,
+      "score": 98,
+      "baselineScore": 49,
+      "won": true,
+      "steps": 222
+    },
+    {
+      "seed": 4416,
+      "seat": 1,
+      "score": 56,
+      "baselineScore": 57,
+      "won": false,
+      "steps": 200
+    },
+    {
+      "seed": 4417,
+      "seat": 0,
+      "score": 62,
+      "baselineScore": 34,
+      "won": true,
+      "steps": 188
+    },
+    {
+      "seed": 4417,
+      "seat": 1,
+      "score": 63,
+      "baselineScore": 35,
+      "won": true,
+      "steps": 185
+    },
+    {
+      "seed": 4418,
+      "seat": 0,
+      "score": 47,
+      "baselineScore": 34,
+      "won": true,
+      "steps": 144
+    },
+    {
+      "seed": 4418,
+      "seat": 1,
+      "score": 59,
+      "baselineScore": 46,
+      "won": true,
+      "steps": 206
+    },
+    {
+      "seed": 4419,
+      "seat": 0,
+      "score": 60,
+      "baselineScore": 45,
+      "won": true,
+      "steps": 204
+    },
+    {
+      "seed": 4419,
+      "seat": 1,
+      "score": 59,
+      "baselineScore": 50,
+      "won": true,
+      "steps": 199
+    }
+  ],
+  "wins": 27,
+  "losses": 13,
+  "winRate": 0.675,
+  "meanScore": 56,
+  "meanBaselineScore": 48.225,
+  "decisions": 3838,
+  "nodes": 22030933,
+  "latencyMs": {
+    "median": 5.4,
+    "p95": 20.5,
+    "max": 71.8
+  }
+}

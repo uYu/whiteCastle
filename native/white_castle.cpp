@@ -1,0 +1,1824 @@
+// The White Castle: C++20 rules, scoring and bounded action-chain search.
+// Numeric ABI: no JSON, JavaScript calls, DOM or allocations across the
+// boundary.
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <cstdint>
+#include <unordered_set>
+#include <vector>
+#ifdef __EMSCRIPTEN__
+extern "C" double wc_now()
+    __attribute__((import_module("env"), import_name("now")));
+#else
+#include <chrono>
+extern "C" double wc_now() {
+  return std::chrono::duration<double, std::milli>(
+             std::chrono::steady_clock::now().time_since_epoch())
+      .count();
+}
+#endif
+using std::vector;
+constexpr int CAP = 131072;
+static double input[CAP], output[CAP];
+static bool invalid = false, record = false;
+static int ri = 0, wi = 0, ilen = 0;
+int get() {
+  if (ri >= ilen) {
+    invalid = true;
+    return 0;
+  }
+  double v = input[ri++];
+  if (!std::isfinite(v) || v < -2147483648.0 || v > 4294967295.0) {
+    invalid = true;
+    return 0;
+  }
+  return static_cast<int>(static_cast<int64_t>(v));
+}
+void put(double v) {
+  if (wi >= CAP) {
+    invalid = true;
+    return;
+  }
+  output[wi++] = v;
+}
+vector<int> list() {
+  int n = get();
+  if (n < 0 || n > 2048) {
+    invalid = true;
+    return {};
+  }
+  vector<int> v;
+  v.reserve(n);
+  for (int i = 0; i < n; i++)
+    v.push_back(get());
+  return v;
+}
+void putlist(const vector<int> &v) {
+  put(v.size());
+  for (int n : v)
+    put(n);
+}
+enum Kind {
+  Gain,
+  Resource,
+  Influence,
+  Lantern,
+  Well,
+  Gardener,
+  Warrior,
+  Courtier,
+  Domain,
+  Castle,
+  Group,
+  Choice,
+  Pay,
+  Court,
+  Favor,
+  Overflow,
+  Actor,
+  EndTurn,
+  EndRound
+};
+enum Phase { Draft, Turn, Resolve, Round, Over };
+enum Act {
+  DraftA,
+  PlaceA,
+  ChooseA,
+  GardenA,
+  WarriorA,
+  GateA,
+  ClimbA,
+  FavorA,
+  ResourceA,
+  DomainA,
+  CastleA,
+  TradeA,
+  PayA,
+  StopA,
+  NextA
+};
+struct Effect {
+  int k = 0, a = 0, b = 0, ref = -1;
+  vector<int> kids;
+};
+Effect readEffect() {
+  Effect e;
+  e.k = get();
+  e.a = get();
+  e.b = get();
+  e.ref = get();
+  e.kids = list();
+  return e;
+}
+void writeEffect(const Effect &e) {
+  put(e.k);
+  put(e.a);
+  put(e.b);
+  put(e.ref);
+  putlist(e.kids);
+}
+struct Card {
+  int tier, lantern;
+  vector<int> rows;
+};
+struct Start {
+  int gain, lantern, decree, card, name;
+};
+struct Garden {
+  int cost, points, bridge, effect;
+};
+struct Yard {
+  int cost, value;
+  vector<int> effects;
+};
+struct Die {
+  int value = -1, color = 0, pos = 0, id = -1;
+};
+struct CourtPiece {
+  int floor, room;
+};
+struct Player {
+  std::array<int, 6> res{};
+  int influence = 0, arrival = 0, card = 0, start = -1, turns = 0;
+  vector<CourtPiece> court;
+  vector<int> garden, warrior, lantern;
+};
+struct State {
+  uint32_t rng = 0, seed = 0;
+  int round = 1, phase = Draft, actor = 0, turn = 0, steps = 0, clock = 0;
+  vector<int> order, draft, starts;
+  std::array<Player, 2> players;
+  std::array<int, 5> rooms{};
+  std::array<vector<int>, 2> decks;
+  vector<int> favors;
+  std::array<vector<Die>, 3> bridges;
+  std::array<Die, 14> occupied;
+  vector<Effect> pending;
+  vector<int> used;
+};
+struct Action {
+  int t = 0, a = 0, b = 0, c = 0, d = 0;
+  bool operator==(const Action &) const = default;
+};
+struct Event {
+  int type, player, a, b, c, d;
+};
+static vector<Effect> effects;
+static vector<Card> cards;
+static vector<Start> starts;
+static vector<Garden> gardens;
+static vector<Yard> yards;
+static std::array<vector<int>, 5> colors;
+static vector<int> favorEffects, well;
+static std::array<vector<int>, 3> domain;
+static vector<Event> events;
+void emit(int type, const State &s, int a = 0, int b = 0, int c = 0,
+          int d = 0) {
+  if (record)
+    events.push_back({type, s.actor, a, b, c, d});
+}
+Effect make(int k, int a = 0, int b = 0) {
+  Effect e;
+  e.k = k;
+  e.a = a;
+  e.b = b;
+  return e;
+}
+void eraseFront(State &s) { s.pending.erase(s.pending.begin()); }
+void push(State &s, const Effect &e) {
+  s.pending.insert(s.pending.begin(), e);
+  s.phase = Resolve;
+}
+void pushId(State &s, int id) {
+  if (id < 0 || id >= int(effects.size())) {
+    invalid = true;
+    return;
+  }
+  push(s, effects[id]);
+}
+Effect groupOf(const vector<int> &ids) {
+  Effect e = make(Group);
+  e.kids = ids;
+  return e;
+}
+int findEffect(int k, int a = 0, int b = 0) {
+  for (int i = 0; i < int(effects.size()); i++)
+    if (effects[i].k == k && effects[i].a == a && effects[i].b == b)
+      return i;
+  invalid = true;
+  return 0;
+}
+bool has(const vector<int> &v, int n) {
+  return std::find(v.begin(), v.end(), n) != v.end();
+}
+uint32_t randomBits(State &s) {
+  uint32_t t = (s.rng += 0x6D2B79F5u);
+  t = (t ^ (t >> 15)) * (t | 1u);
+  t ^= t + (t ^ (t >> 7)) * (t | 61u);
+  return t ^ (t >> 14);
+}
+void roll(State &s) {
+  for (int color = 0; color < 3; color++) {
+    std::array<int, 3> values;
+    for (int &i : values)
+      i = 1 + int((double(randomBits(s)) / 4294967296.0) * 6);
+    std::sort(values.begin(), values.end());
+    s.bridges[color].clear();
+    for (int i = 0; i < 3; i++)
+      s.bridges[color].push_back(
+          {values[i], color, i, (s.round - 1) * 9 + color * 3 + i});
+  }
+  for (auto &d : s.occupied)
+    d = Die{};
+  for (auto &p : s.players)
+    p.turns = 0;
+}
+Die getDie(const State &s, int color, int side) {
+  if (color < 0 || color > 2 || s.bridges[color].empty())
+    return {};
+  const auto &v = s.bridges[color];
+  Die d = side ? v.back() : v.front();
+  if (v.size() == 1 && ((d.pos == 0) != (side == 0)))
+    return {};
+  return d;
+}
+int spaceValue(int space) {
+  return space == 5 ? 1 : space >= 8 ? 6 : space >= 6 ? 5 : space < 3 ? 3 : 4;
+}
+int occupiedKey(const State &s, int space) {
+  return space >= 8 ? space + s.actor * 3 : space;
+}
+bool canPlace(const State &s, int color, int side, int space) {
+  if (space < 0 || space > 10)
+    return false;
+  Die d = getDie(s, color, side);
+  if (d.value < 1)
+    return false;
+  if (space != 5 && s.occupied[occupiedKey(s, space)].value > 0)
+    return false;
+  if (space >= 8 && space - 8 != color)
+    return false;
+  if (space < 5 && !has(colors[space], color))
+    return false;
+  return s.players[s.actor].res[3] >= spaceValue(space) - d.value;
+}
+int domainRow(int card, int color) {
+  const auto &c = cards[card];
+  return c.rows[c.tier == 2 ? (color == 2 ? 1 : 0) : color];
+}
+vector<int> visible(const State &s, int player, int color) {
+  const auto &p = s.players[player];
+  int n = color == 0   ? p.court.size()
+          : color == 1 ? p.garden.size()
+                       : p.warrior.size();
+  return vector<int>(domain[color].begin(),
+                     domain[color].begin() + std::min(n + 1, 6));
+}
+bool dark(int id) {
+  const auto &e = effects[id];
+  return e.k == Courtier || e.k == Gardener || e.k == Warrior ||
+         (e.k == Pay && e.a == 4);
+}
+vector<Action> legal(const State &s, bool trades = true) {
+  vector<Action> out;
+  const auto &p = s.players[s.actor];
+  if (s.phase == Over)
+    return out;
+  if (s.phase == Draft) {
+    for (int i = 0; i < int(s.starts.size()); i++)
+      out.push_back({DraftA, i});
+    return out;
+  }
+  if (s.phase == Round)
+    return {{NextA}};
+  if (s.phase == Turn) {
+    for (int color = 0; color < 3; color++)
+      for (int side = 0; side < 2; side++)
+        for (int space : std::array<int, 9>{5, 6, 7, 0, 1, 2, 3, 4, 8 + color})
+          if (canPlace(s, color, side, space))
+            out.push_back({PlaceA, color, side, space});
+  } else if (!s.pending.empty()) {
+    const auto &t = s.pending[0];
+    switch (t.k) {
+    case Group:
+    case Choice:
+      for (int i = 0; i < int(t.kids.size()); i++)
+        out.push_back({ChooseA, i});
+      break;
+    case Pay:
+      if (p.res[t.a] >= t.b)
+        out.push_back({PayA});
+      break;
+    case Resource:
+      for (int i = 0; i < 3; i++)
+        out.push_back({ResourceA, i});
+      break;
+    case Gardener:
+      if (p.garden.size() < 5)
+        for (int i = 0; i < int(gardens.size()); i++)
+          if (!has(p.garden, i) && p.res[0] >= gardens[i].cost)
+            out.push_back({GardenA, i});
+      break;
+    case Warrior:
+      if (p.warrior.size() < 5)
+        for (int i = 0; i < int(yards.size()); i++)
+          if (p.res[1] >= yards[i].cost)
+            out.push_back({WarriorA, i});
+      break;
+    case Court:
+      if (t.a && p.res[3] >= 2 && p.court.size() < 5)
+        out.push_back({GateA});
+      if (t.b)
+        for (int i = 0; i < int(p.court.size()); i++)
+          for (int steps = 1; steps <= 2; steps++) {
+            int floor = p.court[i].floor + steps;
+            if (floor > 3 || p.res[2] < (steps == 1 ? 2 : 5))
+              continue;
+            for (int room = 0; room < 6; room++)
+              if ((floor == 1 && room < 3) ||
+                  (floor == 2 && room >= 3 && room < 5) ||
+                  (floor == 3 && room == 5))
+                out.push_back({ClimbA, i, steps, room});
+          }
+      break;
+    case Favor:
+      for (int i = 0; i < int(s.favors.size()); i++)
+        if (s.favors[i] < 0)
+          out.push_back({FavorA, i});
+      break;
+    case Domain:
+      for (int color = 0; color < 3; color++)
+        if (!has(s.used, color))
+          out.push_back({DomainA, color});
+      break;
+    case Castle:
+      for (int room = 0; room < 5; room++)
+        for (int row = 0; row < int(cards[s.rooms[room]].rows.size()); row++) {
+          int id = cards[s.rooms[room]].rows[row];
+          if ((t.b && dark(id)) || (t.a >= 0 && colors[room][row] != t.a))
+            continue;
+          out.push_back({CastleA, room, row});
+        }
+      break;
+    case Influence: {
+      int next = p.influence + 1, cost = next == 6    ? 1
+                                         : next == 11 ? 2
+                                         : next == 15 ? 3
+                                                      : 0;
+      if (p.influence < 20 && p.res[4] >= cost)
+        out.push_back({PayA});
+      break;
+    }
+    case Overflow:
+      out.push_back({PayA});
+      break;
+    default:
+      break;
+    }
+    bool startingRewards =
+        s.round == 1 && s.turn == 0 &&
+        std::all_of(s.occupied.begin(), s.occupied.end(),
+                    [](const Die &d) { return d.value < 0; }) &&
+        std::any_of(s.players.begin(), s.players.end(),
+                    [](const Player &p) { return p.start >= 0; });
+    if (!startingRewards)
+      out.push_back({StopA});
+  }
+  if (trades && p.res[4] > 0) {
+    out.push_back({TradeA, 3});
+    if (p.res[4] >= 2)
+      for (int r = 0; r < 3; r++)
+        if (p.res[r] < 7)
+          out.push_back({TradeA, r});
+  }
+  return out;
+}
+void normalize(State &s) {
+  int guard = 0;
+  while (s.phase == Resolve && !s.pending.empty()) {
+    if (++guard > 300) {
+      invalid = true;
+      return;
+    }
+    Effect t = s.pending[0];
+    auto &p = s.players[s.actor];
+    switch (t.k) {
+    case Gain:
+      eraseFront(s);
+      if (t.a == 4 && p.res[4] + t.b > 5) {
+        push(s, make(Overflow, t.b));
+        break;
+      }
+      p.res[t.a] = std::min(t.a == 4  ? 5
+                            : t.a < 3 ? 7
+                                      : 2147483647,
+                            p.res[t.a] + t.b);
+      emit(1, s, t.a, t.b);
+      break;
+    case Group:
+    case Choice:
+      if (t.kids.empty()) {
+        eraseFront(s);
+        break;
+      }
+      if (t.kids.size() == 1) {
+        eraseFront(s);
+        pushId(s, t.kids[0]);
+        break;
+      }
+      return;
+    case Courtier:
+      s.pending[0] = make(Court, 1, 1);
+      break;
+    case Lantern:
+      eraseFront(s);
+      emit(2, s);
+      {
+        auto g = groupOf(p.lantern);
+        g.ref = -2;
+        push(s, g);
+      }
+      break;
+    case Well: {
+      eraseFront(s);
+      vector<int> ids = {findEffect(Gain, 4, 1)};
+      ids.insert(ids.end(), well.begin(), well.end());
+      push(s, groupOf(ids));
+      break;
+    }
+    case Actor:
+      eraseFront(s);
+      s.actor = t.a;
+      s.used.clear();
+      break;
+    case EndTurn:
+      eraseFront(s);
+      p.turns++;
+      s.turn++;
+      s.used.clear();
+      if (s.turn == 6) {
+        std::stable_sort(s.order.begin(), s.order.end(), [&](int a, int b) {
+          const auto &x = s.players[a];
+          const auto &y = s.players[b];
+          return x.influence != y.influence ? x.influence > y.influence
+                                            : x.arrival > y.arrival;
+        });
+        s.actor = s.order[0];
+        if (s.round == 3) {
+          s.phase = Over;
+          emit(4, s);
+        } else {
+          s.phase = Round;
+          emit(3, s, s.round);
+        }
+      } else {
+        s.actor = s.order[s.turn % 2];
+        s.phase = Turn;
+      }
+      break;
+    case EndRound:
+      eraseFront(s);
+      s.round++;
+      s.turn = 0;
+      s.actor = s.order[0];
+      roll(s);
+      s.used.clear();
+      s.phase = Turn;
+      emit(5, s, s.round);
+      break;
+    case Favor:
+      if (std::all_of(s.favors.begin(), s.favors.end(),
+                      [](int n) { return n >= 0; })) {
+        eraseFront(s);
+        break;
+      }
+      return;
+    case Influence:
+      if (t.a <= 0 || p.influence >= 20) {
+        eraseFront(s);
+        break;
+      }
+      return;
+    case Court:
+      if (!t.a && !t.b) {
+        eraseFront(s);
+        break;
+      }
+      return;
+    default:
+      return;
+    }
+  }
+  if (s.phase == Resolve && s.pending.empty()) {
+    if (!s.draft.empty()) {
+      s.actor = s.draft[0];
+      s.phase = Draft;
+    } else {
+      s.phase = Turn;
+      s.actor = s.order[0];
+    }
+  }
+}
+State advance(State s, const Action &a) {
+  auto &p = s.players[s.actor];
+  s.steps++;
+  if (a.t == TradeA) {
+    p.res[4] -= a.a == 3 ? 1 : 2;
+    p.res[a.a]++;
+    emit(6, s, a.a);
+    return s;
+  }
+  Effect t = s.pending.empty() ? Effect{} : s.pending[0];
+  switch (a.t) {
+  case DraftA: {
+    int id = s.starts[a.a];
+    const auto &start = starts[id];
+    s.starts.erase(s.starts.begin() + a.a);
+    p.card = start.card;
+    p.start = start.name;
+    p.lantern = {start.lantern};
+    if (start.decree >= 0)
+      p.lantern.push_back(findEffect(Gain, start.decree, 1));
+    s.draft.erase(s.draft.begin());
+    emit(0, s, id);
+    pushId(s, start.gain);
+    break;
+  }
+  case PlaceA: {
+    Die d = getDie(s, a.a, a.b);
+    auto &v = s.bridges[a.a];
+    v.erase(std::remove_if(v.begin(), v.end(),
+                           [&](const Die &x) { return x.id == d.id; }),
+            v.end());
+    if (v.size() == 2) {
+      if (a.b == 0)
+        v.front().pos = 0;
+      else
+        v.back().pos = 2;
+    }
+    s.occupied[occupiedKey(s, a.c)] = d;
+    int diff = d.value - spaceValue(a.c);
+    p.res[3] += diff;
+    emit(7, s, a.a, a.b, a.c, diff);
+    push(s, make(EndTurn));
+    if (a.c < 5) {
+      vector<int> ids;
+      const auto &card = cards[s.rooms[a.c]];
+      for (int i = 0; i < int(card.rows.size()); i++)
+        if (colors[a.c][i] == a.a)
+          ids.push_back(card.rows[i]);
+      auto e = groupOf(ids);
+      e.ref = -10 - a.c;
+      push(s, e);
+    } else if (a.c == 5)
+      push(s, make(Well));
+    else if (a.c >= 8) {
+      pushId(s, domainRow(p.card, a.a));
+      push(s, groupOf(visible(s, s.actor, a.a)));
+    } else {
+      auto e = make(Choice);
+      e.kids = a.c == 6
+                   ? vector<int>{findEffect(Gardener), findEffect(Courtier)}
+                   : vector<int>{findEffect(Courtier), findEffect(Warrior)};
+      e.ref = -3;
+      push(s, e);
+    }
+    if (a.b == 0)
+      push(s, make(Lantern));
+    break;
+  }
+  case ChooseA: {
+    int id = t.kids[a.a];
+    if (t.k == Choice)
+      eraseFront(s);
+    else
+      s.pending[0].kids.erase(s.pending[0].kids.begin() + a.a);
+    pushId(s, id);
+    break;
+  }
+  case StopA:
+    eraseFront(s);
+    emit(8, s);
+    break;
+  case PayA:
+    if (t.k == Pay) {
+      p.res[t.a] -= t.b;
+      eraseFront(s);
+      pushId(s, t.kids[0]);
+    } else if (t.k == Overflow) {
+      p.res[4] = std::min(5, p.res[4] + t.a);
+      eraseFront(s);
+      emit(9, s);
+    } else if (t.k == Influence) {
+      int next = ++p.influence;
+      p.res[4] -= next == 6 ? 1 : next == 11 ? 2 : next == 15 ? 3 : 0;
+      p.arrival = ++s.clock;
+      s.pending[0].a--;
+      emit(10, s, next);
+    }
+    break;
+  case ResourceA:
+    p.res[a.a] = std::min(7, p.res[a.a] + 1);
+    if (--s.pending[0].a == 0)
+      eraseFront(s);
+    emit(11, s, a.a);
+    break;
+  case GardenA:
+    p.res[0] -= gardens[a.a].cost;
+    p.garden.push_back(a.a);
+    eraseFront(s);
+    emit(12, s, a.a);
+    pushId(s, gardens[a.a].effect);
+    break;
+  case WarriorA:
+    p.res[1] -= yards[a.a].cost;
+    p.warrior.push_back(a.a);
+    eraseFront(s);
+    emit(13, s, yards[a.a].cost);
+    push(s, groupOf(yards[a.a].effects));
+    break;
+  case GateA:
+    p.res[3] -= 2;
+    p.court.push_back({0, -1});
+    s.pending[0].a = 0;
+    emit(14, s);
+    break;
+  case ClimbA: {
+    s.pending[0].b = 0;
+    p.res[2] -= a.b == 1 ? 2 : 5;
+    auto &c = p.court[a.a];
+    c.floor += a.b;
+    c.room = a.c;
+    emit(15, s, c.floor);
+    if (c.floor == 3) {
+      push(s, make(Favor));
+      push(s, make(Lantern));
+    } else {
+      int id = s.rooms[c.room];
+      auto e = make(Choice);
+      for (int row : cards[id].rows)
+        if (!dark(row))
+          e.kids.push_back(row);
+      e.ref = -4;
+      auto &deck = s.decks[c.floor - 1];
+      if (!deck.empty()) {
+        p.lantern.push_back(cards[p.card].lantern);
+        p.card = id;
+        s.rooms[c.room] = deck[0];
+        deck.erase(deck.begin());
+        emit(16, s, id);
+      }
+      push(s, e);
+    }
+    break;
+  }
+  case FavorA:
+    eraseFront(s);
+    s.favors[a.a] = s.actor;
+    pushId(s, favorEffects[a.a]);
+    break;
+  case DomainA:
+    eraseFront(s);
+    s.used.push_back(a.a);
+    pushId(s, domainRow(p.card, a.a));
+    push(s, groupOf(visible(s, s.actor, a.a)));
+    break;
+  case CastleA:
+    eraseFront(s);
+    pushId(s, cards[s.rooms[a.a]].rows[a.b]);
+    break;
+  case NextA: {
+    s.pending.clear();
+    for (int player : s.order) {
+      s.pending.push_back(make(Actor, player));
+      auto g = make(Group);
+      g.ref = -5;
+      for (int i : s.players[player].garden)
+        if (!s.bridges[gardens[i].bridge].empty())
+          g.kids.push_back(gardens[i].effect);
+      s.pending.push_back(g);
+    }
+    s.pending.push_back(make(EndRound));
+    s.phase = Resolve;
+    emit(17, s);
+    break;
+  }
+  default:
+    invalid = true;
+  }
+  normalize(s);
+  return s;
+}
+std::array<int, 7> score(const State &s, int index) {
+  const auto &p = s.players[index];
+  std::array<int, 7> v{};
+  v[0] = p.res[5];
+  v[1] = (p.res[3] + p.res[4]) / 5;
+  for (int r = 0; r < 3; r++)
+    v[2] += p.res[r] == 7 ? 2 : p.res[r] >= 3 ? 1 : 0;
+  v[3] = p.influence >= 15   ? p.influence - 5
+         : p.influence >= 11 ? 6
+         : p.influence >= 6  ? 3
+                             : 0;
+  int inside = 0;
+  for (const auto &c : p.court) {
+    v[4] += std::array<int, 4>{1, 3, 6, 10}[c.floor];
+    inside += c.floor > 0;
+  }
+  for (int i : p.warrior)
+    v[5] += yards[i].value * inside;
+  for (int i : p.garden)
+    v[6] += gardens[i].points;
+  return v;
+}
+double total(const State &s, int i) {
+  double v = 0;
+  for (int n : score(s, i))
+    v += n;
+  return v;
+}
+double resourceValue(const Player &p, int r) {
+  if (r == 3)
+    return p.res[3] < 3 ? 1.15 : p.res[3] < 8 ? .65 : .22;
+  if (r == 4)
+    return p.res[4] < 2 ? 1.35 : p.res[4] < 4 ? .8 : .25;
+  if (r == 5)
+    return 1;
+  return (r == 2 ? 1.8 : 1.3) * (p.res[r] < 2 ? 1.2 : p.res[r] < 5 ? .85 : .4);
+}
+double effectValue(const State &s, const Effect &e, const Player &p,
+                   int depth = 0) {
+  if (depth > 3)
+    return 0;
+  auto val = [&](int id) { return effectValue(s, effects[id], p, depth + 1); };
+  switch (e.k) {
+  case Gain:
+    return e.b * resourceValue(p, e.a);
+  case Resource:
+    return e.a * std::max({resourceValue(p, 0), resourceValue(p, 1),
+                           resourceValue(p, 2)});
+  case Influence:
+    return e.a * (p.influence < 14 ? .85 : 1.05);
+  case Group: {
+    double v = 0;
+    for (int id : e.kids)
+      v += val(id);
+    return v;
+  }
+  case Choice: {
+    double v = 0;
+    for (int id : e.kids)
+      v = std::max(v, val(id));
+    return v;
+  }
+  case Pay:
+    return p.res[e.a] >= e.b
+               ? std::max(0.0, val(e.kids[0]) - e.b * resourceValue(p, e.a))
+               : .1;
+  case Courtier:
+  case Court: {
+    bool gate = e.k == Courtier || e.a, climb = e.k == Courtier || e.b;
+    return (gate && p.court.size() < 5 && p.res[3] >= 2 ? 1.8 : 0) +
+           (climb && p.res[2] >= 2 &&
+                    std::any_of(p.court.begin(), p.court.end(),
+                                [](const auto &c) { return c.floor < 3; })
+                ? 5
+                : 0);
+  }
+  case Gardener: {
+    double v = 0;
+    if (p.garden.size() >= 5)
+      return 0;
+    for (int i = 0; i < int(gardens.size()); i++) {
+      const auto &g = gardens[i];
+      if (!has(p.garden, i) && p.res[0] >= g.cost)
+        v = std::max(v, g.points - g.cost * .8 + val(g.effect) +
+                            (3 - s.round) * .5);
+    }
+    return v;
+  }
+  case Warrior: {
+    double v = 0;
+    int inside = 0;
+    for (const auto &c : p.court)
+      inside += c.floor > 0;
+    if (p.warrior.size() >= 5)
+      return 0;
+    for (const auto &y : yards)
+      if (p.res[1] >= y.cost) {
+        double t = y.value * std::max(1, inside) - y.cost * .7;
+        for (int id : y.effects)
+          t += val(id);
+        v = std::max(v, t);
+      }
+    return v;
+  }
+  case Lantern: {
+    double v = 0;
+    for (int id : p.lantern)
+      v += val(id);
+    return v;
+  }
+  case Well: {
+    double v = resourceValue(p, 4);
+    for (int id : well)
+      v += val(id);
+    return v;
+  }
+  case Domain: {
+    double v = 0;
+    for (int c = 0; c < 3; c++)
+      v = std::max(v, val(domainRow(p.card, c)) + 2);
+    return v;
+  }
+  case Castle: {
+    double v = 0;
+    for (int room = 0; room < 5; room++)
+      for (int row = 0; row < int(cards[s.rooms[room]].rows.size()); row++) {
+        int id = cards[s.rooms[room]].rows[row];
+        if (e.b && dark(id))
+          continue;
+        if (e.a >= 0 && colors[room][row] != e.a)
+          continue;
+        v = std::max(v, val(id));
+      }
+    return v;
+  }
+  case Favor: {
+    double v = 0;
+    for (int i = 0; i < int(s.favors.size()); i++)
+      if (s.favors[i] < 0)
+        v = std::max(v, val(favorEffects[i]));
+    return v;
+  }
+  case Overflow:
+    return e.a * .3;
+  default:
+    return 0;
+  }
+}
+// Position value is deliberately separate from pending-action optimism. At a
+// completed turn there must be no reward for actions that were never carried
+// out.
+double evaluate(const State &s, int index) {
+  if (s.phase == Over)
+    return total(s, index);
+  const auto &p = s.players[index];
+  int remaining = (3 - s.round) * 3 + 3 - p.turns;
+  if (remaining <= 0)
+    return total(s, index);
+  double horizon = std::min(1.0, remaining / 3.0);
+  int inside = 0, promotable = 0, strength = 0;
+  double investment = 0;
+  for (const auto &c : p.court) {
+    inside += c.floor > 0;
+    promotable += c.floor < 3;
+    investment += c.floor == 0   ? 2.0
+                  : c.floor == 1 ? 1.1
+                  : c.floor == 2 ? .6
+                                 : 0;
+  }
+  for (int y : p.warrior)
+    strength += yards[y].value;
+  // Both halves of the courtier / warrior multiplication are investments.
+  investment +=
+      strength * std::min({2.0, remaining * .40, double(5 - inside)}) * .65;
+  double resources = 0;
+  for (int r = 0; r < 3; r++) {
+    double demand = r == 0   ? (p.garden.size() < 5 ? 1.0 : .12)
+                    : r == 1 ? (p.warrior.size() < 5 ? .8 + inside * .10 : .12)
+                             : (promotable || p.court.size() < 5 ? 1.25 : .12);
+    for (int i = 0; i < p.res[r]; i++)
+      resources += demand * (i < 2 ? .95 : i < 5 ? .65 : .28);
+  }
+  double lantern = 0, garden = 0, card = 0;
+  for (int id : p.lantern)
+    lantern += effectValue(s, effects[id], p);
+  for (int i : p.garden) {
+    double activations = (3 - s.round) * .58;
+    if (s.phase == Round)
+      activations =
+          (s.bridges[gardens[i].bridge].empty() ? 0 : 1) + (2 - s.round) * .58;
+    garden += activations * effectValue(s, effects[gardens[i].effect], p) * .65;
+  }
+  for (int c = 0; c < 3; c++)
+    card += effectValue(s, effects[domainRow(p.card, c)], p);
+  double progress = p.influence < 6    ? p.influence * .32
+                    : p.influence < 11 ? (p.influence - 6) * .38
+                    : p.influence < 15 ? (p.influence - 11) * .55
+                                       : 0;
+  double initiative = p.influence > s.players[1 - index].influence ||
+                              (p.influence == s.players[1 - index].influence &&
+                               p.arrival > s.players[1 - index].arrival)
+                          ? .7
+                          : 0;
+  return total(s, index) +
+         horizon * (resources + std::min(p.res[3], 10) * .35 +
+                    std::min(p.res[4], 4) * .65 + investment +
+                    lantern * remaining * .22 + garden +
+                    card * remaining * .075 + progress + initiative);
+}
+// The score floor is the primary objective. Below 40, each point counts more
+// than speculative extra upside; denying the opponent is a secondary tiebreak.
+// This changes only search preferences, never the rules or awarded scores.
+double positionValue(const State &s, int index) {
+  double own = evaluate(s, index);
+  double utility = own <= 40 ? own * 2 : 80 + (own - 40) * .65;
+  return utility - evaluate(s, 1 - index) * .12;
+}
+double value(const State &s, int index) {
+  double v = positionValue(s, index);
+  if (s.actor == index && s.phase == Resolve)
+    for (int i = 0; i < std::min(5, int(s.pending.size())); i++)
+      v += effectValue(s, s.pending[i], s.players[index]) * .65;
+  return v;
+}
+double rolloutEvaluate(const State &s, int index) {
+  const auto &p = s.players[index];
+  int remaining = (3 - s.round) * 3 + 3 - p.turns;
+  double resources = 0;
+  for (int r = 0; r < 3; r++)
+    for (int i = 0; i < p.res[r]; i++) {
+      auto q = p;
+      q.res[r] = i;
+      resources += resourceValue(q, r);
+    }
+  double investment = p.warrior.size() * (3 - s.round) * .55;
+  for (const auto &c : p.court)
+    investment += c.floor == 0   ? 1.6
+                  : c.floor == 1 ? 1.2
+                  : c.floor == 2 ? .8
+                                 : 0;
+  double lantern = 0, garden = 0;
+  for (int id : p.lantern)
+    lantern += effectValue(s, effects[id], p);
+  for (int i : p.garden)
+    garden +=
+        (3 - s.round) * .55 * effectValue(s, effects[gardens[i].effect], p);
+  return total(s, index) + std::min(1.0, remaining / 3.0) *
+                               (resources * .72 + std::min(p.res[3], 12) * .4 +
+                                std::min(p.res[4], 4) * .55 + investment +
+                                lantern * remaining * .38 + garden);
+}
+double rolloutValue(const State &s, int index) {
+  double v = rolloutEvaluate(s, index) - rolloutEvaluate(s, 1 - index) * .22;
+  if (s.actor == index)
+    for (int i = 0; i < std::min(5, int(s.pending.size())); i++)
+      v += effectValue(s, s.pending[i], s.players[index]) * .8;
+  return v;
+}
+
+vector<Action> useful(const State &s) {
+  // Do not prune exchanges at resource 3: buying a fifth iron or fifth pearl
+  // often unlocks the strongest action. All exchanges are finite and legal.
+  return legal(s);
+}
+struct Node {
+  State s;
+  Action root;
+  double v;
+  vector<Action> path{};
+};
+struct SearchBudget {
+  int &nodes;
+  int limit;
+  double deadline;
+  bool exhausted() const { return nodes >= limit || wc_now() >= deadline; }
+};
+uint64_t mix(uint64_t h, int x) { return (h ^ uint32_t(x)) * 1099511628211ull; }
+uint64_t effectHash(const Effect &e) {
+  uint64_t h = mix(mix(mix(1469598103934665603ull, e.k), e.a), e.b);
+  for (int id : e.kids)
+    h = (h ^ effectHash(effects[id])) * 1099511628211ull;
+  return h;
+}
+uint64_t cardHash(int id) {
+  uint64_t h = mix(1469598103934665603ull, cards[id].tier);
+  for (int row : cards[id].rows)
+    h = (h ^ effectHash(effects[row])) * 1099511628211ull;
+  return h;
+}
+uint64_t positionHash(const State &s) {
+  uint64_t h = 1469598103934665603ull;
+  auto add = [&](int x) { h = mix(h, x); };
+  add(s.phase);
+  add(s.actor);
+  add(s.turn);
+  add(s.round);
+  for (int i : s.order)
+    add(i);
+  for (const auto &p : s.players) {
+    for (int n : p.res)
+      add(n);
+    add(p.influence);
+    add(p.arrival);
+    add(p.turns);
+    add(p.card);
+    add(p.garden.size());
+    add(p.warrior.size());
+    add(p.lantern.size());
+    add(p.court.size());
+    for (const auto &c : p.court) {
+      add(c.floor);
+      add(c.room);
+    }
+    for (int n : p.garden)
+      add(n + 20);
+    for (int n : p.warrior)
+      add(n + 30);
+    for (int n : p.lantern)
+      add(n + 40);
+  }
+  for (int n : s.rooms)
+    add(n);
+  for (const auto &ds : s.bridges) {
+    add(ds.size());
+    for (const auto &d : ds) {
+      add(d.id);
+      add(d.value);
+      add(d.pos);
+    }
+  }
+  for (const auto &d : s.occupied) {
+    add(d.id);
+    add(d.value);
+  }
+  for (int n : s.favors)
+    add(n);
+  for (int n : s.used)
+    add(n + 50);
+  add(s.used.size());
+  add(s.pending.size());
+  for (const auto &e : s.pending) {
+    add(e.k);
+    add(e.a);
+    add(e.b);
+    add(e.kids.size());
+    for (int n : e.kids)
+      add(n);
+  }
+  return h;
+}
+// Search receives the whole save for rules purposes, but must not exploit the
+// real hidden deck order. Canonicalize by card contents before sampling, so
+// permuting hidden cards cannot change a decision. No real RNG state is read.
+State sampleHidden(const State &source, uint32_t salt) {
+  State s = source;
+  uint32_t rng = 0x9e3779b9u ^ salt ^ uint32_t(s.round * 113 + s.turn * 17);
+  auto random = [&]() {
+    rng ^= rng << 13;
+    rng ^= rng >> 17;
+    rng ^= rng << 5;
+    return rng;
+  };
+  for (auto &deck : s.decks) {
+    std::stable_sort(deck.begin(), deck.end(),
+                     [](int a, int b) { return cardHash(a) < cardHash(b); });
+    for (int i = int(deck.size()) - 1; i > 0; i--)
+      std::swap(deck[i], deck[random() % (i + 1)]);
+  }
+  s.rng = random();
+  return s;
+}
+bool turnDone(const State &s, const State &start) {
+  return s.phase == Over || s.phase == Round || s.actor != start.actor ||
+         s.turn != start.turn || s.round != start.round ||
+         (s.phase == Turn && start.phase == Draft);
+}
+void rankNodes(vector<Node> &v) {
+  std::stable_sort(v.begin(), v.end(),
+                   [](const auto &a, const auto &b) { return a.v > b.v; });
+}
+// Complete atomic action chains before comparing turns. Deduplicate commuting
+// reward orders, and retain root diversity so one promising action cannot use
+// every beam slot before a longer combination has finished.
+vector<Node> planTurn(const State &start, int width, int count,
+                      SearchBudget &budget, bool policy = false) {
+  int index = start.actor;
+  vector<Node> beam, finished;
+  auto actions = useful(start);
+  for (const auto &a : actions) {
+    auto n = advance(start, a);
+    double v = policy ? rolloutValue(n, index) : value(n, index);
+    beam.push_back({std::move(n), a, v, {a}});
+    budget.nodes++;
+  }
+  rankNodes(beam);
+  Action fallback = beam.empty() ? Action{} : beam[0].root;
+  for (int depth = 0; depth < 80 && !beam.empty(); depth++) {
+    vector<Node> children;
+    std::unordered_set<uint64_t> seen;
+    for (auto &node : beam) {
+      if (turnDone(node.s, start)) {
+        node.v = policy ? rolloutEvaluate(node.s, index) -
+                              rolloutEvaluate(node.s, 1 - index) * .22
+                        : positionValue(node.s, index);
+        finished.push_back(std::move(node));
+        continue;
+      }
+      if (budget.exhausted())
+        continue;
+      for (const auto &a : useful(node.s)) {
+        auto next = advance(node.s, a);
+        budget.nodes++;
+        if (!seen.insert(positionHash(next)).second)
+          continue;
+        double v = (policy ? rolloutValue(next, index) : value(next, index)) -
+                   (depth + 1) * .002;
+        auto path = node.path;
+        path.push_back(a);
+        children.push_back({std::move(next), node.root, v, std::move(path)});
+      }
+    }
+    rankNodes(children);
+    vector<Node> kept;
+    vector<std::pair<Action, int>> roots;
+    for (auto &n : children) {
+      auto it = std::find_if(roots.begin(), roots.end(),
+                             [&](const auto &r) { return r.first == n.root; });
+      if (it == roots.end()) {
+        roots.push_back({n.root, 0});
+        it = roots.end() - 1;
+      }
+      if (it->second++ >= std::max(3, width / 4))
+        continue;
+      kept.push_back(std::move(n));
+      if (int(kept.size()) >= width)
+        break;
+    }
+    beam = std::move(kept);
+    if (budget.exhausted())
+      break;
+  }
+  rankNodes(finished);
+  vector<Node> result;
+  std::unordered_set<uint64_t> seen;
+  // Candidate generation must include action families, not twelve
+  // near-identical ways to take income at the Well. Rollouts decide whether the
+  // investment pays.
+  if (start.phase == Turn && count > 1) {
+    std::unordered_set<int> destinations;
+    for (const auto &n : finished) {
+      if (n.root.t != PlaceA || !destinations.insert(n.root.c).second)
+        continue;
+      if (!seen.insert(positionHash(n.s)).second)
+        continue;
+      result.push_back(n);
+      if (int(result.size()) >= count)
+        break;
+    }
+  }
+  for (auto &n : finished) {
+    if (int(result.size()) >= count)
+      break;
+    if (!seen.insert(positionHash(n.s)).second)
+      continue;
+    // Prefer distinct first actions, preserving a second continuation only when
+    // there are too few alternatives to fill the candidate set.
+    if (std::any_of(result.begin(), result.end(),
+                    [&](const auto &r) { return r.root == n.root; }))
+      continue;
+    result.push_back(std::move(n));
+    if (int(result.size()) >= count)
+      break;
+  }
+  if (result.empty())
+    result.push_back({start, fallback, value(start, index), {fallback}});
+  return result;
+}
+// Semantic public-state fingerprint: Codec pool indices can change between
+// Worker messages, whereas action indices and the actual visible effects do
+// not.
+uint64_t publicHash(const State &s) {
+  uint64_t h = mix(
+      mix(mix(mix(1469598103934665603ull, s.phase), s.actor), s.round), s.turn);
+  auto add = [&](int x) { h = mix(h, x); };
+  auto effect = [&](const Effect &e) {
+    h = (h ^ effectHash(e)) * 1099511628211ull;
+  };
+  auto card = [&](int id) {
+    h = (h ^ cardHash(id)) * 1099511628211ull;
+    effect(effects[cards[id].lantern]);
+  };
+  add(s.seed);
+  add(s.steps);
+  add(s.clock);
+  for (int n : s.order)
+    add(n);
+  for (int n : s.draft)
+    add(n);
+  for (int n : s.starts) {
+    add(starts[n].name);
+    effect(effects[starts[n].gain]);
+    card(starts[n].card);
+    effect(effects[starts[n].lantern]);
+  }
+  for (const auto &p : s.players) {
+    for (int n : p.res)
+      add(n);
+    add(p.influence);
+    add(p.arrival);
+    add(p.turns);
+    card(p.card);
+    add(p.court.size());
+    add(p.garden.size());
+    add(p.warrior.size());
+    add(p.lantern.size());
+    for (const auto &c : p.court) {
+      add(c.floor);
+      add(c.room);
+    }
+    for (int n : p.garden)
+      add(n);
+    for (int n : p.warrior)
+      add(n);
+    for (int n : p.lantern)
+      effect(effects[n]);
+  }
+  for (int n : s.rooms)
+    card(n);
+  for (const auto &v : colors)
+    for (int n : v)
+      add(n);
+  for (const auto &g : gardens) {
+    add(g.cost);
+    add(g.points);
+    add(g.bridge);
+    effect(effects[g.effect]);
+  }
+  for (const auto &y : yards) {
+    add(y.cost);
+    add(y.value);
+    for (int n : y.effects)
+      effect(effects[n]);
+  }
+  for (const auto &v : s.bridges) {
+    add(v.size());
+    for (const auto &d : v) {
+      add(d.id);
+      add(d.value);
+      add(d.pos);
+    }
+  }
+  for (const auto &d : s.occupied) {
+    add(d.id);
+    add(d.value);
+  }
+  for (int n : s.favors)
+    add(n);
+  for (int n : well)
+    effect(effects[n]);
+  for (int n : favorEffects)
+    effect(effects[n]);
+  for (const auto &d : s.decks)
+    add(d.size());
+  for (int n : s.used)
+    add(n);
+  add(s.pending.size());
+  for (const auto &e : s.pending)
+    effect(e);
+  return h;
+}
+struct CachedPlan {
+  uint32_t seed = 0;
+  int round = -1, turn = -1, actor = -1, difficulty = -1, lastStep = -1;
+  double spent = 0;
+  vector<Action> actions;
+  vector<uint64_t> keys;
+  size_t cursor = 0;
+  uint64_t lastKey = 0;
+  Action lastAction;
+};
+static CachedPlan cached;
+void remember(const State &source, const vector<Action> &path) {
+  cached.actions = path;
+  cached.keys.clear();
+  cached.cursor = 0;
+  State n = sampleHidden(source, 0);
+  for (const auto &a : path) {
+    cached.keys.push_back(publicHash(n));
+    n = advance(n, a);
+  }
+}
+bool rollout(State &s, SearchBudget &budget, int width, int index,
+             uint32_t salt) {
+  // Complete both players' turns and the actual round-end garden phase. Future
+  // dice use only the independent sampled RNG installed by sampleHidden().
+  for (int segment = 0; s.phase != Over && segment < 60; segment++) {
+    if (budget.exhausted())
+      return false;
+    if (s.phase == Round) {
+      s = advance(s, {NextA});
+      budget.nodes++;
+      continue;
+    }
+    SearchBudget local{budget.nodes,
+                       std::min(budget.limit, budget.nodes + 2200),
+                       budget.deadline};
+    const bool opponent = s.actor != index && s.phase == Turn;
+    auto plan = planTurn(s, width, opponent ? 3 : 1, local, true);
+    size_t pick = 0;
+    if (opponent) {
+      // Unknown opponents need not follow our rollout heuristic. Sample strong
+      // alternatives too, including occupying a different action family. This
+      // exposes routes that hoard food/pearl and assume a later space stays
+      // free.
+      uint32_t style = salt ^ uint32_t(s.round * 113 + s.turn * 17);
+      style ^= style << 13;
+      style ^= style >> 17;
+      style ^= style << 5;
+      if ((style & 3) >= 2)
+        pick = std::min(size_t(1 + (style >> 4) % 2), plan.size() - 1);
+    }
+    if (turnDone(plan[pick].s, s))
+      s = std::move(plan[pick].s);
+    else {
+      // Budget-limited chains are finished by a bounded greedy policy, never
+      // by silently discarding unplayed rewards or inventing terminal points.
+      auto actions = useful(s);
+      if (actions.empty())
+        return false;
+      double best = -1e99;
+      State chosen;
+      int actor = s.actor;
+      for (const auto &a : actions) {
+        auto n = advance(s, a);
+        budget.nodes++;
+        double v = value(n, actor);
+        if (v > best) {
+          best = v;
+          chosen = std::move(n);
+        }
+      }
+      s = std::move(chosen);
+    }
+  }
+  return s.phase == Over;
+}
+struct Trial {
+  Node plan;
+  double sum = 0, squares = 0, worst = 1e99;
+  int samples = 0;
+  vector<uint64_t> keys{};
+  double rank() const {
+    if (!samples)
+      return -1e99;
+    double mean = sum / samples;
+    return mean * .65 + worst * .35 -
+           .15 * std::sqrt(std::max(0.0, squares / samples - mean * mean));
+  }
+};
+Action search(const State &s, int difficulty, int &nodes) {
+  const auto actions = useful(s);
+  if (actions.empty()) {
+    invalid = true;
+    return {};
+  }
+  const uint64_t key = publicHash(s);
+  bool sameMacro = cached.seed == s.seed && cached.round == s.round &&
+                   cached.turn == s.turn && cached.actor == s.actor &&
+                   cached.difficulty == difficulty &&
+                   s.steps >= cached.lastStep;
+  if (!sameMacro) {
+    cached = CachedPlan{};
+    cached.seed = s.seed;
+    cached.round = s.round;
+    cached.turn = s.turn;
+    cached.actor = s.actor;
+    cached.difficulty = difficulty;
+  }
+  if (sameMacro && key == cached.lastKey && cached.lastStep == s.steps)
+    return cached.lastAction;
+  auto deliver = [&](const Action &a) {
+    cached.lastKey = key;
+    cached.lastAction = a;
+    cached.lastStep = s.steps;
+    return a;
+  };
+  if (cached.cursor < cached.keys.size() && cached.keys[cached.cursor] == key &&
+      std::find(actions.begin(), actions.end(),
+                cached.actions[cached.cursor]) != actions.end())
+    return deliver(cached.actions[cached.cursor++]);
+  if (actions.size() == 1)
+    return deliver(actions[0]);
+  int index = s.actor;
+  double begin = wc_now();
+  if (difficulty == 0) {
+    vector<Node> ranked;
+    auto sample = sampleHidden(s, 0);
+    for (const auto &a : actions) {
+      auto n = advance(sample, a);
+      nodes++;
+      double v = value(n, index);
+      ranked.push_back({std::move(n), a, v});
+    }
+    rankNodes(ranked);
+    return deliver(ranked[(uint32_t(s.seed + s.steps) * 1664525u) %
+                          std::min(size_t(4), ranked.size())]
+                       .root);
+  }
+  const double totalBudget = difficulty == 2 ? 8000 : 5000;
+  const bool primary = s.phase == Turn || s.phase == Draft || !sameMacro;
+  double allowance = std::max(5.0, totalBudget - cached.spent);
+  // Reserve time within the SAME dice-action allowance for newly revealed
+  // cards.
+  allowance =
+      primary ? std::max(5.0, allowance - 600) : std::min(allowance, 700.0);
+  int limit = primary ? (difficulty == 2 ? 12000000 : 8000000) : 160000;
+  SearchBudget budget{nodes, limit, begin + allowance};
+  SearchBudget initial{nodes, std::min(limit, primary ? 60000 : 120000),
+                       std::min(budget.deadline, begin + 500)};
+  auto candidates = planTurn(sampleHidden(s, 0), difficulty == 2 ? 192 : 128,
+                             primary ? 16 : 1, initial, true);
+  size_t best = 0;
+  vector<Trial> trials;
+  for (auto &n : candidates) {
+    trials.push_back({std::move(n)});
+    State expected = sampleHidden(s, 0);
+    for (const auto &a : trials.back().plan.path) {
+      trials.back().keys.push_back(publicHash(expected));
+      expected = advance(expected, a);
+    }
+  }
+  vector<size_t> active;
+  for (size_t i = 0; i < trials.size(); i++)
+    active.push_back(i);
+  if (primary && trials.size() > 1) {
+    int worlds = difficulty == 2 ? 48 : 32;
+    for (int world = 0; world < worlds && !budget.exhausted(); world++) {
+      // Common random numbers: every candidate sees the same sampled decks and
+      // future rolls in a batch. Commit a batch only when every trial finishes.
+      vector<double> batch;
+      bool complete = true;
+      for (size_t i : active) {
+        auto n = sampleHidden(s, uint32_t(world + 1) * 0x85ebca6bu);
+        for (size_t j = 0; j < trials[i].plan.path.size(); j++) {
+          if (publicHash(n) != trials[i].keys[j])
+            break;
+          n = advance(n, trials[i].plan.path[j]);
+          nodes++;
+        }
+        if (!turnDone(n, s)) {
+          SearchBudget continuation{nodes, std::min(limit, nodes + 18000),
+                                    budget.deadline};
+          auto plan = planTurn(n, 48, 1, continuation, true);
+          n = std::move(plan[0].s);
+        }
+        if (!rollout(n, budget, difficulty == 2 ? 24 : 16, index,
+                     uint32_t(world + 1) * 0x85ebca6bu)) {
+          complete = false;
+          break;
+        }
+        double own = total(n, index);
+        // A failed 40-point outcome costs four times a point of safe upside.
+        double v = own < 40 ? -100 - (40 - own) * 4 : 80 + (own - 40) * .65;
+        v -= total(n, 1 - index) * .08;
+        batch.push_back(v);
+      }
+      if (!complete)
+        break;
+      for (size_t j = 0; j < active.size(); j++) {
+        auto &t = trials[active[j]];
+        double v = batch[j];
+        t.sum += v;
+        t.squares += v * v;
+        t.worst = std::min(t.worst, v);
+        t.samples++;
+      }
+      std::stable_sort(active.begin(), active.end(), [&](size_t a, size_t b) {
+        return trials[a].rank() > trials[b].rank();
+      });
+      best = active[0];
+      if ((world == 2 || world == 5) && active.size() > 2)
+        active.resize(std::max(size_t(2), (active.size() + 1) / 2));
+    }
+  }
+  remember(s, trials[best].plan.path);
+  cached.spent += wc_now() - begin;
+  if (cached.cursor < cached.actions.size())
+    cached.cursor++;
+  return deliver(trials[best].plan.root);
+}
+
+int count(int limit = 2048) {
+  int n = get();
+  if (n < 0 || n > limit) {
+    invalid = true;
+    return 0;
+  }
+  return n;
+}
+void readGlobals() {
+  effects.clear();
+  cards.clear();
+  starts.clear();
+  gardens.clear();
+  yards.clear();
+  int n = count(2048);
+  for (int i = 0; i < n; i++)
+    effects.push_back(readEffect());
+  n = count(100);
+  for (int i = 0; i < n; i++) {
+    Card c;
+    c.tier = get();
+    c.lantern = get();
+    c.rows = list();
+    cards.push_back(c);
+  }
+  n = count(10);
+  for (int i = 0; i < n; i++)
+    starts.push_back({get(), get(), get(), get(), get()});
+  n = count(6);
+  for (int i = 0; i < n; i++)
+    gardens.push_back({get(), get(), get(), get()});
+  n = count(3);
+  for (int i = 0; i < n; i++)
+    yards.push_back({get(), get(), list()});
+  for (auto &c : colors)
+    c = list();
+  favorEffects = list();
+  well = list();
+  for (auto &d : domain)
+    d = list();
+}
+Die readDie() { return {get(), get(), get(), get()}; }
+void writeDie(const Die &d) {
+  put(d.value);
+  put(d.color);
+  put(d.pos);
+  put(d.id);
+}
+State readState() {
+  State s;
+  s.rng = static_cast<uint32_t>(get());
+  s.seed = static_cast<uint32_t>(get());
+  s.round = get();
+  s.phase = get();
+  s.actor = get();
+  s.turn = get();
+  s.steps = get();
+  s.clock = get();
+  s.order = list();
+  s.draft = list();
+  s.starts = list();
+  for (auto &p : s.players) {
+    for (int &r : p.res)
+      r = get();
+    p.influence = get();
+    p.arrival = get();
+    p.card = get();
+    p.start = get();
+    p.turns = get();
+    int n = count(5);
+    for (int i = 0; i < n; i++)
+      p.court.push_back({get(), get()});
+    p.garden = list();
+    p.warrior = list();
+    p.lantern = list();
+  }
+  for (int &r : s.rooms)
+    r = get();
+  for (auto &d : s.decks)
+    d = list();
+  s.favors = list();
+  for (auto &b : s.bridges) {
+    int n = count(3);
+    for (int i = 0; i < n; i++)
+      b.push_back(readDie());
+  }
+  for (auto &d : s.occupied)
+    d = readDie();
+  int n = count(256);
+  for (int i = 0; i < n; i++)
+    s.pending.push_back(readEffect());
+  s.used = list();
+  return s;
+}
+void writeState(const State &s) {
+  put(s.rng);
+  put(s.seed);
+  put(s.round);
+  put(s.phase);
+  put(s.actor);
+  put(s.turn);
+  put(s.steps);
+  put(s.clock);
+  putlist(s.order);
+  putlist(s.draft);
+  putlist(s.starts);
+  for (const auto &p : s.players) {
+    for (int r : p.res)
+      put(r);
+    put(p.influence);
+    put(p.arrival);
+    put(p.card);
+    put(p.start);
+    put(p.turns);
+    put(p.court.size());
+    for (auto c : p.court) {
+      put(c.floor);
+      put(c.room);
+    }
+    putlist(p.garden);
+    putlist(p.warrior);
+    putlist(p.lantern);
+  }
+  for (int r : s.rooms)
+    put(r);
+  for (const auto &d : s.decks)
+    putlist(d);
+  putlist(s.favors);
+  for (const auto &b : s.bridges) {
+    put(b.size());
+    for (auto d : b)
+      writeDie(d);
+  }
+  for (auto d : s.occupied)
+    writeDie(d);
+  put(s.pending.size());
+  for (const auto &e : s.pending)
+    writeEffect(e);
+  putlist(s.used);
+}
+void writeAction(const Action &a) {
+  put(a.t);
+  put(a.a);
+  put(a.b);
+  put(a.c);
+  put(a.d);
+}
+bool check(const State &s) {
+  auto eff = [](int id) { return id >= 0 && id < int(effects.size()); };
+  auto card = [](int id) { return id >= 0 && id < int(cards.size()); };
+  auto task = [&](const Effect &e) {
+    if (e.k < 0 || e.k > EndRound)
+      return false;
+    for (int id : e.kids)
+      if (!eff(id))
+        return false;
+    if (e.k == Gain && (e.a < 0 || e.a > 5 || e.b < 0 || e.b > 100))
+      return false;
+    if (e.k == Pay && (e.a < 0 || e.a > 5 || e.kids.size() != 1))
+      return false;
+    return true;
+  };
+  for (const auto &e : effects)
+    if (!task(e))
+      return false;
+  for (const auto &c : cards) {
+    if (c.rows.size() != (c.tier == 2 ? 2u : 3u) || !eff(c.lantern))
+      return false;
+    for (int id : c.rows)
+      if (!eff(id))
+        return false;
+  }
+  if (s.actor < 0 || s.actor > 1 || s.phase < 0 || s.phase > 4 || s.round < 1 ||
+      s.round > 3 || s.order.size() != 2 || s.order[0] + s.order[1] != 1 ||
+      s.turn < 0 || s.turn > 6)
+    return false;
+  if (gardens.size() != 6 || yards.size() != 3 || s.favors.size() != 3)
+    return false;
+  for (int i : s.order)
+    if (i < 0 || i > 1)
+      return false;
+  for (int id : s.starts)
+    if (id < 0 || id >= int(starts.size()))
+      return false;
+  for (const auto &x : starts)
+    if (!eff(x.gain) || !eff(x.lantern) || !card(x.card))
+      return false;
+  for (const auto &g : gardens)
+    if (!eff(g.effect) || g.bridge < 0 || g.bridge > 2)
+      return false;
+  for (const auto &y : yards)
+    for (int id : y.effects)
+      if (!eff(id))
+        return false;
+  for (int id : well)
+    if (!eff(id))
+      return false;
+  for (int id : favorEffects)
+    if (!eff(id))
+      return false;
+  for (const auto &d : domain) {
+    if (d.size() != 6)
+      return false;
+    for (int id : d)
+      if (!eff(id))
+        return false;
+  }
+  for (int i = 0; i < 5; i++) {
+    if (!card(s.rooms[i]) || colors[i].size() != cards[s.rooms[i]].rows.size())
+      return false;
+    for (int c : colors[i])
+      if (c < 0 || c > 2)
+        return false;
+  }
+  for (const auto &deck : s.decks)
+    for (int id : deck)
+      if (!card(id))
+        return false;
+  for (const auto &p : s.players) {
+    if (!card(p.card) || p.court.size() > 5 || p.garden.size() > 5 ||
+        p.warrior.size() > 5 || p.influence < 0 || p.influence > 20)
+      return false;
+    for (int r : p.res)
+      if (r < 0 || r > 1000000)
+        return false;
+    for (const auto &c : p.court)
+      if (c.floor < 0 || c.floor > 3)
+        return false;
+    for (int i : p.garden)
+      if (i < 0 || i >= 6)
+        return false;
+    for (int i : p.warrior)
+      if (i < 0 || i >= 3)
+        return false;
+    for (int id : p.lantern)
+      if (!eff(id))
+        return false;
+  }
+  for (const auto &e : s.pending)
+    if (!task(e))
+      return false;
+  return true;
+}
+extern "C" {
+int abi_version() { return 1; }
+double *input_ptr() { return input; }
+double *output_ptr() { return output; }
+int run(int op, int length, int difficulty) {
+  invalid = false;
+  record = false;
+  ri = wi = 0;
+  ilen = length;
+  events.clear();
+  if (length < 1 || length > CAP || op < 0 || op > 3 || difficulty < 0 ||
+      difficulty > 2)
+    return -1;
+  if (get() != 1)
+    return -2;
+  readGlobals();
+  State s = readState();
+  if (invalid || !check(s))
+    return -3;
+  if (op == 0) {
+    auto actions = legal(s);
+    put(actions.size());
+    for (const auto &a : actions)
+      writeAction(a);
+  } else if (op == 1) {
+    Action a{get(), get(), get(), get(), get()};
+    auto actions = legal(s);
+    if (invalid ||
+        std::find(actions.begin(), actions.end(), a) == actions.end())
+      return -4;
+    record = true;
+    s = advance(std::move(s), a);
+    record = false;
+    writeState(s);
+    put(events.size());
+    for (const auto &e : events) {
+      put(e.type);
+      put(e.player);
+      put(e.a);
+      put(e.b);
+      put(e.c);
+      put(e.d);
+    }
+  } else if (op == 2) {
+    for (int i = 0; i < 2; i++)
+      for (int n : score(s, i))
+        put(n);
+  } else {
+    int nodes = 0;
+    double start = wc_now();
+    Action a = search(s, difficulty, nodes);
+    writeAction(a);
+    put(nodes);
+    put(wc_now() - start);
+  }
+  return invalid ? -5 : wi;
+}
+}
+#ifndef __EMSCRIPTEN__
+#include <iomanip>
+#include <iostream>
+int main() {
+  std::cout << std::setprecision(17);
+  int op, length, difficulty;
+  while (std::cin >> op >> length >> difficulty) {
+    if (length < 0 || length > CAP)
+      return 1;
+    for (int i = 0; i < length; i++)
+      std::cin >> input[i];
+    int n = run(op, length, difficulty);
+    std::cout << n;
+    for (int i = 0; i < n; i++)
+      std::cout << ' ' << output[i];
+    std::cout << '\n';
+  }
+  return 0;
+}
+#endif

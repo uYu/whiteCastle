@@ -1,0 +1,362 @@
+{
+  "difficulty": "normal",
+  "pairs": 20,
+  "firstSeed": 7000,
+  "baselineSha256": "99a1cd96fb41fd7cb9864ddf8ce3877d492a48c63831d72fdf82b3e90742f789",
+  "currentSha256": "adf601220dc133f4db70b2595117083130bf94ac089ddc8e9618e0ac75a96eb5",
+  "games": [
+    {
+      "seed": 7000,
+      "seat": 0,
+      "score": 40,
+      "baselineScore": 61,
+      "won": false,
+      "steps": 176
+    },
+    {
+      "seed": 7000,
+      "seat": 1,
+      "score": 58,
+      "baselineScore": 58,
+      "won": false,
+      "steps": 186
+    },
+    {
+      "seed": 7001,
+      "seat": 0,
+      "score": 46,
+      "baselineScore": 49,
+      "won": false,
+      "steps": 192
+    },
+    {
+      "seed": 7001,
+      "seat": 1,
+      "score": 42,
+      "baselineScore": 49,
+      "won": false,
+      "steps": 190
+    },
+    {
+      "seed": 7002,
+      "seat": 0,
+      "score": 63,
+      "baselineScore": 39,
+      "won": true,
+      "steps": 212
+    },
+    {
+      "seed": 7002,
+      "seat": 1,
+      "score": 71,
+      "baselineScore": 40,
+      "won": true,
+      "steps": 227
+    },
+    {
+      "seed": 7003,
+      "seat": 0,
+      "score": 45,
+      "baselineScore": 43,
+      "won": true,
+      "steps": 176
+    },
+    {
+      "seed": 7003,
+      "seat": 1,
+      "score": 52,
+      "baselineScore": 24,
+      "won": true,
+      "steps": 165
+    },
+    {
+      "seed": 7004,
+      "seat": 0,
+      "score": 42,
+      "baselineScore": 36,
+      "won": true,
+      "steps": 148
+    },
+    {
+      "seed": 7004,
+      "seat": 1,
+      "score": 50,
+      "baselineScore": 50,
+      "won": false,
+      "steps": 174
+    },
+    {
+      "seed": 7005,
+      "seat": 0,
+      "score": 64,
+      "baselineScore": 40,
+      "won": true,
+      "steps": 195
+    },
+    {
+      "seed": 7005,
+      "seat": 1,
+      "score": 68,
+      "baselineScore": 33,
+      "won": true,
+      "steps": 210
+    },
+    {
+      "seed": 7006,
+      "seat": 0,
+      "score": 47,
+      "baselineScore": 45,
+      "won": true,
+      "steps": 176
+    },
+    {
+      "seed": 7006,
+      "seat": 1,
+      "score": 76,
+      "baselineScore": 61,
+      "won": true,
+      "steps": 251
+    },
+    {
+      "seed": 7007,
+      "seat": 0,
+      "score": 48,
+      "baselineScore": 23,
+      "won": true,
+      "steps": 138
+    },
+    {
+      "seed": 7007,
+      "seat": 1,
+      "score": 51,
+      "baselineScore": 31,
+      "won": true,
+      "steps": 157
+    },
+    {
+      "seed": 7008,
+      "seat": 0,
+      "score": 59,
+      "baselineScore": 48,
+      "won": true,
+      "steps": 190
+    },
+    {
+      "seed": 7008,
+      "seat": 1,
+      "score": 66,
+      "baselineScore": 45,
+      "won": true,
+      "steps": 184
+    },
+    {
+      "seed": 7009,
+      "seat": 0,
+      "score": 50,
+      "baselineScore": 47,
+      "won": true,
+      "steps": 180
+    },
+    {
+      "seed": 7009,
+      "seat": 1,
+      "score": 33,
+      "baselineScore": 61,
+      "won": false,
+      "steps": 170
+    },
+    {
+      "seed": 7010,
+      "seat": 0,
+      "score": 58,
+      "baselineScore": 63,
+      "won": false,
+      "steps": 222
+    },
+    {
+      "seed": 7010,
+      "seat": 1,
+      "score": 68,
+      "baselineScore": 74,
+      "won": false,
+      "steps": 247
+    },
+    {
+      "seed": 7011,
+      "seat": 0,
+      "score": 61,
+      "baselineScore": 39,
+      "won": true,
+      "steps": 187
+    },
+    {
+      "seed": 7011,
+      "seat": 1,
+      "score": 58,
+      "baselineScore": 61,
+      "won": false,
+      "steps": 211
+    },
+    {
+      "seed": 7012,
+      "seat": 0,
+      "score": 40,
+      "baselineScore": 54,
+      "won": false,
+      "steps": 157
+    },
+    {
+      "seed": 7012,
+      "seat": 1,
+      "score": 54,
+      "baselineScore": 59,
+      "won": false,
+      "steps": 183
+    },
+    {
+      "seed": 7013,
+      "seat": 0,
+      "score": 57,
+      "baselineScore": 57,
+      "won": false,
+      "steps": 200
+    },
+    {
+      "seed": 7013,
+      "seat": 1,
+      "score": 48,
+      "baselineScore": 50,
+      "won": false,
+      "steps": 161
+    },
+    {
+      "seed": 7014,
+      "seat": 0,
+      "score": 97,
+      "baselineScore": 64,
+      "won": true,
+      "steps": 254
+    },
+    {
+      "seed": 7014,
+      "seat": 1,
+      "score": 73,
+      "baselineScore": 45,
+      "won": true,
+      "steps": 231
+    },
+    {
+      "seed": 7015,
+      "seat": 0,
+      "score": 76,
+      "baselineScore": 56,
+      "won": true,
+      "steps": 252
+    },
+    {
+      "seed": 7015,
+      "seat": 1,
+      "score": 73,
+      "baselineScore": 62,
+      "won": true,
+      "steps": 251
+    },
+    {
+      "seed": 7016,
+      "seat": 0,
+      "score": 70,
+      "baselineScore": 39,
+      "won": true,
+      "steps": 181
+    },
+    {
+      "seed": 7016,
+      "seat": 1,
+      "score": 60,
+      "baselineScore": 63,
+      "won": false,
+      "steps": 199
+    },
+    {
+      "seed": 7017,
+      "seat": 0,
+      "score": 66,
+      "baselineScore": 45,
+      "won": true,
+      "steps": 194
+    },
+    {
+      "seed": 7017,
+      "seat": 1,
+      "score": 58,
+      "baselineScore": 39,
+      "won": true,
+      "steps": 181
+    },
+    {
+      "seed": 7018,
+      "seat": 0,
+      "score": 66,
+      "baselineScore": 56,
+      "won": true,
+      "steps": 198
+    },
+    {
+      "seed": 7018,
+      "seat": 1,
+      "score": 50,
+      "baselineScore": 54,
+      "won": false,
+      "steps": 185
+    },
+    {
+      "seed": 7019,
+      "seat": 0,
+      "score": 54,
+      "baselineScore": 35,
+      "won": true,
+      "steps": 154
+    },
+    {
+      "seed": 7019,
+      "seat": 1,
+      "score": 35,
+      "baselineScore": 44,
+      "won": false,
+      "steps": 149
+    }
+  ],
+  "wins": 24,
+  "losses": 16,
+  "winRate": 0.6,
+  "meanScore": 57.325,
+  "meanBaselineScore": 48.55,
+  "scoreFloor": 40,
+  "minScore": 33,
+  "belowFloor": [
+    {
+      "seed": 7009,
+      "seat": 1,
+      "score": 33,
+      "baselineScore": 61,
+      "won": false,
+      "steps": 170
+    },
+    {
+      "seed": 7019,
+      "seat": 1,
+      "score": 35,
+      "baselineScore": 44,
+      "won": false,
+      "steps": 149
+    }
+  ],
+  "passRate": 0.95,
+  "decisions": 3826,
+  "nodes": 21990616,
+  "latencyMs": {
+    "median": 7.1,
+    "p95": 19.7,
+    "max": 38.6
+  }
+}

@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.20)
+project(white_castle LANGUAGES CXX)
+add_executable(white-castle white_castle.cpp)
+target_compile_features(white-castle PRIVATE cxx_std_20)
+target_compile_options(white-castle PRIVATE -O3 -Wall -Wextra -Wpedantic)

@@ -1,0 +1,71 @@
+{
+  "mode": "new-vs-new",
+  "difficulty": "normal",
+  "count": 50,
+  "firstSeed": 20000,
+  "lastSeed": 20049,
+  "currentSha256": "0ae1bd21816db5eaf8cd3ed0d1810ad607b6f5d5946719b8c234757a3662bb61",
+  "samples": [
+    {
+      "sample": 1,
+      "number": 1,
+      "seed": 20000,
+      "replay": "audits/selfplay-normal-20000-0ae1bd21816d/replays/game-20000.json"
+    },
+    {
+      "sample": 2,
+      "number": 6,
+      "seed": 20005,
+      "replay": "audits/selfplay-normal-20000-0ae1bd21816d/replays/game-20005.json"
+    },
+    {
+      "sample": 3,
+      "number": 11,
+      "seed": 20010,
+      "replay": "audits/selfplay-normal-20000-0ae1bd21816d/replays/game-20010.json"
+    },
+    {
+      "sample": 4,
+      "number": 16,
+      "seed": 20015,
+      "replay": "audits/selfplay-normal-20000-0ae1bd21816d/replays/game-20015.json"
+    },
+    {
+      "sample": 5,
+      "number": 21,
+      "seed": 20020,
+      "replay": "audits/selfplay-normal-20000-0ae1bd21816d/replays/game-20020.json"
+    },
+    {
+      "sample": 6,
+      "number": 26,
+      "seed": 20025,
+      "replay": "audits/selfplay-normal-20000-0ae1bd21816d/replays/game-20025.json"
+    },
+    {
+      "sample": 7,
+      "number": 31,
+      "seed": 20030,
+      "replay": "audits/selfplay-normal-20000-0ae1bd21816d/replays/game-20030.json"
+    },
+    {
+      "sample": 8,
+      "number": 36,
+      "seed": 20035,
+      "replay": "audits/selfplay-normal-20000-0ae1bd21816d/replays/game-20035.json"
+    },
+    {
+      "sample": 9,
+      "number": 41,
+      "seed": 20040,
+      "replay": "audits/selfplay-normal-20000-0ae1bd21816d/replays/game-20040.json"
+    },
+    {
+      "sample": 10,
+      "number": 46,
+      "seed": 20045,
+      "replay": "audits/selfplay-normal-20000-0ae1bd21816d/replays/game-20045.json"
+    }
+  ],
+  "selectionMethod": "Every fifth game, selected before results; both players run identical current Wasm bytes; initial first player alternates."
+}

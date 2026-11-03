@@ -1,0 +1,44 @@
+{
+  "backend": "C++ / WebAssembly",
+  "difficulty": "normal",
+  "pairs": 1,
+  "firstSeed": 9036,
+  "baselineSha256": "99a1cd96fb41fd7cb9864ddf8ce3877d492a48c63831d72fdf82b3e90742f789",
+  "currentSha256": "0ae1bd21816db5eaf8cd3ed0d1810ad607b6f5d5946719b8c234757a3662bb61",
+  "games": [
+    {
+      "seed": 9036,
+      "seat": 0,
+      "score": 53,
+      "baselineScore": 54,
+      "won": false,
+      "steps": 161
+    },
+    {
+      "seed": 9036,
+      "seat": 1,
+      "score": 54,
+      "baselineScore": 52,
+      "won": true,
+      "steps": 177
+    }
+  ],
+  "wins": 1,
+  "losses": 1,
+  "winRate": 0.5,
+  "meanScore": 53.5,
+  "meanBaselineScore": 53,
+  "scoreFloor": 40,
+  "minScore": 53,
+  "belowFloor": [],
+  "passRate": 1,
+  "decisions": 190,
+  "cachedDecisions": 160,
+  "maxDiceActionMs": 4254.7,
+  "nodes": 16782649,
+  "latencyMs": {
+    "median": 0,
+    "p95": 2176.2,
+    "max": 4254.6
+  }
+}

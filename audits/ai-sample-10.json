@@ -1,0 +1,311 @@
+{
+  "currentSha256": "0ae1bd21816db5eaf8cd3ed0d1810ad607b6f5d5946719b8c234757a3662bb61",
+  "sampling": "Preselected ten distinct seeds across the four test batches; current AI is player 1 (red); no score filtering.",
+  "count": 10,
+  "minimum": 39,
+  "mean": 62.8,
+  "passed": 9,
+  "wins": 8,
+  "games": [
+    {
+      "number": 1,
+      "seed": 10000,
+      "seat": 1,
+      "score": 39,
+      "opponentScore": 40,
+      "breakdown": {
+        "家族分": 12,
+        "钱币与印章": 1,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 11,
+        "武士": 2,
+        "园丁": 10
+      },
+      "opponentBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 2,
+        "剩余资源": 4,
+        "岁时影响力": 3,
+        "家臣": 12,
+        "武士": 2,
+        "园丁": 17
+      },
+      "won": false,
+      "passed": false,
+      "screenshot": "screenshots/sample-01-10000-full.jpg",
+      "scoreScreenshot": "screenshots/sample-01-10000-score.jpg",
+      "replay": "replays/0ae1bd21816d/ai-normal-10000-1.json"
+    },
+    {
+      "number": 2,
+      "seed": 10001,
+      "seat": 1,
+      "score": 71,
+      "opponentScore": 38,
+      "breakdown": {
+        "家族分": 9,
+        "钱币与印章": 1,
+        "剩余资源": 4,
+        "岁时影响力": 3,
+        "家臣": 28,
+        "武士": 18,
+        "园丁": 8
+      },
+      "opponentBreakdown": {
+        "家族分": 5,
+        "钱币与印章": 1,
+        "剩余资源": 5,
+        "岁时影响力": 0,
+        "家臣": 10,
+        "武士": 4,
+        "园丁": 13
+      },
+      "won": true,
+      "passed": true,
+      "screenshot": "screenshots/sample-02-10001-full.jpg",
+      "scoreScreenshot": "screenshots/sample-02-10001-score.jpg",
+      "replay": "replays/0ae1bd21816d/ai-normal-10001-1.json"
+    },
+    {
+      "number": 3,
+      "seed": 10002,
+      "seat": 1,
+      "score": 79,
+      "opponentScore": 34,
+      "breakdown": {
+        "家族分": 13,
+        "钱币与印章": 1,
+        "剩余资源": 1,
+        "岁时影响力": 3,
+        "家臣": 23,
+        "武士": 18,
+        "园丁": 20
+      },
+      "opponentBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 2,
+        "剩余资源": 5,
+        "岁时影响力": 0,
+        "家臣": 0,
+        "武士": 0,
+        "园丁": 27
+      },
+      "won": true,
+      "passed": true,
+      "screenshot": "screenshots/sample-03-10002-full.jpg",
+      "scoreScreenshot": "screenshots/sample-03-10002-score.jpg",
+      "replay": "replays/0ae1bd21816d/ai-normal-10002-1.json"
+    },
+    {
+      "number": 4,
+      "seed": 10013,
+      "seat": 1,
+      "score": 53,
+      "opponentScore": 20,
+      "breakdown": {
+        "家族分": 13,
+        "钱币与印章": 0,
+        "剩余资源": 1,
+        "岁时影响力": 3,
+        "家臣": 15,
+        "武士": 6,
+        "园丁": 15
+      },
+      "opponentBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 2,
+        "剩余资源": 4,
+        "岁时影响力": 0,
+        "家臣": 0,
+        "武士": 0,
+        "园丁": 14
+      },
+      "won": true,
+      "passed": true,
+      "screenshot": "screenshots/sample-04-10013-full.jpg",
+      "scoreScreenshot": "screenshots/sample-04-10013-score.jpg",
+      "replay": "replays/0ae1bd21816d/ai-normal-10013-1.json"
+    },
+    {
+      "number": 5,
+      "seed": 10014,
+      "seat": 1,
+      "score": 68,
+      "opponentScore": 61,
+      "breakdown": {
+        "家族分": 10,
+        "钱币与印章": 0,
+        "剩余资源": 1,
+        "岁时影响力": 6,
+        "家臣": 18,
+        "武士": 15,
+        "园丁": 18
+      },
+      "opponentBreakdown": {
+        "家族分": 11,
+        "钱币与印章": 1,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 19,
+        "武士": 9,
+        "园丁": 16
+      },
+      "won": true,
+      "passed": true,
+      "screenshot": "screenshots/sample-05-10014-full.jpg",
+      "scoreScreenshot": "screenshots/sample-05-10014-score.jpg",
+      "replay": "replays/0ae1bd21816d/ai-normal-10014-1.json"
+    },
+    {
+      "number": 6,
+      "seed": 10026,
+      "seat": 1,
+      "score": 64,
+      "opponentScore": 38,
+      "breakdown": {
+        "家族分": 15,
+        "钱币与印章": 1,
+        "剩余资源": 4,
+        "岁时影响力": 3,
+        "家臣": 17,
+        "武士": 12,
+        "园丁": 12
+      },
+      "opponentBreakdown": {
+        "家族分": 12,
+        "钱币与印章": 2,
+        "剩余资源": 5,
+        "岁时影响力": 0,
+        "家臣": 0,
+        "武士": 0,
+        "园丁": 19
+      },
+      "won": true,
+      "passed": true,
+      "screenshot": "screenshots/sample-06-10026-full.jpg",
+      "scoreScreenshot": "screenshots/sample-06-10026-score.jpg",
+      "replay": "replays/0ae1bd21816d/ai-normal-10026-1.json"
+    },
+    {
+      "number": 7,
+      "seed": 10027,
+      "seat": 1,
+      "score": 65,
+      "opponentScore": 50,
+      "breakdown": {
+        "家族分": 9,
+        "钱币与印章": 0,
+        "剩余资源": 1,
+        "岁时影响力": 3,
+        "家臣": 22,
+        "武士": 15,
+        "园丁": 15
+      },
+      "opponentBreakdown": {
+        "家族分": 10,
+        "钱币与印章": 1,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 23,
+        "武士": 2,
+        "园丁": 9
+      },
+      "won": true,
+      "passed": true,
+      "screenshot": "screenshots/sample-07-10027-full.jpg",
+      "scoreScreenshot": "screenshots/sample-07-10027-score.jpg",
+      "replay": "replays/0ae1bd21816d/ai-normal-10027-1.json"
+    },
+    {
+      "number": 8,
+      "seed": 10039,
+      "seat": 1,
+      "score": 65,
+      "opponentScore": 70,
+      "breakdown": {
+        "家族分": 14,
+        "钱币与印章": 2,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 21,
+        "武士": 18,
+        "园丁": 5
+      },
+      "opponentBreakdown": {
+        "家族分": 16,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 20,
+        "武士": 21,
+        "园丁": 11
+      },
+      "won": false,
+      "passed": true,
+      "screenshot": "screenshots/sample-08-10039-full.jpg",
+      "scoreScreenshot": "screenshots/sample-08-10039-score.jpg",
+      "replay": "replays/0ae1bd21816d/ai-normal-10039-1.json"
+    },
+    {
+      "number": 9,
+      "seed": 10040,
+      "seat": 1,
+      "score": 74,
+      "opponentScore": 25,
+      "breakdown": {
+        "家族分": 8,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 3,
+        "家臣": 15,
+        "武士": 28,
+        "园丁": 18
+      },
+      "opponentBreakdown": {
+        "家族分": 0,
+        "钱币与印章": 0,
+        "剩余资源": 4,
+        "岁时影响力": 0,
+        "家臣": 0,
+        "武士": 0,
+        "园丁": 21
+      },
+      "won": true,
+      "passed": true,
+      "screenshot": "screenshots/sample-09-10040-full.jpg",
+      "scoreScreenshot": "screenshots/sample-09-10040-score.jpg",
+      "replay": "replays/0ae1bd21816d/ai-normal-10040-1.json"
+    },
+    {
+      "number": 10,
+      "seed": 10041,
+      "seat": 1,
+      "score": 50,
+      "opponentScore": 42,
+      "breakdown": {
+        "家族分": 10,
+        "钱币与印章": 0,
+        "剩余资源": 2,
+        "岁时影响力": 0,
+        "家臣": 18,
+        "武士": 15,
+        "园丁": 5
+      },
+      "opponentBreakdown": {
+        "家族分": 3,
+        "钱币与印章": 0,
+        "剩余资源": 3,
+        "岁时影响力": 0,
+        "家臣": 17,
+        "武士": 6,
+        "园丁": 13
+      },
+      "won": true,
+      "passed": true,
+      "screenshot": "screenshots/sample-10-10041-full.jpg",
+      "scoreScreenshot": "screenshots/sample-10-10041-score.jpg",
+      "replay": "replays/0ae1bd21816d/ai-normal-10041-1.json"
+    }
+  ]
+}

@@ -1,0 +1,540 @@
+{
+  "sourcePage": "https://www.ludex.dev/the-white-castle/cards/",
+  "copyright": "The White Castle © Devir. Illustration: Joan Guardiet. Images referenced by Ludex from a public Tabletop Simulator mod. See source page for provenance.",
+  "assets": [
+    {
+      "label": "The main board",
+      "file": "art/original/board-main.webp",
+      "source": "https://img.ludex.dev/_astro/board-main.CByAhR6B_1OmCNG.webp",
+      "bytes": 236508
+    },
+    {
+      "label": "A Domain board",
+      "file": "art/original/domain-board.webp",
+      "source": "https://img.ludex.dev/_astro/domain-board.P_Vo0aaR_WUguC.webp",
+      "bytes": 161802
+    },
+    {
+      "label": "Steward card 1",
+      "file": "art/original/steward-1.webp",
+      "source": "https://img.ludex.dev/_astro/steward-1.BwbjGwCW_29py6o.webp",
+      "bytes": 42722
+    },
+    {
+      "label": "Steward card 2",
+      "file": "art/original/steward-2.webp",
+      "source": "https://img.ludex.dev/_astro/steward-2.bWY72HgB_2txmX5.webp",
+      "bytes": 29074
+    },
+    {
+      "label": "Steward card 3",
+      "file": "art/original/steward-3.webp",
+      "source": "https://img.ludex.dev/_astro/steward-3.c23t6wO7_Z2iXTzR.webp",
+      "bytes": 30356
+    },
+    {
+      "label": "Steward card 4",
+      "file": "art/original/steward-4.webp",
+      "source": "https://img.ludex.dev/_astro/steward-4.D1XnJtQI_1UxlyC.webp",
+      "bytes": 34534
+    },
+    {
+      "label": "Steward card 5",
+      "file": "art/original/steward-5.webp",
+      "source": "https://img.ludex.dev/_astro/steward-5.qFmNUX11_Z1mOlVt.webp",
+      "bytes": 32390
+    },
+    {
+      "label": "Steward card 6",
+      "file": "art/original/steward-6.webp",
+      "source": "https://img.ludex.dev/_astro/steward-6.4ToqebAu_ybilv.webp",
+      "bytes": 34750
+    },
+    {
+      "label": "Steward card 7",
+      "file": "art/original/steward-7.webp",
+      "source": "https://img.ludex.dev/_astro/steward-7.BKqhXKyu_2wRBBv.webp",
+      "bytes": 41818
+    },
+    {
+      "label": "Steward card 8",
+      "file": "art/original/steward-8.webp",
+      "source": "https://img.ludex.dev/_astro/steward-8.CJk9Jyyo_Dvu7b.webp",
+      "bytes": 38036
+    },
+    {
+      "label": "Steward card 9",
+      "file": "art/original/steward-9.webp",
+      "source": "https://img.ludex.dev/_astro/steward-9.CU1K86EU_sSDxN.webp",
+      "bytes": 35352
+    },
+    {
+      "label": "Steward card 10",
+      "file": "art/original/steward-10.webp",
+      "source": "https://img.ludex.dev/_astro/steward-10.stCs7qMw_H2Wo9.webp",
+      "bytes": 39494
+    },
+    {
+      "label": "Steward card 11",
+      "file": "art/original/steward-11.webp",
+      "source": "https://img.ludex.dev/_astro/steward-11.BntFe887_Z1gCVnP.webp",
+      "bytes": 33506
+    },
+    {
+      "label": "Steward card 12",
+      "file": "art/original/steward-12.webp",
+      "source": "https://img.ludex.dev/_astro/steward-12.BG5wySGo_2tkcdK.webp",
+      "bytes": 30790
+    },
+    {
+      "label": "Steward card 13",
+      "file": "art/original/steward-13.webp",
+      "source": "https://img.ludex.dev/_astro/steward-13.CYz0CZTH_1lUUwf.webp",
+      "bytes": 43048
+    },
+    {
+      "label": "Steward card 14",
+      "file": "art/original/steward-14.webp",
+      "source": "https://img.ludex.dev/_astro/steward-14.DIql7glu_Z1wjV8r.webp",
+      "bytes": 34890
+    },
+    {
+      "label": "Steward card 15",
+      "file": "art/original/steward-15.webp",
+      "source": "https://img.ludex.dev/_astro/steward-15.CAGynQi5_1cHJMS.webp",
+      "bytes": 34442
+    },
+    {
+      "label": "Diplomat card 1",
+      "file": "art/original/diplomat-1.webp",
+      "source": "https://img.ludex.dev/_astro/diplomat-1.vbO3lAJN_w2OF9.webp",
+      "bytes": 31614
+    },
+    {
+      "label": "Diplomat card 2",
+      "file": "art/original/diplomat-2.webp",
+      "source": "https://img.ludex.dev/_astro/diplomat-2.ccxCnbYh_1kq1oM.webp",
+      "bytes": 28596
+    },
+    {
+      "label": "Diplomat card 3",
+      "file": "art/original/diplomat-3.webp",
+      "source": "https://img.ludex.dev/_astro/diplomat-3.CQVMkLii_1fEXhH.webp",
+      "bytes": 27564
+    },
+    {
+      "label": "Diplomat card 4",
+      "file": "art/original/diplomat-4.webp",
+      "source": "https://img.ludex.dev/_astro/diplomat-4.Ct_sA_yV_ZfmMxw.webp",
+      "bytes": 33084
+    },
+    {
+      "label": "Diplomat card 5",
+      "file": "art/original/diplomat-5.webp",
+      "source": "https://img.ludex.dev/_astro/diplomat-5.BSGA0B_2_Z2cIl7x.webp",
+      "bytes": 23594
+    },
+    {
+      "label": "Diplomat card 6",
+      "file": "art/original/diplomat-6.webp",
+      "source": "https://img.ludex.dev/_astro/diplomat-6.DYICexZX_Z26bcbm.webp",
+      "bytes": 23596
+    },
+    {
+      "label": "Diplomat card 7",
+      "file": "art/original/diplomat-7.webp",
+      "source": "https://img.ludex.dev/_astro/diplomat-7.DepnVmI__L05Bw.webp",
+      "bytes": 26546
+    },
+    {
+      "label": "Diplomat card 8",
+      "file": "art/original/diplomat-8.webp",
+      "source": "https://img.ludex.dev/_astro/diplomat-8.16JamwoK_Z1KT3B0.webp",
+      "bytes": 28636
+    },
+    {
+      "label": "Diplomat card 9",
+      "file": "art/original/diplomat-9.webp",
+      "source": "https://img.ludex.dev/_astro/diplomat-9.Btg0HeaX_Z1catDF.webp",
+      "bytes": 29700
+    },
+    {
+      "label": "Diplomat card 10",
+      "file": "art/original/diplomat-10.webp",
+      "source": "https://img.ludex.dev/_astro/diplomat-10.DAggooEY_8oJdk.webp",
+      "bytes": 27968
+    },
+    {
+      "label": "Diplomat card 11",
+      "file": "art/original/diplomat-11.webp",
+      "source": "https://img.ludex.dev/_astro/diplomat-11.BwSQtw0S_14gNuV.webp",
+      "bytes": 35912
+    },
+    {
+      "label": "Diplomat card 12",
+      "file": "art/original/diplomat-12.webp",
+      "source": "https://img.ludex.dev/_astro/diplomat-12.CEUA--1b_Zv3zlM.webp",
+      "bytes": 24984
+    },
+    {
+      "label": "Daimyo card 1",
+      "file": "art/original/daimyo-1.webp",
+      "source": "https://img.ludex.dev/_astro/daimyo-1.KW7Wq7co_CD47w.webp",
+      "bytes": 19286
+    },
+    {
+      "label": "Daimyo card 2",
+      "file": "art/original/daimyo-2.webp",
+      "source": "https://img.ludex.dev/_astro/daimyo-2.BunwMbD2_mwbYj.webp",
+      "bytes": 19236
+    },
+    {
+      "label": "Daimyo card 3",
+      "file": "art/original/daimyo-3.webp",
+      "source": "https://img.ludex.dev/_astro/daimyo-3.011lHGpa_1d5ADq.webp",
+      "bytes": 18864
+    },
+    {
+      "label": "Daimyo card 4",
+      "file": "art/original/daimyo-4.webp",
+      "source": "https://img.ludex.dev/_astro/daimyo-4.Dkmc4iLY_ZryBpf.webp",
+      "bytes": 30874
+    },
+    {
+      "label": "Daimyo card 5",
+      "file": "art/original/daimyo-5.webp",
+      "source": "https://img.ludex.dev/_astro/daimyo-5.Bps5HW9o_2bXfWe.webp",
+      "bytes": 21428
+    },
+    {
+      "label": "Daimyo card 6",
+      "file": "art/original/daimyo-6.webp",
+      "source": "https://img.ludex.dev/_astro/daimyo-6.CeF2THOi_Z1iXoNU.webp",
+      "bytes": 19374
+    },
+    {
+      "label": "Daimyo card 7",
+      "file": "art/original/daimyo-7.webp",
+      "source": "https://img.ludex.dev/_astro/daimyo-7.B4ZjAEhW_Z10cBWP.webp",
+      "bytes": 35784
+    },
+    {
+      "label": "Daimyo card 8",
+      "file": "art/original/daimyo-8.webp",
+      "source": "https://img.ludex.dev/_astro/daimyo-8.BVQni77u_Z19KJJ.webp",
+      "bytes": 18212
+    },
+    {
+      "label": "Daimyo card 9",
+      "file": "art/original/daimyo-9.webp",
+      "source": "https://img.ludex.dev/_astro/daimyo-9.CeeHIC70_23JfvK.webp",
+      "bytes": 21212
+    },
+    {
+      "label": "Daimyo card 10",
+      "file": "art/original/daimyo-10.webp",
+      "source": "https://img.ludex.dev/_astro/daimyo-10.BbdryFqM_Z1be8pM.webp",
+      "bytes": 19066
+    },
+    {
+      "label": "Stone Garden 1",
+      "file": "art/original/garden-stone-1.webp",
+      "source": "https://img.ludex.dev/_astro/garden-stone-1.DmjqcaOi_ZnGHxN.webp",
+      "bytes": 37832
+    },
+    {
+      "label": "Stone Garden 2",
+      "file": "art/original/garden-stone-2.webp",
+      "source": "https://img.ludex.dev/_astro/garden-stone-2.DAOXlTKj_Z1kDv52.webp",
+      "bytes": 34710
+    },
+    {
+      "label": "Stone Garden 3",
+      "file": "art/original/garden-stone-3.webp",
+      "source": "https://img.ludex.dev/_astro/garden-stone-3.CupxW8Ph_2s9d0l.webp",
+      "bytes": 26462
+    },
+    {
+      "label": "Stone Garden 4",
+      "file": "art/original/garden-stone-4.webp",
+      "source": "https://img.ludex.dev/_astro/garden-stone-4.DWaIpp6Q_ZQjAhh.webp",
+      "bytes": 39798
+    },
+    {
+      "label": "Stone Garden 5",
+      "file": "art/original/garden-stone-5.webp",
+      "source": "https://img.ludex.dev/_astro/garden-stone-5.i_irwtse_Z1yPNu1.webp",
+      "bytes": 24064
+    },
+    {
+      "label": "Stone Garden 6",
+      "file": "art/original/garden-stone-6.webp",
+      "source": "https://img.ludex.dev/_astro/garden-stone-6.C2bjKSTd_1Pypsb.webp",
+      "bytes": 28084
+    },
+    {
+      "label": "Plant Garden 1",
+      "file": "art/original/garden-plant-1.webp",
+      "source": "https://img.ludex.dev/_astro/garden-plant-1.C8JBFn5O_ZoQhak.webp",
+      "bytes": 34212
+    },
+    {
+      "label": "Plant Garden 2",
+      "file": "art/original/garden-plant-2.webp",
+      "source": "https://img.ludex.dev/_astro/garden-plant-2.3OZmpHjw_ZexvgR.webp",
+      "bytes": 41252
+    },
+    {
+      "label": "Plant Garden 3",
+      "file": "art/original/garden-plant-3.webp",
+      "source": "https://img.ludex.dev/_astro/garden-plant-3.DsoZraQi_Z1Q0H0n.webp",
+      "bytes": 35562
+    },
+    {
+      "label": "Plant Garden 4",
+      "file": "art/original/garden-plant-4.webp",
+      "source": "https://img.ludex.dev/_astro/garden-plant-4.Cn5FQDJV_ZOV7Lj.webp",
+      "bytes": 33304
+    },
+    {
+      "label": "Plant Garden 5",
+      "file": "art/original/garden-plant-5.webp",
+      "source": "https://img.ludex.dev/_astro/garden-plant-5.jZPnD281_FHyr4.webp",
+      "bytes": 28702
+    },
+    {
+      "label": "Plant Garden 6",
+      "file": "art/original/garden-plant-6.webp",
+      "source": "https://img.ludex.dev/_astro/garden-plant-6.CRzQpxtK_1rwdfC.webp",
+      "bytes": 26554
+    },
+    {
+      "label": "Starting Resource card pearl 1",
+      "file": "art/original/start-res-pearl-1.webp",
+      "source": "https://img.ludex.dev/_astro/start-res-pearl-1.BoUkr4ry_ZJxd5r.webp",
+      "bytes": 25898
+    },
+    {
+      "label": "Starting Resource card pearl 2",
+      "file": "art/original/start-res-pearl-2.webp",
+      "source": "https://img.ludex.dev/_astro/start-res-pearl-2.BcoNpQwq_2hijcj.webp",
+      "bytes": 38856
+    },
+    {
+      "label": "Starting Resource card pearl 3",
+      "file": "art/original/start-res-pearl-3.webp",
+      "source": "https://img.ludex.dev/_astro/start-res-pearl-3.m4oh0l2I_ZV7Vyx.webp",
+      "bytes": 30902
+    },
+    {
+      "label": "Starting Resource card iron 1",
+      "file": "art/original/start-res-iron-1.webp",
+      "source": "https://img.ludex.dev/_astro/start-res-iron-1.CsGtISwN_3U1z8.webp",
+      "bytes": 30202
+    },
+    {
+      "label": "Starting Resource card iron 2",
+      "file": "art/original/start-res-iron-2.webp",
+      "source": "https://img.ludex.dev/_astro/start-res-iron-2.CSliN9ii_Z2onyVW.webp",
+      "bytes": 35232
+    },
+    {
+      "label": "Starting Resource card iron 3",
+      "file": "art/original/start-res-iron-3.webp",
+      "source": "https://img.ludex.dev/_astro/start-res-iron-3.I6yXmnu1_sAYjn.webp",
+      "bytes": 26812
+    },
+    {
+      "label": "Starting Resource card food 1",
+      "file": "art/original/start-res-food-1.webp",
+      "source": "https://img.ludex.dev/_astro/start-res-food-1.DcT1BJTk_1k77mX.webp",
+      "bytes": 30840
+    },
+    {
+      "label": "Starting Resource card food 2",
+      "file": "art/original/start-res-food-2.webp",
+      "source": "https://img.ludex.dev/_astro/start-res-food-2.xjtNeFss_Z131yge.webp",
+      "bytes": 41046
+    },
+    {
+      "label": "Starting Resource card food 3",
+      "file": "art/original/start-res-food-3.webp",
+      "source": "https://img.ludex.dev/_astro/start-res-food-3.D_szXe7S_Us8oG.webp",
+      "bytes": 33386
+    },
+    {
+      "label": "Starting Action card: Courtier",
+      "file": "art/original/start-action-courtier.webp",
+      "source": "https://img.ludex.dev/_astro/start-action-courtier.eoXHAkss_t36Qu.webp",
+      "bytes": 26586
+    },
+    {
+      "label": "Starting Action card: Gardener",
+      "file": "art/original/start-action-gardener.webp",
+      "source": "https://img.ludex.dev/_astro/start-action-gardener.DH26xI4a_1caV4f.webp",
+      "bytes": 26568
+    },
+    {
+      "label": "Starting Action card: Warrior",
+      "file": "art/original/start-action-warrior.webp",
+      "source": "https://img.ludex.dev/_astro/start-action-warrior.B7Wrrkv1_Z1xUyMX.webp",
+      "bytes": 24336
+    },
+    {
+      "label": "Blue Yard side: Personal Domain action",
+      "file": "art/original/yard-blue-domain.webp",
+      "source": "https://img.ludex.dev/_astro/yard-blue-domain.Dg3spLxx_25j5Ir.webp",
+      "bytes": 17522
+    },
+    {
+      "label": "Blue Yard side: any coral Die tile action",
+      "file": "art/original/yard-blue-coral.webp",
+      "source": "https://img.ludex.dev/_astro/yard-blue-coral.CmHqOpa9_Z20F2g1.webp",
+      "bytes": 18024
+    },
+    {
+      "label": "Blue Yard side: any black Die tile action",
+      "file": "art/original/yard-blue-black.webp",
+      "source": "https://img.ludex.dev/_astro/yard-blue-black.CcwYK69__2p5mKB.webp",
+      "bytes": 15190
+    },
+    {
+      "label": "Blue Yard side: any white Die tile action",
+      "file": "art/original/yard-blue-white.webp",
+      "source": "https://img.ludex.dev/_astro/yard-blue-white.SAd0Np6X_1sV0mU.webp",
+      "bytes": 14840
+    },
+    {
+      "label": "Blue Yard side: any Die tile action",
+      "file": "art/original/yard-blue-any-die.webp",
+      "source": "https://img.ludex.dev/_astro/yard-blue-any-die.CHCKHbov_142Tkk.webp",
+      "bytes": 14924
+    },
+    {
+      "label": "Blue Yard side: Warrior action",
+      "file": "art/original/yard-blue-warrior.webp",
+      "source": "https://img.ludex.dev/_astro/yard-blue-warrior.C8ldhTyK_1ewmAj.webp",
+      "bytes": 14470
+    },
+    {
+      "label": "Blue Yard side: Gardener action",
+      "file": "art/original/yard-blue-gardener.webp",
+      "source": "https://img.ludex.dev/_astro/yard-blue-gardener.CS5NzVCU_ZytgRA.webp",
+      "bytes": 15398
+    },
+    {
+      "label": "Blue Yard side: Courtier action",
+      "file": "art/original/yard-blue-courtier.webp",
+      "source": "https://img.ludex.dev/_astro/yard-blue-courtier.Ci2d7N8-_Z1gKWSx.webp",
+      "bytes": 17176
+    },
+    {
+      "label": "Blue Yard side: Courtier, Warrior or Gardener action",
+      "file": "art/original/yard-blue-any-member.webp",
+      "source": "https://img.ludex.dev/_astro/yard-blue-any-member.B3BZ2Ha9_Z1yD3OU.webp",
+      "bytes": 22198
+    },
+    {
+      "label": "Yellow Yard side: a light-background Castle action",
+      "file": "art/original/yard-yellow-light-action.webp",
+      "source": "https://img.ludex.dev/_astro/yard-yellow-light-action.DPd9yey-_1MMR8d.webp",
+      "bytes": 13356
+    },
+    {
+      "label": "Yellow Yard side: 2 Influence",
+      "file": "art/original/yard-yellow-influence-2.webp",
+      "source": "https://img.ludex.dev/_astro/yard-yellow-influence-2.zd2xQiJq_Z2vODjx.webp",
+      "bytes": 13440
+    },
+    {
+      "label": "Yellow Yard side: 2 Clan Points",
+      "file": "art/original/yard-yellow-points-2.webp",
+      "source": "https://img.ludex.dev/_astro/yard-yellow-points-2.CrDQESoc_Z1TKJGi.webp",
+      "bytes": 15364
+    },
+    {
+      "label": "Yellow Yard side: 5 coins",
+      "file": "art/original/yard-yellow-coins-5.webp",
+      "source": "https://img.ludex.dev/_astro/yard-yellow-coins-5.D5jioS7Z_Z1UDgtx.webp",
+      "bytes": 16960
+    },
+    {
+      "label": "Yellow Yard side: 3 Food",
+      "file": "art/original/yard-yellow-food-3.webp",
+      "source": "https://img.ludex.dev/_astro/yard-yellow-food-3.BQ7E4bfo_1pFLEh.webp",
+      "bytes": 12452
+    },
+    {
+      "label": "Yellow Yard side: the Well action",
+      "file": "art/original/yard-yellow-well.webp",
+      "source": "https://img.ludex.dev/_astro/yard-yellow-well.DFOAdLWY_vIsXd.webp",
+      "bytes": 15592
+    },
+    {
+      "label": "Yellow Yard side: 2 Seals",
+      "file": "art/original/yard-yellow-seals-2.webp",
+      "source": "https://img.ludex.dev/_astro/yard-yellow-seals-2.BrSMxGOf_Z1tFdMu.webp",
+      "bytes": 15776
+    },
+    {
+      "label": "Yellow Yard side: 3 Mother-of-Pearl",
+      "file": "art/original/yard-yellow-pearl-3.webp",
+      "source": "https://img.ludex.dev/_astro/yard-yellow-pearl-3.0S1xKtFV_2atkRa.webp",
+      "bytes": 13862
+    },
+    {
+      "label": "Yellow Yard side: 2 Resources of your choice",
+      "file": "art/original/yard-yellow-resources-2.webp",
+      "source": "https://img.ludex.dev/_astro/yard-yellow-resources-2.CL2WerBb_Z1FkuwK.webp",
+      "bytes": 14276
+    },
+    {
+      "label": "start-action-back",
+      "file": "art/original/start-action-back.webp",
+      "source": "https://steamusercontent-a.akamaihd.net/ugc/2153342442641512671/17525D1336D72F870B2CE080A013B9AE170D1FA1/",
+      "componentSource": "https://steamcommunity.com/sharedfiles/filedetails/?id=3635207715",
+      "bytes": 1308176,
+      "conversion": "lossless PNG to WebP; unrotated original pixels"
+    },
+    {
+      "label": "start-res-pearl-back",
+      "file": "art/original/start-res-pearl-back.webp",
+      "source": "https://steamusercontent-a.akamaihd.net/ugc/2153342442641513239/93A54A05784AE2B906B2CA8F1B59555C2F6107BE/",
+      "componentSource": "https://steamcommunity.com/sharedfiles/filedetails/?id=3635207715",
+      "bytes": 1810994,
+      "conversion": "lossless PNG to WebP; unrotated original pixels"
+    },
+    {
+      "label": "start-res-iron-back",
+      "file": "art/original/start-res-iron-back.webp",
+      "source": "https://steamusercontent-a.akamaihd.net/ugc/2153342442641513097/7CCD6CA858401F9EB6E078BD63E79FDF17585AC8/",
+      "componentSource": "https://steamcommunity.com/sharedfiles/filedetails/?id=3635207715",
+      "bytes": 1760730,
+      "conversion": "lossless PNG to WebP; unrotated original pixels"
+    },
+    {
+      "label": "start-res-food-back",
+      "file": "art/original/start-res-food-back.webp",
+      "source": "https://steamusercontent-a.akamaihd.net/ugc/2153342442641512964/4E2A6D43949994C8394163DC78DDD0E891CBA19E/",
+      "componentSource": "https://steamcommunity.com/sharedfiles/filedetails/?id=3635207715",
+      "bytes": 1781396,
+      "conversion": "lossless PNG to WebP; unrotated original pixels"
+    },
+    {
+      "label": "steward-back",
+      "file": "art/original/steward-back.webp",
+      "source": "https://steamusercontent-a.akamaihd.net/ugc/2153342442641512316/A6544DB9971DC9F77D7516FB9144FAB9D6A492FB/",
+      "componentSource": "https://steamcommunity.com/sharedfiles/filedetails/?id=3635207715",
+      "bytes": 1805104,
+      "conversion": "lossless PNG to WebP; unrotated original pixels"
+    },
+    {
+      "label": "diplomat-back",
+      "file": "art/original/diplomat-back.webp",
+      "source": "https://steamusercontent-a.akamaihd.net/ugc/2153342442641512126/3FC31A2E1D359DE1ACA4AAB4143B735B0D83E1F4/",
+      "componentSource": "https://steamcommunity.com/sharedfiles/filedetails/?id=3635207715",
+      "bytes": 1023044,
+      "conversion": "lossless PNG to WebP; unrotated original pixels"
+    }
+  ]
+}

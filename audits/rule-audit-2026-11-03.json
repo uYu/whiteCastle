@@ -1,0 +1,249 @@
+{
+  "date": "2026-11-03",
+  "method": "10 complete C++/Wasm hard self-play games, per-action TS comparison, independent scoring and save replay; targeted legal replay for the finding",
+  "rules": "https://www.brdgmz.nl/wp-content/uploads/Spelregels-Het-Witte-Kasteel-van-Himeji-English.pdf",
+  "games": [
+    {
+      "seed": 1770,
+      "steps": 132,
+      "score": [
+        47,
+        20
+      ],
+      "pieces": [
+        {
+          "courtiers": 4,
+          "gardeners": 1,
+          "warriors": 2
+        },
+        {
+          "courtiers": 0,
+          "gardeners": 3,
+          "warriors": 2
+        }
+      ]
+    },
+    {
+      "seed": 1771,
+      "steps": 213,
+      "score": [
+        72,
+        36
+      ],
+      "pieces": [
+        {
+          "courtiers": 5,
+          "gardeners": 3,
+          "warriors": 3
+        },
+        {
+          "courtiers": 3,
+          "gardeners": 3,
+          "warriors": 1
+        }
+      ]
+    },
+    {
+      "seed": 1772,
+      "steps": 203,
+      "score": [
+        52,
+        55
+      ],
+      "pieces": [
+        {
+          "courtiers": 2,
+          "gardeners": 5,
+          "warriors": 4
+        },
+        {
+          "courtiers": 5,
+          "gardeners": 2,
+          "warriors": 2
+        }
+      ]
+    },
+    {
+      "seed": 1773,
+      "steps": 162,
+      "score": [
+        42,
+        41
+      ],
+      "pieces": [
+        {
+          "courtiers": 4,
+          "gardeners": 2,
+          "warriors": 1
+        },
+        {
+          "courtiers": 4,
+          "gardeners": 1,
+          "warriors": 2
+        }
+      ]
+    },
+    {
+      "seed": 1774,
+      "steps": 179,
+      "score": [
+        57,
+        47
+      ],
+      "pieces": [
+        {
+          "courtiers": 5,
+          "gardeners": 1,
+          "warriors": 1
+        },
+        {
+          "courtiers": 4,
+          "gardeners": 2,
+          "warriors": 2
+        }
+      ]
+    },
+    {
+      "seed": 1775,
+      "steps": 196,
+      "score": [
+        53,
+        50
+      ],
+      "pieces": [
+        {
+          "courtiers": 5,
+          "gardeners": 3,
+          "warriors": 1
+        },
+        {
+          "courtiers": 5,
+          "gardeners": 4,
+          "warriors": 0
+        }
+      ]
+    },
+    {
+      "seed": 1776,
+      "steps": 182,
+      "score": [
+        50,
+        47
+      ],
+      "pieces": [
+        {
+          "courtiers": 5,
+          "gardeners": 3,
+          "warriors": 1
+        },
+        {
+          "courtiers": 5,
+          "gardeners": 1,
+          "warriors": 1
+        }
+      ]
+    },
+    {
+      "seed": 1777,
+      "steps": 200,
+      "score": [
+        50,
+        53
+      ],
+      "pieces": [
+        {
+          "courtiers": 4,
+          "gardeners": 3,
+          "warriors": 3
+        },
+        {
+          "courtiers": 5,
+          "gardeners": 2,
+          "warriors": 2
+        }
+      ]
+    },
+    {
+      "seed": 1778,
+      "steps": 173,
+      "score": [
+        54,
+        49
+      ],
+      "pieces": [
+        {
+          "courtiers": 4,
+          "gardeners": 2,
+          "warriors": 2
+        },
+        {
+          "courtiers": 4,
+          "gardeners": 4,
+          "warriors": 1
+        }
+      ]
+    },
+    {
+      "seed": 1779,
+      "steps": 160,
+      "score": [
+        38,
+        50
+      ],
+      "pieces": [
+        {
+          "courtiers": 3,
+          "gardeners": 0,
+          "warriors": 4
+        },
+        {
+          "courtiers": 5,
+          "gardeners": 2,
+          "warriors": 2
+        }
+      ]
+    }
+  ],
+  "steps": 1800,
+  "coverage": {
+    "draft": 20,
+    "choose": 902,
+    "place": 180,
+    "gate": 81,
+    "climb": 83,
+    "pay": 172,
+    "garden": 47,
+    "warrior": 37,
+    "stop": 56,
+    "trade": 65,
+    "next": 20,
+    "castle": 54,
+    "resource": 55,
+    "domain": 11,
+    "favor": 17
+  },
+  "finding": {
+    "priority": "P2",
+    "title": "Final automatic seal gain has no exchange opportunity before scoring",
+    "rulebookPage": 12,
+    "seed": 0,
+    "replay": "final-seal-exchange-repro.json",
+    "before": {
+      "food": 2,
+      "seals": 1
+    },
+    "after": {
+      "food": 2,
+      "seals": 2,
+      "score": 9,
+      "phase": "over",
+      "legalActions": []
+    },
+    "permittedExchange": {
+      "spendSeals": 2,
+      "gainFood": 1,
+      "score": 10
+    },
+    "recommendation": "Allow both players to finish seal exchanges before confirming final scoring."
+  }
+}

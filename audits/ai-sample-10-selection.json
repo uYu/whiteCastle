@@ -1,0 +1,76 @@
+{
+  "currentSha256": "0ae1bd21816db5eaf8cd3ed0d1810ad607b6f5d5946719b8c234757a3662bb61",
+  "method": "Preselected ten distinct seeds across the four test batches; current AI is player 1 (red); no score filtering.",
+  "games": [
+    {
+      "number": 1,
+      "seed": 10000,
+      "seat": 1,
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10000-1.json",
+      "screenshot": "audits/screenshots/sample-01-10000.png"
+    },
+    {
+      "number": 2,
+      "seed": 10001,
+      "seat": 1,
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10001-1.json",
+      "screenshot": "audits/screenshots/sample-02-10001.png"
+    },
+    {
+      "number": 3,
+      "seed": 10002,
+      "seat": 1,
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10002-1.json",
+      "screenshot": "audits/screenshots/sample-03-10002.png"
+    },
+    {
+      "number": 4,
+      "seed": 10013,
+      "seat": 1,
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10013-1.json",
+      "screenshot": "audits/screenshots/sample-04-10013.png"
+    },
+    {
+      "number": 5,
+      "seed": 10014,
+      "seat": 1,
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10014-1.json",
+      "screenshot": "audits/screenshots/sample-05-10014.png"
+    },
+    {
+      "number": 6,
+      "seed": 10026,
+      "seat": 1,
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10026-1.json",
+      "screenshot": "audits/screenshots/sample-06-10026.png"
+    },
+    {
+      "number": 7,
+      "seed": 10027,
+      "seat": 1,
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10027-1.json",
+      "screenshot": "audits/screenshots/sample-07-10027.png"
+    },
+    {
+      "number": 8,
+      "seed": 10039,
+      "seat": 1,
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10039-1.json",
+      "screenshot": "audits/screenshots/sample-08-10039.png"
+    },
+    {
+      "number": 9,
+      "seed": 10040,
+      "seat": 1,
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10040-1.json",
+      "screenshot": "audits/screenshots/sample-09-10040.png"
+    },
+    {
+      "number": 10,
+      "seed": 10041,
+      "seat": 1,
+      "replay": "audits/replays/0ae1bd21816d/ai-normal-10041-1.json",
+      "screenshot": "audits/screenshots/sample-10-10041.png"
+    }
+  ]
+}

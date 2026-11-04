@@ -1,7 +1,8 @@
 import type { Action, Game, Save } from "./types.ts";
-import { advance, newGame } from "./engine.ts";
-let storageAdvance = advance;
-export function setStorageEngine(engine: typeof advance) {
+import { newGame } from "./engine.ts";
+type Advance = (state: Game, action: Action) => Game;
+let storageAdvance: Advance | undefined;
+export function setStorageEngine(engine: Advance) {
   storageAdvance = engine;
 }
 export const SAVE_KEY = "white-castle-save-v1";
@@ -10,6 +11,7 @@ export const LEGACY_SAVE_MESSAGE =
   "此存档使用旧版起始卡规则，无法按修正后的规则继续。原存档已保留，可导出备份后重新开局。";
 export function replay(save: Save, limit = save.actions.length): Game {
   if (save.rulesVersion !== RULES_VERSION) throw Error(LEGACY_SAVE_MESSAGE);
+  if (!storageAdvance) throw Error("请先初始化 C++ 游戏核心");
   let state = newGame(save.config);
   for (const action of save.actions.slice(0, limit))
     state = storageAdvance(state, action);

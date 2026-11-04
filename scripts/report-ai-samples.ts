@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { replay } from "../src/game/storage.ts";
-import { score, total, ranking } from "../src/game/engine.ts";
+import { score, total, ranking } from "./native-runtime.ts";
 import { instantiateCore } from "../src/game/wasm/bridge.ts";
 import type { Save } from "../src/game/types.ts";
 

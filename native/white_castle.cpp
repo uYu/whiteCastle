@@ -897,83 +897,9 @@ double effectValue(const State &s, const Effect &e, const Player &p,
     return 0;
   }
 }
-// Position value is deliberately separate from pending-action optimism. At a
-// completed turn there must be no reward for actions that were never carried
-// out.
+// Retain the production rollout evaluator; search changes do not introduce
+// tactical resource, location, profession, or turn-specific preferences.
 double evaluate(const State &s, int index) {
-  if (s.phase == Over)
-    return total(s, index);
-  const auto &p = s.players[index];
-  int remaining = (3 - s.round) * 3 + 3 - p.turns;
-  if (remaining <= 0)
-    return total(s, index);
-  double horizon = std::min(1.0, remaining / 3.0);
-  int inside = 0, promotable = 0, strength = 0;
-  double investment = 0;
-  for (const auto &c : p.court) {
-    inside += c.floor > 0;
-    promotable += c.floor < 3;
-    investment += c.floor == 0   ? 2.0
-                  : c.floor == 1 ? 1.1
-                  : c.floor == 2 ? .6
-                                 : 0;
-  }
-  for (int y : p.warrior)
-    strength += yards[y].value;
-  // Both halves of the courtier / warrior multiplication are investments.
-  investment +=
-      strength * std::min({2.0, remaining * .40, double(5 - inside)}) * .65;
-  double resources = 0;
-  for (int r = 0; r < 3; r++) {
-    double demand = r == 0   ? (p.garden.size() < 5 ? 1.0 : .12)
-                    : r == 1 ? (p.warrior.size() < 5 ? .8 + inside * .10 : .12)
-                             : (promotable || p.court.size() < 5 ? 1.25 : .12);
-    for (int i = 0; i < p.res[r]; i++)
-      resources += demand * (i < 2 ? .95 : i < 5 ? .65 : .28);
-  }
-  double lantern = 0, garden = 0, card = 0;
-  for (int id : p.lantern)
-    lantern += effectValue(s, effects[id], p);
-  for (int i : p.garden) {
-    double activations = (3 - s.round) * .58;
-    if (s.phase == Round)
-      activations =
-          (s.bridges[gardens[i].bridge].empty() ? 0 : 1) + (2 - s.round) * .58;
-    garden += activations * effectValue(s, effects[gardens[i].effect], p) * .65;
-  }
-  for (int c = 0; c < 3; c++)
-    card += effectValue(s, effects[domainRow(p.card, c)], p);
-  double progress = p.influence < 6    ? p.influence * .32
-                    : p.influence < 11 ? (p.influence - 6) * .38
-                    : p.influence < 15 ? (p.influence - 11) * .55
-                                       : 0;
-  double initiative = p.influence > s.players[1 - index].influence ||
-                              (p.influence == s.players[1 - index].influence &&
-                               p.arrival > s.players[1 - index].arrival)
-                          ? .7
-                          : 0;
-  return total(s, index) +
-         horizon * (resources + std::min(p.res[3], 10) * .35 +
-                    std::min(p.res[4], 4) * .65 + investment +
-                    lantern * remaining * .22 + garden +
-                    card * remaining * .075 + progress + initiative);
-}
-// The score floor is the primary objective. Below 40, each point counts more
-// than speculative extra upside; denying the opponent is a secondary tiebreak.
-// This changes only search preferences, never the rules or awarded scores.
-double positionValue(const State &s, int index) {
-  double own = evaluate(s, index);
-  double utility = own <= 40 ? own * 2 : 80 + (own - 40) * .65;
-  return utility - evaluate(s, 1 - index) * .12;
-}
-double value(const State &s, int index) {
-  double v = positionValue(s, index);
-  if (s.actor == index && s.phase == Resolve)
-    for (int i = 0; i < std::min(5, int(s.pending.size())); i++)
-      v += effectValue(s, s.pending[i], s.players[index]) * .65;
-  return v;
-}
-double rolloutEvaluate(const State &s, int index) {
   const auto &p = s.players[index];
   int remaining = (3 - s.round) * 3 + 3 - p.turns;
   double resources = 0;
@@ -997,11 +923,16 @@ double rolloutEvaluate(const State &s, int index) {
                                 std::min(p.res[4], 4) * .55 + investment +
                                 lantern * remaining * .38 + garden);
 }
-double rolloutValue(const State &s, int index) {
-  double v = rolloutEvaluate(s, index) - rolloutEvaluate(s, 1 - index) * .22;
-  if (s.actor == index)
+// Planning balances conversion potential and contested opportunities. Final
+// trials use the actual score difference, with no arbitrary score threshold.
+double positionValue(const State &s, int index) {
+  return evaluate(s, index) - evaluate(s, 1 - index);
+}
+double value(const State &s, int index) {
+  double v = positionValue(s, index);
+  if (s.actor == index && s.phase == Resolve)
     for (int i = 0; i < std::min(5, int(s.pending.size())); i++)
-      v += effectValue(s, s.pending[i], s.players[index]) * .8;
+      v += effectValue(s, s.pending[i], s.players[index]) * .65;
   return v;
 }
 
@@ -1173,7 +1104,7 @@ public:
 // reward orders, and retain root diversity so one promising action cannot use
 // every beam slot before a longer combination has finished.
 vector<Node> planTurn(const State &start, int width, int count,
-                      SearchBudget &budget, bool policy = false) {
+                      SearchBudget &budget) {
   // planTurn is nonrecursive; completed plans own their states and paths, so
   // no reference to this scratch storage escapes a planning call.
   static SearchKeySet seen;
@@ -1182,7 +1113,7 @@ vector<Node> planTurn(const State &start, int width, int count,
   auto actions = useful(start);
   for (const auto &a : actions) {
     auto n = advance(start, a);
-    double v = policy ? rolloutValue(n, index) : value(n, index);
+    double v = value(n, index);
     beam.push_back({std::move(n), a, v, {a}});
     budget.nodes++;
   }
@@ -1193,9 +1124,7 @@ vector<Node> planTurn(const State &start, int width, int count,
     seen.clear();
     for (auto &node : beam) {
       if (turnDone(node.s, start)) {
-        node.v = policy ? rolloutEvaluate(node.s, index) -
-                              rolloutEvaluate(node.s, 1 - index) * .22
-                        : positionValue(node.s, index);
+        node.v = positionValue(node.s, index);
         finished.push_back(std::move(node));
         continue;
       }
@@ -1206,8 +1135,7 @@ vector<Node> planTurn(const State &start, int width, int count,
         budget.nodes++;
         if (!seen.insert(positionHash(next)))
           continue;
-        double v = (policy ? rolloutValue(next, index) : value(next, index)) -
-                   (depth + 1) * .002;
+        double v = value(next, index) - (depth + 1) * .002;
         auto path = node.path;
         path.push_back(a);
         children.push_back({std::move(next), node.root, v, std::move(path)});
@@ -1216,7 +1144,22 @@ vector<Node> planTurn(const State &start, int width, int count,
     rankNodes(children);
     vector<Node> kept;
     vector<std::pair<Action, int>> roots;
+    // Candidate generation must first give each available first action a
+    // continuation. Otherwise a large immediate reward can fill the beam
+    // before another root reaches its resource/payment choices.
+    if (count > 1) {
+      for (auto &n : children) {
+        if (std::any_of(roots.begin(), roots.end(),
+                        [&](const auto &r) { return r.first == n.root; }))
+          continue;
+        roots.push_back({n.root, 1});
+        kept.push_back(std::move(n));
+        if (int(kept.size()) >= width) break;
+      }
+    }
     for (auto &n : children) {
+      if (int(kept.size()) >= width) break;
+      if (n.path.empty()) continue;
       auto it = std::find_if(roots.begin(), roots.end(),
                              [&](const auto &r) { return r.first == n.root; });
       if (it == roots.end()) {
@@ -1229,6 +1172,14 @@ vector<Node> planTurn(const State &start, int width, int count,
       if (int(kept.size()) >= width)
         break;
     }
+    // Diversity is a reservation, not a reason to leave beam slots empty.
+    // This also retains more combinations when only a few resource choices
+    // remain. Keep the established single-policy rollout unchanged.
+    if (count > 1)
+      for (auto &n : children) {
+        if (int(kept.size()) >= width) break;
+        if (!n.path.empty()) kept.push_back(std::move(n));
+      }
     beam = std::move(kept);
     if (budget.exhausted())
       break;
@@ -1236,34 +1187,33 @@ vector<Node> planTurn(const State &start, int width, int count,
   rankNodes(finished);
   vector<Node> result;
   seen.clear();
-  // Candidate generation must include action families, not twelve
-  // near-identical ways to take income at the Well. Rollouts decide whether the
-  // investment pays.
-  if (start.phase == Turn && count > 1) {
-    std::unordered_set<int> destinations;
-    for (const auto &n : finished) {
-      if (n.root.t != PlaceA || !destinations.insert(n.root.c).second)
-        continue;
-      if (!seen.insert(positionHash(n.s)))
-        continue;
-      result.push_back(n);
-      if (int(result.size()) >= count)
-        break;
-    }
-  }
+  // Cover distinct first actions before spending spare slots on materially
+  // different completed continuations. No location or profession is special.
   for (auto &n : finished) {
     if (int(result.size()) >= count)
       break;
-    if (!seen.insert(positionHash(n.s)))
-      continue;
-    // Prefer distinct first actions, preserving a second continuation only when
-    // there are too few alternatives to fill the candidate set.
     if (std::any_of(result.begin(), result.end(),
                     [&](const auto &r) { return r.root == n.root; }))
       continue;
+    if (!seen.insert(positionHash(n.s))) continue;
     result.push_back(std::move(n));
     if (int(result.size()) >= count)
       break;
+  }
+  // Round-robin extra continuations across roots. A root with few rivals may
+  // use all remaining slots rather than silently stopping at two plans.
+  for (int copies = 1; int(result.size()) < count; copies++) {
+    bool added = false;
+    for (auto &n : finished) {
+      if (int(result.size()) >= count) break;
+      if (n.path.empty()) continue;
+      if (std::count_if(result.begin(), result.end(),
+          [&](const auto &r) { return r.root == n.root; }) > copies) continue;
+      if (!seen.insert(positionHash(n.s))) continue;
+      result.push_back(std::move(n));
+      added = true;
+    }
+    if (!added) break;
   }
   if (result.empty())
     result.push_back({start, fallback, value(start, index), {fallback}});
@@ -1366,6 +1316,7 @@ struct CachedPlan {
   uint32_t seed = 0;
   int round = -1, turn = -1, actor = -1, difficulty = -1, lastStep = -1;
   double spent = 0;
+  bool diceStarted = false;
   vector<Action> actions;
   vector<uint64_t> keys;
   size_t cursor = 0;
@@ -1373,18 +1324,17 @@ struct CachedPlan {
   Action lastAction;
 };
 static CachedPlan cached;
-void remember(const State &source, const vector<Action> &path) {
+void remember(const State &source, const vector<Action> &path, uint32_t salt) {
   cached.actions = path;
   cached.keys.clear();
   cached.cursor = 0;
-  State n = sampleHidden(source, 0);
+  State n = sampleHidden(source, salt);
   for (const auto &a : path) {
     cached.keys.push_back(publicHash(n));
     n = advance(std::move(n), a);
   }
 }
-bool rollout(State &s, SearchBudget &budget, int width, int index,
-             uint32_t salt) {
+bool rollout(State &s, SearchBudget &budget, int width) {
   // Complete both players' turns and the actual round-end garden phase. Future
   // dice use only the independent sampled RNG installed by sampleHidden().
   for (int segment = 0; s.phase != Over && segment < 60; segment++) {
@@ -1398,21 +1348,11 @@ bool rollout(State &s, SearchBudget &budget, int width, int index,
     SearchBudget local{budget.nodes,
                        std::min(budget.limit, budget.nodes + 2200),
                        budget.deadline};
-    const bool opponent = s.actor != index && s.phase == Turn;
-    auto plan = planTurn(s, width, opponent ? 3 : 1, local, true);
-    size_t pick = 0;
-    if (opponent) {
-      // Unknown opponents need not follow our rollout heuristic. Sample strong
-      // alternatives too, including occupying a different action family. This
-      // exposes routes that hoard food/pearl and assume a later space stays
-      // free.
-      uint32_t style = salt ^ uint32_t(s.round * 113 + s.turn * 17);
-      style ^= style << 13;
-      style ^= style >> 17;
-      style ^= style << 5;
-      if ((style & 3) >= 2)
-        pick = std::min(size_t(1 + (style >> 4) % 2), plan.size() - 1);
-    }
+    // Both actors use the same generic action-chain search and value
+    // function. Responses emerge from legal actions, with no turn-specific
+    // opponent exceptions or scripted tactical preferences.
+    auto plan = planTurn(s, width, 1, local);
+    constexpr size_t pick = 0;
     if (turnDone(plan[pick].s, s))
       s = std::move(plan[pick].s);
     else {
@@ -1440,19 +1380,41 @@ bool rollout(State &s, SearchBudget &budget, int width, int index,
 }
 struct Trial {
   Node plan;
-  double sum = 0, squares = 0, worst = 1e99;
-  int samples = 0;
+  uint32_t salt = 0;
+  double sum = 0;
+  vector<double> outcomes;
   vector<uint64_t> keys{};
   double rank() const {
-    if (!samples)
-      return -1e99;
-    double mean = sum / samples;
-    return mean * .65 + worst * .35 -
-           .15 * std::sqrt(std::max(0.0, squares / samples - mean * mean));
+    return outcomes.empty() ? -1e99 : sum / outcomes.size();
   }
 };
+// Candidates share worlds, so uncertainty belongs to their paired differences,
+// not independent score variances. A one-point margin guards tiny samples.
+bool convincinglyWorse(const Trial &best, const Trial &other) {
+  int n = int(best.outcomes.size());
+  if (n < 6 || other.outcomes.size() != best.outcomes.size()) return false;
+  double sum = 0, squares = 0;
+  for (int i = 0; i < n; i++) {
+    double d = best.outcomes[i] - other.outcomes[i];
+    sum += d; squares += d * d;
+  }
+  double mean = sum / n;
+  double variance = std::max(0.0, (squares - sum * sum / n) / (n - 1));
+  return mean > 2.5 * std::sqrt(variance / n) + 1.0;
+}
+struct SearchDiagnostics {
+  int candidates = 0, worlds = 0, active = 0, reason = 0,
+      candidateWorlds = 0, eliminated = 0;
+  int replanning = 0;
+  double remainingMs = 0, allowanceMs = 0;
+  int legalActions = 0, generatedRoots = 0, retainedRoots = 0,
+      comparedRoots = 0, planLength = 0, cacheHit = 0;
+};
+static SearchDiagnostics diagnostics;
 Action search(const State &s, int difficulty, int &nodes) {
+  diagnostics = {};
   const auto actions = useful(s);
+  diagnostics.legalActions = int(actions.size());
   if (actions.empty()) {
     invalid = true;
     return {};
@@ -1462,6 +1424,7 @@ Action search(const State &s, int difficulty, int &nodes) {
                    cached.turn == s.turn && cached.actor == s.actor &&
                    cached.difficulty == difficulty &&
                    s.steps >= cached.lastStep;
+  if (s.phase == Turn && !cached.diceStarted) sameMacro = false;
   if (!sameMacro) {
     cached = CachedPlan{};
     cached.seed = s.seed;
@@ -1470,8 +1433,11 @@ Action search(const State &s, int difficulty, int &nodes) {
     cached.actor = s.actor;
     cached.difficulty = difficulty;
   }
-  if (sameMacro && key == cached.lastKey && cached.lastStep == s.steps)
+  if (s.phase == Turn) cached.diceStarted = true;
+  if (sameMacro && key == cached.lastKey && cached.lastStep == s.steps) {
+    diagnostics.cacheHit = 1;
     return cached.lastAction;
+  }
   auto deliver = [&](const Action &a) {
     cached.lastKey = key;
     cached.lastAction = a;
@@ -1480,8 +1446,11 @@ Action search(const State &s, int difficulty, int &nodes) {
   };
   if (cached.cursor < cached.keys.size() && cached.keys[cached.cursor] == key &&
       std::find(actions.begin(), actions.end(),
-                cached.actions[cached.cursor]) != actions.end())
+                cached.actions[cached.cursor]) != actions.end()) {
+    diagnostics.cacheHit = 1;
+    diagnostics.planLength = int(cached.actions.size() - cached.cursor);
     return deliver(cached.actions[cached.cursor++]);
+  }
   if (actions.size() == 1)
     return deliver(actions[0]);
   int index = s.actor;
@@ -1502,60 +1471,137 @@ Action search(const State &s, int difficulty, int &nodes) {
   }
   const double totalBudget = difficulty == 2 ? 8000 : 5000;
   const bool primary = s.phase == Turn || s.phase == Draft || !sameMacro;
-  double allowance = std::max(5.0, totalBudget - cached.spent);
+  const bool replanning = sameMacro && cached.diceStarted && s.phase == Resolve;
+  double allowance = std::max(0.0, totalBudget - cached.spent);
+  diagnostics.replanning = replanning;
+  diagnostics.remainingMs = allowance;
+  if (allowance <= 0) {
+    // Expiry never grants another search budget to a linked choice.
+    Action fallback = actions[0];
+    double bestValue = -1e99;
+    auto sample = sampleHidden(s, 0);
+    for (const auto &a : actions) {
+      auto n = advance(sample, a); nodes++;
+      double v = value(n, index);
+      if (v > bestValue) { bestValue = v; fallback = a; }
+    }
+    diagnostics.reason = 4;
+    cached.spent += wc_now() - begin;
+    return deliver(fallback);
+  }
   // Reserve time within the SAME dice-action allowance for newly revealed
-  // cards.
+  // cards. A changed continuation can compare futures using the time left by
+  // the initial search, while retaining a small reserve for another reveal.
   allowance =
-      primary ? std::max(5.0, allowance - 600) : std::min(allowance, 700.0);
-  int limit = primary ? (difficulty == 2 ? 12000000 : 8000000) : 160000;
+      primary ? std::min(allowance, std::max(5.0, allowance - 600))
+      : replanning ? allowance - std::min(100.0, allowance * .1)
+                   : std::min(allowance, 700.0);
+  diagnostics.allowanceMs = allowance;
+  const bool diceSearch = cached.diceStarted && (primary || replanning);
+  int limit = diceSearch ? 1000000000
+      : primary ? (difficulty == 2 ? 12000000 : 8000000) : 160000;
   SearchBudget budget{nodes, limit, begin + allowance};
-  SearchBudget initial{nodes, std::min(limit, primary ? 60000 : 120000),
-                       std::min(budget.deadline, begin + 500)};
-  auto candidates = planTurn(sampleHidden(s, 0), difficulty == 2 ? 192 : 128,
-                             primary ? 16 : 1, initial, true);
+  // Generate across independent worlds. Each plan remembers the world that
+  // produced its visible-state keys; never replay a post-reveal action under
+  // a different invented card. Sampling itself is unchanged and not reused.
+  const int generationWorlds = primary ? 3 : 1;
+  const int candidateCount = primary ? std::max(24, int(actions.size()) + 8)
+                                    : replanning ? std::max(8, int(actions.size()) + 4) : 1;
+  vector<vector<Node>> generated;
+  vector<uint32_t> salts;
+  for (int world = 0; world < generationWorlds; world++) {
+    uint32_t salt = world == 0 ? 0 : uint32_t(world) * 0xc2b2ae35u;
+    SearchBudget initial{nodes,
+        std::min(limit, nodes + (primary ? std::max(20000, int(actions.size()) * 1200) : 120000)),
+        std::min(budget.deadline, begin + (replanning
+            ? std::min(150.0, allowance * .2)
+            : 500.0 * (world + 1) / generationWorlds))};
+    generated.push_back(planTurn(sampleHidden(s, salt),
+        difficulty == 2 ? 192 : 128, candidateCount, initial));
+    salts.push_back(salt);
+    diagnostics.candidateWorlds++;
+  }
   size_t best = 0;
   vector<Trial> trials;
-  for (auto &n : candidates) {
-    trials.push_back({std::move(n)});
-    State expected = sampleHidden(s, 0);
-    for (const auto &a : trials.back().plan.path) {
-      trials.back().keys.push_back(publicHash(expected));
-      expected = advance(std::move(expected), a);
+  vector<Action> generatedRoots;
+  for (const auto &plans : generated)
+    for (const auto &n : plans)
+      if (turnDone(n.s, s) && std::find(generatedRoots.begin(), generatedRoots.end(), n.root) == generatedRoots.end())
+        generatedRoots.push_back(n.root);
+  diagnostics.generatedRoots = int(generatedRoots.size());
+  // Across sampled worlds, reserve one trial per root before admitting
+  // alternative small-choice paths. Fixed global caps must not silently drop
+  // most dice/destination combinations before their first terminal trial.
+  for (int pass = 0; pass < 2; pass++)
+  for (size_t row = 0; row < size_t(candidateCount) && trials.size() < size_t(candidateCount); row++) {
+    for (size_t world = 0; world < generated.size() && trials.size() < size_t(candidateCount); world++) {
+      if (row >= generated[world].size()) continue;
+      auto &n = generated[world][row];
+      if (n.path.empty()) continue;
+      if (pass == 0 && std::any_of(trials.begin(), trials.end(),
+          [&](const auto &t) { return t.plan.root == n.root; })) continue;
+      if (std::any_of(trials.begin(), trials.end(),
+          [&](const auto &t) { return t.plan.path == n.path; })) continue;
+      Trial trial;
+      trial.plan = std::move(n);
+      trial.salt = salts[world];
+      State expected = sampleHidden(s, trial.salt);
+      for (const auto &a : trial.plan.path) {
+        trial.keys.push_back(publicHash(expected));
+        expected = advance(std::move(expected), a);
+      }
+      trials.push_back(std::move(trial));
     }
   }
+  diagnostics.candidates = int(trials.size());
+  vector<Action> retainedRoots;
+  for (const auto &t : trials)
+    if (std::find(retainedRoots.begin(), retainedRoots.end(), t.plan.root) == retainedRoots.end())
+      retainedRoots.push_back(t.plan.root);
+  diagnostics.retainedRoots = int(retainedRoots.size());
   vector<size_t> active;
   for (size_t i = 0; i < trials.size(); i++)
     active.push_back(i);
-  if (primary && trials.size() > 1) {
-    int worlds = difficulty == 2 ? 48 : 32;
-    for (int world = 0; world < worlds && !budget.exhausted(); world++) {
+  bool exactTerminalComparison = false;
+  if ((primary || replanning) && trials.size() > 1) {
+    int worlds = difficulty == 2 ? 64 : 48;
+    if (replanning) worlds = difficulty == 2 ? 32 : 24;
+    for (int world = 0; (diceSearch || world < worlds) && !budget.exhausted(); world++) {
       // Common random numbers: every candidate sees the same sampled decks and
       // future rolls in a batch. Commit a batch only when every trial finishes.
       vector<double> batch;
       bool complete = true;
+      bool exactBatch = true;
       for (size_t i : active) {
         auto n = sampleHidden(s, uint32_t(world + 1) * 0x85ebca6bu);
+        bool chanceFree = true;
         for (size_t j = 0; j < trials[i].plan.path.size(); j++) {
           if (publicHash(n) != trials[i].keys[j])
             break;
+          uint32_t previousRng = n.rng;
+          std::array<size_t, 2> deckSizes = {n.decks[0].size(), n.decks[1].size()};
           n = advance(std::move(n), trials[i].plan.path[j]);
+          if (n.rng != previousRng || n.decks[0].size() != deckSizes[0] ||
+              n.decks[1].size() != deckSizes[1]) chanceFree = false;
           nodes++;
         }
+        // Only a fully executed, chance-free path ending the real game has
+        // an exact value. Repeating it cannot add information. Future turns,
+        // sampled reveals and incomplete paths must keep comparing worlds.
+        if (n.phase != Over || !chanceFree) exactBatch = false;
         if (!turnDone(n, s)) {
           SearchBudget continuation{nodes, std::min(limit, nodes + 18000),
                                     budget.deadline};
-          auto plan = planTurn(n, 48, 1, continuation, true);
+          auto plan = planTurn(n, 48, 1, continuation);
           n = std::move(plan[0].s);
         }
-        if (!rollout(n, budget, difficulty == 2 ? 24 : 16, index,
-                     uint32_t(world + 1) * 0x85ebca6bu)) {
+        if (!rollout(n, budget, difficulty == 2 ? 24 : 16)) {
           complete = false;
           break;
         }
-        double own = total(n, index);
-        // A failed 40-point outcome costs four times a point of safe upside.
-        double v = own < 40 ? -100 - (40 - own) * 4 : 80 + (own - 40) * .65;
-        v -= total(n, 1 - index) * .08;
+        double v = total(n, index) - total(n, 1 - index);
+        // Equal scores follow the actual initiative tiebreak.
+        if (v == 0) v = n.order[0] == index ? .25 : -.25;
         batch.push_back(v);
       }
       if (!complete)
@@ -1564,19 +1610,34 @@ Action search(const State &s, int difficulty, int &nodes) {
         auto &t = trials[active[j]];
         double v = batch[j];
         t.sum += v;
-        t.squares += v * v;
-        t.worst = std::min(t.worst, v);
-        t.samples++;
+        t.outcomes.push_back(v);
       }
       std::stable_sort(active.begin(), active.end(), [&](size_t a, size_t b) {
         return trials[a].rank() > trials[b].rank();
       });
       best = active[0];
-      if ((world == 2 || world == 5) && active.size() > 2)
-        active.resize(std::max(size_t(2), (active.size() + 1) / 2));
+      diagnostics.worlds++;
+      diagnostics.comparedRoots = diagnostics.retainedRoots;
+      if (exactBatch) {
+        exactTerminalComparison = true;
+        break;
+      }
+      if (active.size() > 2) {
+        vector<size_t> kept;
+        for (size_t i : active) {
+          if (kept.size() < 2 || !convincinglyWorse(trials[best], trials[i]))
+            kept.push_back(i);
+          else diagnostics.eliminated++;
+        }
+        active = std::move(kept);
+      }
     }
   }
-  remember(s, trials[best].plan.path);
+  diagnostics.active = int(active.size());
+  diagnostics.reason = trials.size() == 1 ? 1 : exactTerminalComparison ? 5
+      : budget.exhausted() ? 3 : 2;
+  remember(s, trials[best].plan.path, trials[best].salt);
+  diagnostics.planLength = int(trials[best].plan.path.size());
   cached.spent += wc_now() - begin;
   if (cached.cursor < cached.actions.size())
     cached.cursor++;
@@ -1887,6 +1948,21 @@ int run(int op, int length, int difficulty) {
     writeAction(a);
     put(nodes);
     put(wc_now() - start);
+    put(diagnostics.candidates);
+    put(diagnostics.worlds);
+    put(diagnostics.active);
+    put(diagnostics.reason);
+    put(diagnostics.candidateWorlds);
+    put(diagnostics.eliminated);
+    put(diagnostics.replanning);
+    put(diagnostics.remainingMs);
+    put(diagnostics.allowanceMs);
+    put(diagnostics.legalActions);
+    put(diagnostics.generatedRoots);
+    put(diagnostics.retainedRoots);
+    put(diagnostics.comparedRoots);
+    put(diagnostics.planLength);
+    put(diagnostics.cacheHit);
   }
   return invalid ? -5 : wi;
 }

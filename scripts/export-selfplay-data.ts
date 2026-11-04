@@ -9,7 +9,7 @@ import {
   ranking,
   score,
   total,
-} from "../src/game/engine.ts";
+} from "./native-runtime.ts";
 import type { Game, Save } from "../src/game/types.ts";
 
 const directory = resolve(process.argv[2]);

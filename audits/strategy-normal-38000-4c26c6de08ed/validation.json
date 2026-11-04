@@ -1,0 +1,26 @@
+{
+  "wasm_sha256": "4c26c6de08ed03531412620b7e989be61ad2eed98365ddb3f773f90c90517d42",
+  "npm_test": {
+    "tests": 52,
+    "passed": 52,
+    "failed": 0,
+    "duration_ms": 261078.850416,
+    "includes": "complete legal games at easy, normal and hard"
+  },
+  "test_native": {
+    "abi_requests_matching": 240,
+    "piece_storage_and_reusable_set": "passed"
+  },
+  "production_build": "passed",
+  "isolated_fixed_time_experiment_build": "both before and after compiled; production binary unchanged",
+  "replay_validation": {
+    "games": 10,
+    "transitions": 2023,
+    "both_frozen_cpp_cores": "identical transitions and seven score components"
+  },
+  "evidence_checks": {
+    "all_ten_score_tables": true,
+    "images": false
+  },
+  "rules": "C++ only"
+}

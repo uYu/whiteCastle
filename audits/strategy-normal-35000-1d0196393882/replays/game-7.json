@@ -1,0 +1,778 @@
+{
+  "version": 1,
+  "rulesVersion": 2,
+  "config": {
+    "seed": 35003,
+    "difficulty": "normal",
+    "humanFirst": true,
+    "yardSetup": "random"
+  },
+  "actions": [
+    {
+      "type": "draft",
+      "index": 2
+    },
+    {
+      "type": "choose",
+      "index": 2
+    },
+    {
+      "type": "choose",
+      "index": 1
+    },
+    {
+      "type": "choose",
+      "index": 2
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "draft",
+      "index": 0
+    },
+    {
+      "type": "choose",
+      "index": 2
+    },
+    {
+      "type": "choose",
+      "index": 2
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "place",
+      "color": "black",
+      "side": "left",
+      "space": "outside0"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "garden",
+      "index": 0
+    },
+    {
+      "type": "castle",
+      "room": 0,
+      "row": 0
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "choose",
+      "index": 2
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "place",
+      "color": "coral",
+      "side": "left",
+      "space": "room0"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "choose",
+      "index": 2
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "pay"
+    },
+    {
+      "type": "gate"
+    },
+    {
+      "type": "climb",
+      "courtier": 0,
+      "steps": 1,
+      "room": "room0"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "place",
+      "color": "black",
+      "side": "left",
+      "space": "room3"
+    },
+    {
+      "type": "resource",
+      "resource": "pearl"
+    },
+    {
+      "type": "resource",
+      "resource": "pearl"
+    },
+    {
+      "type": "resource",
+      "resource": "pearl"
+    },
+    {
+      "type": "place",
+      "color": "white",
+      "side": "right",
+      "space": "outside1"
+    },
+    {
+      "type": "trade",
+      "resource": "pearl"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "climb",
+      "courtier": 0,
+      "steps": 1,
+      "room": "room3"
+    },
+    {
+      "type": "resource",
+      "resource": "pearl"
+    },
+    {
+      "type": "resource",
+      "resource": "pearl"
+    },
+    {
+      "type": "resource",
+      "resource": "pearl"
+    },
+    {
+      "type": "gate"
+    },
+    {
+      "type": "place",
+      "color": "coral",
+      "side": "left",
+      "space": "well"
+    },
+    {
+      "type": "choose",
+      "index": 2
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "place",
+      "color": "white",
+      "side": "left",
+      "space": "well"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "pay"
+    },
+    {
+      "type": "choose",
+      "index": 2
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "castle",
+      "room": 3,
+      "row": 0
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "trade",
+      "resource": "coin"
+    },
+    {
+      "type": "choose",
+      "index": 1
+    },
+    {
+      "type": "trade",
+      "resource": "pearl"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "place",
+      "color": "white",
+      "side": "right",
+      "space": "room4"
+    },
+    {
+      "type": "garden",
+      "index": 3
+    },
+    {
+      "type": "pay"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "climb",
+      "courtier": 0,
+      "steps": 1,
+      "room": "daimyo"
+    },
+    {
+      "type": "choose",
+      "index": 2
+    },
+    {
+      "type": "choose",
+      "index": 1
+    },
+    {
+      "type": "pay"
+    },
+    {
+      "type": "favor",
+      "index": 0
+    },
+    {
+      "type": "trade",
+      "resource": "coin"
+    },
+    {
+      "type": "castle",
+      "room": 3,
+      "row": 0
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "choose",
+      "index": 1
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "gate"
+    },
+    {
+      "type": "place",
+      "color": "coral",
+      "side": "right",
+      "space": "domain-coral"
+    },
+    {
+      "type": "gate"
+    },
+    {
+      "type": "climb",
+      "courtier": 0,
+      "steps": 2,
+      "room": "room3"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "choose",
+      "index": 1
+    },
+    {
+      "type": "trade",
+      "resource": "coin"
+    },
+    {
+      "type": "trade",
+      "resource": "coin"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "place",
+      "color": "black",
+      "side": "right",
+      "space": "outside1"
+    },
+    {
+      "type": "trade",
+      "resource": "coin"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "gate"
+    },
+    {
+      "type": "climb",
+      "courtier": 1,
+      "steps": 1,
+      "room": "room1"
+    },
+    {
+      "type": "choose",
+      "index": 1
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "choose",
+      "index": 2
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "pay"
+    },
+    {
+      "type": "place",
+      "color": "white",
+      "side": "right",
+      "space": "domain-white"
+    },
+    {
+      "type": "garden",
+      "index": 3
+    },
+    {
+      "type": "pay"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "climb",
+      "courtier": 0,
+      "steps": 1,
+      "room": "daimyo"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "pay"
+    },
+    {
+      "type": "favor",
+      "index": 2
+    },
+    {
+      "type": "gate"
+    },
+    {
+      "type": "place",
+      "color": "coral",
+      "side": "right",
+      "space": "well"
+    },
+    {
+      "type": "choose",
+      "index": 2
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "place",
+      "color": "black",
+      "side": "left",
+      "space": "room3"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "pay"
+    },
+    {
+      "type": "garden",
+      "index": 2
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "trade",
+      "resource": "coin"
+    },
+    {
+      "type": "pay"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "gate"
+    },
+    {
+      "type": "climb",
+      "courtier": 1,
+      "steps": 1,
+      "room": "room3"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "pay"
+    },
+    {
+      "type": "choose",
+      "index": 3
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "choose",
+      "index": 1
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "pay"
+    },
+    {
+      "type": "choose",
+      "index": 1
+    },
+    {
+      "type": "trade",
+      "resource": "coin"
+    },
+    {
+      "type": "pay"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "gate"
+    },
+    {
+      "type": "climb",
+      "courtier": 1,
+      "steps": 1,
+      "room": "room1"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "choose",
+      "index": 1
+    },
+    {
+      "type": "resource",
+      "resource": "pearl"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "castle",
+      "room": 0,
+      "row": 0
+    },
+    {
+      "type": "place",
+      "color": "coral",
+      "side": "right",
+      "space": "domain-coral"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "choose",
+      "index": 1
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "pay"
+    },
+    {
+      "type": "choose",
+      "index": 2
+    },
+    {
+      "type": "choose",
+      "index": 3
+    },
+    {
+      "type": "choose",
+      "index": 2
+    },
+    {
+      "type": "stop"
+    },
+    {
+      "type": "place",
+      "color": "white",
+      "side": "right",
+      "space": "outside1"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "gate"
+    },
+    {
+      "type": "climb",
+      "courtier": 2,
+      "steps": 1,
+      "room": "room1"
+    },
+    {
+      "type": "choose",
+      "index": 1
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "choose",
+      "index": 2
+    },
+    {
+      "type": "choose",
+      "index": 1
+    },
+    {
+      "type": "pay"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "place",
+      "color": "coral",
+      "side": "left",
+      "space": "room3"
+    },
+    {
+      "type": "choose",
+      "index": 2
+    },
+    {
+      "type": "choose",
+      "index": 3
+    },
+    {
+      "type": "choose",
+      "index": 2
+    },
+    {
+      "type": "choose",
+      "index": 1
+    },
+    {
+      "type": "pay"
+    },
+    {
+      "type": "warrior",
+      "yard": 2
+    },
+    {
+      "type": "choose",
+      "index": 1
+    },
+    {
+      "type": "warrior",
+      "yard": 0
+    },
+    {
+      "type": "place",
+      "color": "white",
+      "side": "right",
+      "space": "room0"
+    },
+    {
+      "type": "pay"
+    },
+    {
+      "type": "garden",
+      "index": 5
+    },
+    {
+      "type": "pay"
+    },
+    {
+      "type": "castle",
+      "room": 3,
+      "row": 0
+    },
+    {
+      "type": "warrior",
+      "yard": 2
+    },
+    {
+      "type": "choose",
+      "index": 1
+    },
+    {
+      "type": "warrior",
+      "yard": 0
+    },
+    {
+      "type": "place",
+      "color": "white",
+      "side": "left",
+      "space": "outside0"
+    },
+    {
+      "type": "choose",
+      "index": 3
+    },
+    {
+      "type": "choose",
+      "index": 2
+    },
+    {
+      "type": "choose",
+      "index": 2
+    },
+    {
+      "type": "choose",
+      "index": 1
+    },
+    {
+      "type": "pay"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "garden",
+      "index": 5
+    },
+    {
+      "type": "pay"
+    },
+    {
+      "type": "castle",
+      "room": 4,
+      "row": 1
+    },
+    {
+      "type": "garden",
+      "index": 0
+    },
+    {
+      "type": "castle",
+      "room": 0,
+      "row": 1
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "place",
+      "color": "coral",
+      "side": "right",
+      "space": "well"
+    },
+    {
+      "type": "choose",
+      "index": 0
+    },
+    {
+      "type": "choose",
+      "index": 0
+    }
+  ]
+}

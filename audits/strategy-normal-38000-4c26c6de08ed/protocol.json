@@ -1,0 +1,26 @@
+{
+  "change": "Root-balanced candidate generation and beam retention: cover distinct legal first actions before extra completed continuations, remove fixed two-continuation ceiling; preserve evaluator, shared macro budget, scenario generation method and rollout policy. Dice searches compare until their shared available deadline, without top-level node/scenario early caps; only fully executed chance-free terminal alternatives can stop exactly after one batch. Setup/round-end retain prior limits.",
+  "seeds": [
+    38000,
+    38001,
+    38002,
+    38003,
+    38004
+  ],
+  "pairs": 5,
+  "planned_games": 10,
+  "difficulty": "normal",
+  "macro_budget_ms": 5000,
+  "baseline_sha256": "1041dad8f879816afb93f1a3d95229d06a2629fc69df0db2e50aee7435913ba6",
+  "evidence": "All ten games: component scores, complete timings, first-action coverage diagnostics, linked-choice traces and deterministic C++ replays. No screenshots.",
+  "metrics": [
+    "wins",
+    "paired score difference",
+    "legal/generated/retained/compared first actions",
+    "linked-choice planning and cache reuse",
+    "complete-action budget"
+  ],
+  "rules": "C++ only",
+  "sampling": "Fresh predeclared seeds; swapped seats; no result filtering or score target.",
+  "candidate_sha256": "4c26c6de08ed03531412620b7e989be61ad2eed98365ddb3f773f90c90517d42"
+}

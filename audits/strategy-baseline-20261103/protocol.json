@@ -1,0 +1,32 @@
+{
+  "baseline_sha256": "11395ce38c7fdad744912842823762277400aec1bee8ec46b2c2a3517b7e987e",
+  "candidate_sha256": "ab5c51431fed266bbf74560dc2581772b449a57ea5522e6850d495f9fd891f76",
+  "seeds": [
+    34000,
+    34001,
+    34002,
+    34003,
+    34004
+  ],
+  "games": 10,
+  "seat_swap": true,
+  "difficulty": "normal",
+  "macro_budget_ms": 5000,
+  "primary_metrics": [
+    "wins",
+    "paired score difference"
+  ],
+  "secondary_metrics": [
+    "own mean score",
+    "score range",
+    "complete dice action time",
+    "search diagnostics"
+  ],
+  "notes": [
+    "No 40-point threshold",
+    "Real clock; shared remaining time for linked choices",
+    "Five independent seed pairs; exploratory validation, no claim of universal improvement",
+    "Every action and score checked against TS and both C++ cores"
+  ],
+  "evidence_policy_update": "User subsequently requested no screenshot generation or submission unless explicitly requested; all score tables, search records and replays retained."
+}

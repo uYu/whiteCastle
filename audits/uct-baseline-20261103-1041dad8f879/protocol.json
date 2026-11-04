@@ -1,0 +1,35 @@
+{
+  "change": "Basic UCT tree over atomic legal actions, same actor until real actor change, chance outcomes sampled without reading real hidden order. Existing rollout evaluator/policy and legacy setup/round-end search retained. Linked choices execute a cached principal plan; replan uses remaining macro budget and observed subtree statistics.",
+  "baseline": "1041dad8f879: pre-coverage replan version; not the weaker 4c26 coverage experiment",
+  "baseline_sha256": "1041dad8f879816afb93f1a3d95229d06a2629fc69df0db2e50aee7435913ba6",
+  "seeds": [
+    39000,
+    39001,
+    39002,
+    39003,
+    39004
+  ],
+  "pairs": 5,
+  "planned_games": 10,
+  "difficulty": "normal",
+  "macro_budget_ms": 5000,
+  "rules": "C++ only",
+  "evidence": "All ten games: seven score components per player, full action timings, tree growth/root coverage/micro-choice diagnostics and C++ deterministic replays. No screenshots.",
+  "sampling": "Fresh predeclared seeds, each swapped seats; no score threshold or result filtering.",
+  "metrics": [
+    "wins",
+    "paired score difference",
+    "complete macro budget",
+    "root first-visit coverage",
+    "tree nodes/depth",
+    "expanded linked choices",
+    "subtree reuse"
+  ],
+  "not_included": [
+    "progressive widening",
+    "sequential halving",
+    "neural policy/value",
+    "game-specific tactical rules",
+    "scenario generation reuse"
+  ]
+}

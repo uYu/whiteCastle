@@ -6,7 +6,7 @@ import {
   advance,
   legalActions,
   score,
-} from "../src/game/engine.ts";
+} from "./native-runtime.ts";
 import { instantiateCore } from "../src/game/wasm/bridge.ts";
 import { replay } from "../src/game/storage.ts";
 import type { Action, Game, Save } from "../src/game/types.ts";

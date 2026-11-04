@@ -2,8 +2,8 @@
   "abi": 1,
   "source": "native/white_castle.cpp",
   "target": "src/game/wasm/white-castle.wasm",
-  "sourceSha256": "b064abccae8433bb15b20f252918b5240a1d48765a3e0b822e6b24c046811747",
-  "wasmSha256": "11395ce38c7fdad744912842823762277400aec1bee8ec46b2c2a3517b7e987e",
+  "sourceSha256": "086c984afd2bc75eb9bcbe9140dd912c3e4012e714b6c510d5ebf2144dd8bc5d",
+  "wasmSha256": "4c26c6de08ed03531412620b7e989be61ad2eed98365ddb3f773f90c90517d42",
   "compiler": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.9-git",
   "flags": [
     "-std=c++20",
@@ -22,5 +22,7 @@
     "-sALLOW_MEMORY_GROWTH=1",
     "-sSTACK_SIZE=1048576",
     "-sEXPORTED_FUNCTIONS=[\"_abi_version\",\"_input_ptr\",\"_output_ptr\",\"_run\"]"
-  ]
+  ],
+  "fixedWorkClockSafe": false,
+  "diceSearchControl": "shared real-clock deadline; no top-level scenario/node early cap"
 }

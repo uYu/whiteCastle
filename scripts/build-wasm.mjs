@@ -60,6 +60,8 @@ writeFileSync(
       target,
       sourceSha256: hash(source),
       wasmSha256: hash(target),
+      fixedWorkClockSafe: false,
+      diceSearchControl: "shared real-clock deadline; no top-level scenario/node early cap",
       compiler: version.stdout.split("\n")[0],
       flags,
     },

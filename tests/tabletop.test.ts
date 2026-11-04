@@ -5,7 +5,7 @@ import {
   newGame,
   legalOptions,
   advance,
-} from "../src/game/engine.ts";
+} from "../scripts/native-runtime.ts";
 import { pieceActions, lanternHistory } from "../src/game/tabletop.ts";
 import type { Game, Option } from "../src/game/types.ts";
 import { cardRowBounds } from "../src/game/card-layout.ts";

@@ -617,7 +617,28 @@ export class NativeCore {
     const action = decodeAction(r),
       nodes = r.n(),
       elapsedMs = r.n();
-    return { action, nodes, elapsedMs, backend: "C++ / WebAssembly" as const };
+    // Older frozen baselines return only the original seven fields.
+    const baseDiagnostics = r.index < r.values.length ? {
+      candidates: r.n(), worlds: r.n(), active: r.n(), reason: r.n(),
+      candidateWorlds: r.n(), eliminated: r.n(),
+    } : undefined;
+    const diagnostics = baseDiagnostics ? {
+      ...baseDiagnostics,
+      ...(r.index + 3 <= r.values.length ? {
+        replanning: r.n(), remainingMs: r.n(), allowanceMs: r.n(),
+      } : {}),
+      ...(r.index + 6 <= r.values.length ? {
+        legalActions: r.n(), generatedRoots: r.n(), retainedRoots: r.n(),
+        comparedRoots: r.n(), planLength: r.n(), cacheHit: r.n(),
+      } : {}),
+      ...(r.index + 9 <= r.values.length ? {
+        algorithm: r.n(), treeNodes: r.n(), treeEdges: r.n(), simulations: r.n(),
+        maxDepth: r.n(), expandedStates: r.n(), reusedVisits: r.n(),
+        linkedBranches: r.n(), rolloutFailures: r.n(),
+      } : {}),
+    } : undefined;
+    return { action, nodes, elapsedMs, diagnostics,
+      backend: "C++ / WebAssembly" as const };
   }
 }
 export async function instantiateCore(

@@ -10,7 +10,7 @@ import {
   ranking,
   score,
   total,
-} from "../src/game/engine.ts";
+} from "./native-runtime.ts";
 import { replay } from "../src/game/storage.ts";
 import { decodeAction, instantiateCore } from "../src/game/wasm/bridge.ts";
 import type { Action, Config, Save } from "../src/game/types.ts";
@@ -23,10 +23,12 @@ const pairs = Number(process.argv[3] ?? 10);
 const firstSeed = Number(process.argv[4] ?? 31000);
 const difficulty = (process.argv[5] ?? "normal") as Config["difficulty"];
 const fixedTime = process.argv.includes("--fixed-time");
+const strategy = process.argv.includes("--strategy");
+assert.ok(!(fixedTime && strategy));
 const currentPath = process.argv
   .find((a) => a.startsWith("--current="))
   ?.slice("--current=".length);
-assert.ok(Number.isInteger(pairs) && pairs >= (fixedTime ? 5 : 10));
+assert.ok(Number.isInteger(pairs) && pairs >= (fixedTime || strategy ? 5 : 10));
 assert.ok(Number.isSafeInteger(firstSeed));
 assert.ok(difficulty === "normal" || difficulty === "hard");
 const baselineBytes = readFileSync(baselinePath);
@@ -38,12 +40,12 @@ const hash = (bytes: Uint8Array) =>
 const baselineSha256 = hash(baselineBytes),
   currentSha256 = hash(currentBytes);
 assert.notEqual(baselineSha256, currentSha256);
-const runPath = `audits/${fixedTime ? "fixed-time" : "equal-time"}-${difficulty}-${firstSeed}-${currentSha256.slice(0, 12)}`;
+const runPath = `audits/${strategy ? "strategy" : fixedTime ? "fixed-time" : "equal-time"}-${difficulty}-${firstSeed}-${currentSha256.slice(0, 12)}`;
 const directory = resolve(root, runPath);
-for (const sub of ["games", "replays", "screenshots"])
+for (const sub of strategy ? ["games", "replays"] : ["games", "replays", "screenshots"])
   mkdirSync(resolve(directory, sub), { recursive: true });
 const selection = {
-  mode: fixedTime
+  mode: strategy ? "strategy-vs-frozen-current" : fixedTime
     ? "current-vs-initial-fixed-time"
     : "current-vs-initial-equal-budget",
   productionCurrentSha256: hash(
@@ -55,11 +57,13 @@ const selection = {
   firstSeed,
   difficulty,
   diceBudgetMs: difficulty === "hard" ? 8000 : 5000,
-  method: fixedTime
-    ? "Isolated test builds apply identical five-second dice-macro controls to both versions. Top-level scenario/node early caps removed; no primary reserve deduction or new budget for small choices. Forced sole-legal actions return immediately; expired unexpected branches use identical one-step fallback. Setup/round-end, widths and rollout policy retained. Real clock, sequential decisions, swapped seats and TS/both-C++ referees; production binaries unchanged."
-    : "Same real wall-clock allowance per complete dice action; existing cached continuations share that allowance. Original scenario/node caps and early stopping are retained. Independent Wasm instances; sequential decisions in one process; TS referee and both C++ rule cores agree at every step. Identical seed/setup is played twice with versions swapping seats. No synthetic clock, bonus resources or score-floor acceptance.",
+  method: strategy
+    ? "Declared frozen baseline Wasm versus strategy candidate; same real-clock complete-dice-action allowance (normal 5s, hard 8s), linked choices share the budget. Search algorithms, workloads and actual elapsed time may differ. Five predeclared seeds played with swapped seats; all ten games retain component scoring, search records and deterministic replays; screenshots are not generated unless requested. Every transition and final score checked by the C++ referee and both competing C++ cores."
+    : fixedTime
+    ? "Isolated test builds apply identical five-second dice-macro controls to both versions. Top-level scenario/node early caps removed; no primary reserve deduction or new budget for small choices. Forced sole-legal actions return immediately; expired unexpected branches use identical one-step fallback. Setup/round-end, widths and rollout policy retained. Real clock, sequential decisions, swapped seats and C++ referees; production binaries unchanged."
+    : "Same real wall-clock allowance per complete dice action; existing cached continuations share that allowance. Original scenario/node caps and early stopping are retained. Independent Wasm instances; sequential decisions in one process; C++ referee and both competing C++ rule cores agree at every step. Identical seed/setup is played twice with versions swapping seats. No synthetic clock, bonus resources or score-floor acceptance.",
   samples: Array.from({ length: 10 }, (_, i) => {
-    const pairIndex = Math.floor((i * pairs) / 10);
+    const pairIndex = strategy && pairs === 5 ? Math.floor(i / 2) : Math.floor((i * pairs) / 10);
     const currentSeat = i % 2;
     return {
       sample: i + 1,
@@ -74,6 +78,7 @@ if (existsSync(selectionPath))
   assert.deepEqual(JSON.parse(readFileSync(selectionPath, "utf8")), selection);
 else writeFileSync(selectionPath, JSON.stringify(selection, null, 2) + "\n");
 writeFileSync(resolve(directory, "before.wasm"), baselineBytes);
+writeFileSync(resolve(directory, "after.wasm"), currentBytes);
 const games: any[] = [];
 const stats = (values: number[]) => {
   const sorted = [...values].sort((a, b) => a - b);
@@ -109,6 +114,7 @@ function summarize() {
       diceWallMs: stats(macros.map((m: any) => m.wallMs)),
       diceCpuMs: stats(macros.map((m: any) => m.cpuMs)),
       diceWorlds: stats(macros.map((m: any) => m.worlds ?? 0)),
+      diceTreeEvaluations: stats(macros.map((m: any) => m.treeEvaluations ?? 0)),
       diceNodesByRound: [1, 2, 3].map((round) => ({
         round,
         ...stats(
@@ -199,7 +205,7 @@ for (let pairIndex = 0; pairIndex < pairs; pairIndex++) {
                 worlds: reader.n(),
               };
             })()
-          : { ...core.choose(state), worlds: 0 };
+          : (() => { const d = core.choose(state); return { ...d, worlds: d.diagnostics?.worlds ?? 0 }; })();
         const wallMs = performance.now() - start,
           cpu = process.cpuUsage(cpuStart);
         const cpuMs = (cpu.user + cpu.system) / 1000;
@@ -213,6 +219,8 @@ for (let pairIndex = 0; pairIndex < pairs; pairIndex++) {
             ? "roundEnd"
             : "dice";
         timings.push({
+          step: actions.length,
+          action,
           version,
           actor: state.actor,
           round: state.round,
@@ -224,6 +232,7 @@ for (let pairIndex = 0; pairIndex < pairs; pairIndex++) {
           cpuMs,
           nodes: decision.nodes,
           worlds: decision.worlds,
+          diagnostics: "diagnostics" in decision ? decision.diagnostics : undefined,
         });
         if (kind === "dice") {
           const key = `${state.round}/${state.turn}/${state.actor}`;
@@ -239,8 +248,10 @@ for (let pairIndex = 0; pairIndex < pairs; pairIndex++) {
             nodes: 0,
             calls: 0,
             worlds: 0,
+            treeEvaluations: 0,
           };
           entry.coreMs += decision.elapsedMs;
+          entry.treeEvaluations += "diagnostics" in decision ? decision.diagnostics?.simulations ?? 0 : 0;
           entry.wallMs += wallMs;
           entry.cpuMs += cpuMs;
           entry.nodes += decision.nodes;
@@ -253,12 +264,12 @@ for (let pairIndex = 0; pairIndex < pairs; pairIndex++) {
       assert.deepEqual(
         before.advance(state, action),
         reference,
-        `before/TS ${number}/${actions.length}`,
+        `before/C++ referee ${number}/${actions.length}`,
       );
       assert.deepEqual(
         after.advance(state, action),
         reference,
-        `after/TS ${number}/${actions.length}`,
+        `after/C++ referee ${number}/${actions.length}`,
       );
       actions.push(action);
       if (reference.round !== state.round)

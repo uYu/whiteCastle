@@ -5,7 +5,7 @@ import {
   DEFAULT_CONFIG,
   advance,
   legalActions,
-} from "../src/game/engine.ts";
+} from "../scripts/native-runtime.ts";
 import {
   BLUE_YARD_FACES,
   YELLOW_YARD_FACES,

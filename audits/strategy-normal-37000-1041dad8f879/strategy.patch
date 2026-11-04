@@ -1,0 +1,76 @@
+--- before.cpp
++++ after.cpp
+@@ -1377,6 +1377,8 @@
+ struct SearchDiagnostics {
+   int candidates = 0, worlds = 0, active = 0, reason = 0,
+       candidateWorlds = 0, eliminated = 0;
++  int replanning = 0;
++  double remainingMs = 0, allowanceMs = 0;
+ };
+ static SearchDiagnostics diagnostics;
+ Action search(const State &s, int difficulty, int &nodes) {
+@@ -1433,7 +1435,10 @@
+   }
+   const double totalBudget = difficulty == 2 ? 8000 : 5000;
+   const bool primary = s.phase == Turn || s.phase == Draft || !sameMacro;
++  const bool replanning = sameMacro && cached.diceStarted && s.phase == Resolve;
+   double allowance = std::max(0.0, totalBudget - cached.spent);
++  diagnostics.replanning = replanning;
++  diagnostics.remainingMs = allowance;
+   if (allowance <= 0) {
+     // Expiry never grants another search budget to a linked choice.
+     Action fallback = actions[0];
+@@ -1449,10 +1454,15 @@
+     return deliver(fallback);
+   }
+   // Reserve time within the SAME dice-action allowance for newly revealed
+-  // cards.
++  // cards. A changed continuation can compare futures using the time left by
++  // the initial search, while retaining a small reserve for another reveal.
+   allowance =
+-      primary ? std::max(5.0, allowance - 600) : std::min(allowance, 700.0);
+-  int limit = primary ? (difficulty == 2 ? 12000000 : 8000000) : 160000;
++      primary ? std::min(allowance, std::max(5.0, allowance - 600))
++      : replanning ? allowance - std::min(100.0, allowance * .1)
++                   : std::min(allowance, 700.0);
++  diagnostics.allowanceMs = allowance;
++  int limit = primary || replanning
++      ? (difficulty == 2 ? 12000000 : 8000000) : 160000;
+   SearchBudget budget{nodes, limit, begin + allowance};
+   // Generate across independent worlds. Each plan remembers the world that
+   // produced its visible-state keys; never replay a post-reveal action under
+@@ -1464,9 +1474,11 @@
+     uint32_t salt = world == 0 ? 0 : uint32_t(world) * 0xc2b2ae35u;
+     SearchBudget initial{nodes,
+         std::min(limit, nodes + (primary ? 20000 : 120000)),
+-        std::min(budget.deadline, begin + 500.0 * (world + 1) / generationWorlds)};
++        std::min(budget.deadline, begin + (replanning
++            ? std::min(150.0, allowance * .2)
++            : 500.0 * (world + 1) / generationWorlds))};
+     generated.push_back(planTurn(sampleHidden(s, salt),
+-        difficulty == 2 ? 192 : 128, primary ? 16 : 1, initial));
++        difficulty == 2 ? 192 : 128, primary ? 16 : replanning ? 8 : 1, initial));
+     salts.push_back(salt);
+     diagnostics.candidateWorlds++;
+   }
+@@ -1493,8 +1505,9 @@
+   vector<size_t> active;
+   for (size_t i = 0; i < trials.size(); i++)
+     active.push_back(i);
+-  if (primary && trials.size() > 1) {
++  if ((primary || replanning) && trials.size() > 1) {
+     int worlds = difficulty == 2 ? 64 : 48;
++    if (replanning) worlds = difficulty == 2 ? 32 : 24;
+     for (int world = 0; world < worlds && !budget.exhausted(); world++) {
+       // Common random numbers: every candidate sees the same sampled decks and
+       // future rolls in a batch. Commit a batch only when every trial finishes.
+@@ -1866,6 +1879,9 @@
+     put(diagnostics.reason);
+     put(diagnostics.candidateWorlds);
+     put(diagnostics.eliminated);
++    put(diagnostics.replanning);
++    put(diagnostics.remainingMs);
++    put(diagnostics.allowanceMs);
+   }
+   return invalid ? -5 : wi;
+ }

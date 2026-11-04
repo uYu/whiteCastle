@@ -1,14 +1,14 @@
 import wasmUrl from "./wasm/white-castle.wasm?url";
 import { instantiateCore } from "./wasm/bridge.ts";
 import type { NativeCore } from "./wasm/bridge.ts";
-import type { Action, Game, Option } from "./types.ts";
-import { legalOptions as referenceLabels } from "./engine.ts";
+import type { Action, Color, Game, Option } from "./types.ts";
+import { placementReason as explainPlacementRejection } from "./engine.ts";
+import { formatAction } from "./action-labels.ts";
 import { setStorageEngine } from "./storage.ts";
 export {
   DEFAULT_CONFIG,
   newGame,
   getDie,
-  placementReason,
   prompt,
   spaceName,
   spaceValue,
@@ -33,10 +33,12 @@ export function legalActions(s: Game) {
   return native().actions(s);
 }
 export function legalOptions(s: Game): Option[] {
-  const allowed = new Set(legalActions(s).map((a) => JSON.stringify(a)));
-  return referenceLabels(s).filter((o) =>
-    allowed.has(JSON.stringify(o.action)),
-  );
+  return legalActions(s).map(action => formatAction(s, action));
+}
+export function placementReason(s: Game, color: Color, side: "left" | "right", space: string): string | null {
+  if (legalActions(s).some(action => action.type === "place" &&
+      action.color === color && action.side === side && action.space === space)) return null;
+  return explainPlacementRejection(s, color, side, space) ?? "当前不能在此放骰";
 }
 const labels = [
   "家族分",

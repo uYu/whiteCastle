@@ -12,7 +12,7 @@ import {
   ranking,
   score,
   total,
-} from "../src/game/engine.ts";
+} from "./native-runtime.ts";
 import {
   Codec,
   Reader,

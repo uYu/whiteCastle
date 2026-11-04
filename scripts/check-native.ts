@@ -13,7 +13,7 @@ import {
   newGame,
   advance,
   legalActions,
-} from "../src/game/engine.ts";
+} from "./native-runtime.ts";
 const core = await instantiateCore(
   readFileSync(new URL("../src/game/wasm/white-castle.wasm", import.meta.url)),
 );

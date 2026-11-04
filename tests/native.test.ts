@@ -8,8 +8,7 @@ import {
   advance,
   legalActions,
   score,
-} from "../src/game/engine.ts";
-import { chooseAction } from "../src/game/ai.ts";
+} from "../scripts/native-runtime.ts";
 import type { Action, Game, Task } from "../src/game/types.ts";
 import { E, G, group, STARTING, START_CARD } from "../src/game/data.ts";
 import { BLUE_YARD_FACES, YELLOW_YARD_FACES } from "../src/game/yards.ts";
@@ -78,7 +77,7 @@ test("five-piece storage preserves every entry and rejects a sixth piece", () =>
     compare(s);
   }
 });
-test("C++ / TS complete games agree at every step, including logs and rerolls", () => {
+test("C++ instances replay complete games identically, including logs and rerolls", () => {
   let checked = 0;
   for (let seed = 0; seed < 16; seed++) {
     let s = newGame({ ...DEFAULT_CONFIG, seed });
@@ -96,7 +95,7 @@ test("C++ / TS complete games agree at every step, including logs and rerolls", 
     compare(s);
   }
   assert.ok(checked > 1000);
-  console.log("Cross-language random transitions:", checked);
+  console.log("C++ replay transitions:", checked);
 });
 test("C++ targeted courtier, domain, overflow, garden and influence continuations agree", () => {
   const cases = [
@@ -117,12 +116,12 @@ test("C++ targeted courtier, domain, overflow, garden and influence continuation
   for (let s of cases) {
     for (let i = 0; i < 18 && s.phase === "resolve"; i++) {
       compare(s);
-      const a = chooseAction(s, "normal");
+      const a = core.actions(s).find((action) => action.type !== "trade")!;
       s = step(s, a);
     }
   }
 });
-test("every randomized Yard face settles and continues identically in C++ and TS", () => {
+test("every randomized Yard face settles identically in independent C++ instances", () => {
   for (const face of [...BLUE_YARD_FACES, ...YELLOW_YARD_FACES]) {
     let state = resolve(E("warrior"));
     state.yards[0] = {

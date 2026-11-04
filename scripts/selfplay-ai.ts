@@ -9,7 +9,7 @@ import {
   ranking,
   score,
   total,
-} from "../src/game/engine.ts";
+} from "./native-runtime.ts";
 import { replay } from "../src/game/storage.ts";
 import { instantiateCore } from "../src/game/wasm/bridge.ts";
 import type { Action, Config, Game, Save } from "../src/game/types.ts";

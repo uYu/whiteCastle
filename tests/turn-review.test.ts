@@ -5,7 +5,7 @@ import {
   advance,
   legalActions,
   newGame,
-} from "../src/game/engine.ts";
+} from "../scripts/native-runtime.ts";
 import { append, parseSave, replay } from "../src/game/storage.ts";
 import {
   completedDiceReview,

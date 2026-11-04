@@ -1,0 +1,33 @@
+{
+  "experiment_wasm_sha256": "bd271556ce6706970b7af8b06a232a49a58cff85b32e268e1113235f23a42ffe",
+  "experiment_targeted_tests": {
+    "command": "node --experimental-strip-types --test audits/strategy-normal-39000-bd271556ce67/uct.test.ts",
+    "passed": 15,
+    "failed": 0,
+    "duration_ms": 56801.654792,
+    "test_source_sha256": "e8e71e2c0a4c4bef5a4ee963458a9c8f24f3bea3bd1f7244376a5e3caf1d3eda"
+  },
+  "match_validation": {
+    "games": 10,
+    "transitions_replayed_by_both_frozen_cpp_cores": 1540,
+    "score_components_per_player": 7,
+    "all_ten_score_tables": true,
+    "screenshots_generated": false
+  },
+  "restored_production": {
+    "wasm_sha256": "4c26c6de08ed03531412620b7e989be61ad2eed98365ddb3f773f90c90517d42",
+    "source_and_binary_byte_identical_to_pre_trial": true,
+    "npm_test": {
+      "passed": 52,
+      "failed": 0,
+      "duration_ms": 254232.908833,
+      "includes": "complete legal games at easy, normal and hard"
+    },
+    "native_wasm_matching_requests": 240,
+    "piece_storage_and_reusable_key_set": "passed",
+    "production_build": "passed",
+    "git_diff_check": "passed"
+  },
+  "adoption": "not adopted; restored pre-trial production; failed UCT implementation retained only as immutable experiment evidence",
+  "rules": "C++ only"
+}

@@ -1,0 +1,336 @@
+--- before.cpp
++++ after.cpp
+@@ -5,6 +5,7 @@
+ #include <array>
+ #include <cmath>
+ #include <cstdint>
++#include <unordered_map>
+ #include <unordered_set>
+ #include <vector>
+ #ifdef __EMSCRIPTEN__
+@@ -1379,11 +1380,244 @@
+       candidateWorlds = 0, eliminated = 0;
+   int replanning = 0;
+   double remainingMs = 0, allowanceMs = 0;
++  int legalActions = 0, generatedRoots = 0, retainedRoots = 0,
++      comparedRoots = 0, planLength = 0, cacheHit = 0;
++  int algorithm = 0, treeNodes = 0, treeEdges = 0, simulations = 0,
++      maxDepth = 0, expandedStates = 0, reusedVisits = 0,
++      linkedBranches = 0, rolloutFailures = 0;
+ };
+ static SearchDiagnostics diagnostics;
++
++struct UctEdge {
++  Action action;
++  int visits = 0;
++  double sum = 0;
++  bool stochastic = false, solved = false;
++  double exact = 0;
++  vector<std::pair<uint64_t, int>> observations;
++};
++struct UctNode {
++  uint64_t key;
++  int actor, phase, round, turn, visits = 0;
++  bool solved = false;
++  double exact = 0;
++  vector<UctEdge> edges;
++};
++struct UctTree {
++  vector<UctNode> entries;
++  // This index is only for rerooting after an actual observation. Each edge
++  // owns its outcome children: no graph-statistic merging during backup.
++  std::unordered_map<uint64_t, int> observed;
++  int evaluations = 0;
++  double mean = 0, m2 = 0;
++  void clear() {
++    entries.clear(); observed.clear();
++    evaluations = 0; mean = m2 = 0;
++  }
++  int add(const State &s) {
++    uint64_t key = publicHash(s);
++    UctNode n{};
++    n.key = key; n.actor = s.actor; n.phase = s.phase; n.round = s.round; n.turn = s.turn;
++    auto actions = useful(s);
++    // Reproducible tie ordering independent of hidden decks, future RNG and
++    // score offsets. Every unvisited action precedes revisiting an action.
++    uint32_t rng = s.seed ^ uint32_t(s.steps * 97 + s.turn * 17 + s.round * 113);
++    for (int i = int(actions.size()) - 1; i > 0; i--) {
++      rng ^= rng << 13; rng ^= rng >> 17; rng ^= rng << 5;
++      std::swap(actions[i], actions[rng % (i + 1)]);
++    }
++    for (const auto &a : actions) {
++      UctEdge edge;
++      edge.action = a;
++      n.edges.push_back(std::move(edge));
++    }
++    if (s.phase == Over) {
++      n.solved = true;
++      n.exact = terminal(s);
++    }
++    int id = int(entries.size());
++    entries.push_back(std::move(n));
++    observed.emplace(key, id);
++    return id;
++  }
++  int perspective = 0;
++  double terminal(const State &s) const {
++    double v = total(s, perspective) - total(s, 1 - perspective);
++    return v == 0 ? (s.order[0] == perspective ? .25 : -.25) : v;
++  }
++  double scale() const {
++    // UCT operates in score units. Adapt only its exploration scale to the
++    // observed reward spread; the optimized outcome remains raw score margin.
++    return evaluations < 2 ? 1.0 : std::max(1.0, std::sqrt(m2 / (evaluations - 1)));
++  }
++  int select(int id) const {
++    const auto &n = entries[id];
++    for (int i = 0; i < int(n.edges.size()); i++)
++      if (n.edges[i].visits == 0) return i;
++    int best = 0;
++    double bestValue = -1e99;
++    const double sign = n.actor == perspective ? 1 : -1;
++    for (int i = 0; i < int(n.edges.size()); i++) {
++      const auto &e = n.edges[i];
++      double v = e.solved ? sign * e.exact
++          : sign * e.sum / e.visits + scale() *
++              std::sqrt(2.0 * std::log(n.visits + 1.0) / e.visits);
++      if (v > bestValue) { bestValue = v; best = i; }
++    }
++    return best;
++  }
++  int best(int id) const {
++    const auto &n = entries[id];
++    int best = 0;
++    const double sign = n.actor == perspective ? 1 : -1;
++    for (int i = 1; i < int(n.edges.size()); i++) {
++      const auto &a = n.edges[i], &b = n.edges[best];
++      if (n.solved) {
++        if (sign * a.exact > sign * b.exact) best = i;
++      } else if (a.visits > b.visits || (a.visits == b.visits && a.visits &&
++          sign * a.sum / a.visits > sign * b.sum / b.visits)) best = i;
++    }
++    return best;
++  }
++  void solve(int id) {
++    auto &n = entries[id];
++    if (n.edges.empty()) return;
++    const double sign = n.actor == perspective ? 1 : -1;
++    bool all = true;
++    double bestValue = -1e99;
++    for (auto &e : n.edges) {
++      // Drawing or rerolling prevents a sampled outcome from being mistaken
++      // for a proven edge value, even when that outcome itself is terminal.
++      if (!e.stochastic && e.observations.size() == 1) {
++        const auto &child = entries[e.observations[0].second];
++        if (child.solved) { e.solved = true; e.exact = child.exact; }
++      }
++      if (!e.solved) all = false;
++      else bestValue = std::max(bestValue, sign * e.exact);
++    }
++    if (all) { n.solved = true; n.exact = sign * bestValue; }
++  }
++};
++static UctTree uct;
++
++vector<Action> searchUct(const State &s, int difficulty, SearchBudget &budget) {
++  diagnostics.algorithm = 1;
++  const uint64_t key = publicHash(s);
++  auto found = uct.observed.find(key);
++  int root = found == uct.observed.end() ? uct.add(s) : found->second;
++  diagnostics.reusedVisits = uct.entries[root].visits;
++  int initialNodes = int(uct.entries.size());
++  // Leave a small part of this allowance for extracting a legal executable
++  // principal plan, rather than giving its micro-choices a new time budget.
++  SearchBudget simulations{budget.nodes, budget.limit,
++      budget.deadline - std::min(40.0, std::max(0.0, budget.deadline - wc_now()) * .1)};
++  struct Step { int node, edge, child; bool firstVisit; };
++  int iteration = 0;
++  while (!simulations.exhausted()) {
++    if (uct.entries[root].solved) break;
++    State n = sampleHidden(s, uint32_t(++iteration) * 0x85ebca6bu);
++    int current = root;
++    vector<Step> path;
++    vector<int> visited = {root};
++    for (int depth = 0; depth < 512 && !simulations.exhausted(); depth++) {
++      if (uct.entries[current].solved || n.phase == Over) break;
++      if (uct.entries[current].edges.empty()) break;
++      int edge = uct.select(current);
++      Action action = uct.entries[current].edges[edge].action;
++      uint32_t previousRng = n.rng;
++      std::array<size_t, 2> deckSizes = {n.decks[0].size(), n.decks[1].size()};
++      n = advance(std::move(n), action);
++      budget.nodes++;
++      bool chance = n.rng != previousRng || n.decks[0].size() != deckSizes[0] ||
++                    n.decks[1].size() != deckSizes[1];
++      uct.entries[current].edges[edge].stochastic |= chance;
++      uint64_t nextKey = publicHash(n);
++      int child = -1;
++      for (const auto &observation : uct.entries[current].edges[edge].observations)
++        if (observation.first == nextKey) { child = observation.second; break; }
++      bool expanded = child < 0;
++      if (expanded) {
++        child = uct.add(n);
++        uct.entries[current].edges[edge].observations.push_back({nextKey, child});
++      }
++      path.push_back({current, edge, child, uct.entries[current].edges[edge].visits == 0});
++      visited.push_back(child);
++      current = child;
++      diagnostics.maxDepth = std::max(diagnostics.maxDepth, int(path.size()));
++      if (expanded) break;
++    }
++    double outcome;
++    if (uct.entries[current].solved) outcome = uct.entries[current].exact;
++    else {
++      if (!rollout(n, simulations, difficulty == 2 ? 24 : 16)) {
++        diagnostics.rolloutFailures++;
++        if (simulations.exhausted()) break;
++        continue;
++      }
++      outcome = uct.terminal(n);
++    }
++    diagnostics.simulations++;
++    double delta = outcome - uct.mean;
++    uct.mean += delta / ++uct.evaluations;
++    uct.m2 += delta * (outcome - uct.mean);
++    for (int id : visited) {
++      uct.entries[id].visits++;
++      auto it = uct.observed.find(uct.entries[id].key);
++      if (it == uct.observed.end() || uct.entries[it->second].visits < uct.entries[id].visits)
++        uct.observed[uct.entries[id].key] = id;
++    }
++    for (auto it = path.rbegin(); it != path.rend(); ++it) {
++      auto &parent = uct.entries[it->node];
++      auto &edge = parent.edges[it->edge];
++      edge.visits++; edge.sum += outcome;
++      if (it->firstVisit && parent.phase == Resolve && parent.actor == s.actor &&
++          parent.turn == s.turn && parent.round == s.round)
++        diagnostics.linkedBranches++;
++      uct.solve(it->node);
++    }
++  }
++  diagnostics.expandedStates = int(uct.entries.size()) - initialNodes;
++  diagnostics.treeNodes = int(uct.entries.size());
++  for (const auto &n : uct.entries) diagnostics.treeEdges += int(n.edges.size());
++  const auto &rootNode = uct.entries[root];
++  diagnostics.candidates = int(rootNode.edges.size());
++  diagnostics.retainedRoots = int(rootNode.edges.size());
++  for (const auto &e : rootNode.edges) diagnostics.comparedRoots += e.visits > 0;
++  diagnostics.generatedRoots = diagnostics.comparedRoots;
++  diagnostics.active = diagnostics.comparedRoots;
++  diagnostics.reason = rootNode.solved ? 5 : 3;
++
++  State expected = sampleHidden(s, 0);
++  vector<Action> plan;
++  int planNode = root;
++  for (int depth = 0; depth < 80 && !turnDone(expected, s); depth++) {
++    if (planNode < 0 || uct.entries[planNode].edges.empty() ||
++        uct.entries[planNode].visits == 0) {
++      SearchBudget completion{budget.nodes, std::min(budget.limit, budget.nodes + 120000), budget.deadline};
++      auto suffix = planTurn(expected, difficulty == 2 ? 192 : 128, 1, completion);
++      plan.insert(plan.end(), suffix[0].path.begin(), suffix[0].path.end());
++      break;
++    }
++    const auto &edge = uct.entries[planNode].edges[uct.best(planNode)];
++    Action a = edge.action;
++    plan.push_back(a);
++    expected = advance(std::move(expected), a);
++    budget.nodes++;
++    int nextNode = -1;
++    uint64_t nextKey = publicHash(expected);
++    for (const auto &observation : edge.observations)
++      if (observation.first == nextKey) { nextNode = observation.second; break; }
++    planNode = nextNode;
++  }
++  if (plan.empty()) plan.push_back(useful(s)[0]);
++  diagnostics.planLength = int(plan.size());
++  return plan;
++}
++
+ Action search(const State &s, int difficulty, int &nodes) {
+   diagnostics = {};
+   const auto actions = useful(s);
++  diagnostics.legalActions = int(actions.size());
+   if (actions.empty()) {
+     invalid = true;
+     return {};
+@@ -1395,6 +1629,7 @@
+                    s.steps >= cached.lastStep;
+   if (s.phase == Turn && !cached.diceStarted) sameMacro = false;
+   if (!sameMacro) {
++    uct.clear();
+     cached = CachedPlan{};
+     cached.seed = s.seed;
+     cached.round = s.round;
+@@ -1402,9 +1637,14 @@
+     cached.actor = s.actor;
+     cached.difficulty = difficulty;
+   }
+-  if (s.phase == Turn) cached.diceStarted = true;
+-  if (sameMacro && key == cached.lastKey && cached.lastStep == s.steps)
++  if (s.phase == Turn || (s.phase == Resolve && s.turn < 6 && (s.turn > 0 ||
++      std::any_of(s.occupied.begin(), s.occupied.end(), [](const Die &d) { return d.value > 0; }))))
++    cached.diceStarted = true;
++  if (cached.diceStarted && difficulty > 0) diagnostics.algorithm = 1;
++  if (sameMacro && key == cached.lastKey && cached.lastStep == s.steps) {
++    diagnostics.cacheHit = 1;
+     return cached.lastAction;
++  }
+   auto deliver = [&](const Action &a) {
+     cached.lastKey = key;
+     cached.lastAction = a;
+@@ -1413,8 +1653,11 @@
+   };
+   if (cached.cursor < cached.keys.size() && cached.keys[cached.cursor] == key &&
+       std::find(actions.begin(), actions.end(),
+-                cached.actions[cached.cursor]) != actions.end())
++                cached.actions[cached.cursor]) != actions.end()) {
++    diagnostics.cacheHit = 1;
++    diagnostics.planLength = int(cached.actions.size() - cached.cursor);
+     return deliver(cached.actions[cached.cursor++]);
++  }
+   if (actions.size() == 1)
+     return deliver(actions[0]);
+   int index = s.actor;
+@@ -1461,9 +1704,18 @@
+       : replanning ? allowance - std::min(100.0, allowance * .1)
+                    : std::min(allowance, 700.0);
+   diagnostics.allowanceMs = allowance;
+-  int limit = primary || replanning
+-      ? (difficulty == 2 ? 12000000 : 8000000) : 160000;
++  const bool diceSearch = cached.diceStarted && (primary || replanning);
++  int limit = diceSearch ? 1000000000
++      : primary ? (difficulty == 2 ? 12000000 : 8000000) : 160000;
+   SearchBudget budget{nodes, limit, begin + allowance};
++  if (cached.diceStarted) {
++    uct.perspective = index;
++    auto plan = searchUct(s, difficulty, budget);
++    remember(s, plan, 0);
++    cached.spent += wc_now() - begin;
++    cached.cursor = 1;
++    return deliver(plan[0]);
++  }
+   // Generate across independent worlds. Each plan remembers the world that
+   // produced its visible-state keys; never replay a post-reveal action under
+   // a different invented card. Sampling itself is unchanged and not reused.
+@@ -1882,6 +2134,21 @@
+     put(diagnostics.replanning);
+     put(diagnostics.remainingMs);
+     put(diagnostics.allowanceMs);
++    put(diagnostics.legalActions);
++    put(diagnostics.generatedRoots);
++    put(diagnostics.retainedRoots);
++    put(diagnostics.comparedRoots);
++    put(diagnostics.planLength);
++    put(diagnostics.cacheHit);
++    put(diagnostics.algorithm);
++    put(diagnostics.treeNodes);
++    put(diagnostics.treeEdges);
++    put(diagnostics.simulations);
++    put(diagnostics.maxDepth);
++    put(diagnostics.expandedStates);
++    put(diagnostics.reusedVisits);
++    put(diagnostics.linkedBranches);
++    put(diagnostics.rolloutFailures);
+   }
+   return invalid ? -5 : wi;
+ }

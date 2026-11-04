@@ -62,7 +62,7 @@ for (const [name, original] of [
     "  if (s.phase == Turn) cached.fixedDice = true;\n  if (sameMacro && key == cached.lastKey",
   );
   const allowanceStart = source.indexOf(
-    "  double allowance = std::max(5.0, totalBudget - cached.spent);",
+    "  double allowance = std::max(",
   );
   const allowanceEnd = source.indexOf(
     "  SearchBudget budget{nodes, limit, begin + allowance};",
@@ -73,7 +73,7 @@ for (const [name, original] of [
     source.slice(0, allowanceStart) +
     `  // FIXED-TIME EXPERIMENT ONLY: dice actions get five seconds in total.
   // Setup and round-end choices retain their original stopping conditions.
-  double allowance = cached.fixedDice
+${original.includes("  const bool diceSearch =") ? "  const bool diceSearch = cached.fixedDice && (primary || replanning);\n" : ""}  double allowance = cached.fixedDice
       ? std::max(0.0, 5000.0 - cached.spent)
       : std::max(5.0, totalBudget - cached.spent);
   if (!cached.fixedDice)
@@ -98,14 +98,20 @@ for (const [name, original] of [
       : primary ? (difficulty == 2 ? 12000000 : 8000000) : 160000;
 ` +
     source.slice(allowanceEnd);
+  const trialCondition = source.includes("  if ((primary || replanning) && trials.size() > 1) {")
+    ? "(primary || replanning)" : "primary";
   replace(
-    "  if (primary && trials.size() > 1) {",
-    "  if (primary && (trials.size() > 1 || cached.fixedDice)) {",
+    `  if (${trialCondition} && trials.size() > 1) {`,
+    `  if (${trialCondition} && (trials.size() > 1 || cached.fixedDice)) {`,
   );
   replace(
-    "    int worlds = difficulty == 2 ? 48 : 32;",
-    "    int worlds = cached.fixedDice ? 1000000000 : (difficulty == 2 ? 48 : 32);",
+    source.includes("    int worlds = difficulty == 2 ? 64 : 48;")
+      ? "    int worlds = difficulty == 2 ? 64 : 48;"
+      : "    int worlds = difficulty == 2 ? 48 : 32;",
+    `    int worlds = cached.fixedDice ? 1000000000 : (difficulty == 2 ? ${source.includes("    int worlds = difficulty == 2 ? 64 : 48;") ? "64 : 48" : "48 : 32"});`,
   );
+  if (source.includes("      if (exactBatch) {"))
+    replace("      if (exactBatch) {", "      if (exactBatch && !cached.fixedDice) {");
   replace(
     "      if (!complete)\n        break;",
     "      if (!complete)\n        break;\n      completedWorlds++;",

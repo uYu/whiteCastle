@@ -1,0 +1,339 @@
+--- before.cpp
++++ after.cpp
+@@ -958,13 +958,10 @@
+                     lantern * remaining * .22 + garden +
+                     card * remaining * .075 + progress + initiative);
+ }
+-// The score floor is the primary objective. Below 40, each point counts more
+-// than speculative extra upside; denying the opponent is a secondary tiebreak.
+-// This changes only search preferences, never the rules or awarded scores.
++// Planning balances conversion potential and contested opportunities. Final
++// trials use the actual score difference, with no arbitrary score threshold.
+ double positionValue(const State &s, int index) {
+-  double own = evaluate(s, index);
+-  double utility = own <= 40 ? own * 2 : 80 + (own - 40) * .65;
+-  return utility - evaluate(s, 1 - index) * .12;
++  return evaluate(s, index) - evaluate(s, 1 - index) * .35;
+ }
+ double value(const State &s, int index) {
+   double v = positionValue(s, index);
+@@ -974,36 +971,9 @@
+   return v;
+ }
+ double rolloutEvaluate(const State &s, int index) {
+-  const auto &p = s.players[index];
+-  int remaining = (3 - s.round) * 3 + 3 - p.turns;
+-  double resources = 0;
+-  for (int r = 0; r < 3; r++)
+-    for (int i = 0; i < p.res[r]; i++)
+-      resources += resourceValueAt(i, r);
+-  double investment = p.warrior.size() * (3 - s.round) * .55;
+-  for (const auto &c : p.court)
+-    investment += c.floor == 0   ? 1.6
+-                  : c.floor == 1 ? 1.2
+-                  : c.floor == 2 ? .8
+-                                 : 0;
+-  double lantern = 0, garden = 0;
+-  for (int id : p.lantern)
+-    lantern += effectValue(s, effects[id], p);
+-  for (int i : p.garden)
+-    garden +=
+-        (3 - s.round) * .55 * effectValue(s, effects[gardens[i].effect], p);
+-  return total(s, index) + std::min(1.0, remaining / 3.0) *
+-                               (resources * .72 + std::min(p.res[3], 12) * .4 +
+-                                std::min(p.res[4], 4) * .55 + investment +
+-                                lantern * remaining * .38 + garden);
+-}
+-double rolloutValue(const State &s, int index) {
+-  double v = rolloutEvaluate(s, index) - rolloutEvaluate(s, 1 - index) * .22;
+-  if (s.actor == index)
+-    for (int i = 0; i < std::min(5, int(s.pending.size())); i++)
+-      v += effectValue(s, s.pending[i], s.players[index]) * .8;
+-  return v;
+-}
++  return evaluate(s, index);
++}
++double rolloutValue(const State &s, int index) { return value(s, index); }
+ 
+ vector<Action> useful(const State &s) {
+   // Do not prune exchanges at resource 3: buying a fifth iron or fifth pearl
+@@ -1194,7 +1164,7 @@
+     for (auto &node : beam) {
+       if (turnDone(node.s, start)) {
+         node.v = policy ? rolloutEvaluate(node.s, index) -
+-                              rolloutEvaluate(node.s, 1 - index) * .22
++                              rolloutEvaluate(node.s, 1 - index) * .35
+                         : positionValue(node.s, index);
+         finished.push_back(std::move(node));
+         continue;
+@@ -1254,16 +1224,23 @@
+   for (auto &n : finished) {
+     if (int(result.size()) >= count)
+       break;
+-    if (!seen.insert(positionHash(n.s)))
+-      continue;
+-    // Prefer distinct first actions, preserving a second continuation only when
+-    // there are too few alternatives to fill the candidate set.
+     if (std::any_of(result.begin(), result.end(),
+                     [&](const auto &r) { return r.root == n.root; }))
+       continue;
++    if (!seen.insert(positionHash(n.s))) continue;
+     result.push_back(std::move(n));
+     if (int(result.size()) >= count)
+       break;
++  }
++  // Distinct first actions get priority; then keep a second materially
++  // different completed state per root instead of throwing spare slots away.
++  for (auto &n : finished) {
++    if (int(result.size()) >= count) break;
++    if (n.path.empty()) continue; // already moved into result
++    int copies = int(std::count_if(result.begin(), result.end(),
++        [&](const auto &r) { return r.root == n.root; }));
++    if (copies >= 2 || !seen.insert(positionHash(n.s))) continue;
++    result.push_back(std::move(n));
+   }
+   if (result.empty())
+     result.push_back({start, fallback, value(start, index), {fallback}});
+@@ -1366,6 +1343,7 @@
+   uint32_t seed = 0;
+   int round = -1, turn = -1, actor = -1, difficulty = -1, lastStep = -1;
+   double spent = 0;
++  bool diceStarted = false;
+   vector<Action> actions;
+   vector<uint64_t> keys;
+   size_t cursor = 0;
+@@ -1373,11 +1351,11 @@
+   Action lastAction;
+ };
+ static CachedPlan cached;
+-void remember(const State &source, const vector<Action> &path) {
++void remember(const State &source, const vector<Action> &path, uint32_t salt) {
+   cached.actions = path;
+   cached.keys.clear();
+   cached.cursor = 0;
+-  State n = sampleHidden(source, 0);
++  State n = sampleHidden(source, salt);
+   for (const auto &a : path) {
+     cached.keys.push_back(publicHash(n));
+     n = advance(std::move(n), a);
+@@ -1399,9 +1377,13 @@
+                        std::min(budget.limit, budget.nodes + 2200),
+                        budget.deadline};
+     const bool opponent = s.actor != index && s.phase == Turn;
+-    auto plan = planTurn(s, width, opponent ? 3 : 1, local, true);
++    // A rival's final move should take its best conversion, rather than
++    // randomly forgiving a threat that is already visible on the board.
++    const bool sampleOpponent = opponent &&
++        !(s.round == 3 && s.players[s.actor].turns == 2);
++    auto plan = planTurn(s, width, sampleOpponent ? 3 : 1, local, true);
+     size_t pick = 0;
+-    if (opponent) {
++    if (sampleOpponent) {
+       // Unknown opponents need not follow our rollout heuristic. Sample strong
+       // alternatives too, including occupying a different action family. This
+       // exposes routes that hoard food/pearl and assume a later space stays
+@@ -1440,18 +1422,35 @@
+ }
+ struct Trial {
+   Node plan;
+-  double sum = 0, squares = 0, worst = 1e99;
+-  int samples = 0;
++  uint32_t salt = 0;
++  double sum = 0;
++  vector<double> outcomes;
+   vector<uint64_t> keys{};
+   double rank() const {
+-    if (!samples)
+-      return -1e99;
+-    double mean = sum / samples;
+-    return mean * .65 + worst * .35 -
+-           .15 * std::sqrt(std::max(0.0, squares / samples - mean * mean));
++    return outcomes.empty() ? -1e99 : sum / outcomes.size();
+   }
+ };
++// Candidates share worlds, so uncertainty belongs to their paired differences,
++// not independent score variances. A one-point margin guards tiny samples.
++bool convincinglyWorse(const Trial &best, const Trial &other) {
++  int n = int(best.outcomes.size());
++  if (n < 6 || other.outcomes.size() != best.outcomes.size()) return false;
++  double sum = 0, squares = 0;
++  for (int i = 0; i < n; i++) {
++    double d = best.outcomes[i] - other.outcomes[i];
++    sum += d; squares += d * d;
++  }
++  double mean = sum / n;
++  double variance = std::max(0.0, (squares - sum * sum / n) / (n - 1));
++  return mean > 2.5 * std::sqrt(variance / n) + 1.0;
++}
++struct SearchDiagnostics {
++  int candidates = 0, worlds = 0, active = 0, reason = 0,
++      candidateWorlds = 0, eliminated = 0;
++};
++static SearchDiagnostics diagnostics;
+ Action search(const State &s, int difficulty, int &nodes) {
++  diagnostics = {};
+   const auto actions = useful(s);
+   if (actions.empty()) {
+     invalid = true;
+@@ -1462,6 +1461,7 @@
+                    cached.turn == s.turn && cached.actor == s.actor &&
+                    cached.difficulty == difficulty &&
+                    s.steps >= cached.lastStep;
++  if (s.phase == Turn && !cached.diceStarted) sameMacro = false;
+   if (!sameMacro) {
+     cached = CachedPlan{};
+     cached.seed = s.seed;
+@@ -1470,6 +1470,7 @@
+     cached.actor = s.actor;
+     cached.difficulty = difficulty;
+   }
++  if (s.phase == Turn) cached.diceStarted = true;
+   if (sameMacro && key == cached.lastKey && cached.lastStep == s.steps)
+     return cached.lastAction;
+   auto deliver = [&](const Action &a) {
+@@ -1502,32 +1503,68 @@
+   }
+   const double totalBudget = difficulty == 2 ? 8000 : 5000;
+   const bool primary = s.phase == Turn || s.phase == Draft || !sameMacro;
+-  double allowance = std::max(5.0, totalBudget - cached.spent);
++  double allowance = std::max(0.0, totalBudget - cached.spent);
++  if (allowance <= 0) {
++    // Expiry never grants another search budget to a linked choice.
++    Action fallback = actions[0];
++    double bestValue = -1e99;
++    auto sample = sampleHidden(s, 0);
++    for (const auto &a : actions) {
++      auto n = advance(sample, a); nodes++;
++      double v = value(n, index);
++      if (v > bestValue) { bestValue = v; fallback = a; }
++    }
++    diagnostics.reason = 4;
++    cached.spent += wc_now() - begin;
++    return deliver(fallback);
++  }
+   // Reserve time within the SAME dice-action allowance for newly revealed
+   // cards.
+   allowance =
+       primary ? std::max(5.0, allowance - 600) : std::min(allowance, 700.0);
+   int limit = primary ? (difficulty == 2 ? 12000000 : 8000000) : 160000;
+   SearchBudget budget{nodes, limit, begin + allowance};
+-  SearchBudget initial{nodes, std::min(limit, primary ? 60000 : 120000),
+-                       std::min(budget.deadline, begin + 500)};
+-  auto candidates = planTurn(sampleHidden(s, 0), difficulty == 2 ? 192 : 128,
+-                             primary ? 16 : 1, initial, true);
++  // Generate across independent worlds. Each plan remembers the world that
++  // produced its visible-state keys; never replay a post-reveal action under
++  // a different invented card. Sampling itself is unchanged and not reused.
++  const int generationWorlds = primary ? 3 : 1;
++  vector<vector<Node>> generated;
++  vector<uint32_t> salts;
++  for (int world = 0; world < generationWorlds; world++) {
++    uint32_t salt = world == 0 ? 0 : uint32_t(world) * 0xc2b2ae35u;
++    SearchBudget initial{nodes,
++        std::min(limit, nodes + (primary ? 20000 : 120000)),
++        std::min(budget.deadline, begin + 500.0 * (world + 1) / generationWorlds)};
++    generated.push_back(planTurn(sampleHidden(s, salt),
++        difficulty == 2 ? 192 : 128, primary ? 16 : 1, initial, true));
++    salts.push_back(salt);
++    diagnostics.candidateWorlds++;
++  }
+   size_t best = 0;
+   vector<Trial> trials;
+-  for (auto &n : candidates) {
+-    trials.push_back({std::move(n)});
+-    State expected = sampleHidden(s, 0);
+-    for (const auto &a : trials.back().plan.path) {
+-      trials.back().keys.push_back(publicHash(expected));
+-      expected = advance(std::move(expected), a);
+-    }
+-  }
++  for (size_t row = 0; row < 16 && trials.size() < 24; row++) {
++    for (size_t world = 0; world < generated.size() && trials.size() < 24; world++) {
++      if (row >= generated[world].size()) continue;
++      auto &n = generated[world][row];
++      if (std::any_of(trials.begin(), trials.end(),
++          [&](const auto &t) { return t.plan.path == n.path; })) continue;
++      Trial trial;
++      trial.plan = std::move(n);
++      trial.salt = salts[world];
++      State expected = sampleHidden(s, trial.salt);
++      for (const auto &a : trial.plan.path) {
++        trial.keys.push_back(publicHash(expected));
++        expected = advance(std::move(expected), a);
++      }
++      trials.push_back(std::move(trial));
++    }
++  }
++  diagnostics.candidates = int(trials.size());
+   vector<size_t> active;
+   for (size_t i = 0; i < trials.size(); i++)
+     active.push_back(i);
+   if (primary && trials.size() > 1) {
+-    int worlds = difficulty == 2 ? 48 : 32;
++    int worlds = difficulty == 2 ? 64 : 48;
+     for (int world = 0; world < worlds && !budget.exhausted(); world++) {
+       // Common random numbers: every candidate sees the same sampled decks and
+       // future rolls in a batch. Commit a batch only when every trial finishes.
+@@ -1552,10 +1589,9 @@
+           complete = false;
+           break;
+         }
+-        double own = total(n, index);
+-        // A failed 40-point outcome costs four times a point of safe upside.
+-        double v = own < 40 ? -100 - (40 - own) * 4 : 80 + (own - 40) * .65;
+-        v -= total(n, 1 - index) * .08;
++        double v = total(n, index) - total(n, 1 - index);
++        // Equal scores follow the actual initiative tiebreak.
++        if (v == 0) v = n.order[0] == index ? .25 : -.25;
+         batch.push_back(v);
+       }
+       if (!complete)
+@@ -1564,19 +1600,27 @@
+         auto &t = trials[active[j]];
+         double v = batch[j];
+         t.sum += v;
+-        t.squares += v * v;
+-        t.worst = std::min(t.worst, v);
+-        t.samples++;
++        t.outcomes.push_back(v);
+       }
+       std::stable_sort(active.begin(), active.end(), [&](size_t a, size_t b) {
+         return trials[a].rank() > trials[b].rank();
+       });
+       best = active[0];
+-      if ((world == 2 || world == 5) && active.size() > 2)
+-        active.resize(std::max(size_t(2), (active.size() + 1) / 2));
+-    }
+-  }
+-  remember(s, trials[best].plan.path);
++      diagnostics.worlds++;
++      if (active.size() > 2) {
++        vector<size_t> kept;
++        for (size_t i : active) {
++          if (kept.size() < 2 || !convincinglyWorse(trials[best], trials[i]))
++            kept.push_back(i);
++          else diagnostics.eliminated++;
++        }
++        active = std::move(kept);
++      }
++    }
++  }
++  diagnostics.active = int(active.size());
++  diagnostics.reason = trials.size() == 1 ? 1 : budget.exhausted() ? 3 : 2;
++  remember(s, trials[best].plan.path, trials[best].salt);
+   cached.spent += wc_now() - begin;
+   if (cached.cursor < cached.actions.size())
+     cached.cursor++;
+@@ -1887,6 +1931,12 @@
+     writeAction(a);
+     put(nodes);
+     put(wc_now() - start);
++    put(diagnostics.candidates);
++    put(diagnostics.worlds);
++    put(diagnostics.active);
++    put(diagnostics.reason);
++    put(diagnostics.candidateWorlds);
++    put(diagnostics.eliminated);
+   }
+   return invalid ? -5 : wi;
+ }

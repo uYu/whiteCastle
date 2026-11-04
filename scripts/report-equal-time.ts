@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { score, total } from "../src/game/engine.ts";
+import { score, total } from "./native-runtime.ts";
 import { replay } from "../src/game/storage.ts";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -13,6 +13,11 @@ const directory = resolve(root, runPath);
 const report = JSON.parse(
   readFileSync(resolve(directory, "summary.json"), "utf8"),
 );
+if (report.mode === "strategy-vs-frozen-current") {
+  const { writeStrategyReport } = await import("./report-strategy.ts");
+  await writeStrategyReport(directory, report);
+  process.exit(0);
+}
 assert.equal(report.completed, report.plannedGames);
 assert.equal(report.samples.length, 10);
 assert.equal(

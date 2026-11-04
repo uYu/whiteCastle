@@ -10,7 +10,7 @@ import {
   ranking,
   score,
   total,
-} from "../src/game/engine.ts";
+} from "../scripts/native-runtime.ts";
 import { E, G, STEWARDS, DIPLOMATS, group } from "../src/game/data.ts";
 import { parseSave, replay } from "../src/game/storage.ts";
 import type { Action, Game, Task } from "../src/game/types.ts";

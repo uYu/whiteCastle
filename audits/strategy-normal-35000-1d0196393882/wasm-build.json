@@ -1,0 +1,26 @@
+{
+  "abi": 1,
+  "source": "native/white_castle.cpp",
+  "target": "src/game/wasm/white-castle.wasm",
+  "sourceSha256": "562692f8c7e7e6abbc53c13401b268523ed704edb41e5d2300ea37787140c7b0",
+  "wasmSha256": "1d01963938828ff14f7edc361357c996af049f35a53f720ed649e88f93323f80",
+  "compiler": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.9-git",
+  "flags": [
+    "-std=c++20",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-fno-exceptions",
+    "-fno-rtti",
+    "--no-entry",
+    "-sSTANDALONE_WASM=1",
+    "-sFILESYSTEM=0",
+    "-sMALLOC=emmalloc",
+    "-sINITIAL_MEMORY=33554432",
+    "-sALLOW_MEMORY_GROWTH=1",
+    "-sSTACK_SIZE=1048576",
+    "-sEXPORTED_FUNCTIONS=[\"_abi_version\",\"_input_ptr\",\"_output_ptr\",\"_run\"]"
+  ]
+}

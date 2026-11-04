@@ -1,0 +1,35 @@
+{
+  "baseline_sha256": "11395ce38c7fdad744912842823762277400aec1bee8ec46b2c2a3517b7e987e",
+  "candidate_sha256": "0f615386f4fee3f39be44bd1f1bea2da3a51d16ad0e5e69fedd69188d819410c",
+  "seeds": [
+    36000,
+    36001,
+    36002,
+    36003,
+    36004
+  ],
+  "games": 10,
+  "seat_swap": true,
+  "difficulty": "normal",
+  "macro_budget_ms": 5000,
+  "primary_metrics": [
+    "wins",
+    "paired score difference"
+  ],
+  "secondary_metrics": [
+    "own mean score",
+    "score range",
+    "complete dice action time",
+    "search diagnostics"
+  ],
+  "notes": [
+    "No 40-point threshold",
+    "Real clock; shared remaining time for linked choices",
+    "Five independent seed pairs; exploratory validation, no claim of universal improvement",
+    "Every action and score checked against TS and both C++ cores",
+    "User steering: no game-specific tactical branches; both actors use identical generic action-chain search",
+    "Earlier two games at 34000 belong to an abandoned candidate, archived separately and excluded",
+    "Candidate B differs from completed Candidate A only by restoring the original production rollout evaluator; no tactical preferences added. Candidate A results are retained and not pooled."
+  ],
+  "evidence_policy_update": "User subsequently requested no screenshot generation or submission unless explicitly requested; all score tables, search records and replays retained."
+}

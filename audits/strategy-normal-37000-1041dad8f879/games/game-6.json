@@ -1,0 +1,5698 @@
+{
+  "number": 6,
+  "seed": 37002,
+  "currentSeat": 1,
+  "baselineSha256": "0f615386f4fee3f39be44bd1f1bea2da3a51d16ad0e5e69fedd69188d819410c",
+  "currentSha256": "1041dad8f879816afb93f1a3d95229d06a2629fc69df0db2e50aee7435913ba6",
+  "difficulty": "normal",
+  "scores": [
+    34,
+    52
+  ],
+  "currentScore": 52,
+  "baselineScore": 34,
+  "breakdown": [
+    {
+      "家族分": 6,
+      "钱币与印章": 0,
+      "剩余资源": 3,
+      "岁时影响力": 0,
+      "家臣": 13,
+      "武士": 6,
+      "园丁": 6
+    },
+    {
+      "家族分": 5,
+      "钱币与印章": 0,
+      "剩余资源": 3,
+      "岁时影响力": 3,
+      "家臣": 17,
+      "武士": 10,
+      "园丁": 14
+    }
+  ],
+  "winner": 1,
+  "winnerVersion": "after",
+  "decisions": [
+    78,
+    116
+  ],
+  "nodes": [
+    22383746,
+    22407844
+  ],
+  "zeroSearch": [
+    64,
+    102
+  ],
+  "timings": [
+    {
+      "step": 0,
+      "action": {
+        "type": "draft",
+        "index": 0
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 0,
+      "phase": "draft",
+      "kind": "setup",
+      "coreMs": 1550.0152499999967,
+      "wallMs": 1550.3531250000233,
+      "cpuMs": 1547.728,
+      "nodes": 1474187,
+      "worlds": 48,
+      "diagnostics": {
+        "candidates": 5,
+        "worlds": 48,
+        "active": 2,
+        "reason": 2,
+        "candidateWorlds": 3,
+        "eliminated": 3,
+        "replanning": 0,
+        "remainingMs": 5000,
+        "allowanceMs": 4400
+      }
+    },
+    {
+      "step": 1,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 0,
+      "phase": "resolve",
+      "kind": "setup",
+      "coreMs": 0.0007080000068526715,
+      "wallMs": 0.09529199998360127,
+      "cpuMs": 0.589,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 2,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 0,
+      "phase": "resolve",
+      "kind": "setup",
+      "coreMs": 0.00045900000259280205,
+      "wallMs": 0.06308299998636357,
+      "cpuMs": 0.064,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 3,
+      "action": {
+        "type": "draft",
+        "index": 1
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "phase": "draft",
+      "kind": "setup",
+      "coreMs": 1921.5129159999778,
+      "wallMs": 1921.585208000004,
+      "cpuMs": 1921.204,
+      "nodes": 1844660,
+      "worlds": 48,
+      "diagnostics": {
+        "candidates": 4,
+        "worlds": 48,
+        "active": 3,
+        "reason": 2,
+        "candidateWorlds": 3,
+        "eliminated": 1
+      }
+    },
+    {
+      "step": 4,
+      "action": {
+        "type": "choose",
+        "index": 2
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "phase": "resolve",
+      "kind": "setup",
+      "coreMs": 0.0007080000068526715,
+      "wallMs": 0.07120800000848249,
+      "cpuMs": 0.072,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 5,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "phase": "resolve",
+      "kind": "setup",
+      "coreMs": 0.0004999999946448952,
+      "wallMs": 0.05829200000152923,
+      "cpuMs": 0.06,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 6,
+      "action": {
+        "type": "choose",
+        "index": 2
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "phase": "resolve",
+      "kind": "setup",
+      "coreMs": 0.0004579999949783087,
+      "wallMs": 0.05400000000372529,
+      "cpuMs": 0.054,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 7,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "phase": "resolve",
+      "kind": "setup",
+      "coreMs": 0.00045900000259280205,
+      "wallMs": 0.0544579999987036,
+      "cpuMs": 0.056,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 8,
+      "action": {
+        "type": "place",
+        "color": "white",
+        "side": "left",
+        "space": "room0"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "phase": "turn",
+      "kind": "dice",
+      "coreMs": 4400.032041999977,
+      "wallMs": 4400.112874999992,
+      "cpuMs": 4402.227,
+      "nodes": 4147979,
+      "worlds": 30,
+      "diagnostics": {
+        "candidates": 16,
+        "worlds": 30,
+        "active": 9,
+        "reason": 3,
+        "candidateWorlds": 3,
+        "eliminated": 7
+      }
+    },
+    {
+      "step": 9,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.000666000007186085,
+      "wallMs": 0.06637500002398156,
+      "cpuMs": 0.068,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 10,
+      "action": {
+        "type": "pay"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005839999939780682,
+      "wallMs": 0.062458000000333413,
+      "cpuMs": 0.064,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 11,
+      "action": {
+        "type": "garden",
+        "index": 4
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.00045900000259280205,
+      "wallMs": 0.046875,
+      "cpuMs": 0.047,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 12,
+      "action": {
+        "type": "resource",
+        "resource": "pearl"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.00045800002408213913,
+      "wallMs": 0.046790999971562997,
+      "cpuMs": 0.047,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 13,
+      "action": {
+        "type": "resource",
+        "resource": "pearl"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.00041599999531172216,
+      "wallMs": 0.05029199999989942,
+      "cpuMs": 0.051,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 14,
+      "action": {
+        "type": "place",
+        "color": "black",
+        "side": "left",
+        "space": "well"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 1,
+      "phase": "turn",
+      "kind": "dice",
+      "coreMs": 4400.043417000008,
+      "wallMs": 4400.144042,
+      "cpuMs": 4399.351,
+      "nodes": 4196792,
+      "worlds": 41,
+      "diagnostics": {
+        "candidates": 16,
+        "worlds": 41,
+        "active": 7,
+        "reason": 3,
+        "candidateWorlds": 3,
+        "eliminated": 9,
+        "replanning": 0,
+        "remainingMs": 5000,
+        "allowanceMs": 4400
+      }
+    },
+    {
+      "step": 15,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 1,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0008329999982379377,
+      "wallMs": 0.06362500000977889,
+      "cpuMs": 0.064,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 16,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 1,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.000750000006519258,
+      "wallMs": 0.08100000000558794,
+      "cpuMs": 0.082,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 17,
+      "action": {
+        "type": "trade",
+        "resource": "food"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 1,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0006659999780822545,
+      "wallMs": 0.05370800002128817,
+      "cpuMs": 0.054,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 18,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 1,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0004579999949783087,
+      "wallMs": 0.04899999999906868,
+      "cpuMs": 0.049,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 19,
+      "action": {
+        "type": "place",
+        "color": "white",
+        "side": "right",
+        "space": "room2"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 2,
+      "phase": "turn",
+      "kind": "dice",
+      "coreMs": 2676.336082999973,
+      "wallMs": 2676.3992920000164,
+      "cpuMs": 2675.867,
+      "nodes": 2543743,
+      "worlds": 48,
+      "diagnostics": {
+        "candidates": 16,
+        "worlds": 48,
+        "active": 3,
+        "reason": 2,
+        "candidateWorlds": 3,
+        "eliminated": 13
+      }
+    },
+    {
+      "step": 20,
+      "action": {
+        "type": "choose",
+        "index": 1
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 2,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0006250000151339918,
+      "wallMs": 0.06529100000625476,
+      "cpuMs": 0.067,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 21,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 2,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.00041700000292621553,
+      "wallMs": 0.05062500000349246,
+      "cpuMs": 0.052,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 22,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 2,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0007920000061858445,
+      "wallMs": 0.06104199998662807,
+      "cpuMs": 0.063,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 23,
+      "action": {
+        "type": "trade",
+        "resource": "coin"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 2,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0007080000068526715,
+      "wallMs": 0.06691699998918921,
+      "cpuMs": 0.068,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 24,
+      "action": {
+        "type": "stop"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 2,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005000000237487257,
+      "wallMs": 0.05879199999617413,
+      "cpuMs": 0.06,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 25,
+      "action": {
+        "type": "place",
+        "color": "coral",
+        "side": "left",
+        "space": "room1"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 3,
+      "phase": "turn",
+      "kind": "dice",
+      "coreMs": 2489.292416000011,
+      "wallMs": 2489.3620409999858,
+      "cpuMs": 2488.818,
+      "nodes": 2333728,
+      "worlds": 48,
+      "diagnostics": {
+        "candidates": 16,
+        "worlds": 48,
+        "active": 2,
+        "reason": 2,
+        "candidateWorlds": 3,
+        "eliminated": 14,
+        "replanning": 0,
+        "remainingMs": 5000,
+        "allowanceMs": 4400
+      }
+    },
+    {
+      "step": 26,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 3,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.001041999988956377,
+      "wallMs": 0.06483299998217262,
+      "cpuMs": 0.066,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 27,
+      "action": {
+        "type": "choose",
+        "index": 1
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 3,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0004999999946448952,
+      "wallMs": 0.0528749999939464,
+      "cpuMs": 0.054,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 28,
+      "action": {
+        "type": "pay"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 3,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.00041700000292621553,
+      "wallMs": 0.0498749999969732,
+      "cpuMs": 0.051,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 29,
+      "action": {
+        "type": "garden",
+        "index": 4
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 3,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005409999866969883,
+      "wallMs": 0.04862499999580905,
+      "cpuMs": 0.049,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 30,
+      "action": {
+        "type": "resource",
+        "resource": "food"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 3,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0004999999946448952,
+      "wallMs": 0.04845899998326786,
+      "cpuMs": 0.049,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 31,
+      "action": {
+        "type": "resource",
+        "resource": "pearl"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 3,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.000375000003259629,
+      "wallMs": 0.04733300002408214,
+      "cpuMs": 0.048,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 32,
+      "action": {
+        "type": "pay"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 3,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.000375000003259629,
+      "wallMs": 0.04616699999314733,
+      "cpuMs": 0.047,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 33,
+      "action": {
+        "type": "place",
+        "color": "coral",
+        "side": "left",
+        "space": "room4"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 4,
+      "phase": "turn",
+      "kind": "dice",
+      "coreMs": 4400.028332999995,
+      "wallMs": 4400.088541999983,
+      "cpuMs": 4398.981,
+      "nodes": 4089604,
+      "worlds": 47,
+      "diagnostics": {
+        "candidates": 16,
+        "worlds": 47,
+        "active": 7,
+        "reason": 3,
+        "candidateWorlds": 3,
+        "eliminated": 9
+      }
+    },
+    {
+      "step": 34,
+      "action": {
+        "type": "warrior",
+        "yard": 2
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0006249999860301614,
+      "wallMs": 0.062458999978844076,
+      "cpuMs": 0.064,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 35,
+      "action": {
+        "type": "choose",
+        "index": 1
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0007080000068526715,
+      "wallMs": 0.05175000001327135,
+      "cpuMs": 0.052,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 36,
+      "action": {
+        "type": "castle",
+        "room": 4,
+        "row": 1
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.001041000010445714,
+      "wallMs": 0.06079199997475371,
+      "cpuMs": 0.063,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 37,
+      "action": {
+        "type": "resource",
+        "resource": "food"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0004999999946448952,
+      "wallMs": 0.04949999999371357,
+      "cpuMs": 0.051,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 38,
+      "action": {
+        "type": "resource",
+        "resource": "food"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.00041700000292621553,
+      "wallMs": 0.05066599999554455,
+      "cpuMs": 0.052,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 39,
+      "action": {
+        "type": "resource",
+        "resource": "food"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.000375000003259629,
+      "wallMs": 0.047458000015467405,
+      "cpuMs": 0.048,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 40,
+      "action": {
+        "type": "garden",
+        "index": 5
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005420000234153122,
+      "wallMs": 0.046375000005355105,
+      "cpuMs": 0.046,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 41,
+      "action": {
+        "type": "pay"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.00045900000259280205,
+      "wallMs": 0.04733299999497831,
+      "cpuMs": 0.048,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 42,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0007920000061858445,
+      "wallMs": 0.079541999992216,
+      "cpuMs": 0.082,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 43,
+      "action": {
+        "type": "gate"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005829999863635749,
+      "wallMs": 0.05966599998646416,
+      "cpuMs": 0.061,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 44,
+      "action": {
+        "type": "climb",
+        "courtier": 0,
+        "steps": 2,
+        "room": "room3"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0007080000068526715,
+      "wallMs": 0.04870800001663156,
+      "cpuMs": 0.049,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 45,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.046833000000333413,
+      "wallMs": 0.09549999999580905,
+      "cpuMs": 0.097,
+      "nodes": 37,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 1,
+        "worlds": 0,
+        "active": 1,
+        "reason": 1,
+        "candidateWorlds": 1,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 46,
+      "action": {
+        "type": "choose",
+        "index": 1
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0008329999982379377,
+      "wallMs": 0.08204100001603365,
+      "cpuMs": 0.083,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 47,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0006250000151339918,
+      "wallMs": 0.05262499998207204,
+      "cpuMs": 0.055,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 48,
+      "action": {
+        "type": "place",
+        "color": "black",
+        "side": "left",
+        "space": "outside1"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 5,
+      "phase": "turn",
+      "kind": "dice",
+      "coreMs": 3470.0745830000087,
+      "wallMs": 3470.142292000004,
+      "cpuMs": 3469.361,
+      "nodes": 3205440,
+      "worlds": 48,
+      "diagnostics": {
+        "candidates": 16,
+        "worlds": 48,
+        "active": 4,
+        "reason": 2,
+        "candidateWorlds": 3,
+        "eliminated": 12,
+        "replanning": 0,
+        "remainingMs": 5000,
+        "allowanceMs": 4400
+      }
+    },
+    {
+      "step": 49,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 5,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0007920000061858445,
+      "wallMs": 0.06987499998649582,
+      "cpuMs": 0.071,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 50,
+      "action": {
+        "type": "choose",
+        "index": 1
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 5,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005839999939780682,
+      "wallMs": 0.05562499997904524,
+      "cpuMs": 0.057,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 51,
+      "action": {
+        "type": "warrior",
+        "yard": 2
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 5,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0008330000273417681,
+      "wallMs": 0.07658399999490939,
+      "cpuMs": 0.078,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 52,
+      "action": {
+        "type": "choose",
+        "index": 1
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 5,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005419999943114817,
+      "wallMs": 0.05316600002697669,
+      "cpuMs": 0.054,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 53,
+      "action": {
+        "type": "castle",
+        "room": 4,
+        "row": 1
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 5,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0008749999979045242,
+      "wallMs": 0.05691600000136532,
+      "cpuMs": 0.058,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 54,
+      "action": {
+        "type": "resource",
+        "resource": "food"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 5,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005419999943114817,
+      "wallMs": 0.04883400001563132,
+      "cpuMs": 0.049,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 55,
+      "action": {
+        "type": "resource",
+        "resource": "food"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 5,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0004579999949783087,
+      "wallMs": 0.04862499999580905,
+      "cpuMs": 0.05,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 56,
+      "action": {
+        "type": "resource",
+        "resource": "food"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 5,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.000375000003259629,
+      "wallMs": 0.04549999997834675,
+      "cpuMs": 0.045,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 57,
+      "action": {
+        "type": "garden",
+        "index": 0
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 5,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005419999943114817,
+      "wallMs": 0.045375000016065314,
+      "cpuMs": 0.046,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 59,
+      "action": {
+        "type": "choose",
+        "index": 1
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 6,
+      "phase": "resolve",
+      "kind": "roundEnd",
+      "coreMs": 1365.2117919999873,
+      "wallMs": 1365.2839169999934,
+      "cpuMs": 1365.081,
+      "nodes": 1266630,
+      "worlds": 48,
+      "diagnostics": {
+        "candidates": 4,
+        "worlds": 48,
+        "active": 2,
+        "reason": 2,
+        "candidateWorlds": 3,
+        "eliminated": 2,
+        "replanning": 0,
+        "remainingMs": 5000,
+        "allowanceMs": 4400
+      }
+    },
+    {
+      "step": 60,
+      "action": {
+        "type": "resource",
+        "resource": "iron"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 6,
+      "phase": "resolve",
+      "kind": "roundEnd",
+      "coreMs": 0.0007080000068526715,
+      "wallMs": 0.07274999999208376,
+      "cpuMs": 0.074,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 61,
+      "action": {
+        "type": "resource",
+        "resource": "pearl"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 6,
+      "phase": "resolve",
+      "kind": "roundEnd",
+      "coreMs": 0.0004999999946448952,
+      "wallMs": 0.053125000005820766,
+      "cpuMs": 0.055,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 62,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 6,
+      "phase": "resolve",
+      "kind": "roundEnd",
+      "coreMs": 2505.107875000016,
+      "wallMs": 2505.171915999992,
+      "cpuMs": 2504.575,
+      "nodes": 2299693,
+      "worlds": 48,
+      "diagnostics": {
+        "candidates": 6,
+        "worlds": 48,
+        "active": 4,
+        "reason": 2,
+        "candidateWorlds": 3,
+        "eliminated": 2
+      }
+    },
+    {
+      "step": 63,
+      "action": {
+        "type": "resource",
+        "resource": "pearl"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 6,
+      "phase": "resolve",
+      "kind": "roundEnd",
+      "coreMs": 0.00108299998100847,
+      "wallMs": 0.08574999999837019,
+      "cpuMs": 0.088,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 64,
+      "action": {
+        "type": "resource",
+        "resource": "pearl"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 6,
+      "phase": "resolve",
+      "kind": "roundEnd",
+      "coreMs": 0.0004999999946448952,
+      "wallMs": 0.054875000001629815,
+      "cpuMs": 0.056,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 65,
+      "action": {
+        "type": "stop"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 6,
+      "phase": "resolve",
+      "kind": "roundEnd",
+      "coreMs": 0.000666000007186085,
+      "wallMs": 0.07783399999607354,
+      "cpuMs": 0.08,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 66,
+      "action": {
+        "type": "place",
+        "color": "white",
+        "side": "right",
+        "space": "domain-white"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "phase": "turn",
+      "kind": "dice",
+      "coreMs": 1827.6829160000198,
+      "wallMs": 1827.767749999999,
+      "cpuMs": 1827.371,
+      "nodes": 1752404,
+      "worlds": 48,
+      "diagnostics": {
+        "candidates": 16,
+        "worlds": 48,
+        "active": 3,
+        "reason": 2,
+        "candidateWorlds": 3,
+        "eliminated": 13,
+        "replanning": 0,
+        "remainingMs": 5000,
+        "allowanceMs": 4400
+      }
+    },
+    {
+      "step": 67,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0006249999860301614,
+      "wallMs": 0.0635830000101123,
+      "cpuMs": 0.066,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 68,
+      "action": {
+        "type": "gate"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005419999943114817,
+      "wallMs": 0.04916600001160987,
+      "cpuMs": 0.049,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 69,
+      "action": {
+        "type": "climb",
+        "courtier": 0,
+        "steps": 2,
+        "room": "room4"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005829999863635749,
+      "wallMs": 0.04979099999764003,
+      "cpuMs": 0.05,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 70,
+      "action": {
+        "type": "resource",
+        "resource": "pearl"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 885.476874999993,
+      "wallMs": 885.5446670000092,
+      "cpuMs": 882.719,
+      "nodes": 862440,
+      "worlds": 24,
+      "diagnostics": {
+        "candidates": 8,
+        "worlds": 24,
+        "active": 4,
+        "reason": 2,
+        "candidateWorlds": 1,
+        "eliminated": 4,
+        "replanning": 1,
+        "remainingMs": 3172.330750000023,
+        "allowanceMs": 3072.330750000023
+      }
+    },
+    {
+      "step": 71,
+      "action": {
+        "type": "resource",
+        "resource": "pearl"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0011670000094454736,
+      "wallMs": 0.05758299998706207,
+      "cpuMs": 0.059,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 72,
+      "action": {
+        "type": "resource",
+        "resource": "pearl"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005419999943114817,
+      "wallMs": 0.04783400002634153,
+      "cpuMs": 0.049,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 73,
+      "action": {
+        "type": "place",
+        "color": "white",
+        "side": "right",
+        "space": "well"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 2,
+      "turn": 1,
+      "phase": "turn",
+      "kind": "dice",
+      "coreMs": 1413.5711249999877,
+      "wallMs": 1413.6659999999974,
+      "cpuMs": 1413.344,
+      "nodes": 1378164,
+      "worlds": 48,
+      "diagnostics": {
+        "candidates": 16,
+        "worlds": 48,
+        "active": 2,
+        "reason": 2,
+        "candidateWorlds": 3,
+        "eliminated": 14
+      }
+    },
+    {
+      "step": 74,
+      "action": {
+        "type": "trade",
+        "resource": "coin"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 2,
+      "turn": 1,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0010420000180602074,
+      "wallMs": 0.06858300001476891,
+      "cpuMs": 0.07,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 75,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 2,
+      "turn": 1,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005829999863635749,
+      "wallMs": 0.059791000006953254,
+      "cpuMs": 0.061,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 76,
+      "action": {
+        "type": "trade",
+        "resource": "coin"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 2,
+      "turn": 1,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0004999999946448952,
+      "wallMs": 0.05583299999125302,
+      "cpuMs": 0.057,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 77,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 2,
+      "turn": 1,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005420000234153122,
+      "wallMs": 0.05008300000918098,
+      "cpuMs": 0.051,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 78,
+      "action": {
+        "type": "place",
+        "color": "black",
+        "side": "right",
+        "space": "well"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "phase": "turn",
+      "kind": "dice",
+      "coreMs": 2538.944749999995,
+      "wallMs": 2539.0199999999895,
+      "cpuMs": 2538.483,
+      "nodes": 2478347,
+      "worlds": 48,
+      "diagnostics": {
+        "candidates": 16,
+        "worlds": 48,
+        "active": 5,
+        "reason": 2,
+        "candidateWorlds": 3,
+        "eliminated": 11,
+        "replanning": 0,
+        "remainingMs": 5000,
+        "allowanceMs": 4400
+      }
+    },
+    {
+      "step": 79,
+      "action": {
+        "type": "choose",
+        "index": 1
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.001125000009778887,
+      "wallMs": 0.06437499998719431,
+      "cpuMs": 0.067,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 80,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0006249999860301614,
+      "wallMs": 0.05666699999710545,
+      "cpuMs": 0.057,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 81,
+      "action": {
+        "type": "place",
+        "color": "coral",
+        "side": "right",
+        "space": "well"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 2,
+      "turn": 3,
+      "phase": "turn",
+      "kind": "dice",
+      "coreMs": 2383.892041999992,
+      "wallMs": 2383.9526659999974,
+      "cpuMs": 2383.125,
+      "nodes": 2250691,
+      "worlds": 48,
+      "diagnostics": {
+        "candidates": 16,
+        "worlds": 48,
+        "active": 5,
+        "reason": 2,
+        "candidateWorlds": 3,
+        "eliminated": 11
+      }
+    },
+    {
+      "step": 82,
+      "action": {
+        "type": "choose",
+        "index": 2
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 2,
+      "turn": 3,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0006670000148005784,
+      "wallMs": 0.05812499998137355,
+      "cpuMs": 0.059,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 83,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 2,
+      "turn": 3,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0004579999949783087,
+      "wallMs": 0.05504199999268167,
+      "cpuMs": 0.056,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 84,
+      "action": {
+        "type": "place",
+        "color": "white",
+        "side": "left",
+        "space": "room0"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "phase": "turn",
+      "kind": "dice",
+      "coreMs": 1859.1025420000078,
+      "wallMs": 1859.1752090000082,
+      "cpuMs": 1858.774,
+      "nodes": 1708673,
+      "worlds": 48,
+      "diagnostics": {
+        "candidates": 16,
+        "worlds": 48,
+        "active": 5,
+        "reason": 2,
+        "candidateWorlds": 3,
+        "eliminated": 11,
+        "replanning": 0,
+        "remainingMs": 5000,
+        "allowanceMs": 4400
+      }
+    },
+    {
+      "step": 85,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.000750000006519258,
+      "wallMs": 0.06583300000056624,
+      "cpuMs": 0.068,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 86,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005410000158008188,
+      "wallMs": 0.052792000002227724,
+      "cpuMs": 0.054,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 87,
+      "action": {
+        "type": "trade",
+        "resource": "food"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005829999863635749,
+      "wallMs": 0.05016600000089966,
+      "cpuMs": 0.05,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 88,
+      "action": {
+        "type": "pay"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.000750000006519258,
+      "wallMs": 0.08633299998473376,
+      "cpuMs": 0.088,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 89,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005840000230818987,
+      "wallMs": 0.05475000001024455,
+      "cpuMs": 0.056,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 90,
+      "action": {
+        "type": "pay"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0004579999949783087,
+      "wallMs": 0.05058300000382587,
+      "cpuMs": 0.051,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 91,
+      "action": {
+        "type": "garden",
+        "index": 1
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0006669999856967479,
+      "wallMs": 0.04720800000359304,
+      "cpuMs": 0.048,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 92,
+      "action": {
+        "type": "stop"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.00041700000292621553,
+      "wallMs": 0.04695799999171868,
+      "cpuMs": 0.048,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 93,
+      "action": {
+        "type": "place",
+        "color": "black",
+        "side": "right",
+        "space": "room2"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 2,
+      "turn": 5,
+      "phase": "turn",
+      "kind": "dice",
+      "coreMs": 2820.3260840000003,
+      "wallMs": 2820.387832999986,
+      "cpuMs": 2819.974,
+      "nodes": 2708063,
+      "worlds": 48,
+      "diagnostics": {
+        "candidates": 16,
+        "worlds": 48,
+        "active": 11,
+        "reason": 2,
+        "candidateWorlds": 3,
+        "eliminated": 5
+      }
+    },
+    {
+      "step": 94,
+      "action": {
+        "type": "pay"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 2,
+      "turn": 5,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0007080000068526715,
+      "wallMs": 0.05845799998496659,
+      "cpuMs": 0.059,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 95,
+      "action": {
+        "type": "warrior",
+        "yard": 1
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 2,
+      "turn": 5,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0006249999860301614,
+      "wallMs": 0.07474999999976717,
+      "cpuMs": 0.077,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 96,
+      "action": {
+        "type": "domain",
+        "color": "black"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 2,
+      "turn": 5,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005420000234153122,
+      "wallMs": 0.05195799999637529,
+      "cpuMs": 0.053,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 97,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 2,
+      "turn": 5,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005419999943114817,
+      "wallMs": 0.04916599998250604,
+      "cpuMs": 0.05,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 98,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 2,
+      "turn": 5,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.00045900000259280205,
+      "wallMs": 0.04720800000359304,
+      "cpuMs": 0.047,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 99,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 2,
+      "turn": 5,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005000000237487257,
+      "wallMs": 0.047083000012207776,
+      "cpuMs": 0.047,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 100,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 2,
+      "turn": 5,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005419999943114817,
+      "wallMs": 0.04933300000266172,
+      "cpuMs": 0.049,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 101,
+      "action": {
+        "type": "trade",
+        "resource": "coin"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 2,
+      "turn": 5,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005420000234153122,
+      "wallMs": 0.06570900001679547,
+      "cpuMs": 0.068,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 102,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 2,
+      "turn": 5,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0004579999949783087,
+      "wallMs": 0.05429200001526624,
+      "cpuMs": 0.056,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 104,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "phase": "resolve",
+      "kind": "roundEnd",
+      "coreMs": 459.560083999997,
+      "wallMs": 459.63112500001444,
+      "cpuMs": 459.549,
+      "nodes": 435438,
+      "worlds": 48,
+      "diagnostics": {
+        "candidates": 3,
+        "worlds": 48,
+        "active": 2,
+        "reason": 2,
+        "candidateWorlds": 3,
+        "eliminated": 1,
+        "replanning": 0,
+        "remainingMs": 5000,
+        "allowanceMs": 4400
+      }
+    },
+    {
+      "step": 105,
+      "action": {
+        "type": "pay"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "phase": "resolve",
+      "kind": "roundEnd",
+      "coreMs": 0.0012500000011641532,
+      "wallMs": 0.08637499998440035,
+      "cpuMs": 0.089,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 106,
+      "action": {
+        "type": "warrior",
+        "yard": 1
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "phase": "resolve",
+      "kind": "roundEnd",
+      "coreMs": 0.0007920000061858445,
+      "wallMs": 0.05299999998533167,
+      "cpuMs": 0.054,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 107,
+      "action": {
+        "type": "domain",
+        "color": "black"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "phase": "resolve",
+      "kind": "roundEnd",
+      "coreMs": 0.0007090000144671649,
+      "wallMs": 0.04812500000116415,
+      "cpuMs": 0.05,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 108,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "phase": "resolve",
+      "kind": "roundEnd",
+      "coreMs": 0.0006669999856967479,
+      "wallMs": 0.05116699999780394,
+      "cpuMs": 0.051,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 109,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "phase": "resolve",
+      "kind": "roundEnd",
+      "coreMs": 0.0004999999946448952,
+      "wallMs": 0.050958999985596165,
+      "cpuMs": 0.051,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 110,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "phase": "resolve",
+      "kind": "roundEnd",
+      "coreMs": 0.00045800002408213913,
+      "wallMs": 0.04804100000183098,
+      "cpuMs": 0.048,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 111,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "phase": "resolve",
+      "kind": "roundEnd",
+      "coreMs": 0.00045900000259280205,
+      "wallMs": 0.04899999999906868,
+      "cpuMs": 0.05,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 112,
+      "action": {
+        "type": "choose",
+        "index": 1
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "phase": "resolve",
+      "kind": "roundEnd",
+      "coreMs": 0.0004999999946448952,
+      "wallMs": 0.047832999989623204,
+      "cpuMs": 0.048,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 113,
+      "action": {
+        "type": "pay"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "phase": "resolve",
+      "kind": "roundEnd",
+      "coreMs": 0.0005839999939780682,
+      "wallMs": 0.048915999999735504,
+      "cpuMs": 0.051,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 114,
+      "action": {
+        "type": "warrior",
+        "yard": 1
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "phase": "resolve",
+      "kind": "roundEnd",
+      "coreMs": 0.00041699997382238507,
+      "wallMs": 0.04612499999348074,
+      "cpuMs": 0.047,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 115,
+      "action": {
+        "type": "domain",
+        "color": "white"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "phase": "resolve",
+      "kind": "roundEnd",
+      "coreMs": 0.0006249999860301614,
+      "wallMs": 0.061625000002095476,
+      "cpuMs": 0.063,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 116,
+      "action": {
+        "type": "trade",
+        "resource": "coin"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "phase": "resolve",
+      "kind": "roundEnd",
+      "coreMs": 0.0007080000068526715,
+      "wallMs": 0.053041999984998256,
+      "cpuMs": 0.053,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 117,
+      "action": {
+        "type": "choose",
+        "index": 3
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "phase": "resolve",
+      "kind": "roundEnd",
+      "coreMs": 0.0006670000148005784,
+      "wallMs": 0.04933399998117238,
+      "cpuMs": 0.051,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 118,
+      "action": {
+        "type": "stop"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "phase": "resolve",
+      "kind": "roundEnd",
+      "coreMs": 0.0005419999943114817,
+      "wallMs": 0.04895799999940209,
+      "cpuMs": 0.049,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 119,
+      "action": {
+        "type": "resource",
+        "resource": "food"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "phase": "resolve",
+      "kind": "roundEnd",
+      "coreMs": 0.0004999999946448952,
+      "wallMs": 0.04741599998669699,
+      "cpuMs": 0.048,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 120,
+      "action": {
+        "type": "resource",
+        "resource": "food"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "phase": "resolve",
+      "kind": "roundEnd",
+      "coreMs": 0.00041599999531172216,
+      "wallMs": 0.046540999988792464,
+      "cpuMs": 0.047,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 121,
+      "action": {
+        "type": "resource",
+        "resource": "food"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 6,
+      "phase": "resolve",
+      "kind": "roundEnd",
+      "coreMs": 0.00041599999531172216,
+      "wallMs": 0.0478339999972377,
+      "cpuMs": 0.059,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 122,
+      "action": {
+        "type": "place",
+        "color": "white",
+        "side": "right",
+        "space": "outside0"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "phase": "turn",
+      "kind": "dice",
+      "coreMs": 2212.409707999992,
+      "wallMs": 2212.482958000008,
+      "cpuMs": 2211.882,
+      "nodes": 2049918,
+      "worlds": 48,
+      "diagnostics": {
+        "candidates": 13,
+        "worlds": 48,
+        "active": 11,
+        "reason": 2,
+        "candidateWorlds": 3,
+        "eliminated": 2,
+        "replanning": 0,
+        "remainingMs": 5000,
+        "allowanceMs": 4400
+      }
+    },
+    {
+      "step": 123,
+      "action": {
+        "type": "choose",
+        "index": 1
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0009580000187270343,
+      "wallMs": 0.0676670000248123,
+      "cpuMs": 0.07,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 124,
+      "action": {
+        "type": "gate"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0006250000151339918,
+      "wallMs": 0.05170899999211542,
+      "cpuMs": 0.052,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 125,
+      "action": {
+        "type": "climb",
+        "courtier": 1,
+        "steps": 2,
+        "room": "room4"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0006670000148005784,
+      "wallMs": 0.0517919999838341,
+      "cpuMs": 0.053,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 126,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 274.5797920000041,
+      "wallMs": 274.6767079999845,
+      "cpuMs": 274.608,
+      "nodes": 253007,
+      "worlds": 24,
+      "diagnostics": {
+        "candidates": 6,
+        "worlds": 24,
+        "active": 2,
+        "reason": 2,
+        "candidateWorlds": 1,
+        "eliminated": 4,
+        "replanning": 1,
+        "remainingMs": 2787.600708999991,
+        "allowanceMs": 2687.600708999991
+      }
+    },
+    {
+      "step": 127,
+      "action": {
+        "type": "choose",
+        "index": 1
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0009999999892897904,
+      "wallMs": 0.07099999999627471,
+      "cpuMs": 0.073,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 128,
+      "action": {
+        "type": "trade",
+        "resource": "coin"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0006670000148005784,
+      "wallMs": 0.05612499997369014,
+      "cpuMs": 0.056,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 129,
+      "action": {
+        "type": "choose",
+        "index": 2
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0006249999860301614,
+      "wallMs": 0.05229200000758283,
+      "cpuMs": 0.054,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 130,
+      "action": {
+        "type": "choose",
+        "index": 1
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005419999943114817,
+      "wallMs": 0.050333999999566004,
+      "cpuMs": 0.052,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 131,
+      "action": {
+        "type": "pay"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.000666000007186085,
+      "wallMs": 0.04812500000116415,
+      "cpuMs": 0.048,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 132,
+      "action": {
+        "type": "place",
+        "color": "white",
+        "side": "left",
+        "space": "outside1"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 3,
+      "turn": 1,
+      "phase": "turn",
+      "kind": "dice",
+      "coreMs": 932.6365410000144,
+      "wallMs": 932.6973329999892,
+      "cpuMs": 932.554,
+      "nodes": 848824,
+      "worlds": 48,
+      "diagnostics": {
+        "candidates": 16,
+        "worlds": 48,
+        "active": 4,
+        "reason": 2,
+        "candidateWorlds": 3,
+        "eliminated": 12
+      }
+    },
+    {
+      "step": 133,
+      "action": {
+        "type": "stop"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 3,
+      "turn": 1,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0009580000187270343,
+      "wallMs": 0.07112499998765998,
+      "cpuMs": 0.073,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 134,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 3,
+      "turn": 1,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0007090000144671649,
+      "wallMs": 0.05429200001526624,
+      "cpuMs": 0.056,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 135,
+      "action": {
+        "type": "gate"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 3,
+      "turn": 1,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005419999943114817,
+      "wallMs": 0.04725000000325963,
+      "cpuMs": 0.048,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 136,
+      "action": {
+        "type": "climb",
+        "courtier": 1,
+        "steps": 1,
+        "room": "room2"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 3,
+      "turn": 1,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005410000158008188,
+      "wallMs": 0.052041999995708466,
+      "cpuMs": 0.055,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 137,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 3,
+      "turn": 1,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0756249999976717,
+      "wallMs": 0.1260420000180602,
+      "cpuMs": 0.126,
+      "nodes": 64,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 1,
+        "worlds": 0,
+        "active": 1,
+        "reason": 1,
+        "candidateWorlds": 1,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 138,
+      "action": {
+        "type": "choose",
+        "index": 1
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 3,
+      "turn": 1,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0004999999946448952,
+      "wallMs": 0.04541699998662807,
+      "cpuMs": 0.046,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 139,
+      "action": {
+        "type": "choose",
+        "index": 1
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 3,
+      "turn": 1,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0004589999734889716,
+      "wallMs": 0.04666600000928156,
+      "cpuMs": 0.047,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 140,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 3,
+      "turn": 1,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.00045900000259280205,
+      "wallMs": 0.045374999986961484,
+      "cpuMs": 0.046,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 141,
+      "action": {
+        "type": "place",
+        "color": "white",
+        "side": "right",
+        "space": "room2"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "phase": "turn",
+      "kind": "dice",
+      "coreMs": 324.93779199998244,
+      "wallMs": 324.9907499999972,
+      "cpuMs": 324.922,
+      "nodes": 312951,
+      "worlds": 48,
+      "diagnostics": {
+        "candidates": 16,
+        "worlds": 48,
+        "active": 2,
+        "reason": 2,
+        "candidateWorlds": 3,
+        "eliminated": 14,
+        "replanning": 0,
+        "remainingMs": 5000,
+        "allowanceMs": 4400
+      }
+    },
+    {
+      "step": 142,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0006669999856967479,
+      "wallMs": 0.05604199998197146,
+      "cpuMs": 0.057,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 143,
+      "action": {
+        "type": "pay"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.00041599999531172216,
+      "wallMs": 0.04749999998603016,
+      "cpuMs": 0.048,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 144,
+      "action": {
+        "type": "climb",
+        "courtier": 0,
+        "steps": 1,
+        "room": "daimyo"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0006669999856967479,
+      "wallMs": 0.08699999999953434,
+      "cpuMs": 0.089,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 145,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.000750000006519258,
+      "wallMs": 0.05808300001081079,
+      "cpuMs": 0.06,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 146,
+      "action": {
+        "type": "choose",
+        "index": 2
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005420000234153122,
+      "wallMs": 0.051207999989856035,
+      "cpuMs": 0.052,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 147,
+      "action": {
+        "type": "choose",
+        "index": 1
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005420000234153122,
+      "wallMs": 0.049125000019557774,
+      "cpuMs": 0.05,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 148,
+      "action": {
+        "type": "pay"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005000000237487257,
+      "wallMs": 0.04795799998100847,
+      "cpuMs": 0.048,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 149,
+      "action": {
+        "type": "favor",
+        "index": 0
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0006250000151339918,
+      "wallMs": 0.04608400000142865,
+      "cpuMs": 0.047,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 150,
+      "action": {
+        "type": "trade",
+        "resource": "coin"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0006249999860301614,
+      "wallMs": 0.054957999993348494,
+      "cpuMs": 0.057,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 151,
+      "action": {
+        "type": "choose",
+        "index": 2
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0004999999946448952,
+      "wallMs": 0.04725000000325963,
+      "cpuMs": 0.048,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 152,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0004999999946448952,
+      "wallMs": 0.04716700001154095,
+      "cpuMs": 0.047,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 153,
+      "action": {
+        "type": "gate"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0004579999949783087,
+      "wallMs": 0.04562500002793968,
+      "cpuMs": 0.047,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 154,
+      "action": {
+        "type": "place",
+        "color": "coral",
+        "side": "right",
+        "space": "room4"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 3,
+      "turn": 3,
+      "phase": "turn",
+      "kind": "dice",
+      "coreMs": 284.29562499999884,
+      "wallMs": 284.35700000001816,
+      "cpuMs": 284.322,
+      "nodes": 269240,
+      "worlds": 48,
+      "diagnostics": {
+        "candidates": 16,
+        "worlds": 48,
+        "active": 2,
+        "reason": 2,
+        "candidateWorlds": 3,
+        "eliminated": 14
+      }
+    },
+    {
+      "step": 155,
+      "action": {
+        "type": "climb",
+        "courtier": 1,
+        "steps": 1,
+        "room": "room3"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 3,
+      "turn": 3,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0009169999975711107,
+      "wallMs": 0.05829200000152923,
+      "cpuMs": 0.06,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 156,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 3,
+      "turn": 3,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.4899169999989681,
+      "wallMs": 0.545125000004191,
+      "cpuMs": 0.546,
+      "nodes": 608,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 1,
+        "worlds": 0,
+        "active": 1,
+        "reason": 1,
+        "candidateWorlds": 1,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 157,
+      "action": {
+        "type": "trade",
+        "resource": "coin"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 3,
+      "turn": 3,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005839999939780682,
+      "wallMs": 0.04979200000525452,
+      "cpuMs": 0.051,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 158,
+      "action": {
+        "type": "pay"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 3,
+      "turn": 3,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.00041599999531172216,
+      "wallMs": 0.04483299999265,
+      "cpuMs": 0.046,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 159,
+      "action": {
+        "type": "choose",
+        "index": 3
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 3,
+      "turn": 3,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005420000234153122,
+      "wallMs": 0.051291000010678545,
+      "cpuMs": 0.051,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 160,
+      "action": {
+        "type": "choose",
+        "index": 2
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 3,
+      "turn": 3,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0004999999946448952,
+      "wallMs": 0.046916999999666587,
+      "cpuMs": 0.048,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 161,
+      "action": {
+        "type": "choose",
+        "index": 1
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 3,
+      "turn": 3,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0004579999949783087,
+      "wallMs": 0.04533399999490939,
+      "cpuMs": 0.046,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 162,
+      "action": {
+        "type": "pay"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 3,
+      "turn": 3,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0004579999949783087,
+      "wallMs": 0.044374999997671694,
+      "cpuMs": 0.045,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 163,
+      "action": {
+        "type": "gate"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 3,
+      "turn": 3,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.00045800002408213913,
+      "wallMs": 0.04670800000894815,
+      "cpuMs": 0.047,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 164,
+      "action": {
+        "type": "place",
+        "color": "coral",
+        "side": "left",
+        "space": "room1"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "phase": "turn",
+      "kind": "dice",
+      "coreMs": 73.26179200000479,
+      "wallMs": 73.31479199999012,
+      "cpuMs": 74.346,
+      "nodes": 77889,
+      "worlds": 48,
+      "diagnostics": {
+        "candidates": 16,
+        "worlds": 48,
+        "active": 4,
+        "reason": 2,
+        "candidateWorlds": 3,
+        "eliminated": 12,
+        "replanning": 0,
+        "remainingMs": 5000,
+        "allowanceMs": 4400
+      }
+    },
+    {
+      "step": 165,
+      "action": {
+        "type": "choose",
+        "index": 2
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0006250000151339918,
+      "wallMs": 0.07029199998942204,
+      "cpuMs": 0.085,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 166,
+      "action": {
+        "type": "pay"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005409999866969883,
+      "wallMs": 0.04979200000525452,
+      "cpuMs": 0.051,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 167,
+      "action": {
+        "type": "choose",
+        "index": 1
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0004999999946448952,
+      "wallMs": 0.04608400000142865,
+      "cpuMs": 0.046,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 168,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0004579999949783087,
+      "wallMs": 0.045707999990554526,
+      "cpuMs": 0.047,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 169,
+      "action": {
+        "type": "choose",
+        "index": 1
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0006250000151339918,
+      "wallMs": 0.04720800000359304,
+      "cpuMs": 0.049,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 170,
+      "action": {
+        "type": "pay"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005410000158008188,
+      "wallMs": 0.04595800000242889,
+      "cpuMs": 0.047,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 171,
+      "action": {
+        "type": "garden",
+        "index": 5
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0004999999946448952,
+      "wallMs": 0.04475000000093132,
+      "cpuMs": 0.046,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 172,
+      "action": {
+        "type": "pay"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.00041700000292621553,
+      "wallMs": 0.04512500000419095,
+      "cpuMs": 0.046,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 173,
+      "action": {
+        "type": "choose",
+        "index": 1
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.00045900000259280205,
+      "wallMs": 0.04504100000485778,
+      "cpuMs": 0.045,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 174,
+      "action": {
+        "type": "warrior",
+        "yard": 1
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005839999939780682,
+      "wallMs": 0.05499999999301508,
+      "cpuMs": 0.055,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 175,
+      "action": {
+        "type": "domain",
+        "color": "black"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.00045900000259280205,
+      "wallMs": 0.04520799999590963,
+      "cpuMs": 0.047,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 176,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.000707999977748841,
+      "wallMs": 0.047916000010445714,
+      "cpuMs": 0.048,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 177,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0006250000151339918,
+      "wallMs": 0.05262500001117587,
+      "cpuMs": 0.054,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 178,
+      "action": {
+        "type": "choose",
+        "index": 1
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0004999999946448952,
+      "wallMs": 0.04595799997332506,
+      "cpuMs": 0.046,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 179,
+      "action": {
+        "type": "choose",
+        "index": 3
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005840000230818987,
+      "wallMs": 0.04850000000442378,
+      "cpuMs": 0.05,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 180,
+      "action": {
+        "type": "choose",
+        "index": 2
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0004579999949783087,
+      "wallMs": 0.046875,
+      "cpuMs": 0.047,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 181,
+      "action": {
+        "type": "pay"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005829999863635749,
+      "wallMs": 0.055041000014171004,
+      "cpuMs": 0.064,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 182,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0004579999949783087,
+      "wallMs": 0.04712499998277053,
+      "cpuMs": 0.048,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 183,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0004579999949783087,
+      "wallMs": 0.04558299999916926,
+      "cpuMs": 0.047,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 184,
+      "action": {
+        "type": "choose",
+        "index": 1
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0004999999946448952,
+      "wallMs": 0.044083000015234575,
+      "cpuMs": 0.045,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 185,
+      "action": {
+        "type": "choose",
+        "index": 1
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0007080000068526715,
+      "wallMs": 0.04970800000592135,
+      "cpuMs": 0.05,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 186,
+      "action": {
+        "type": "trade",
+        "resource": "food"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0006250000151339918,
+      "wallMs": 0.049832999997306615,
+      "cpuMs": 0.052,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 187,
+      "action": {
+        "type": "choose",
+        "index": 2
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0004999999946448952,
+      "wallMs": 0.04879200001596473,
+      "cpuMs": 0.05,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 188,
+      "action": {
+        "type": "choose",
+        "index": 1
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.00041599999531172216,
+      "wallMs": 0.04662499998812564,
+      "cpuMs": 0.047,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 189,
+      "action": {
+        "type": "pay"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005829999863635749,
+      "wallMs": 0.050290999992284924,
+      "cpuMs": 0.051,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 190,
+      "action": {
+        "type": "pay"
+      },
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.00041700000292621553,
+      "wallMs": 0.04395900000235997,
+      "cpuMs": 0.044,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0,
+        "replanning": 0,
+        "remainingMs": 0,
+        "allowanceMs": 0
+      }
+    },
+    {
+      "step": 191,
+      "action": {
+        "type": "place",
+        "color": "black",
+        "side": "left",
+        "space": "well"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 3,
+      "turn": 5,
+      "phase": "turn",
+      "kind": "dice",
+      "coreMs": 1.8876670000026934,
+      "wallMs": 1.9327500000072177,
+      "cpuMs": 1.933,
+      "nodes": 2376,
+      "worlds": 48,
+      "diagnostics": {
+        "candidates": 9,
+        "worlds": 48,
+        "active": 7,
+        "reason": 2,
+        "candidateWorlds": 3,
+        "eliminated": 2
+      }
+    },
+    {
+      "step": 192,
+      "action": {
+        "type": "choose",
+        "index": 0
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 3,
+      "turn": 5,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.002917000005254522,
+      "wallMs": 0.0554159999883268,
+      "cpuMs": 0.058,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 193,
+      "action": {
+        "type": "choose",
+        "index": 1
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 3,
+      "turn": 5,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0021249999990686774,
+      "wallMs": 0.0470000000204891,
+      "cpuMs": 0.047,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 194,
+      "action": {
+        "type": "stop"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 3,
+      "turn": 5,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0004999999946448952,
+      "wallMs": 0.04524999999557622,
+      "cpuMs": 0.047,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    },
+    {
+      "step": 195,
+      "action": {
+        "type": "stop"
+      },
+      "version": "before",
+      "actor": 0,
+      "round": 3,
+      "turn": 5,
+      "phase": "resolve",
+      "kind": "dice",
+      "coreMs": 0.0005419999943114817,
+      "wallMs": 0.04412500001490116,
+      "cpuMs": 0.045,
+      "nodes": 0,
+      "worlds": 0,
+      "diagnostics": {
+        "candidates": 0,
+        "worlds": 0,
+        "active": 0,
+        "reason": 0,
+        "candidateWorlds": 0,
+        "eliminated": 0
+      }
+    }
+  ],
+  "macros": [
+    {
+      "key": "1/0/0",
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 0,
+      "coreMs": 4400.034625,
+      "wallMs": 4400.385665999987,
+      "cpuMs": 4402.504,
+      "nodes": 4147979,
+      "calls": 6,
+      "worlds": 30
+    },
+    {
+      "key": "1/1/1",
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 1,
+      "coreMs": 4400.046123999986,
+      "wallMs": 4400.391375000036,
+      "cpuMs": 4399.6,
+      "nodes": 4196792,
+      "calls": 5,
+      "worlds": 41
+    },
+    {
+      "key": "1/2/0",
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 2,
+      "coreMs": 2676.3391250000277,
+      "wallMs": 2676.701958999998,
+      "cpuMs": 2676.1770000000006,
+      "nodes": 2543743,
+      "calls": 6,
+      "worlds": 48
+    },
+    {
+      "key": "1/3/1",
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 3,
+      "coreMs": 2489.2961659999855,
+      "wallMs": 2489.720207999955,
+      "cpuMs": 2489.182,
+      "nodes": 2333728,
+      "calls": 8,
+      "worlds": 48
+    },
+    {
+      "key": "1/4/0",
+      "version": "before",
+      "actor": 0,
+      "round": 1,
+      "turn": 4,
+      "coreMs": 4400.083374000038,
+      "wallMs": 4400.922956999944,
+      "cpuMs": 4399.831999999999,
+      "nodes": 4089641,
+      "calls": 15,
+      "worlds": 47
+    },
+    {
+      "key": "1/5/1",
+      "version": "after",
+      "actor": 1,
+      "round": 1,
+      "turn": 5,
+      "coreMs": 3470.0801260000153,
+      "wallMs": 3470.6427919999987,
+      "cpuMs": 3469.8689999999997,
+      "nodes": 3205440,
+      "calls": 10,
+      "worlds": 48
+    },
+    {
+      "key": "2/0/1",
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 0,
+      "coreMs": 2713.1632499999832,
+      "wallMs": 2713.580374000041,
+      "cpuMs": 2710.3630000000003,
+      "nodes": 2614844,
+      "calls": 7,
+      "worlds": 72
+    },
+    {
+      "key": "2/1/0",
+      "version": "before",
+      "actor": 0,
+      "round": 2,
+      "turn": 1,
+      "coreMs": 1413.5737920000101,
+      "wallMs": 1413.9002900000196,
+      "cpuMs": 1413.5829999999999,
+      "nodes": 1378164,
+      "calls": 5,
+      "worlds": 48
+    },
+    {
+      "key": "2/2/1",
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 2,
+      "coreMs": 2538.946499999991,
+      "wallMs": 2539.141041999974,
+      "cpuMs": 2538.607,
+      "nodes": 2478347,
+      "calls": 3,
+      "worlds": 48
+    },
+    {
+      "key": "2/3/0",
+      "version": "before",
+      "actor": 0,
+      "round": 2,
+      "turn": 3,
+      "coreMs": 2383.893167000002,
+      "wallMs": 2384.0658329999715,
+      "cpuMs": 2383.2400000000002,
+      "nodes": 2250691,
+      "calls": 3,
+      "worlds": 48
+    },
+    {
+      "key": "2/4/1",
+      "version": "after",
+      "actor": 1,
+      "round": 2,
+      "turn": 4,
+      "coreMs": 1859.1072920000297,
+      "wallMs": 1859.629832000006,
+      "cpuMs": 1859.2369999999999,
+      "nodes": 1708673,
+      "calls": 9,
+      "worlds": 48
+    },
+    {
+      "key": "2/5/0",
+      "version": "before",
+      "actor": 0,
+      "round": 2,
+      "turn": 5,
+      "coreMs": 2820.33100200005,
+      "wallMs": 2820.8857900000003,
+      "cpuMs": 2820.480000000001,
+      "nodes": 2708063,
+      "calls": 10,
+      "worlds": 48
+    },
+    {
+      "key": "3/0/1",
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 0,
+      "coreMs": 2486.9952500000363,
+      "wallMs": 2487.6087099999713,
+      "cpuMs": 2486.9480000000003,
+      "nodes": 2302925,
+      "calls": 10,
+      "worlds": 72
+    },
+    {
+      "key": "3/1/0",
+      "version": "before",
+      "actor": 0,
+      "round": 3,
+      "turn": 1,
+      "coreMs": 932.7163340000261,
+      "wallMs": 933.185541999992,
+      "cpuMs": 933.051,
+      "nodes": 848888,
+      "calls": 9,
+      "worlds": 48
+    },
+    {
+      "key": "3/2/1",
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 2,
+      "coreMs": 324.9445840000117,
+      "wallMs": 325.6287500000035,
+      "cpuMs": 325.5720000000002,
+      "nodes": 312951,
+      "calls": 13,
+      "worlds": 48
+    },
+    {
+      "key": "3/3/0",
+      "version": "before",
+      "actor": 0,
+      "round": 3,
+      "turn": 3,
+      "coreMs": 284.78987500001676,
+      "wallMs": 285.28966700003366,
+      "cpuMs": 285.262,
+      "nodes": 269848,
+      "calls": 10,
+      "worlds": 48
+    },
+    {
+      "key": "3/4/1",
+      "version": "after",
+      "actor": 1,
+      "round": 3,
+      "turn": 4,
+      "coreMs": 73.2756240000017,
+      "wallMs": 74.57787199999439,
+      "cpuMs": 75.65300000000002,
+      "nodes": 77889,
+      "calls": 27,
+      "worlds": 48
+    },
+    {
+      "key": "3/5/0",
+      "version": "before",
+      "actor": 0,
+      "round": 3,
+      "turn": 5,
+      "coreMs": 1.893750999995973,
+      "wallMs": 2.124541000026511,
+      "cpuMs": 2.1300000000000003,
+      "nodes": 2376,
+      "calls": 5,
+      "worlds": 48
+    }
+  ],
+  "elapsedMs": 47658,
+  "actions": 196,
+  "replay": "replays/game-6.json"
+}

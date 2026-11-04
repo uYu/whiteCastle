@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { advance, newGame, score, total } from "../src/game/engine.ts";
+import { advance, newGame, score, total } from "./native-runtime.ts";
 import { instantiateCore } from "../src/game/wasm/bridge.ts";
 import type { Game, Save } from "../src/game/types.ts";
 
@@ -13,9 +13,11 @@ assert.ok(
   "Pass the pre-change Wasm path as the first argument",
 );
 const beforeBytes = readFileSync(resolve(process.argv[2]));
-const afterBytes = readFileSync(
-  resolve(root, "src/game/wasm/white-castle.wasm"),
-);
+const afterOverride = process.argv.find(a => a.startsWith("--after="))?.slice("--after=".length);
+const build = JSON.parse(readFileSync(resolve(root, "native/wasm-build.json"), "utf8"));
+assert.ok(afterOverride || build.fixedWorkClockSafe !== false,
+  "当前生产搜索按真实截止时间运行，不能注入停止时钟。相同工作量复测请用 --after=/path/to/frozen-bounded-work.wasm 指定保留原节点/采样上限的冻结工程构建；当前策略请使用 compare:equal-time。");
+const afterBytes = readFileSync(resolve(root, afterOverride ?? "src/game/wasm/white-castle.wasm"));
 const hash = (bytes: Uint8Array) =>
   createHash("sha256").update(bytes).digest("hex");
 const beforeHash = hash(beforeBytes),
@@ -188,7 +190,7 @@ const report = {
   beforeHash,
   afterHash,
   method:
-    "Ten pre-existing game replays; every transition and score checked against TS. Ten round-two snapshots, one timed decision per build, alternating order, stopped search clock, original scenario and node limits. Complete action chains and initial node counts match. This is not new self-play or playing-strength acceptance.",
+    "Ten pre-existing game replays; every transition and score checked by C++. Ten round-two snapshots, one timed decision per build, alternating order, stopped search clock, original scenario and node limits. Complete action chains and initial node counts match. This is not new self-play or playing-strength acceptance.",
   screenshotProvenance:
     "Original full-page terminal screenshots from the saved games; reused only after exact transition and final-score replay validation. No newly played match is claimed.",
   count: measurements.length,

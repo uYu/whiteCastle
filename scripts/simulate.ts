@@ -5,7 +5,7 @@ import {
   legalActions,
   newGame,
   total,
-} from "../src/game/engine.ts";
+} from "./native-runtime.ts";
 import { instantiateCore } from "../src/game/wasm/bridge.ts";
 import { readFileSync } from "node:fs";
 const core = await instantiateCore(

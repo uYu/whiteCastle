@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { replay } from "../src/game/storage.ts";
-import { score, total } from "../src/game/engine.ts";
+import { score, total } from "./native-runtime.ts";
 import type { Save } from "../src/game/types.ts";
 
 const root = new URL("../", import.meta.url);

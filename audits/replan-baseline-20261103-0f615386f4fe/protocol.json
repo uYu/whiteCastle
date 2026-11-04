@@ -1,0 +1,25 @@
+{
+  "change": "Recompare multiple continuations after a cached dice-action plan becomes invalid; evaluator and initial dice search unchanged.",
+  "seeds": [
+    37000,
+    37001,
+    37002,
+    37003,
+    37004
+  ],
+  "pairs": 5,
+  "planned_games": 10,
+  "difficulty": "normal",
+  "macro_budget_ms": 5000,
+  "baseline_sha256": "0f615386f4fee3f39be44bd1f1bea2da3a51d16ad0e5e69fedd69188d819410c",
+  "evidence": "All games: component scores, complete-action timings, search diagnostics and deterministic C++ replays. No screenshots.",
+  "metrics": [
+    "wins",
+    "paired score difference",
+    "score range",
+    "complete dice action budget",
+    "replan candidate and completed world counts"
+  ],
+  "rules": "C++ only",
+  "sampling": "Predeclared fresh seeds, each swapped seats. No score threshold or result filtering."
+}

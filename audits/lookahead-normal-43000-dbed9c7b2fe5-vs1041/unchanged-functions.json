@@ -1,0 +1,13 @@
+{
+  "byte_identical_to_production": {
+    "planTurn": "d45bc6f767e80e5ee8588183094d3b76c026f6aaa0437c9c6e5c0eeb141a367c",
+    "sampleHidden": "9c60a4b121f3e9ad79d1d697924b5bc5a66e7a508169fad3f1b27df398b5169b",
+    "evaluate": "76ef93e0fb2ab205910a464f40a286de002913722b6d20ce0c558b061a9cbe99",
+    "positionValue": "61c1c015287582c67811b79b2d72d233881a52edc3166ff5ea6edc4b82d078b1",
+    "value": "3dcd1b7fac8981b7c054aba2703107c35ae7060f1a2b04b2035132ea0b1adc6d",
+    "useful": "8ac6fff65ff63ac13b18bd240b8e991ea4e28e8c7bb053e378e15acab9da44f4",
+    "convincinglyWorse": "775b1d58dd27157bc63ee657728af4a32d0d648b4006fb1b8b22dee589863d52",
+    "greedy_terminal_leaf_body": "8d89f2d309595ad3f7d570bb8d62f6e4987d2c9fd2c5f19430a0d438de5ab5aa"
+  },
+  "all_rule_scoring_and_initial_planning_code_prefix_identical": true
+}

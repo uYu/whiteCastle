@@ -1,0 +1,45 @@
+{
+  "candidate_wasm_sha256": "dbed9c7b2fe500ee2837b727c6f2cb4d1149cf5bc12c9899a46d5a4c9886ccce",
+  "candidate_tests": {
+    "passed": 15,
+    "failed": 0,
+    "duration_ms": 48921.359791
+  },
+  "cpp_reference": {
+    "states": 27,
+    "perspectives_per_state": 2,
+    "matched_values": 54,
+    "verified_cutoffs": 34,
+    "method": "explicitly enumerate both completed-action layers with no pruning; same C++ leaf simulator"
+  },
+  "production_core_unchanged": true,
+  "status": "complete; not adopted",
+  "default_checks": {
+    "ai_tests_passed": 13,
+    "failed": 0,
+    "duration_ms": 43939.925625,
+    "production_build": "passed",
+    "source_and_wasm_byte_identical_to_head": true,
+    "wasm_sha256": "4c26c6de08ed03531412620b7e989be61ad2eed98365ddb3f773f90c90517d42",
+    "native_wasm_matching_requests": 240,
+    "piece_storage_and_reusable_keys": "passed"
+  },
+  "match_validation": {
+    "rulesBackend": "C++ only; frozen before/after Wasm both replay every action",
+    "replayedTransitions": 1758,
+    "verifiedGames": 10,
+    "typescriptRuleOracle": false,
+    "initialDataFixture": "TypeScript setup data",
+    "all_ten_score_tables": true,
+    "games": 10,
+    "over_budget_actions": 0,
+    "no_complete_comparison_decisions": 0,
+    "frozen_source_and_binary_hashes_verified": true,
+    "no_screenshots_generated": true
+  },
+  "archive_alg2_bridge_compatibility_test": {
+    "passed": 1,
+    "failed": 0,
+    "duration_ms": 2167.738584
+  }
+}

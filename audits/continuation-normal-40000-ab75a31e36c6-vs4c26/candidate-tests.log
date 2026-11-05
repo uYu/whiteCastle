@@ -1,0 +1,71 @@
+
+> white-castle@1.0.0 test
+> node scripts/verify-wasm.mjs && node --experimental-strip-types --test tests/*.test.ts
+
+C++ / Wasm ABI 1 · source and binary verified
+✔ AI values actual final scoring thresholds over unused resources (14.262791ms)
+✔ AI buys fourth and fifth iron to unlock a stronger final warrior (14.410542ms)
+✔ AI considers opponent's final turn when choosing which bridge to consume (7405.293458ms)
+✔ AI protects the winning margin instead of crossing an arbitrary 40-point threshold (7401.196875ms)
+✔ adding the same score to both players preserves the search decision (14803.109875ms)
+✔ AI decisions do not depend on hidden deck order or actual future RNG (1743.617625ms)
+✔ a changed visible state invalidates a cached resource plan (1.370917ms)
+✔ AI search leaves its input state intact and returns a legal bounded decision (7401.451375ms)
+✔ one dice action caches its resource choices and shares one time allowance (2.009375ms)
+✔ an invalidated dice plan compares continuations using only its remaining budget (4945.125791ms)
+✔ an expired dice budget does not restart search after the cached plan changes (3.007708ms)
+✔ wide dice/destination searches compare every first action before extra continuations (3.970292ms)
+✔ resource choices preserve a complete combination that affords the following action (3.9785ms)
+✔ search discovers complete continuations after initialization and backfills identical worlds (4403.378542ms)
+✔ resuming deferred branches cannot inspect hidden deck order or real future RNG (1437.006375ms)
+✔ seeded setup is repeatable, all rooms have at least two colors, removed cards never dealt (32.748292ms)
+✔ left lantern cannot fund placement and no two-player stacking (8.139125ms)
+✔ lone die retains bridge side and middle die is unavailable (6.909333ms)
+✔ well card action grants no coin difference and caps resources (20.825583ms)
+✔ courtier gate and climb occur at most once each, in either order (2.365375ms)
+✔ empty castle deck keeps room card and domain card but awards white choice (0.297083ms)
+✔ garden placement uniqueness and five-piece limit (0.7885ms)
+✔ influence checkpoint is paid only while crossing; player may stop (4.736083ms)
+✔ domain bonus row cannot repeat in same chain, physical placement does not block bonus (2.288084ms)
+✔ overflow seals can be exchanged before receiving excess (6.749833ms)
+✔ warriors multiply inside courtiers only; final scoring and tiebreak (2.131708ms)
+✔ no gardens after third round, first two round-end activations use snapshot (2.655458ms)
+✔ save validation replays legal actions and rejects malformed and illegal saves (14.428375ms)
+✔ catalog contains all linked basic castle faces (0.058208ms)
+✔ room action snapshot survives card replacement during a chain (1.055ms)
+✔ starting resources must be fully collected before ordinary play (0.330125ms)
+C++ replay transitions: 1071
+Native full game easy steps 78 nodes 906
+Native full game normal steps 207 nodes 87791978
+Native full game hard steps 225 nodes 130334695
+✔ C++ ABI and malformed input are checked (1.6455ms)
+✔ five-piece storage preserves every entry and rejects a sixth piece (11.0125ms)
+✔ C++ instances replay complete games identically, including logs and rerolls (810.667875ms)
+✔ C++ targeted courtier, domain, overflow, garden and influence continuations agree (20.633084ms)
+✔ every randomized Yard face settles identically in independent C++ instances (41.507042ms)
+✔ C++ AI returns legal actions and completes full games at all three levels (237669.388083ms)
+✔ original starting cards award all setup money once and the banner resource on each lantern (26.416917ms)
+✔ human confirms the last group reward; legacy games and AI keep automatic settlement (2.1625ms)
+✔ confirmation begins after the saved step boundary and retains single-choice effects (1.628625ms)
+✔ a picked courtier only offers moves for that physical piece (7.256542ms)
+✔ no second climb is offered after placing a courtier into a room (2.036958ms)
+✔ reserve gardener and warrior targets cannot cross professions (0.074125ms)
+✔ lantern display recovers the actual starting card and retired action cards (0.264833ms)
+✔ diplomat focus frames follow each printed 1/3–2/3 layout (0.109292ms)
+✔ steward and starting card focus frames retain equal thirds (1.7145ms)
+✔ only a completed human dice action creates a confirmation boundary (30.653ms)
+✔ confirm preserves all actions and results and removes the gate (22.950208ms)
+✔ undo restores the complete dice action including resources and chains (11.386833ms)
+✔ pending confirmation survives save/reload and remains reversible (23.699375ms)
+✔ import rejects confirmation ranges outside the latest completed dice action (11.830292ms)
+✔ seeded Yard setup varies, uses two blue and two yellow base-game faces, and renders its actual effects (10.04875ms)
+✔ untagged saved games retain the introductory Yard layout and original RNG sequence (0.152958ms)
+✔ both setup modes survive action-log save replay without changing a live game layout (63.534542ms)
+ℹ tests 54
+ℹ suites 0
+ℹ pass 54
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 238750.176458

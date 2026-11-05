@@ -40,7 +40,8 @@ const hash = (bytes: Uint8Array) =>
 const baselineSha256 = hash(baselineBytes),
   currentSha256 = hash(currentBytes);
 assert.notEqual(baselineSha256, currentSha256);
-const runPath = `audits/${strategy ? "strategy" : fixedTime ? "fixed-time" : "equal-time"}-${difficulty}-${firstSeed}-${currentSha256.slice(0, 12)}`;
+const outputPath = process.argv.find(a => a.startsWith("--output="))?.slice("--output=".length);
+const runPath = outputPath ?? `audits/${strategy ? "strategy" : fixedTime ? "fixed-time" : "equal-time"}-${difficulty}-${firstSeed}-${currentSha256.slice(0, 12)}`;
 const directory = resolve(root, runPath);
 for (const sub of strategy ? ["games", "replays"] : ["games", "replays", "screenshots"])
   mkdirSync(resolve(directory, sub), { recursive: true });

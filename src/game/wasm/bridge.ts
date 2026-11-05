@@ -636,6 +636,18 @@ export class NativeCore {
         maxDepth: r.n(), expandedStates: r.n(), reusedVisits: r.n(),
         linkedBranches: r.n(), rolloutFailures: r.n(),
       } : {}),
+      ...(r.index + 16 <= r.values.length ? {
+        initialCandidates: r.n(), resumeCalls: r.n(), resumedNodes: r.n(),
+        discoveredPlans: r.n(), admittedPlans: r.n(), latePlans: r.n(),
+        lateAdmittedPlans: r.n(), winnerFromNew: r.n(), winnerFromLate: r.n(),
+        frontierPeak: r.n(), newWinnerUpdates: r.n(), unfinishedAdmissions: r.n(),
+        discoveryMs: r.n(),
+        winnerSamples: r.n(), minimumActiveSamples: r.n(), maximumActiveSamples: r.n(),
+      } : {}),
+      ...(r.index + 5 <= r.values.length ? {
+        policyCalls: r.n(), policyLeaves: r.n(), policyCandidates: r.n(),
+        policyFallbacks: r.n(), policyCuts: r.n(),
+      } : {}),
     } : undefined;
     return { action, nodes, elapsedMs, diagnostics,
       backend: "C++ / WebAssembly" as const };

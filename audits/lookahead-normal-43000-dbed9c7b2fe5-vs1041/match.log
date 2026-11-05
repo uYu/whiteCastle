@@ -1,0 +1,178 @@
+{"progress":1,"seed":43000,"currentSeat":0,"completedRound":1,"elapsedMs":32865}
+{"progress":1,"seed":43000,"currentSeat":0,"completedRound":2,"elapsedMs":53533}
+{"completed":1,"seed":43000,"currentSeat":0,"scores":[54,47],"winnerVersion":"after","elapsedMs":68736}
+{"progress":2,"seed":43000,"currentSeat":1,"completedRound":1,"elapsedMs":30346}
+{"progress":2,"seed":43000,"currentSeat":1,"completedRound":2,"elapsedMs":55540}
+{"completed":2,"seed":43000,"currentSeat":1,"scores":[48,46],"winnerVersion":"before","elapsedMs":69492}
+{"progress":3,"seed":43001,"currentSeat":0,"completedRound":1,"elapsedMs":30450}
+{"progress":3,"seed":43001,"currentSeat":0,"completedRound":2,"elapsedMs":54704}
+{"completed":3,"seed":43001,"currentSeat":0,"scores":[41,53],"winnerVersion":"before","elapsedMs":66810}
+{"progress":4,"seed":43001,"currentSeat":1,"completedRound":1,"elapsedMs":33637}
+{"progress":4,"seed":43001,"currentSeat":1,"completedRound":2,"elapsedMs":61227}
+{"completed":4,"seed":43001,"currentSeat":1,"scores":[64,44],"winnerVersion":"before","elapsedMs":75718}
+{"progress":5,"seed":43002,"currentSeat":0,"completedRound":1,"elapsedMs":30296}
+{"progress":5,"seed":43002,"currentSeat":0,"completedRound":2,"elapsedMs":53375}
+{"completed":5,"seed":43002,"currentSeat":0,"scores":[35,45],"winnerVersion":"before","elapsedMs":68450}
+{"progress":6,"seed":43002,"currentSeat":1,"completedRound":1,"elapsedMs":33710}
+{"progress":6,"seed":43002,"currentSeat":1,"completedRound":2,"elapsedMs":59189}
+{"completed":6,"seed":43002,"currentSeat":1,"scores":[32,39],"winnerVersion":"after","elapsedMs":69374}
+{"progress":7,"seed":43003,"currentSeat":0,"completedRound":1,"elapsedMs":33451}
+{"progress":7,"seed":43003,"currentSeat":0,"completedRound":2,"elapsedMs":65010}
+{"completed":7,"seed":43003,"currentSeat":0,"scores":[62,55],"winnerVersion":"after","elapsedMs":81429}
+{"progress":8,"seed":43003,"currentSeat":1,"completedRound":1,"elapsedMs":36816}
+{"progress":8,"seed":43003,"currentSeat":1,"completedRound":2,"elapsedMs":62170}
+{"completed":8,"seed":43003,"currentSeat":1,"scores":[52,66],"winnerVersion":"after","elapsedMs":73029}
+{"progress":9,"seed":43004,"currentSeat":0,"completedRound":1,"elapsedMs":31564}
+{"progress":9,"seed":43004,"currentSeat":0,"completedRound":2,"elapsedMs":53131}
+{"completed":9,"seed":43004,"currentSeat":0,"scores":[32,62],"winnerVersion":"before","elapsedMs":67481}
+{"progress":10,"seed":43004,"currentSeat":1,"completedRound":1,"elapsedMs":30799}
+{"progress":10,"seed":43004,"currentSeat":1,"completedRound":2,"elapsedMs":56367}
+{"completed":10,"seed":43004,"currentSeat":1,"scores":[43,61],"winnerVersion":"after","elapsedMs":66376}
+{
+  "complete": true,
+  "runPath": "audits/lookahead-normal-43000-dbed9c7b2fe5-vs1041",
+  "before": {
+    "games": 10,
+    "wins": 5,
+    "meanScore": 50.1,
+    "minimumScore": 32,
+    "maximumScore": 64,
+    "nodes": 189549751,
+    "decisions": 897,
+    "diceNodes": 162937511,
+    "diceCoreMs": {
+      "count": 90,
+      "mean": 2214.5039696333342,
+      "median": 2342.687581999984,
+      "p95": 4810.616666000016,
+      "max": 4940.063584999909
+    },
+    "diceWallMs": {
+      "count": 90,
+      "mean": 2215.1481380777914,
+      "median": 2343.1830820000177,
+      "p95": 4811.256374999997,
+      "max": 4940.898502000055
+    },
+    "diceCpuMs": {
+      "count": 90,
+      "mean": 2149.967222222223,
+      "median": 2311.1499999999996,
+      "p95": 4689.106,
+      "max": 4846.517
+    },
+    "diceWorlds": {
+      "count": 90,
+      "mean": 52.71111111111111,
+      "median": 48,
+      "p95": 72,
+      "max": 72
+    },
+    "diceTreeEvaluations": {
+      "count": 90,
+      "mean": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "diceNodesByRound": [
+      {
+        "round": 1,
+        "count": 30,
+        "mean": 2803721.7333333334,
+        "median": 2782909,
+        "p95": 3933064,
+        "max": 4125838
+      },
+      {
+        "round": 2,
+        "count": 30,
+        "mean": 2212662.533333333,
+        "median": 2103435,
+        "p95": 3825846,
+        "max": 4207260
+      },
+      {
+        "round": 3,
+        "count": 30,
+        "mean": 414866.1,
+        "median": 333066,
+        "p95": 1504726,
+        "max": 2049252
+      }
+    ],
+    "diceActionsOverBudget": 0
+  },
+  "after": {
+    "games": 10,
+    "wins": 5,
+    "meanScore": 48,
+    "minimumScore": 32,
+    "maximumScore": 66,
+    "nodes": 396436794,
+    "decisions": 841,
+    "diceNodes": 326056844,
+    "diceCoreMs": {
+      "count": 90,
+      "mean": 4319.629227399989,
+      "median": 4400.0628739999665,
+      "p95": 4940.08533300017,
+      "max": 4940.156500999976
+    },
+    "diceWallMs": {
+      "count": 90,
+      "mean": 4320.2067459999835,
+      "median": 4400.539207999944,
+      "p95": 4940.961581,
+      "max": 4941.999623999999
+    },
+    "diceCpuMs": {
+      "count": 90,
+      "mean": 4201.055111111112,
+      "median": 4316.4439999999995,
+      "p95": 4850.093,
+      "max": 4874.551
+    },
+    "diceWorlds": {
+      "count": 90,
+      "mean": 687.6888888888889,
+      "median": 6,
+      "p95": 1127,
+      "max": 44491
+    },
+    "diceTreeEvaluations": {
+      "count": 90,
+      "mean": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "diceNodesByRound": [
+      {
+        "round": 1,
+        "count": 30,
+        "mean": 3730091.8,
+        "median": 3683648,
+        "p95": 4298661,
+        "max": 4373599
+      },
+      {
+        "round": 2,
+        "count": 30,
+        "mean": 3797526.3333333335,
+        "median": 3768732,
+        "p95": 4305961,
+        "max": 4318561
+      },
+      {
+        "round": 3,
+        "count": 30,
+        "mean": 3340943.3333333335,
+        "median": 3781920,
+        "p95": 4415819,
+        "max": 4593593
+      }
+    ],
+    "diceActionsOverBudget": 0
+  }
+}

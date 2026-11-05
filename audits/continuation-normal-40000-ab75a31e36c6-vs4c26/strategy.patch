@@ -1,0 +1,455 @@
+--- baseline-source.cpp
++++ candidate-source.cpp
+@@ -1100,23 +1100,63 @@
+     return true;
+   }
+ };
++// Deferred beam states belong to one sampled world and one first action.
++// A bounded queue controls memory without ending the search or privileging
++// particular resources. Popping a prefix resumes its unfinished action chain.
++struct ContinuationFrontier {
++  struct Branch {
++    Action root;
++    vector<Node> pending;
++    SearchKeySet seen;
++  };
++  vector<Branch> branches;
++  size_t cursor = 0;
++  int size = 0, peak = 0;
++  void offer(Node node, bool interrupted = false) {
++    if (node.path.empty()) return;
++    auto it = std::find_if(branches.begin(), branches.end(),
++        [&](const auto &b) { return b.root == node.root; });
++    if (it == branches.end()) {
++      branches.push_back({node.root, {}, {}});
++      it = branches.end() - 1;
++    }
++    if (!it->seen.insert(positionHash(node.s)) && !interrupted) return;
++    auto &queue = it->pending;
++    if (queue.size() < 64) {
++      queue.push_back(std::move(node));
++      peak = std::max(peak, ++size);
++    } else {
++      auto worst = std::min_element(queue.begin(), queue.end(),
++          [](const auto &a, const auto &b) { return a.v < b.v; });
++      if (node.v > worst->v) *worst = std::move(node);
++    }
++  }
++  bool take(Node &node) {
++    for (size_t tried = 0; tried < branches.size(); tried++) {
++      auto &queue = branches[cursor++ % branches.size()].pending;
++      if (queue.empty()) continue;
++      auto best = std::max_element(queue.begin(), queue.end(),
++          [](const auto &a, const auto &b) { return a.v < b.v; });
++      node = std::move(*best);
++      if (best != queue.end() - 1) *best = std::move(queue.back());
++      queue.pop_back();
++      size--;
++      return true;
++    }
++    return false;
++  }
++};
+ // Complete atomic action chains before comparing turns. Deduplicate commuting
+ // reward orders, and retain root diversity so one promising action cannot use
+ // every beam slot before a longer combination has finished.
+-vector<Node> planTurn(const State &start, int width, int count,
+-                      SearchBudget &budget) {
++vector<Node> finishBeam(const State &start, vector<Node> beam, int width,
++                        int count, SearchBudget &budget,
++                        ContinuationFrontier *deferred = nullptr) {
+   // planTurn is nonrecursive; completed plans own their states and paths, so
+   // no reference to this scratch storage escapes a planning call.
+   static SearchKeySet seen;
+   int index = start.actor;
+-  vector<Node> beam, finished;
+-  auto actions = useful(start);
+-  for (const auto &a : actions) {
+-    auto n = advance(start, a);
+-    double v = value(n, index);
+-    beam.push_back({std::move(n), a, v, {a}});
+-    budget.nodes++;
+-  }
++  vector<Node> finished;
+   rankNodes(beam);
+   Action fallback = beam.empty() ? Action{} : beam[0].root;
+   for (int depth = 0; depth < 80 && !beam.empty(); depth++) {
+@@ -1128,14 +1168,16 @@
+         finished.push_back(std::move(node));
+         continue;
+       }
+-      if (budget.exhausted())
++      if (budget.exhausted()) {
++        if (deferred) deferred->offer(std::move(node), true);
+         continue;
++      }
+       for (const auto &a : useful(node.s)) {
+         auto next = advance(node.s, a);
+         budget.nodes++;
+         if (!seen.insert(positionHash(next)))
+           continue;
+-        double v = value(next, index) - (depth + 1) * .002;
++        double v = value(next, index) - node.path.size() * .002;
+         auto path = node.path;
+         path.push_back(a);
+         children.push_back({std::move(next), node.root, v, std::move(path)});
+@@ -1180,10 +1222,16 @@
+         if (int(kept.size()) >= width) break;
+         if (!n.path.empty()) kept.push_back(std::move(n));
+       }
++    if (deferred)
++      for (auto &n : children)
++        if (!n.path.empty()) deferred->offer(std::move(n));
+     beam = std::move(kept);
+     if (budget.exhausted())
+       break;
+   }
++  if (deferred)
++    for (auto &n : beam)
++      if (!n.path.empty()) deferred->offer(std::move(n), true);
+   rankNodes(finished);
+   vector<Node> result;
+   seen.clear();
+@@ -1217,7 +1265,22 @@
+   }
+   if (result.empty())
+     result.push_back({start, fallback, value(start, index), {fallback}});
++  if (deferred)
++    for (auto &n : finished)
++      if (!n.path.empty()) deferred->offer(std::move(n));
+   return result;
++}
++vector<Node> planTurn(const State &start, int width, int count,
++                      SearchBudget &budget,
++                      ContinuationFrontier *deferred = nullptr) {
++  vector<Node> beam;
++  for (const auto &a : useful(start)) {
++    auto n = advance(start, a);
++    double v = value(n, start.actor);
++    beam.push_back({std::move(n), a, v, {a}});
++    budget.nodes++;
++  }
++  return finishBeam(start, std::move(beam), width, count, budget, deferred);
+ }
+ // Semantic public-state fingerprint: Codec pool indices can change between
+ // Worker messages, whereas action indices and the actual visible effects do
+@@ -1384,6 +1447,7 @@
+   double sum = 0;
+   vector<double> outcomes;
+   vector<uint64_t> keys{};
++  bool discovered = false, late = false;
+   double rank() const {
+     return outcomes.empty() ? -1e99 : sum / outcomes.size();
+   }
+@@ -1409,6 +1473,12 @@
+   double remainingMs = 0, allowanceMs = 0;
+   int legalActions = 0, generatedRoots = 0, retainedRoots = 0,
+       comparedRoots = 0, planLength = 0, cacheHit = 0;
++  int initialCandidates = 0, resumeCalls = 0, resumedNodes = 0,
++      discoveredPlans = 0, admittedPlans = 0, latePlans = 0,
++      lateAdmittedPlans = 0, winnerFromNew = 0, winnerFromLate = 0,
++      frontierPeak = 0, newWinnerUpdates = 0, unfinishedAdmissions = 0;
++  double discoveryMs = 0;
++  int winnerSamples = 0, minimumActiveSamples = 0, maximumActiveSamples = 0;
+ };
+ static SearchDiagnostics diagnostics;
+ Action search(const State &s, int difficulty, int &nodes) {
+@@ -1509,6 +1579,7 @@
+                                     : replanning ? std::max(8, int(actions.size()) + 4) : 1;
+   vector<vector<Node>> generated;
+   vector<uint32_t> salts;
++  vector<ContinuationFrontier> frontiers(generationWorlds);
+   for (int world = 0; world < generationWorlds; world++) {
+     uint32_t salt = world == 0 ? 0 : uint32_t(world) * 0xc2b2ae35u;
+     SearchBudget initial{nodes,
+@@ -1517,7 +1588,8 @@
+             ? std::min(150.0, allowance * .2)
+             : 500.0 * (world + 1) / generationWorlds))};
+     generated.push_back(planTurn(sampleHidden(s, salt),
+-        difficulty == 2 ? 192 : 128, candidateCount, initial));
++        difficulty == 2 ? 192 : 128, candidateCount, initial,
++        diceSearch ? &frontiers[world] : nullptr));
+     salts.push_back(salt);
+     diagnostics.candidateWorlds++;
+   }
+@@ -1554,6 +1626,7 @@
+     }
+   }
+   diagnostics.candidates = int(trials.size());
++  diagnostics.initialCandidates = diagnostics.candidates;
+   vector<Action> retainedRoots;
+   for (const auto &t : trials)
+     if (std::find(retainedRoots.begin(), retainedRoots.end(), t.plan.root) == retainedRoots.end())
+@@ -1563,79 +1636,181 @@
+   for (size_t i = 0; i < trials.size(); i++)
+     active.push_back(i);
+   bool exactTerminalComparison = false;
+-  if ((primary || replanning) && trials.size() > 1) {
+-    int worlds = difficulty == 2 ? 64 : 48;
+-    if (replanning) worlds = difficulty == 2 ? 32 : 24;
+-    for (int world = 0; (diceSearch || world < worlds) && !budget.exhausted(); world++) {
+-      // Common random numbers: every candidate sees the same sampled decks and
+-      // future rolls in a batch. Commit a batch only when every trial finishes.
+-      vector<double> batch;
+-      bool complete = true;
+-      bool exactBatch = true;
+-      for (size_t i : active) {
+-        auto n = sampleHidden(s, uint32_t(world + 1) * 0x85ebca6bu);
+-        bool chanceFree = true;
+-        for (size_t j = 0; j < trials[i].plan.path.size(); j++) {
+-          if (publicHash(n) != trials[i].keys[j])
+-            break;
+-          uint32_t previousRng = n.rng;
+-          std::array<size_t, 2> deckSizes = {n.decks[0].size(), n.decks[1].size()};
+-          n = advance(std::move(n), trials[i].plan.path[j]);
+-          if (n.rng != previousRng || n.decks[0].size() != deckSizes[0] ||
+-              n.decks[1].size() != deckSizes[1]) chanceFree = false;
+-          nodes++;
+-        }
+-        // Only a fully executed, chance-free path ending the real game has
+-        // an exact value. Repeating it cannot add information. Future turns,
+-        // sampled reveals and incomplete paths must keep comparing worlds.
+-        if (n.phase != Over || !chanceFree) exactBatch = false;
+-        if (!turnDone(n, s)) {
+-          SearchBudget continuation{nodes, std::min(limit, nodes + 18000),
+-                                    budget.deadline};
+-          auto plan = planTurn(n, 48, 1, continuation);
+-          n = std::move(plan[0].s);
+-        }
+-        if (!rollout(n, budget, difficulty == 2 ? 24 : 16)) {
++  auto evaluateTrial = [&](const Trial &trial, int world, SearchBudget &work,
++                           double &outcome, bool &exact) {
++    auto n = sampleHidden(s, uint32_t(world + 1) * 0x85ebca6bu);
++    bool chanceFree = true;
++    for (size_t j = 0; j < trial.plan.path.size(); j++) {
++      if (publicHash(n) != trial.keys[j]) break;
++      uint32_t previousRng = n.rng;
++      std::array<size_t, 2> deckSizes = {n.decks[0].size(), n.decks[1].size()};
++      n = advance(std::move(n), trial.plan.path[j]);
++      if (n.rng != previousRng || n.decks[0].size() != deckSizes[0] ||
++          n.decks[1].size() != deckSizes[1]) chanceFree = false;
++      nodes++;
++    }
++    exact = n.phase == Over && chanceFree;
++    if (!turnDone(n, s)) {
++      SearchBudget continuation{nodes, std::min(limit, nodes + 18000),
++                                work.deadline};
++      auto plan = planTurn(n, 48, 1, continuation);
++      n = std::move(plan[0].s);
++    }
++    if (!rollout(n, work, difficulty == 2 ? 24 : 16)) return false;
++    outcome = total(n, index) - total(n, 1 - index);
++    if (outcome == 0) outcome = n.order[0] == index ? .25 : -.25;
++    return true;
++  };
++  size_t nextFrontier = 0;
++  auto pending = [&]() {
++    int count = 0, peak = 0;
++    for (const auto &f : frontiers) { count += f.size; peak += f.peak; }
++    diagnostics.frontierPeak = std::max(diagnostics.frontierPeak, peak);
++    return count;
++  };
++  // Add at most one fully assessed plan per slice. A challenger receives ALL
++  // historical common worlds before admission, never a fresh lucky sample
++  // compared against an incumbent's longer history. Interrupted work is not
++  // allowed to change the selected plan.
++  auto grow = [&]() {
++    const double started = wc_now();
++    const double remaining = budget.deadline - started;
++    SearchBudget slice{nodes, limit,
++        std::min(budget.deadline, started + std::min(20.0, remaining * .1))};
++    while (!slice.exhausted() && pending()) {
++      size_t which = nextFrontier++ % frontiers.size();
++      Node prefix;
++      if (!frontiers[which].take(prefix)) continue;
++      int before = nodes;
++      vector<Node> beam;
++      beam.push_back(std::move(prefix));
++      auto plans = finishBeam(s, std::move(beam), 32, 1, slice,
++                              &frontiers[which]);
++      diagnostics.resumeCalls++;
++      diagnostics.resumedNodes += nodes - before;
++      auto &plan = plans[0];
++      if (!turnDone(plan.s, s) || std::any_of(trials.begin(), trials.end(),
++          [&](const auto &t) {
++            return t.plan.path == plan.path ||
++                (t.salt == salts[which] && t.plan.root == plan.root &&
++                 positionHash(t.plan.s) == positionHash(plan.s));
++          })) continue;
++      Trial trial;
++      trial.plan = std::move(plan);
++      trial.salt = salts[which];
++      trial.discovered = true;
++      trial.late = wc_now() >= begin + allowance * .5;
++      diagnostics.discoveredPlans++;
++      diagnostics.latePlans += trial.late;
++      State expected = sampleHidden(s, trial.salt);
++      for (const auto &a : trial.plan.path) {
++        trial.keys.push_back(publicHash(expected));
++        expected = advance(std::move(expected), a);
++      }
++      // Backfill may use more than a generator slice, but cannot consume the
++      // entire remaining allowance needed for a complete comparison batch.
++      SearchBudget assessment{nodes, limit,
++          std::min(budget.deadline, wc_now() + remaining * .25)};
++      bool complete = true, exact = true;
++      for (int world = 0; world < diagnostics.worlds; world++) {
++        double v = 0; bool known = false;
++        if (assessment.exhausted() ||
++            !evaluateTrial(trial, world, assessment, v, known)) {
+           complete = false;
+           break;
+         }
+-        double v = total(n, index) - total(n, 1 - index);
+-        // Equal scores follow the actual initiative tiebreak.
+-        if (v == 0) v = n.order[0] == index ? .25 : -.25;
+-        batch.push_back(v);
+-      }
+-      if (!complete)
+-        break;
+-      for (size_t j = 0; j < active.size(); j++) {
+-        auto &t = trials[active[j]];
+-        double v = batch[j];
+-        t.sum += v;
+-        t.outcomes.push_back(v);
+-      }
+-      std::stable_sort(active.begin(), active.end(), [&](size_t a, size_t b) {
+-        return trials[a].rank() > trials[b].rank();
+-      });
+-      best = active[0];
+-      diagnostics.worlds++;
++        exact = exact && known;
++        trial.sum += v;
++        trial.outcomes.push_back(v);
++      }
++      if (!complete) {
++        diagnostics.unfinishedAdmissions++;
++        diagnostics.discoveryMs += wc_now() - started;
++        return;
++      }
++      diagnostics.admittedPlans++;
++      diagnostics.lateAdmittedPlans += trial.late;
++      if (std::find(generatedRoots.begin(), generatedRoots.end(), trial.plan.root) == generatedRoots.end())
++        generatedRoots.push_back(trial.plan.root);
++      if (std::find(retainedRoots.begin(), retainedRoots.end(), trial.plan.root) == retainedRoots.end())
++        retainedRoots.push_back(trial.plan.root);
++      diagnostics.generatedRoots = int(generatedRoots.size());
++      diagnostics.retainedRoots = int(retainedRoots.size());
+       diagnostics.comparedRoots = diagnostics.retainedRoots;
+-      if (exactBatch) {
+-        exactTerminalComparison = true;
+-        break;
+-      }
+-      if (active.size() > 2) {
+-        vector<size_t> kept;
++      active.push_back(trials.size());
++      trials.push_back(std::move(trial));
++      diagnostics.candidates = int(trials.size());
++      exactTerminalComparison = exactTerminalComparison && exact;
++      if (trials.back().rank() > trials[best].rank()) {
++        best = trials.size() - 1;
++        diagnostics.newWinnerUpdates++;
++      }
++      break;
++    }
++    diagnostics.discoveryMs += wc_now() - started;
++  };
++  if ((primary || replanning) &&
++      (trials.size() > 1 || (diceSearch && pending()))) {
++    int worlds = difficulty == 2 ? 64 : 48;
++    if (replanning) worlds = difficulty == 2 ? 32 : 24;
++    while ((diceSearch || diagnostics.worlds < worlds) && !budget.exhausted()) {
++      // Common worlds remain paired even as the candidate set grows. Solved
++      // terminal candidates need no repeats while deferred chains are drained.
++      if (!exactTerminalComparison) {
++        vector<double> batch;
++        bool complete = true;
++        bool exactBatch = true;
+         for (size_t i : active) {
+-          if (kept.size() < 2 || !convincinglyWorse(trials[best], trials[i]))
+-            kept.push_back(i);
+-          else diagnostics.eliminated++;
++          double v = 0; bool exact = false;
++          if (!evaluateTrial(trials[i], diagnostics.worlds, budget, v, exact)) {
++            complete = false;
++            break;
++          }
++          exactBatch = exactBatch && exact;
++          batch.push_back(v);
+         }
+-        active = std::move(kept);
+-      }
+-    }
++        if (!complete)
++          break;
++        for (size_t j = 0; j < active.size(); j++) {
++          auto &t = trials[active[j]];
++          double v = batch[j];
++          t.sum += v;
++          t.outcomes.push_back(v);
++        }
++        std::stable_sort(active.begin(), active.end(), [&](size_t a, size_t b) {
++          return trials[a].rank() > trials[b].rank();
++        });
++        best = active[0];
++        diagnostics.worlds++;
++        diagnostics.comparedRoots = diagnostics.retainedRoots;
++        exactTerminalComparison = exactBatch;
++        if (active.size() > 2) {
++          vector<size_t> kept;
++          for (size_t i : active) {
++            if (kept.size() < 2 || !convincinglyWorse(trials[best], trials[i]))
++              kept.push_back(i);
++            else diagnostics.eliminated++;
++          }
++          active = std::move(kept);
++        }
++      }
++      if (diceSearch && pending()) grow();
++      if (exactTerminalComparison && (!diceSearch || !pending())) break;
++    }
++  }
++  diagnostics.winnerFromNew = trials[best].discovered;
++  diagnostics.winnerFromLate = trials[best].late;
++  diagnostics.winnerSamples = int(trials[best].outcomes.size());
++  diagnostics.minimumActiveSamples = diagnostics.worlds;
++  for (size_t i : active) {
++    int count = int(trials[i].outcomes.size());
++    diagnostics.minimumActiveSamples = std::min(diagnostics.minimumActiveSamples, count);
++    diagnostics.maximumActiveSamples = std::max(diagnostics.maximumActiveSamples, count);
+   }
+   diagnostics.active = int(active.size());
+-  diagnostics.reason = trials.size() == 1 ? 1 : exactTerminalComparison ? 5
+-      : budget.exhausted() ? 3 : 2;
++  const bool exactStop = exactTerminalComparison && (!diceSearch || !pending());
++  diagnostics.reason = exactStop ? 5 : budget.exhausted() ? 3
++      : trials.size() == 1 ? 1 : 2;
+   remember(s, trials[best].plan.path, trials[best].salt);
+   diagnostics.planLength = int(trials[best].plan.path.size());
+   cached.spent += wc_now() - begin;
+@@ -1963,6 +2138,25 @@
+     put(diagnostics.comparedRoots);
+     put(diagnostics.planLength);
+     put(diagnostics.cacheHit);
++    // Keep the archived UCT extension readable; algorithm 2 is resumable beam.
++    put(2);
++    for (int i = 0; i < 8; i++) put(0);
++    put(diagnostics.initialCandidates);
++    put(diagnostics.resumeCalls);
++    put(diagnostics.resumedNodes);
++    put(diagnostics.discoveredPlans);
++    put(diagnostics.admittedPlans);
++    put(diagnostics.latePlans);
++    put(diagnostics.lateAdmittedPlans);
++    put(diagnostics.winnerFromNew);
++    put(diagnostics.winnerFromLate);
++    put(diagnostics.frontierPeak);
++    put(diagnostics.newWinnerUpdates);
++    put(diagnostics.unfinishedAdmissions);
++    put(diagnostics.discoveryMs);
++    put(diagnostics.winnerSamples);
++    put(diagnostics.minimumActiveSamples);
++    put(diagnostics.maximumActiveSamples);
+   }
+   return invalid ? -5 : wi;
+ }

@@ -1,0 +1,16 @@
+
+> white-castle@1.0.0 build
+> node scripts/verify-wasm.mjs && tsc -b && vite build
+
+C++ / Wasm ABI 1 · source and binary verified
+vite v6.4.3 building for production...
+transforming...
+✓ 1605 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                           0.66 kB │ gzip:   0.42 kB
+dist/assets/ai.worker-COnekOQ9.js        16.44 kB
+dist/assets/white-castle-Dd6ndhyL.wasm  146.24 kB │ gzip:  49.54 kB
+dist/assets/index-1F7Pv-Bf.css          109.18 kB │ gzip:  23.30 kB
+dist/assets/index-IGQt1cE3.js           345.51 kB │ gzip: 109.71 kB
+✓ built in 780ms

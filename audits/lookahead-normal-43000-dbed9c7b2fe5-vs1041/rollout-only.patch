@@ -1,0 +1,102 @@
+--- production-source.cpp
++++ candidate-source.cpp
+@@ -1334,7 +1334,7 @@
+     n = advance(std::move(n), a);
+   }
+ }
+-bool rollout(State &s, SearchBudget &budget, int width) {
++bool greedyRollout(State &s, SearchBudget &budget, int width) {
+   // Complete both players' turns and the actual round-end garden phase. Future
+   // dice use only the independent sampled RNG installed by sampleHidden().
+   for (int segment = 0; s.phase != Over && segment < 60; segment++) {
+@@ -1378,6 +1378,68 @@
+   }
+   return s.phase == Over;
+ }
++struct PolicyDiagnostics {
++  int calls = 0, leaves = 0, candidates = 0, fallbacks = 0, cuts = 0;
++};
++static PolicyDiagnostics policyDiagnostics;
++double terminalMargin(const State &s, int index) {
++  double v = total(s, index) - total(s, 1 - index);
++  return v != 0 ? v : s.order[0] == index ? .25 : -.25;
++}
++// Search completed action chains, rather than individual resource choices.
++// All decision owners use the same rule. Actor changes determine max/min;
++// linked rewards never implicitly hand control to the other player.
++bool policyLookahead(State &s, SearchBudget &budget, int width, int depth,
++                     int index, double alpha, double beta) {
++  if (s.phase == Over) return true;
++  if (budget.exhausted()) return false;
++  if (s.phase == Round) {
++    s = advance(std::move(s), {NextA});
++    budget.nodes++;
++    return policyLookahead(s, budget, width, depth, index, alpha, beta);
++  }
++  if (depth == 0) {
++    policyDiagnostics.leaves++;
++    return greedyRollout(s, budget, width);
++  }
++  policyDiagnostics.calls++;
++  SearchBudget local{budget.nodes,
++                     std::min(budget.limit, budget.nodes + 2200),
++                     budget.deadline};
++  auto plans = planTurn(s, width, 2, local);
++  const bool maximize = s.actor == index;
++  double best = maximize ? -1e99 : 1e99;
++  State chosen;
++  bool found = false;
++  for (auto &plan : plans) {
++    if (!turnDone(plan.s, s)) continue;
++    policyDiagnostics.candidates++;
++    State n = std::move(plan.s);
++    if (!policyLookahead(n, budget, width, depth - 1, index, alpha, beta))
++      return false;
++    const double v = terminalMargin(n, index);
++    if (!found || (maximize ? v > best : v < best)) {
++      best = v;
++      chosen = std::move(n);
++      found = true;
++    }
++    if (maximize) alpha = std::max(alpha, best);
++    else beta = std::min(beta, best);
++    if (alpha >= beta) { policyDiagnostics.cuts++; break; }
++  }
++  if (!found) {
++    // An incomplete local chain cannot stand in for a terminal score.
++    policyDiagnostics.fallbacks++;
++    policyDiagnostics.leaves++;
++    return greedyRollout(s, budget, width);
++  }
++  s = std::move(chosen);
++  return true;
++}
++bool rollout(State &s, SearchBudget &budget, int width) {
++  return policyLookahead(s, budget, width, 2, s.actor, -1e99, 1e99);
++}
++
+ struct Trial {
+   Node plan;
+   uint32_t salt = 0;
+@@ -1413,6 +1475,7 @@
+ static SearchDiagnostics diagnostics;
+ Action search(const State &s, int difficulty, int &nodes) {
+   diagnostics = {};
++  policyDiagnostics = {};
+   const auto actions = useful(s);
+   diagnostics.legalActions = int(actions.size());
+   if (actions.empty()) {
+@@ -1963,6 +2026,13 @@
+     put(diagnostics.comparedRoots);
+     put(diagnostics.planLength);
+     put(diagnostics.cacheHit);
++    put(3); // Complete-action alpha-beta with unchanged greedy terminal leaves.
++    for (int i = 0; i < 8; i++) put(0);
++    put(policyDiagnostics.calls);
++    put(policyDiagnostics.leaves);
++    put(policyDiagnostics.candidates);
++    put(policyDiagnostics.fallbacks);
++    put(policyDiagnostics.cuts);
+   }
+   return invalid ? -5 : wi;
+ }

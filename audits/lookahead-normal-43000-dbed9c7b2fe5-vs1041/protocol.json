@@ -1,0 +1,30 @@
+{
+  "change": "Replace deterministic single-policy future rollout with two completed-action layers of alpha-beta (up to two complete plans per node), followed by the unchanged original greedy terminal rollout. Actual decision owner determines max/min; linked rewards do not switch players. Initial current-action candidate generation, evaluator, hidden sampling, paired comparisons and macro budget unchanged from production4c26. No resumable-frontier code from the discarded previous experiment.",
+  "baseline": "1041dad8f879 pre-coverage replan control",
+  "baseline_sha256": "1041dad8f879816afb93f1a3d95229d06a2629fc69df0db2e50aee7435913ba6",
+  "candidate_sha256": "dbed9c7b2fe500ee2837b727c6f2cb4d1149cf5bc12c9899a46d5a4c9886ccce",
+  "production_unchanged_sha256": "4c26c6de08ed03531412620b7e989be61ad2eed98365ddb3f773f90c90517d42",
+  "seeds": [
+    43000,
+    43001,
+    43002,
+    43003,
+    43004
+  ],
+  "pairs": 5,
+  "planned_games": 10,
+  "difficulty": "normal",
+  "macro_budget_ms": 5000,
+  "acceptance_prespecified": "Screen against1041 first: require >=6 candidate wins, positive paired mean score difference and no rule/replay/budget failures before running a separate ten-game control against4c26. Never enable by default on a failed screen. Ten games are exploratory screening, not proof of stable strength improvement.",
+  "rules": "C++ only",
+  "evidence": "All ten seven-component score tables, full deterministic replays, complete macro timings, root coverage, macro-policy nodes/leaf rollouts/fallbacks/cutoffs, frozen source/Wasm/manifests and tests. No screenshots.",
+  "not_included": [
+    "resumable current-action frontier",
+    "game-specific tactical conditions",
+    "new evaluator weights",
+    "neural models",
+    "atomic-action UCT",
+    "scenario-generation caching"
+  ],
+  "final_adoption_condition_declared_before_second_control": "If the1041 screen passes, the separate4c26 control must also have >=6 candidate wins and positive paired mean difference with all correctness/budget checks passing. Only then retain as exploratory; otherwise keep the existing production core."
+}

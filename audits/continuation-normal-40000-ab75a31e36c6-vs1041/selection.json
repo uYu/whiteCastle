@@ -1,0 +1,73 @@
+{
+  "mode": "strategy-vs-frozen-current",
+  "productionCurrentSha256": "4c26c6de08ed03531412620b7e989be61ad2eed98365ddb3f773f90c90517d42",
+  "baselineSha256": "1041dad8f879816afb93f1a3d95229d06a2629fc69df0db2e50aee7435913ba6",
+  "currentSha256": "ab75a31e36c6182622fbb1d10bb17cd6ca9367c8633c7efd481d7b221105b144",
+  "pairs": 5,
+  "firstSeed": 40000,
+  "difficulty": "normal",
+  "diceBudgetMs": 5000,
+  "method": "Declared frozen baseline Wasm versus strategy candidate; same real-clock complete-dice-action allowance (normal 5s, hard 8s), linked choices share the budget. Search algorithms, workloads and actual elapsed time may differ. Five predeclared seeds played with swapped seats; all ten games retain component scoring, search records and deterministic replays; screenshots are not generated unless requested. Every transition and final score checked by the C++ referee and both competing C++ cores.",
+  "samples": [
+    {
+      "sample": 1,
+      "number": 1,
+      "seed": 40000,
+      "currentSeat": 0
+    },
+    {
+      "sample": 2,
+      "number": 2,
+      "seed": 40000,
+      "currentSeat": 1
+    },
+    {
+      "sample": 3,
+      "number": 3,
+      "seed": 40001,
+      "currentSeat": 0
+    },
+    {
+      "sample": 4,
+      "number": 4,
+      "seed": 40001,
+      "currentSeat": 1
+    },
+    {
+      "sample": 5,
+      "number": 5,
+      "seed": 40002,
+      "currentSeat": 0
+    },
+    {
+      "sample": 6,
+      "number": 6,
+      "seed": 40002,
+      "currentSeat": 1
+    },
+    {
+      "sample": 7,
+      "number": 7,
+      "seed": 40003,
+      "currentSeat": 0
+    },
+    {
+      "sample": 8,
+      "number": 8,
+      "seed": 40003,
+      "currentSeat": 1
+    },
+    {
+      "sample": 9,
+      "number": 9,
+      "seed": 40004,
+      "currentSeat": 0
+    },
+    {
+      "sample": 10,
+      "number": 10,
+      "seed": 40004,
+      "currentSeat": 1
+    }
+  ]
+}

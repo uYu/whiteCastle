@@ -1,0 +1,23 @@
+✔ AI values actual final scoring thresholds over unused resources (5.379042ms)
+✔ AI buys fourth and fifth iron to unlock a stronger final warrior (4.082125ms)
+✔ AI considers opponent's final turn when choosing which bridge to consume (7401.903792ms)
+✔ AI protects the winning margin instead of crossing an arbitrary 40-point threshold (7401.255875ms)
+✔ adding the same score to both players preserves the search decision (14802.653125ms)
+✔ AI decisions do not depend on hidden deck order or actual future RNG (1673.382708ms)
+✔ a changed visible state invalidates a cached resource plan (1.320417ms)
+✔ AI search leaves its input state intact and returns a legal bounded decision (7401.391333ms)
+✔ one dice action caches its resource choices and shares one time allowance (1.685625ms)
+✔ an invalidated dice plan compares continuations using only its remaining budget (4942.345875ms)
+✔ an expired dice budget does not restart search after the cached plan changes (2.492333ms)
+✔ wide dice/destination searches compare every first action before extra continuations (1.869375ms)
+✔ resource choices preserve a complete combination that affords the following action (4.040375ms)
+✔ future simulation compares completed actions and preserves the shared time allowance (4401.015459ms)
+✔ completed-action lookahead is invariant to hidden order and actual future RNG (773.803125ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 48921.359791

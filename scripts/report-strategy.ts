@@ -112,6 +112,46 @@ export async function writeStrategyReport(directory: string, report: any) {
     stopReasons: { 0: "cached/forced/easy", 1: "single candidate", 2: "scenario limit (legacy or setup/round-end)", 3: "time or node limit", 4: "expired continuation fallback", 5: "exact scores of chance-free terminal paths" },
   };
   const treeSearches = searched.filter(isTree);
+  const policySearches = searched.filter((t: any) => t.diagnostics.algorithm === 3 && t.kind === "dice");
+  if (policySearches.length) {
+    const sum = (field: string) => policySearches.reduce((n: number, t: any) => n + (t.diagnostics[field] ?? 0), 0);
+    report.policyLookaheadDiagnostics = {
+      searchedDecisions: policySearches.length,
+      completedActionTreeNodes: sum("policyCalls"),
+      terminalPolicyRollouts: sum("policyLeaves"),
+      evaluatedCompleteActionBranches: sum("policyCandidates"),
+      incompleteLocalChainFallbacks: sum("policyFallbacks"),
+      alphaBetaCutoffs: sum("policyCuts"),
+      lookaheadDepth: 2, alternativesPerNode: 2,
+      note: "Two completed-action layers, actual actor determines max/min, alpha-beta bounds, unchanged greedy terminal rollouts at leaves. Static evaluator, initial candidates, hidden sampling and paired comparison are unchanged. Counts include interrupted scenario work; they are not unique states or completed root scenario batches. No game-specific tactical conditions or atomic UCT.",
+    };
+  }
+  const growingSearches = searched.filter((t: any) => t.diagnostics.algorithm === 2 && t.kind === "dice");
+  if (growingSearches.length) {
+    for (const t of growingSearches) {
+      const d = t.diagnostics;
+      assert.equal(d.winnerSamples, d.worlds, "winner must have every common scenario");
+      assert.equal(d.minimumActiveSamples, d.worlds);
+      assert.equal(d.maximumActiveSamples, d.worlds);
+      assert.equal(d.candidates, d.initialCandidates + d.admittedPlans);
+    }
+    const sum = (field: string) => growingSearches.reduce((n: number, t: any) => n + (t.diagnostics[field] ?? 0), 0);
+    report.continuationDiagnostics = {
+      searchedDecisions: growingSearches.length,
+      initialCandidates: sum("initialCandidates"),
+      resumedPrefixes: sum("resumeCalls"), expandedAtomicActions: sum("resumedNodes"),
+      discoveredCompletePlans: sum("discoveredPlans"), admittedCompletePlans: sum("admittedPlans"),
+      discoveredAfterHalfBudget: sum("latePlans"), admittedAfterHalfBudget: sum("lateAdmittedPlans"),
+      finalPlanDiscoveredDuringSearch: sum("winnerFromNew"),
+      finalPlanDiscoveredAfterHalfBudget: sum("winnerFromLate"),
+      incumbentReplacementsOnAdmission: sum("newWinnerUpdates"),
+      interruptedAssessments: sum("unfinishedAdmissions"),
+      commonScenarioCountsVerified: true,
+      maximumRetainedPrefixes: Math.max(...growingSearches.map((t: any) => t.diagnostics.frontierPeak)),
+      totalDiscoveryAndBackfillMs: sum("discoveryMs"),
+      note: "Deferred beam prefixes resume within the original macro deadline. Only complete action chains are proposed; proposals can also include initially completed chains omitted by the initial candidate cap. Counts do not distinguish these from newly completed chains. A new candidate must finish every historical common scenario before admission; incomplete assessments cannot affect the decision. Evaluation function, terminal scoring and future rollout policy are unchanged. The 64-prefix per first-action/world queue is a memory bound, not a fixed stopping rule or exhaustive search claim.",
+    };
+  }
   const treeAverage = (field: string) => treeSearches.reduce((n: number, t: any) => n + t.diagnostics[field], 0) / Math.max(1, treeSearches.length);
   if (treeSearches.length) report.treeSearchDiagnostics = {
     algorithm: "UCT over atomic legal actions; sampled chance outcomes; actual actor at each decision",
@@ -212,7 +252,24 @@ export async function writeStrategyReport(directory: string, report: any) {
     ["至少未新增树节点的估值", "nonExpandingEvaluationsLowerBound"],
     ["复用已探索子树的搜索次数", "rerootedSearches"], ["平均继承的子树访问数", "meanReusedVisits"],
   ].map(([label, field]) => `<tr><td>${label}</td><td>${f(report.treeSearchDiagnostics[field])}</td></tr>`).join("")}</table><p>树节点可能包含后续玩家及随机观察。各节点按实际行动玩家决定选择方向，领取资源和支付不会自动切换决策方。一次估值至多新增一个树节点，估值数减新增状态数提供未展开新节点次数的下界；这类计数不能冒充新走法数量。未引入渐进扩展、Sequential Halving、神经网络或战术特判。</p>` : "";
-  const html = `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>姬路城 · 通用搜索对照验证</title><style>body{font:16px/1.65 system-ui;max-width:1100px;margin:auto;padding:28px;color:#263f35;background:#f5f2e9}section{padding:20px;background:white;margin:22px 0}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:9px;border-bottom:1px solid #ddd;text-align:right}th:first-child,td:first-child{text-align:left}a{color:#245e59}code{overflow-wrap:anywhere}.note{padding:14px;background:#eee6d4}</style><h1>通用搜索候选版 · 对战验证</h1><p>${report.completed} 局，${report.pairs} 个种子，每个种子交换座位。${report.difficulty}，每次完整骰子行动共用 ${report.diceBudgetMs / 1000} 秒预算，允许提前结束。没有按结果筛选；全部对局提供逐项计分和重放，不生成截图。</p>${report.acceptance ? `<p class="note">采纳状态：${esc(({ "not-adopted": "未采纳", "adopted-exploratory": "保留为试验性默认", "coverage-experiment": "搜索覆盖试验，棋力提升未通过验证" } as Record<string, string>)[report.acceptance] ?? report.acceptance)}。${esc(report.acceptanceReason ?? "")}</p>` : ""}<table><tr><th>指标</th><th>冻结版</th><th>候选版</th></tr><tr><td>胜局（同分按规则裁定）</td><td>${report.before.wins}/${report.completed}</td><td>${report.after.wins}/${report.completed}</td></tr><tr><td>平均终局分</td><td>${f(report.before.meanScore)}</td><td>${f(report.after.meanScore)}</td></tr><tr><td>最低／最高分</td><td>${report.before.minimumScore}／${report.before.maximumScore}</td><td>${report.after.minimumScore}／${report.after.maximumScore}</td></tr><tr><td>完整行动平均耗时（秒）</td><td>${f(report.before.diceCoreMs.mean / 1000)}</td><td>${f(report.after.diceCoreMs.mean / 1000)}</td></tr><tr><td>完整行动最大耗时（秒）</td><td>${f(report.before.diceCoreMs.max / 1000)}</td><td>${f(report.after.diceCoreMs.max / 1000)}</td></tr><tr><td>超预算 50ms 的行动</td><td>${report.before.diceActionsOverBudget}</td><td>${report.after.diceActionsOverBudget}</td></tr></table><p>候选版−冻结版的平均分差：${f(mean)} 分。${ci ? `按五组独立种子计算的近似 95% t 区间：[${f(ci[0])}, ${f(ci[1])}] 分。` : ""}组内两局相关，小样本只作探索验证，不据此宣称普遍棋力提升。</p>${treeTable}${rootTable}${linkedTable}<h2>全部结果</h2><table><tr><th>局</th><th>种子</th><th>候选席位</th><th>冻结版分数</th><th>候选分数</th><th>分差</th><th>胜者</th><th>证据</th></tr>${overview}</table><h2>搜索诊断</h2><p>${report.treeSearchDiagnostics ? `UCT 的候选字段指首动作数，批次字段不适用；树统计见上表。开局及轮末的平面搜索 ${flatSearched.length} 次，平均完整候选 ${f(flatAverage("candidates"))}，平均完整情景批次 ${f(flatAverage("worlds"))}。` : `有候选的搜索 ${searched.length} 次，平均候选 ${f(average("candidates"))}，平均完成情景批次 ${f(average("worlds"))}。`}多候选但未完成比较 ${report.strategyDiagnostics.noCompleteComparisonDecisions} 次。记录保留生成情景数、淘汰数量与停止原因。各构建只报告其支持的字段，缺失表示未记录。</p><p>本报告使用冻结的前后两份 C++ 核心逐步重放全部存档，并核对每局七项计分；不使用 TS 规则裁判。规则未为策略修改。</p><p><a href="summary.json">全部数据</a> ${report.validationFile ? ` · <a href="${esc(report.validationFile)}">测试与恢复检查</a>` : ""} · <a href="selection.json">预定种子与座位</a> · <a href="protocol.json">协议及用户要求更新</a> · <a href="before.wasm">冻结版 Wasm</a> · <a href="after.wasm">候选 Wasm</a> · <a href="candidate-source.cpp">候选源码</a> · <a href="strategy.patch">源码差异</a>${report.treeSearchDiagnostics ? ` · <a href="uct.test.ts">归档 UCT 针对性测试</a>` : ""} · <a href="wasm-build.json">构建清单</a></p><p>冻结版 <code>${report.baselineSha256}</code><br>候选版 <code>${report.currentSha256}</code></p>${details}</html>`;
+  const continuationTable = report.continuationDiagnostics ? `<h2>持续发现完整行动方案</h2><table><tr><th>指标</th><th>候选版</th></tr>${[
+    ["有候选的搜索次数", "searchedDecisions"], ["初始完整候选合计", "initialCandidates"],
+    ["恢复展开的前缀次数", "resumedPrefixes"], ["恢复后展开的原子动作", "expandedAtomicActions"],
+    ["初始候选集合外提出的完整方案", "discoveredCompletePlans"], ["补齐共同情景后加入比较的方案", "admittedCompletePlans"],
+    ["一半预算后提出的方案", "discoveredAfterHalfBudget"], ["其中完成补评加入比较", "admittedAfterHalfBudget"],
+    ["最终选中搜索期间新增方案的决策", "finalPlanDiscoveredDuringSearch"],
+    ["最终选中后半段新增方案的决策", "finalPlanDiscoveredAfterHalfBudget"],
+    ["新方案加入时更换暂定最佳的次数", "incumbentReplacementsOnAdmission"],
+    ["未完成补评、禁止影响选择的方案", "interruptedAssessments"],
+    ["最多暂存前缀（各情景峰值之和上界）", "maximumRetainedPrefixes"],
+    ["展开与补评总耗时（毫秒）", "totalDiscoveryAndBackfillMs"],
+  ].map(([label, field]) => `<tr><td>${label}</td><td>${f(report.continuationDiagnostics[field])}</td></tr>`).join("")}</table><p>新候选必须完成整次行动，并补齐已有候选经历的全部共同随机情景才加入比较。新增候选包括恢复未完成前缀后得到的方案，也包括初始束搜索已完成但未纳入初始候选集合的方案；现有计数不能区分两者，不能冒充首次生成或唯一新状态数量。后半段按该次搜索可用预算的一半划分；选中新方案可能只改变资源／支付后续，不一定改变首动作。每个首动作、每个生成情景最多暂存64个前缀，属于有界束搜索，并未穷尽所有组合。估值、真实终局计分及未来模拟策略保持不变。</p>` : "";
+  const policyTable = report.policyLookaheadDiagnostics ? `<h2>完整行动的两层对抗推演</h2><p>每个后续决策先生成最多两条完整行动链，再按实际决策玩家取最大／最小值，比较两层后沿用原有贪心策略模拟到真实终局。连锁奖励不自动切换玩家；使用Alpha-Beta剪枝。初始候选生成、静态估值、隐藏情景采样及共同情景比较保持不变。</p><table><tr><th>指标</th><th>候选版</th></tr>${[
+    ["骰子阶段的搜索次数", "searchedDecisions"], ["展开的完整行动层节点", "completedActionTreeNodes"],
+    ["叶子终局模拟次数", "terminalPolicyRollouts"], ["比较的完整行动分支", "evaluatedCompleteActionBranches"],
+    ["局部行动链未完成时的原策略回退", "incompleteLocalChainFallbacks"], ["Alpha-Beta剪枝次数", "alphaBetaCutoffs"],
+  ].map(([label, field]) => `<tr><td>${label}</td><td>${f(report.policyLookaheadDiagnostics[field])}</td></tr>`).join("")}</table><p>计数包含尚未完成整批共同情景的工作，不能当作唯一新状态或整批样本数量。没有战术特判、神经网络或原子动作UCT。<a href="lookahead.test.ts">冻结候选测试</a> · <a href="policy-reference.cpp">C++完整枚举对照</a>。</p>` : "";
+  const html = `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>姬路城 · 通用搜索对照验证</title><style>body{font:16px/1.65 system-ui;max-width:1100px;margin:auto;padding:28px;color:#263f35;background:#f5f2e9}section{padding:20px;background:white;margin:22px 0}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:9px;border-bottom:1px solid #ddd;text-align:right}th:first-child,td:first-child{text-align:left}a{color:#245e59}code{overflow-wrap:anywhere}.note{padding:14px;background:#eee6d4}</style><h1>通用搜索候选版 · 对战验证</h1><p>${report.completed} 局，${report.pairs} 个种子，每个种子交换座位。${report.difficulty}，每次完整骰子行动共用 ${report.diceBudgetMs / 1000} 秒预算，允许提前结束。没有按结果筛选；全部对局提供逐项计分和重放，不生成截图。</p>${report.acceptance ? `<p class="note">采纳状态：${esc(({ "not-adopted": "未采纳", "adopted-exploratory": "保留为试验性默认", "coverage-experiment": "搜索覆盖试验，棋力提升未通过验证" } as Record<string, string>)[report.acceptance] ?? report.acceptance)}。${esc(report.acceptanceReason ?? "")}</p>` : ""}<table><tr><th>指标</th><th>冻结版</th><th>候选版</th></tr><tr><td>胜局（同分按规则裁定）</td><td>${report.before.wins}/${report.completed}</td><td>${report.after.wins}/${report.completed}</td></tr><tr><td>平均终局分</td><td>${f(report.before.meanScore)}</td><td>${f(report.after.meanScore)}</td></tr><tr><td>最低／最高分</td><td>${report.before.minimumScore}／${report.before.maximumScore}</td><td>${report.after.minimumScore}／${report.after.maximumScore}</td></tr><tr><td>完整行动平均耗时（秒）</td><td>${f(report.before.diceCoreMs.mean / 1000)}</td><td>${f(report.after.diceCoreMs.mean / 1000)}</td></tr><tr><td>完整行动最大耗时（秒）</td><td>${f(report.before.diceCoreMs.max / 1000)}</td><td>${f(report.after.diceCoreMs.max / 1000)}</td></tr><tr><td>超预算 50ms 的行动</td><td>${report.before.diceActionsOverBudget}</td><td>${report.after.diceActionsOverBudget}</td></tr></table><p>候选版−冻结版的平均分差：${f(mean)} 分。${ci ? `按五组独立种子计算的近似 95% t 区间：[${f(ci[0])}, ${f(ci[1])}] 分。` : ""}组内两局相关，小样本只作探索验证，不据此宣称普遍棋力提升。</p>${treeTable}${continuationTable}${policyTable}${rootTable}${linkedTable}<h2>全部结果</h2><table><tr><th>局</th><th>种子</th><th>候选席位</th><th>冻结版分数</th><th>候选分数</th><th>分差</th><th>胜者</th><th>证据</th></tr>${overview}</table><h2>搜索诊断</h2><p>${report.treeSearchDiagnostics ? `UCT 的候选字段指首动作数，批次字段不适用；树统计见上表。开局及轮末的平面搜索 ${flatSearched.length} 次，平均完整候选 ${f(flatAverage("candidates"))}，平均完整情景批次 ${f(flatAverage("worlds"))}。` : `有候选的搜索 ${searched.length} 次，平均候选 ${f(average("candidates"))}，平均完成情景批次 ${f(average("worlds"))}。`}多候选但未完成比较 ${report.strategyDiagnostics.noCompleteComparisonDecisions} 次。记录保留生成情景数、淘汰数量与停止原因。各构建只报告其支持的字段，缺失表示未记录。</p><p>本报告使用冻结的前后两份 C++ 核心逐步重放全部存档，并核对每局七项计分；不使用 TS 规则裁判。规则未为策略修改。</p><p><a href="summary.json">全部数据</a> ${report.validationFile ? ` · <a href="${esc(report.validationFile)}">测试与恢复检查</a>` : ""} · <a href="selection.json">预定种子与座位</a> · <a href="protocol.json">协议及用户要求更新</a> · <a href="before.wasm">冻结版 Wasm</a> · <a href="after.wasm">候选 Wasm</a> · <a href="candidate-source.cpp">候选源码</a> · <a href="strategy.patch">源码差异</a>${report.treeSearchDiagnostics ? ` · <a href="uct.test.ts">归档 UCT 针对性测试</a>` : ""}${report.continuationDiagnostics ? ` · <a href="continuation.test.ts">冻结候选回归测试</a>` : ""} · <a href="wasm-build.json">构建清单</a></p><p>冻结版 <code>${report.baselineSha256}</code><br>候选版 <code>${report.currentSha256}</code></p>${details}</html>`;
   writeFileSync(resolve(directory, "index.html"), html);
   console.log(JSON.stringify({ report: resolve(directory, "index.html"), games: report.completed, wins: report.after.wins, meanDifference: mean, diagnostics: report.strategyDiagnostics }));
 }

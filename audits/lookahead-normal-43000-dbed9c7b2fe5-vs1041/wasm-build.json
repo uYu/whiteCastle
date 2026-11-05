@@ -1,0 +1,29 @@
+{
+  "abi": 1,
+  "source": "audits/lookahead-normal-43000-dbed9c7b2fe5-vs1041/candidate-source.cpp",
+  "target": "audits/lookahead-normal-43000-dbed9c7b2fe5-vs1041/after.wasm",
+  "sourceSha256": "44e23f694b70f686057ea7642bdfc6cb356b644733b9c929833faf66df72acd4",
+  "wasmSha256": "dbed9c7b2fe500ee2837b727c6f2cb4d1149cf5bc12c9899a46d5a4c9886ccce",
+  "compiler": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.9-git",
+  "flags": [
+    "-std=c++20",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-fno-exceptions",
+    "-fno-rtti",
+    "--no-entry",
+    "-sSTANDALONE_WASM=1",
+    "-sFILESYSTEM=0",
+    "-sMALLOC=emmalloc",
+    "-sINITIAL_MEMORY=33554432",
+    "-sALLOW_MEMORY_GROWTH=1",
+    "-sSTACK_SIZE=1048576",
+    "-sEXPORTED_FUNCTIONS=[\"_abi_version\",\"_input_ptr\",\"_output_ptr\",\"_run\"]"
+  ],
+  "fixedWorkClockSafe": false,
+  "diceSearchControl": "shared real-clock deadline; no top-level scenario/node early cap",
+  "searchAlgorithm": "two-ply completed-action alpha-beta; unchanged greedy terminal leaves; frozen candidate only"
+}

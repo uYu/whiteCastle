@@ -1,0 +1,34 @@
+{
+  "change": "Resume deferred full-action beam prefixes between paired terminal-evaluation batches. Same evaluator, terminal score margin and future rollout policy. One candidate is admitted per generator slice only after completing ALL historical common worlds. Prefix queues bounded at 64 per first action and generation world; original 3 sampled generation worlds and sampling function unchanged; no scenario-generation caching optimization.",
+  "baseline": "1041",
+  "baseline_archive": "audits/strategy-normal-37000-1041dad8f879",
+  "baseline_sha256": "1041dad8f879816afb93f1a3d95229d06a2629fc69df0db2e50aee7435913ba6",
+  "candidate_sha256": "ab75a31e36c6182622fbb1d10bb17cd6ca9367c8633c7efd481d7b221105b144",
+  "seeds": [
+    40000,
+    40001,
+    40002,
+    40003,
+    40004
+  ],
+  "pairs": 5,
+  "planned_games": 10,
+  "difficulty": "normal",
+  "macro_budget_ms": 5000,
+  "rules": "C++ only",
+  "comparison_design": "Same five fresh seeds, swapped seats against each of two independently frozen controls. Each control receives its own ten-game report; the two sets are not pooled as independent candidate replicas.",
+  "acceptance_prespecified": "Retain as exploratory default only if each control comparison has >=6 candidate wins and positive mean paired score difference, all legality/budget/replay checks pass. Otherwise restore the exact pre-trial production core. Ten games per control are screening only, not proof of stable improvement.",
+  "evidence": "All games retain seven component score tables, full replays and diagnostic records. No screenshots.",
+  "metrics": [
+    "wins",
+    "paired score margin and seed-pair uncertainty",
+    "macro time",
+    "root coverage",
+    "new complete plans",
+    "fully backfilled admissions",
+    "new plans after half budget",
+    "final selected new plan",
+    "equal active scenario counts",
+    "interrupted backfills"
+  ]
+}

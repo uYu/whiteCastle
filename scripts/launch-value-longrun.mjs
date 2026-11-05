@@ -35,6 +35,7 @@ if (!loggerOnly) {
     config.node,
     [join(root, "runtime/scripts/value-longrun-controller.mjs"), root],
     "run.log",
+    config.env ?? {},
   );
   const caffeinatePid = start(
     "/usr/bin/caffeinate",

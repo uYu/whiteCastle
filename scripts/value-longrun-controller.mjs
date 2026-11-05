@@ -16,6 +16,10 @@ import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 const root = resolve(process.argv[2]),
   config = JSON.parse(readFileSync(join(root, "config.json"), "utf8"));
+const stopAtMs = config.stopAt ? Date.parse(config.stopAt) : Infinity;
+assert.ok(stopAtMs === Infinity || Number.isFinite(stopAtMs));
+const evaluationGames = config.evalGames ?? 20;
+assert.ok(Number.isInteger(evaluationGames) && evaluationGames >= 10 && evaluationGames % 2 === 0);
 const atomic = (p, x) => {
   writeFileSync(p + ".tmp", JSON.stringify(x, null, 2) + "\n");
   renameSync(p + ".tmp", p);
@@ -52,6 +56,11 @@ const runtime = join(root, "runtime"),
   node = config.node,
   python = config.python;
 let child;
+function evaluationTime(number) {
+  return config.evaluationTimes
+    ? Date.parse(config.evaluationTimes[number - 1])
+    : state.startedAtMs + number * config.evalEveryMs;
+}
 function save(patch = {}) {
   state = {
     ...state,
@@ -59,12 +68,10 @@ function save(patch = {}) {
     pid: process.pid,
     updatedAt: new Date().toISOString(),
     heartbeatAt: new Date().toISOString(),
-    deadline: new Date(state.startedAtMs + config.durationMs).toISOString(),
+    deadline: new Date(Math.min(stopAtMs, state.startedAtMs + config.durationMs)).toISOString(),
     nextEvaluationAt:
-      state.nextEvaluation <= 10
-        ? new Date(
-            state.startedAtMs + state.nextEvaluation * config.evalEveryMs,
-          ).toISOString()
+      state.nextEvaluation <= config.evaluations
+        ? new Date(evaluationTime(state.nextEvaluation)).toISOString()
         : null,
   };
   atomic(join(root, "status.json"), state);
@@ -85,6 +92,7 @@ async function run(exe, args, phase) {
   await new Promise((done, fail) => {
     child = spawn(exe, args, {
       cwd: runtime,
+      detached: true,
       stdio: ["ignore", "inherit", "inherit"],
       env: {
         ...process.env,
@@ -110,13 +118,33 @@ async function report() {
 const timer = setInterval(() => save(), 15000);
 timer.unref();
 let stopping = false;
+let deadlineReached = false;
+function stopChild() {
+  const active = child;
+  if (!active) return;
+  try { process.kill(-active.pid, "SIGTERM"); }
+  catch (error) { if (error.code !== "ESRCH") throw error; }
+  const force = setTimeout(() => {
+    if (child !== active) return;
+    try { process.kill(-active.pid, "SIGKILL"); }
+    catch (error) { if (error.code !== "ESRCH") throw error; }
+  }, 5000);
+  force.unref();
+}
+const deadlineTimer = Number.isFinite(stopAtMs) ? setTimeout(() => {
+  deadlineReached = true;
+  stopping = true;
+  save({ phase: "deadline" });
+  stopChild();
+}, Math.max(0, stopAtMs - Date.now())) : undefined;
+deadlineTimer?.unref();
 for (const sig of ["SIGINT", "SIGTERM"])
   process.on(sig, () => {
     stopping = true;
     save({ phase: "stopping" });
-    if (child) child.kill("SIGTERM");
+    stopChild();
   });
-const stoppingRequested = () => stopping || existsSync(join(root, "STOP"));
+const stoppingRequested = () => stopping || Date.now() >= stopAtMs || existsSync(join(root, "STOP"));
 try {
   save({ status: "running" });
   event("started", { resume: Number(state.generations > 0) });
@@ -126,15 +154,16 @@ try {
       event("stopped");
       break;
     }
-    const due = state.startedAtMs + state.nextEvaluation * config.evalEveryMs;
+    const due = evaluationTime(state.nextEvaluation);
     if (Date.now() + 30000 >= due) {
       if (Date.now() < due)
         await new Promise((done) => setTimeout(done, due - Date.now()));
-      const hour = state.nextEvaluation * 2,
+      const hour = (due - state.startedAtMs) / 3600000,
         folder = join(
           root,
           "evaluations",
-          `hour-${String(hour).padStart(2, "0")}`,
+          config.evaluationTimes ? `stage-${String(state.nextEvaluation).padStart(2, "0")}`
+            : `hour-${String(hour).padStart(2, "0")}`,
         );
       mkdirSync(folder, { recursive: true });
       // The chosen model is frozen before the first game of this assessment.
@@ -151,7 +180,7 @@ try {
         });
       event(
         "evaluation-start",
-        { scheduled_hour: hour, games: 20 },
+        { scheduled_hour: hour, games: evaluationGames },
         { model: hash(frozen) },
       );
       await run(
@@ -160,8 +189,8 @@ try {
           "--experimental-strip-types",
           join(runtime, "scripts/compare-equal-time.ts"),
           join(root, "before.wasm"),
-          "10",
-          String(config.evalFirstSeed + (state.nextEvaluation - 1) * 10),
+          String(evaluationGames / 2),
+          String(config.evalFirstSeed + (state.nextEvaluation - 1) * evaluationGames / 2),
           "normal",
           "--strategy",
           `--current=${frozen}`,
@@ -170,7 +199,7 @@ try {
         `evaluation-${hour}h`,
       );
       const summary = read(join(folder, "summary.json"));
-      assert.equal(summary.completed, 20);
+      assert.equal(summary.completed, evaluationGames);
       assert.equal(summary.baselineSha256, config.baselineSha256);
       // Re-run the referee over every stored move and seven-component final score.
       await run(
@@ -200,7 +229,7 @@ try {
         {
           scheduled_hour: hour,
           wins: result.wins,
-          win_rate: result.wins / 20,
+          win_rate: result.wins / evaluationGames,
           mean_score: result.meanScore,
           baseline_mean_score: result.baselineMeanScore,
           mean_difference: result.meanDifference,
@@ -233,7 +262,9 @@ try {
       node,
       [
         "--experimental-strip-types",
-        join(runtime, "scripts/value-longrun-selfplay.ts"),
+        join(runtime, config.selfplayWorkers > 1
+          ? "scripts/value-parallel-selfplay.mjs"
+          : "scripts/value-longrun-selfplay.ts"),
         batch,
         input,
         String(config.trainFirstSeed + (generation - 1) * config.batchGames),
@@ -278,7 +309,8 @@ try {
       [
         join(runtime, "scripts/build-neural-value.mjs"),
         checkpoint,
-        "candidate",
+        config.modelBuildMode ?? "candidate",
+        ...(config.simd ? ["--simd"] : []),
       ],
       "build",
     );
@@ -308,9 +340,8 @@ try {
         training_games: state.trainingGames,
         buffer_games: recent.length,
         validation_rmse: model.validationRMSE,
-        baseline_validation_rmse: model.baselineValidationRMSE,
-        ridge: model.ridge,
-        strength: model.strength,
+        feature_version: model.featureVersion,
+        hidden_units: model.architecture[1],
       },
       { model: manifest.wasmSha256 },
     );
@@ -332,13 +363,18 @@ try {
   }
 } catch (e) {
   save({
-    status: stopping ? "stopped" : "failed",
-    phase: stopping ? "stopped" : "failed",
+    status: deadlineReached ? "complete" : stopping ? "stopped" : "failed",
+    phase: deadlineReached ? "complete" : stopping ? "stopped" : "failed",
     error: String(e.stack ?? e),
   });
   event(stopping ? "stopped" : "failed", {}, { error: String(e) });
   process.exitCode = stopping ? 0 : 1;
 } finally {
   clearInterval(timer);
+  clearTimeout(deadlineTimer);
+  if (Date.now() >= stopAtMs) save({ status: "complete", phase: "complete", finishedAt: new Date().toISOString() });
+  // Always leave a readable report, including a deadline-interrupted game.
+  const { spawnSync } = await import("node:child_process");
+  spawnSync(node, [join(runtime, "scripts/report-value-longrun.mjs"), root], { cwd: runtime, stdio: "inherit" });
   if (existsSync(lock)) unlinkSync(lock);
 }

@@ -21,7 +21,7 @@ const labels = [
 ];
 let transitions = 0;
 assert.equal(summary.completed, summary.plannedGames);
-assert.equal(summary.samples.length, 10);
+assert.equal(summary.samples.length, summary.plannedGames);
 for (const game of summary.games) {
   const save = JSON.parse(readFileSync(resolve(dir, game.replay), "utf8"));
   let state = newGame(save.config);

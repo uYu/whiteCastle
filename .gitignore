@@ -10,3 +10,9 @@ audits/*.zip
 # SwanLab transport caches stay local; scientific metrics/replays/models are archived.
 audits/rl20h-20261104-neural/swanlog/
 audits/rl20h-20261104-neural/swanlab-settings/
+
+# 2026-11-05 experiment outputs and model weights remain local.
+audits/neural-v3-normal-20261105/
+audits/neural-v3-boundary-normal-20261105/
+audits/neural-v3-simd-normal-20261105/
+audits/rl-afternoon-20261105-simd/

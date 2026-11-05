@@ -568,6 +568,7 @@ export type NativeExports = {
   input_ptr(): number;
   output_ptr(): number;
   run(op: number, length: number, difficulty: number): number;
+  set_search_budget_ms?: (milliseconds: number) => number;
   _initialize?: () => void;
 };
 export class NativeCore {
@@ -647,6 +648,9 @@ export class NativeCore {
       ...(r.index + 5 <= r.values.length ? {
         policyCalls: r.n(), policyLeaves: r.n(), policyCandidates: r.n(),
         policyFallbacks: r.n(), policyCuts: r.n(),
+      } : {}),
+      ...(r.index + 2 === r.values.length ? {
+        rolloutPriorityCalls: r.n(), rolloutModelValues: r.n(),
       } : {}),
     } : undefined;
     return { action, nodes, elapsedMs, diagnostics,

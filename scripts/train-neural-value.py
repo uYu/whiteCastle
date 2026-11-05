@@ -4,7 +4,18 @@ import numpy as np
 root=pathlib.Path(sys.argv[1]);manifest=json.loads((root/'data-manifest.json').read_text())
 def read(p):
     with gzip.open(p,'rt') as f:return json.load(f)
-games=read(manifest['historical'])['trajectories']+[read(p) for p in manifest.get('replayFiles',[])]
+FEATURE_VERSION = 3
+historical = read(manifest['historical'])
+if historical.get('featureVersion') != FEATURE_VERSION:
+    raise ValueError('Re-extract historical trajectories with the version 3 encoder')
+def compact(game):
+    for state in game['states']:
+        state['x'] = np.asarray(state['x'], dtype='f')
+    return game
+games = [compact(g) for g in historical['trajectories']]
+games.extend(compact(read(p)) for p in manifest.get('replayFiles', []))
+if any(g.get('featureVersion') != FEATURE_VERSION for g in games):
+    raise ValueError('Re-extract incompatible replay trajectories before training')
 assert all(sum(s['boundary'] for s in g['states'])==18 for g in games)
 train=[g for g in games if g['seed']%5!=0];valid=[g for g in games if g['seed']%5==0]
 D,H,O=4096,16,7;rng=np.random.default_rng(20261104)
@@ -21,6 +32,8 @@ params={'w1':(rng.standard_normal((D,H))*.025).astype('f'),'b1':np.zeros(H,'f'),
 previous=manifest.get('previousModel');resume=bool(previous)
 if previous:
     old=json.loads(pathlib.Path(previous).read_text())
+    if old.get('featureVersion') != FEATURE_VERSION:
+        raise ValueError('Start with fresh weights for the version 3 encoder')
     for k in params:params[k]=np.array(old[k],dtype='f')
 mm={k:np.zeros_like(v) for k,v in params.items()};vv={k:np.zeros_like(v) for k,v in params.items()};step=0
 optimizer=pathlib.Path(previous).with_name('optimizer.npz') if previous else None
@@ -92,7 +105,7 @@ for iteration in range(5):
     for _ in range(3):epoch(target,lr=.0004)
     consider('TD-lambda')
 # Hyperparameter selection is exclusively on training/validation seeds, never battle results.
-model={'method':'pure learned MLP value; continual self-play fitted TD(lambda)','architecture':[D,H,O],'featureVersion':2,'activation':'ReLU','outputScale':50,'lambda':.9,'weightsSelectedBy':'seed-grouped validation margin RMSE','validationRMSE':best_error,'trainSeeds':[g['seed'] for g in train],'validationSeeds':[g['seed'] for g in valid],'history':history,'handcraftedEvaluation':False,**{k:v.tolist() for k,v in best.items()}}
+model={'method':'pure learned MLP value; continual self-play fitted TD(lambda)','architecture':[D,H,O],'featureVersion':FEATURE_VERSION,'activation':'ReLU','outputScale':50,'lambda':.9,'weightsSelectedBy':'seed-grouped validation margin RMSE','validationRMSE':best_error,'trainSeeds':[g['seed'] for g in train],'validationSeeds':[g['seed'] for g in valid],'history':history,'handcraftedEvaluation':False,**{k:v.tolist() for k,v in best.items()}}
 (root/'model.json').write_text(json.dumps(model,separators=(',',':'))+'\n')
 # Moment estimates correspond to final optimizer iteration, not best validation epoch;
 # resume the selected network with clean moments to avoid mismatched optimizer state.

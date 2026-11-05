@@ -1,0 +1,25 @@
+{
+  "name": "white-castle-neural-20h",
+  "durationMs": 72000000,
+  "evalEveryMs": 7200000,
+  "evaluations": 10,
+  "evalGames": 20,
+  "batchGames": 10,
+  "replayBufferGames": 100,
+  "trainFirstSeed": 1000000,
+  "evalFirstSeed": 2000000,
+  "node": "/opt/homebrew/Cellar/node/26.9.0/bin/node",
+  "python": "/Users/franzyu/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "baselineSha256": "4c26c6de08ed03531412620b7e989be61ad2eed98365ddb3f773f90c90517d42",
+  "architecture": [
+    4096,
+    16,
+    7
+  ],
+  "featureVersion": 2,
+  "handcraftedEvaluation": false,
+  "actionBudgetMs": 5000,
+  "swanlabVendor": "/private/tmp/whitecastle-swanlab-vendor",
+  "credentialFile": "/private/tmp/whitecastle-swanlab-api-key",
+  "protocol": "20-hour wall-clock training/evaluation schedule, evaluations start at 2,4,...20h; last 20-game evaluation completes after the 20h mark. Stage battles never enter training or model selection. No screenshots. Default baseline stays untouched."
+}

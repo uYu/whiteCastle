@@ -1,0 +1,36 @@
+{
+  "abi": 1,
+  "source": "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0012/candidate-source.cpp",
+  "target": "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0012/after.wasm",
+  "sourceSha256": "ad7a9f24fb498094ebb1bfc91d247b901521ec692abc0c5afb3c47ed0bc30843",
+  "wasmSha256": "510f4dea5e0cebdb136e49bed86f976c839fc2a3d8730bae77d173e91d0a63c3",
+  "compiler": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.9-git",
+  "flags": [
+    "-std=c++20",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-fno-exceptions",
+    "-fno-rtti",
+    "--no-entry",
+    "-sSTANDALONE_WASM=1",
+    "-sFILESYSTEM=0",
+    "-sMALLOC=emmalloc",
+    "-sINITIAL_MEMORY=33554432",
+    "-sALLOW_MEMORY_GROWTH=1",
+    "-sSTACK_SIZE=1048576",
+    "-sEXPORTED_FUNCTIONS=[\"_abi_version\",\"_input_ptr\",\"_output_ptr\",\"_run\"]"
+  ],
+  "fixedWorkClockSafe": false,
+  "diceSearchControl": "shared real-clock deadline; no top-level scenario/node early cap",
+  "learnedOnly": true,
+  "architecture": [
+    4096,
+    16,
+    7
+  ],
+  "featureHashing": "signed FNV semantic paths; collisions possible",
+  "featureVersion": 2
+}

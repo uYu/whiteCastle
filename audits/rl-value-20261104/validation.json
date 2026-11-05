@@ -1,0 +1,12 @@
+{
+  "transitions": 15022,
+  "predictions": 4490,
+  "terminals": 140,
+  "passed": true,
+  "checks": [
+    "C++ rules/actions/scores unchanged on every archived transition",
+    "compiled model matches exported coefficients",
+    "all 70 terminal values equal exact scores",
+    "hidden order and RNG do not change model features or predictions"
+  ]
+}

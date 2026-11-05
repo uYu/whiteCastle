@@ -1,0 +1,9 @@
+{
+  "baselineValidationRMSE": 12.066368472398642,
+  "mcWarmStartValidationRMSEAtChosenRidge": 11.22733193400019,
+  "frozenTDValidationRMSE": 11.362185087577954,
+  "tdWeightChangeL2": 34.34995979140463,
+  "allGamesHave18MacroBoundaries": true,
+  "modelFrozenBeforeIndependentGames": true,
+  "note": "Same-ridge warm-start diagnostic, not a separately tuned supervised baseline; validation was already used to choose hyperparameters."
+}

@@ -1,0 +1,29 @@
+{
+  "abi": 1,
+  "source": "/Users/franzyu/Documents/script/whiteCastle/audits/rl-value-20261104/candidate-source.cpp",
+  "target": "/Users/franzyu/Documents/script/whiteCastle/audits/rl-value-20261104/after.wasm",
+  "sourceSha256": "6761b93b91b9922871a250667263a994794a576b2fde5b727e73165feb2ab43f",
+  "wasmSha256": "fe6419957a8dfd535332ccd0de4e73738d15af0a48f7b702712f612aae6f16dc",
+  "compiler": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.9-git",
+  "flags": [
+    "-std=c++20",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-fno-exceptions",
+    "-fno-rtti",
+    "--no-entry",
+    "-sSTANDALONE_WASM=1",
+    "-sFILESYSTEM=0",
+    "-sMALLOC=emmalloc",
+    "-sINITIAL_MEMORY=33554432",
+    "-sALLOW_MEMORY_GROWTH=1",
+    "-sSTACK_SIZE=1048576",
+    "-sEXPORTED_FUNCTIONS=[\"_abi_version\",\"_input_ptr\",\"_output_ptr\",\"_run\"]"
+  ],
+  "fixedWorkClockSafe": false,
+  "diceSearchControl": "shared real-clock deadline; no top-level scenario/node early cap",
+  "experiment": "offline fitted TD(lambda) residual value; unchanged search/budget/rules"
+}

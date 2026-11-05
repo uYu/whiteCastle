@@ -1,0 +1,7 @@
+{
+  "model": "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0020/after.wasm",
+  "sha256": "5f485fa55f561d237a4049bfba3b22bb778eacc9439730ba30fe04458f7fc52a",
+  "scheduledHour": 6,
+  "frozenAt": "2026-11-04T20:52:18.420Z",
+  "usedForTraining": false
+}

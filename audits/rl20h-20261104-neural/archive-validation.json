@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "sealedAt": "2026-11-05T00:15:25.379Z",
+  "stopReason": "Explicit user request; experiment not adopted",
+  "startedAt": "2026-11-04T14:52:18.416Z",
+  "stoppedAt": "2026-11-05T00:12:11.619Z",
+  "trainingGames": 264,
+  "evaluationGames": 80,
+  "partialGames": 1,
+  "modelCheckpoints": 29,
+  "checkpointedTrainingGames": 264,
+  "featureRows": 18245,
+  "replayedCppTransitions": 56667,
+  "defaultCoreUnchanged": true,
+  "knownLimitations": [
+    "Systematic pre-bucket encoder aliases; see diagnosis-20261105.html",
+    "Neural evaluator reduces search throughput under equal time",
+    "No stable playing-strength improvement demonstrated"
+  ],
+  "notCompleted": "The user stopped this run before the scheduled 20-hour endpoint; later checkpoints/evaluations do not exist."
+}

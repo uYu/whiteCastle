@@ -1,0 +1,7 @@
+{
+  "automationId": "20",
+  "intervalMinutes": 30,
+  "notify": "new 2-hour assessments, completion or failure only",
+  "status": "PAUSED",
+  "reason": "用户要求关闭额外训练监护；训练、防休眠和指标同步继续运行"
+}

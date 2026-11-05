@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "games": 20,
+  "transitions": 3452,
+  "scoreComponents": 7,
+  "referee": "two frozen C++ cores"
+}

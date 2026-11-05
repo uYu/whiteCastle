@@ -184,3 +184,9 @@ The White Castle 设计：Sheila Santos、Israel Cendrero；出版版权归 Devi
 候选15项测试通过；C++无剪枝两层枚举在27个真实重放局面的双方视角核对54个值全部一致，包含34次剪枝。报告用冻结的双方C++核心重放全部1758次状态转移，并提供每局七项得分、完整计时与重放。默认版13项AI回归及生产构建通过；默认源码和Wasm仍与提交 `d24fce3` 中的 `4c26c6de08ed` 逐字节一致。
 
 归档候选测试：`node --experimental-strip-types --test audits/lookahead-normal-43000-dbed9c7b2fe5-vs1041/lookahead.test.ts`。`policy-reference.cpp`、编码局面和结果保存在同一目录，可独立复核剪枝；`rollout-only.patch` 给出相对默认源码的策略改动，`strategy.patch` 给出相对1041对照的完整差异。
+
+## 价值学习实验（已停止，未采纳）
+
+按用户要求提前停止20小时纯神经网络实验，实际运行约9小时20分钟。保留264局训练、80局基线评测、29个模型检查点及1局未完成断点。四轮评测共5胜75负，均分34.9125／59.7625，未验证棋力提升；默认C++核心未变。已确认编码器存在分桶前语义键别名，且神经网络估值降低同预算搜索吞吐，原实现保留作为失败实验记录。
+
+[训练报告](audits/rl20h-20261104-neural/index.html)、[全部80局逐项计分与诊断](audits/rl20h-20261104-neural/diagnosis-20261105.html)、[归档说明](audits/rl20h-20261104-neural/ARCHIVE.txt)、[C++重放与模型校验](audits/rl20h-20261104-neural/archive-validation.json)。中文结构图、全部模型、特征数据、计分与重放均随代码保存；SwanLab传输缓存和凭据不入库。早期[线性价值实验](audits/rl-value-20261104/index.html)及被替代的`rl-value-20261104-boundary-v0`试跑亦保留。

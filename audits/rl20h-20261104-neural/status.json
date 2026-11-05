@@ -1,0 +1,56 @@
+{
+  "startedAt": "2026-11-04T14:52:18.416Z",
+  "startedAtMs": 1793803938417,
+  "nextGeneration": 30,
+  "nextEvaluation": 5,
+  "latest": "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0029/after.wasm",
+  "trainingGames": 264,
+  "generations": 29,
+  "evaluations": [
+    {
+      "hour": 2,
+      "folder": "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/evaluations/hour-02",
+      "modelSha256": "da4f655feb065f9b7e1592bcbb83419081b2eba5f37f8b261f45630fba49ed68",
+      "wins": 1,
+      "meanScore": 35.65,
+      "baselineMeanScore": 59.85,
+      "meanDifference": -24.2
+    },
+    {
+      "hour": 4,
+      "folder": "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/evaluations/hour-04",
+      "modelSha256": "a66e8b724e636dd1e72f44e7650977c9bc35971cb2a648a249db983b7bdabdcd",
+      "wins": 0,
+      "meanScore": 35.15,
+      "baselineMeanScore": 61.4,
+      "meanDifference": -26.25
+    },
+    {
+      "hour": 6,
+      "folder": "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/evaluations/hour-06",
+      "modelSha256": "5f485fa55f561d237a4049bfba3b22bb778eacc9439730ba30fe04458f7fc52a",
+      "wins": 1,
+      "meanScore": 32.75,
+      "baselineMeanScore": 59.1,
+      "meanDifference": -26.35
+    },
+    {
+      "hour": 8,
+      "folder": "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/evaluations/hour-08",
+      "modelSha256": "4168dfb8f87d4b4577fc3ffb8c040cc2ff401803ed169c00112cec21f8966541",
+      "wins": 3,
+      "meanScore": 36.1,
+      "baselineMeanScore": 58.7,
+      "meanDifference": -22.6
+    }
+  ],
+  "status": "stopped",
+  "pid": 63750,
+  "updatedAt": "2026-11-05T00:12:11.619Z",
+  "heartbeatAt": "2026-11-05T00:12:11.619Z",
+  "deadline": "2026-11-05T10:52:18.417Z",
+  "nextEvaluationAt": "2026-11-05T00:52:18.417Z",
+  "phase": "stopped",
+  "childCommand": "--experimental-strip-types",
+  "error": "Error: selfplay exited SIGTERM\n    at ChildProcess.<anonymous> (file:///Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/runtime/scripts/value-longrun-controller.mjs:99:34)\n    at ChildProcess.emit (node:events:514:20)\n    at ChildProcess._handle.onexit (node:internal/child_process:294:12)"
+}

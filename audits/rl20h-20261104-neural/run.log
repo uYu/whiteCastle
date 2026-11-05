@@ -1,0 +1,1259 @@
+{"time":"2026-11-04T14:52:18.417Z","type":"started","elapsedHours":0,"metrics":{"resume":0}}
+{"seed":1000000,"scores":[44,66],"completed":1,"elapsedMs":98784}
+{"seed":1000001,"scores":[29,27],"completed":2,"elapsedMs":87433}
+{"seed":1000002,"scores":[25,20],"completed":3,"elapsedMs":85963}
+{"seed":1000003,"scores":[32,42],"completed":4,"elapsedMs":91387}
+{"seed":1000004,"scores":[29,56],"completed":5,"elapsedMs":102894}
+{"seed":1000005,"scores":[37,33],"completed":6,"elapsedMs":90323}
+{"seed":1000006,"scores":[40,26],"completed":7,"elapsedMs":107913}
+{"seed":1000007,"scores":[24,30],"completed":8,"elapsedMs":95252}
+{"seed":1000008,"scores":[24,43],"completed":9,"elapsedMs":91539}
+{"seed":1000009,"scores":[29,36],"completed":10,"elapsedMs":93614}
+{"games": 80, "trainRows": 9020, "validationRMSE": 11.066387176513672, "architecture": [4096, 16, 7], "pureLearned": true}
+/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0001/after.wasm
+{ checked: 1124, predictions: 616, passed: true }
+{"time":"2026-11-04T15:08:12.327Z","type":"checkpoint","elapsedHours":0.264975,"metrics":{"generation":1,"training_games":10,"buffer_games":10,"validation_rmse":11.066387176513672},"model":"7ddd3eab5687da7d8a9f8b53ccfeab85e81d4ce85601543638e4680d87199b23"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":1}
+{"seed":1000010,"scores":[40,31],"completed":1,"elapsedMs":90397}
+{"seed":1000011,"scores":[12,44],"completed":2,"elapsedMs":94736}
+{"seed":1000012,"scores":[38,48],"completed":3,"elapsedMs":89793}
+{"seed":1000013,"scores":[40,36],"completed":4,"elapsedMs":103503}
+{"seed":1000014,"scores":[37,40],"completed":5,"elapsedMs":94238}
+{"seed":1000015,"scores":[31,28],"completed":6,"elapsedMs":85358}
+{"seed":1000016,"scores":[25,51],"completed":7,"elapsedMs":90332}
+{"seed":1000017,"scores":[35,21],"completed":8,"elapsedMs":93682}
+{"seed":1000018,"scores":[38,33],"completed":9,"elapsedMs":95284}
+{"seed":1000019,"scores":[43,32],"completed":10,"elapsedMs":104078}
+{"games": 90, "trainRows": 10106, "validationRMSE": 11.219675064086914, "architecture": [4096, 16, 7], "pureLearned": true}
+/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0002/after.wasm
+{ checked: 1124, predictions: 616, passed: true }
+{"time":"2026-11-04T15:24:02.739Z","type":"checkpoint","elapsedHours":0.5289783333333333,"metrics":{"generation":2,"training_games":20,"buffer_games":20,"validation_rmse":11.219675064086914},"model":"060332bc08c04d7959341b20f3c0e98d49b3c0f587d1145ee96ec73304d32155"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":2}
+{"seed":1000020,"scores":[36,58],"completed":1,"elapsedMs":92529}
+{"seed":1000021,"scores":[42,37],"completed":2,"elapsedMs":104604}
+{"seed":1000022,"scores":[24,49],"completed":3,"elapsedMs":90854}
+{"seed":1000023,"scores":[49,34],"completed":4,"elapsedMs":104209}
+{"seed":1000024,"scores":[36,59],"completed":5,"elapsedMs":93005}
+{"seed":1000025,"scores":[46,39],"completed":6,"elapsedMs":102428}
+{"seed":1000026,"scores":[35,18],"completed":7,"elapsedMs":90279}
+{"seed":1000027,"scores":[43,50],"completed":8,"elapsedMs":99107}
+{"seed":1000028,"scores":[21,72],"completed":9,"elapsedMs":89119}
+{"seed":1000029,"scores":[34,41],"completed":10,"elapsedMs":98566}
+{"games": 100, "trainRows": 11190, "validationRMSE": 12.313486099243164, "architecture": [4096, 16, 7], "pureLearned": true}
+/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0003/after.wasm
+{ checked: 1124, predictions: 616, passed: true }
+{"time":"2026-11-04T15:40:16.802Z","type":"checkpoint","elapsedHours":0.7995513888888889,"metrics":{"generation":3,"training_games":30,"buffer_games":30,"validation_rmse":12.313486099243164},"model":"f6929f9958c1c7f0f3c0f2f5a95bc5b54d95640d71abd3ed6151362ffc52c9c3"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":3}
+{"seed":1000030,"scores":[28,38],"completed":1,"elapsedMs":94191}
+{"seed":1000031,"scores":[39,27],"completed":2,"elapsedMs":95237}
+{"seed":1000032,"scores":[32,58],"completed":3,"elapsedMs":99099}
+{"seed":1000033,"scores":[45,24],"completed":4,"elapsedMs":95379}
+{"seed":1000034,"scores":[30,32],"completed":5,"elapsedMs":94687}
+{"seed":1000035,"scores":[30,36],"completed":6,"elapsedMs":95241}
+{"seed":1000036,"scores":[32,105],"completed":7,"elapsedMs":99415}
+{"seed":1000037,"scores":[29,41],"completed":8,"elapsedMs":95364}
+{"seed":1000038,"scores":[36,33],"completed":9,"elapsedMs":86475}
+{"seed":1000039,"scores":[56,30],"completed":10,"elapsedMs":99625}
+{"games": 110, "trainRows": 12298, "validationRMSE": 11.189231872558594, "architecture": [4096, 16, 7], "pureLearned": true}
+/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0004/after.wasm
+{ checked: 1124, predictions: 616, passed: true }
+{"time":"2026-11-04T15:56:21.208Z","type":"checkpoint","elapsedHours":1.0674419444444445,"metrics":{"generation":4,"training_games":40,"buffer_games":40,"validation_rmse":11.189231872558594},"model":"260bfc3a949da09325fa1629d88294249411de33756b4adcab3878b904e2012a"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":4}
+{"seed":1000040,"scores":[39,76],"completed":1,"elapsedMs":102709}
+{"seed":1000041,"scores":[28,54],"completed":2,"elapsedMs":94849}
+{"seed":1000042,"scores":[37,38],"completed":3,"elapsedMs":94174}
+{"seed":1000043,"scores":[33,38],"completed":4,"elapsedMs":95227}
+{"seed":1000044,"scores":[43,70],"completed":5,"elapsedMs":94176}
+{"seed":1000045,"scores":[24,38],"completed":6,"elapsedMs":84798}
+{"seed":1000046,"scores":[42,57],"completed":7,"elapsedMs":100684}
+{"seed":1000047,"scores":[52,30],"completed":8,"elapsedMs":94702}
+{"seed":1000048,"scores":[33,92],"completed":9,"elapsedMs":105858}
+{"seed":1000049,"scores":[29,41],"completed":10,"elapsedMs":98589}
+{"games": 120, "trainRows": 13412, "validationRMSE": 12.204955101013184, "architecture": [4096, 16, 7], "pureLearned": true}
+/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0005/after.wasm
+{ checked: 1124, predictions: 616, passed: true }
+{"time":"2026-11-04T16:12:37.169Z","type":"checkpoint","elapsedHours":1.3385422222222223,"metrics":{"generation":5,"training_games":50,"buffer_games":50,"validation_rmse":12.204955101013184},"model":"4c5a5ea21ea63ba5a023724ded1de729ed939f08ac3c0563b80d7bc3b1ec27f9"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":5}
+{"seed":1000050,"scores":[38,33],"completed":1,"elapsedMs":89844}
+{"seed":1000051,"scores":[28,37],"completed":2,"elapsedMs":98596}
+{"seed":1000052,"scores":[38,111],"completed":3,"elapsedMs":92813}
+{"seed":1000053,"scores":[30,49],"completed":4,"elapsedMs":100188}
+{"seed":1000054,"scores":[17,48],"completed":5,"elapsedMs":95259}
+{"seed":1000055,"scores":[42,35],"completed":6,"elapsedMs":99671}
+{"seed":1000056,"scores":[46,61],"completed":7,"elapsedMs":94064}
+{"seed":1000057,"scores":[20,33],"completed":8,"elapsedMs":91360}
+{"seed":1000058,"scores":[46,36],"completed":9,"elapsedMs":95851}
+{"seed":1000059,"scores":[38,43],"completed":10,"elapsedMs":107903}
+{"games": 130, "trainRows": 14516, "validationRMSE": 11.647541046142578, "architecture": [4096, 16, 7], "pureLearned": true}
+/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0006/after.wasm
+{ checked: 1124, predictions: 616, passed: true }
+{"time":"2026-11-04T16:28:52.993Z","type":"checkpoint","elapsedHours":1.6096044444444444,"metrics":{"generation":6,"training_games":60,"buffer_games":60,"validation_rmse":11.647541046142578},"model":"abcf052745ff2bbf2b39716fa4df889da2ef0702a1c283c7362928b1cfb492db"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":6}
+{"seed":1000060,"scores":[22,60],"completed":1,"elapsedMs":95142}
+{"seed":1000061,"scores":[19,46],"completed":2,"elapsedMs":89205}
+{"seed":1000062,"scores":[32,44],"completed":3,"elapsedMs":89766}
+{"seed":1000063,"scores":[32,56],"completed":4,"elapsedMs":98633}
+{"seed":1000064,"scores":[37,68],"completed":5,"elapsedMs":90643}
+{"seed":1000065,"scores":[38,38],"completed":6,"elapsedMs":100237}
+{"seed":1000066,"scores":[40,42],"completed":7,"elapsedMs":94715}
+{"seed":1000067,"scores":[54,38],"completed":8,"elapsedMs":98619}
+{"seed":1000068,"scores":[28,58],"completed":9,"elapsedMs":90869}
+{"seed":1000069,"scores":[42,50],"completed":10,"elapsedMs":103205}
+{"games": 140, "trainRows": 15640, "validationRMSE": 12.354475975036621, "architecture": [4096, 16, 7], "pureLearned": true}
+/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0007/after.wasm
+{ checked: 1124, predictions: 616, passed: true }
+{"time":"2026-11-04T16:44:54.666Z","type":"checkpoint","elapsedHours":1.8767358333333333,"metrics":{"generation":7,"training_games":70,"buffer_games":70,"validation_rmse":12.354475975036621},"model":"972cdabe88d307ccd114d4cda4c74cdb48eb25030caae20192c24081e999e869"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":7}
+{"seed":1000070,"scores":[44,41],"completed":1,"elapsedMs":103535}
+{"seed":1000071,"scores":[40,51],"completed":2,"elapsedMs":104084}
+{"seed":1000072,"scores":[27,51],"completed":3,"elapsedMs":83810}
+{"games": 143, "trainRows": 15922, "validationRMSE": 12.01425838470459, "architecture": [4096, 16, 7], "pureLearned": true}
+/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0008/after.wasm
+{ checked: 1124, predictions: 616, passed: true }
+{"time":"2026-11-04T16:49:56.463Z","type":"checkpoint","elapsedHours":1.9605683333333332,"metrics":{"generation":8,"training_games":73,"buffer_games":73,"validation_rmse":12.01425838470459},"model":"da4f655feb065f9b7e1592bcbb83419081b2eba5f37f8b261f45630fba49ed68"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":8}
+{"time":"2026-11-04T16:52:18.422Z","type":"evaluation-start","elapsedHours":2.000001388888889,"metrics":{"scheduled_hour":2,"games":20},"model":"da4f655feb065f9b7e1592bcbb83419081b2eba5f37f8b261f45630fba49ed68"}
+{"progress":1,"seed":2000000,"currentSeat":0,"completedRound":1,"elapsedMs":33355}
+{"progress":1,"seed":2000000,"currentSeat":0,"completedRound":2,"elapsedMs":61431}
+{"completed":1,"seed":2000000,"currentSeat":0,"scores":[46,48],"winnerVersion":"before","elapsedMs":83584}
+{"progress":2,"seed":2000000,"currentSeat":1,"completedRound":1,"elapsedMs":33309}
+{"progress":2,"seed":2000000,"currentSeat":1,"completedRound":2,"elapsedMs":61923}
+{"completed":2,"seed":2000000,"currentSeat":1,"scores":[58,42],"winnerVersion":"before","elapsedMs":84098}
+{"progress":3,"seed":2000001,"currentSeat":0,"completedRound":1,"elapsedMs":41158}
+{"progress":3,"seed":2000001,"currentSeat":0,"completedRound":2,"elapsedMs":73648}
+{"completed":3,"seed":2000001,"currentSeat":0,"scores":[32,77],"winnerVersion":"before","elapsedMs":96434}
+{"progress":4,"seed":2000001,"currentSeat":1,"completedRound":1,"elapsedMs":37165}
+{"progress":4,"seed":2000001,"currentSeat":1,"completedRound":2,"elapsedMs":72952}
+{"completed":4,"seed":2000001,"currentSeat":1,"scores":[75,43],"winnerVersion":"before","elapsedMs":97277}
+{"progress":5,"seed":2000002,"currentSeat":0,"completedRound":1,"elapsedMs":33022}
+{"progress":5,"seed":2000002,"currentSeat":0,"completedRound":2,"elapsedMs":61100}
+{"completed":5,"seed":2000002,"currentSeat":0,"scores":[32,71],"winnerVersion":"before","elapsedMs":88147}
+{"progress":6,"seed":2000002,"currentSeat":1,"completedRound":1,"elapsedMs":36037}
+{"progress":6,"seed":2000002,"currentSeat":1,"completedRound":2,"elapsedMs":68115}
+{"completed":6,"seed":2000002,"currentSeat":1,"scores":[76,47],"winnerVersion":"before","elapsedMs":91404}
+{"progress":7,"seed":2000003,"currentSeat":0,"completedRound":1,"elapsedMs":37570}
+{"progress":7,"seed":2000003,"currentSeat":0,"completedRound":2,"elapsedMs":72776}
+{"completed":7,"seed":2000003,"currentSeat":0,"scores":[39,54],"winnerVersion":"before","elapsedMs":95420}
+{"progress":8,"seed":2000003,"currentSeat":1,"completedRound":1,"elapsedMs":38118}
+{"progress":8,"seed":2000003,"currentSeat":1,"completedRound":2,"elapsedMs":70059}
+{"completed":8,"seed":2000003,"currentSeat":1,"scores":[75,47],"winnerVersion":"before","elapsedMs":92776}
+{"progress":9,"seed":2000004,"currentSeat":0,"completedRound":1,"elapsedMs":38854}
+{"progress":9,"seed":2000004,"currentSeat":0,"completedRound":2,"elapsedMs":66457}
+{"completed":9,"seed":2000004,"currentSeat":0,"scores":[36,55],"winnerVersion":"before","elapsedMs":89100}
+{"progress":10,"seed":2000004,"currentSeat":1,"completedRound":1,"elapsedMs":40182}
+{"progress":10,"seed":2000004,"currentSeat":1,"completedRound":2,"elapsedMs":71570}
+{"completed":10,"seed":2000004,"currentSeat":1,"scores":[31,42],"winnerVersion":"after","elapsedMs":93684}
+{"progress":11,"seed":2000005,"currentSeat":0,"completedRound":1,"elapsedMs":40311}
+{"progress":11,"seed":2000005,"currentSeat":0,"completedRound":2,"elapsedMs":76119}
+{"completed":11,"seed":2000005,"currentSeat":0,"scores":[44,65],"winnerVersion":"before","elapsedMs":102615}
+{"progress":12,"seed":2000005,"currentSeat":1,"completedRound":1,"elapsedMs":41485}
+{"progress":12,"seed":2000005,"currentSeat":1,"completedRound":2,"elapsedMs":70831}
+{"completed":12,"seed":2000005,"currentSeat":1,"scores":[65,33],"winnerVersion":"before","elapsedMs":92918}
+{"progress":13,"seed":2000006,"currentSeat":0,"completedRound":1,"elapsedMs":32935}
+{"progress":13,"seed":2000006,"currentSeat":0,"completedRound":2,"elapsedMs":62889}
+{"completed":13,"seed":2000006,"currentSeat":0,"scores":[24,49],"winnerVersion":"before","elapsedMs":89932}
+{"progress":14,"seed":2000006,"currentSeat":1,"completedRound":1,"elapsedMs":32670}
+{"progress":14,"seed":2000006,"currentSeat":1,"completedRound":2,"elapsedMs":60191}
+{"completed":14,"seed":2000006,"currentSeat":1,"scores":[53,27],"winnerVersion":"before","elapsedMs":83355}
+{"progress":15,"seed":2000007,"currentSeat":0,"completedRound":1,"elapsedMs":37819}
+{"progress":15,"seed":2000007,"currentSeat":0,"completedRound":2,"elapsedMs":64794}
+{"completed":15,"seed":2000007,"currentSeat":0,"scores":[29,40],"winnerVersion":"before","elapsedMs":86883}
+{"progress":16,"seed":2000007,"currentSeat":1,"completedRound":1,"elapsedMs":35632}
+{"progress":16,"seed":2000007,"currentSeat":1,"completedRound":2,"elapsedMs":62404}
+{"completed":16,"seed":2000007,"currentSeat":1,"scores":[49,24],"winnerVersion":"before","elapsedMs":85034}
+{"progress":17,"seed":2000008,"currentSeat":0,"completedRound":1,"elapsedMs":38983}
+{"progress":17,"seed":2000008,"currentSeat":0,"completedRound":2,"elapsedMs":66511}
+{"completed":17,"seed":2000008,"currentSeat":0,"scores":[21,60],"winnerVersion":"before","elapsedMs":89681}
+{"progress":18,"seed":2000008,"currentSeat":1,"completedRound":1,"elapsedMs":36312}
+{"progress":18,"seed":2000008,"currentSeat":1,"completedRound":2,"elapsedMs":66855}
+{"completed":18,"seed":2000008,"currentSeat":1,"scores":[62,24],"winnerVersion":"before","elapsedMs":90063}
+{"progress":19,"seed":2000009,"currentSeat":0,"completedRound":1,"elapsedMs":34025}
+{"progress":19,"seed":2000009,"currentSeat":0,"completedRound":2,"elapsedMs":70110}
+{"completed":19,"seed":2000009,"currentSeat":0,"scores":[42,74],"winnerVersion":"before","elapsedMs":97697}
+{"progress":20,"seed":2000009,"currentSeat":1,"completedRound":1,"elapsedMs":32194}
+{"progress":20,"seed":2000009,"currentSeat":1,"completedRound":2,"elapsedMs":63569}
+{"completed":20,"seed":2000009,"currentSeat":1,"scores":[60,39],"winnerVersion":"before","elapsedMs":86263}
+{
+  "complete": true,
+  "runPath": "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/evaluations/hour-02",
+  "before": {
+    "games": 20,
+    "wins": 19,
+    "meanScore": 59.85,
+    "minimumScore": 31,
+    "maximumScore": 77,
+    "nodes": 839703666,
+    "decisions": 2131,
+    "diceNodes": 742816310,
+    "diceCoreMs": {
+      "count": 180,
+      "mean": 4556.06171101111,
+      "median": 4400.064375000307,
+      "p95": 4940.088582999888,
+      "max": 4940.1400419999845
+    },
+    "diceWallMs": {
+      "count": 180,
+      "mean": 4556.726092011129,
+      "median": 4400.804126000032,
+      "p95": 4941.081915999879,
+      "max": 4942.095542999858
+    },
+    "diceCpuMs": {
+      "count": 180,
+      "mean": 4535.351622222222,
+      "median": 4380.7390000000005,
+      "p95": 4918.740000000001,
+      "max": 4925.611
+    },
+    "diceWorlds": {
+      "count": 180,
+      "mean": 521.3277777777778,
+      "median": 97,
+      "p95": 2076,
+      "max": 15582
+    },
+    "diceTreeEvaluations": {
+      "count": 180,
+      "mean": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "diceNodesByRound": [
+      {
+        "round": 1,
+        "count": 60,
+        "mean": 4097380.2,
+        "median": 4071446,
+        "p95": 4614624,
+        "max": 4807801
+      },
+      {
+        "round": 2,
+        "count": 60,
+        "mean": 4084520.7666666666,
+        "median": 4094048,
+        "p95": 4703409,
+        "max": 4739294
+      },
+      {
+        "round": 3,
+        "count": 60,
+        "mean": 4198370.866666666,
+        "median": 4198724,
+        "p95": 4925665,
+        "max": 5393078
+      }
+    ],
+    "diceActionsOverBudget": 0
+  },
+  "after": {
+    "games": 20,
+    "wins": 1,
+    "meanScore": 35.65,
+    "minimumScore": 21,
+    "maximumScore": 47,
+    "nodes": 107560122,
+    "decisions": 1461,
+    "diceNodes": 91607816,
+    "diceCoreMs": {
+      "count": 180,
+      "mean": 4130.021404305572,
+      "median": 4400.12266500009,
+      "p95": 4940.239664999535,
+      "max": 4940.615333999856
+    },
+    "diceWallMs": {
+      "count": 180,
+      "mean": 4130.484730944447,
+      "median": 4400.589165999962,
+      "p95": 4940.916706999997,
+      "max": 4941.5263339999365
+    },
+    "diceCpuMs": {
+      "count": 180,
+      "mean": 4111.284672222222,
+      "median": 4379.972,
+      "p95": 4917.9980000000005,
+      "max": 4934.620999999999
+    },
+    "diceWorlds": {
+      "count": 180,
+      "mean": 244.63888888888889,
+      "median": 4,
+      "p95": 228,
+      "max": 17350
+    },
+    "diceTreeEvaluations": {
+      "count": 180,
+      "mean": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "diceNodesByRound": [
+      {
+        "round": 1,
+        "count": 60,
+        "mean": 507729.55,
+        "median": 499380,
+        "p95": 558749,
+        "max": 575706
+      },
+      {
+        "round": 2,
+        "count": 60,
+        "mean": 518294.88333333336,
+        "median": 506874,
+        "p95": 579555,
+        "max": 590699
+      },
+      {
+        "round": 3,
+        "count": 60,
+        "mean": 500772.5,
+        "median": 539856,
+        "p95": 1446488,
+        "max": 2384301
+      }
+    ],
+    "diceActionsOverBudget": 0
+  }
+}
+{ games: 20, transitions: 3632, passed: true }
+{"time":"2026-11-04T17:22:36.779Z","type":"evaluation-complete","elapsedHours":2.5051005555555554,"metrics":{"scheduled_hour":2,"wins":1,"win_rate":0.05,"mean_score":35.65,"baseline_mean_score":59.85,"mean_difference":-24.2,"dice_ms":4130.021404305572,"over_budget":0},"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/evaluations/hour-02"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":9}
+{"seed":1000080,"scores":[61,90],"completed":1,"elapsedMs":105351}
+{"seed":1000081,"scores":[56,50],"completed":2,"elapsedMs":104638}
+{"seed":1000082,"scores":[30,38],"completed":3,"elapsedMs":84861}
+{"seed":1000083,"scores":[39,49],"completed":4,"elapsedMs":107360}
+{"seed":1000084,"scores":[28,60],"completed":5,"elapsedMs":88146}
+{"seed":1000085,"scores":[27,36],"completed":6,"elapsedMs":99104}
+{"seed":1000086,"scores":[27,34],"completed":7,"elapsedMs":90359}
+{"seed":1000087,"scores":[28,29],"completed":8,"elapsedMs":85402}
+{"seed":1000088,"scores":[46,55],"completed":9,"elapsedMs":99651}
+{"seed":1000089,"scores":[32,35],"completed":10,"elapsedMs":95248}
+{"games": 153, "trainRows": 17036, "validationRMSE": 12.055174827575684, "architecture": [4096, 16, 7], "pureLearned": true}
+/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0009/after.wasm
+{ checked: 1124, predictions: 616, passed: true }
+{"time":"2026-11-04T17:38:48.204Z","type":"checkpoint","elapsedHours":2.7749408333333334,"metrics":{"generation":9,"training_games":83,"buffer_games":83,"validation_rmse":12.055174827575684},"model":"1eb12ba111dce36b4933ef81d74d8937ada7ffbbffdbf76084a285834ecd9b12"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":10}
+{"seed":1000090,"scores":[46,39],"completed":1,"elapsedMs":94187}
+{"seed":1000091,"scores":[57,50],"completed":2,"elapsedMs":104085}
+{"seed":1000092,"scores":[38,58],"completed":3,"elapsedMs":93994}
+{"seed":1000093,"scores":[37,36],"completed":4,"elapsedMs":99113}
+{"seed":1000094,"scores":[41,36],"completed":5,"elapsedMs":85426}
+{"seed":1000095,"scores":[38,44],"completed":6,"elapsedMs":95315}
+{"seed":1000096,"scores":[32,53],"completed":7,"elapsedMs":93491}
+{"seed":1000097,"scores":[38,37],"completed":8,"elapsedMs":102433}
+{"seed":1000098,"scores":[47,41],"completed":9,"elapsedMs":95251}
+{"seed":1000099,"scores":[23,36],"completed":10,"elapsedMs":91436}
+{"games": 163, "trainRows": 18158, "validationRMSE": 12.609212875366211, "architecture": [4096, 16, 7], "pureLearned": true}
+/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0010/after.wasm
+{ checked: 1124, predictions: 616, passed: true }
+{"time":"2026-11-04T17:54:54.529Z","type":"checkpoint","elapsedHours":3.0433644444444443,"metrics":{"generation":10,"training_games":93,"buffer_games":93,"validation_rmse":12.609212875366211},"model":"f3e8e3de5cf6ee749e7ca902d857c8fd8e98c6993398b131a4944eca421889cb"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":11}
+{"seed":1000100,"scores":[39,58],"completed":1,"elapsedMs":91924}
+{"seed":1000101,"scores":[55,39],"completed":2,"elapsedMs":94746}
+{"seed":1000102,"scores":[40,35],"completed":3,"elapsedMs":91375}
+{"seed":1000103,"scores":[40,41],"completed":4,"elapsedMs":95841}
+{"seed":1000104,"scores":[39,68],"completed":5,"elapsedMs":92193}
+{"seed":1000105,"scores":[28,40],"completed":6,"elapsedMs":88073}
+{"seed":1000106,"scores":[46,40],"completed":7,"elapsedMs":91408}
+{"seed":1000107,"scores":[39,29],"completed":8,"elapsedMs":87017}
+{"seed":1000108,"scores":[45,82],"completed":9,"elapsedMs":98654}
+{"seed":1000109,"scores":[23,24],"completed":10,"elapsedMs":89223}
+{"games": 170, "trainRows": 19012, "validationRMSE": 12.67861557006836, "architecture": [4096, 16, 7], "pureLearned": true}
+/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0011/after.wasm
+{ checked: 1124, predictions: 616, passed: true }
+{"time":"2026-11-04T18:10:26.770Z","type":"checkpoint","elapsedHours":3.3023202777777776,"metrics":{"generation":11,"training_games":103,"buffer_games":100,"validation_rmse":12.67861557006836},"model":"abb2774728abef9e6e0212e54fa7d7917bcb5f3c2aa876190c21bde360612b43"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":12}
+{"seed":1000110,"scores":[37,31],"completed":1,"elapsedMs":90904}
+{"seed":1000111,"scores":[49,20],"completed":2,"elapsedMs":94159}
+{"seed":1000112,"scores":[57,69],"completed":3,"elapsedMs":89896}
+{"seed":1000113,"scores":[34,45],"completed":4,"elapsedMs":99091}
+{"seed":1000114,"scores":[19,40],"completed":5,"elapsedMs":89184}
+{"seed":1000115,"scores":[50,43],"completed":6,"elapsedMs":95812}
+{"seed":1000116,"scores":[53,43],"completed":7,"elapsedMs":102747}
+{"seed":1000117,"scores":[32,49],"completed":8,"elapsedMs":94740}
+{"seed":1000118,"scores":[34,40],"completed":9,"elapsedMs":85386}
+{"seed":1000119,"scores":[35,41],"completed":10,"elapsedMs":102148}
+{"games": 170, "trainRows": 19020, "validationRMSE": 12.683411598205566, "architecture": [4096, 16, 7], "pureLearned": true}
+/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0012/after.wasm
+{ checked: 1124, predictions: 616, passed: true }
+{"time":"2026-11-04T18:26:24.903Z","type":"checkpoint","elapsedHours":3.568468333333333,"metrics":{"generation":12,"training_games":113,"buffer_games":100,"validation_rmse":12.683411598205566},"model":"510f4dea5e0cebdb136e49bed86f976c839fc2a3d8730bae77d173e91d0a63c3"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":13}
+{"seed":1000120,"scores":[36,70],"completed":1,"elapsedMs":102084}
+{"seed":1000121,"scores":[50,35],"completed":2,"elapsedMs":94724}
+{"seed":1000122,"scores":[40,38],"completed":3,"elapsedMs":108311}
+{"seed":1000123,"scores":[33,32],"completed":4,"elapsedMs":97474}
+{"seed":1000124,"scores":[52,74],"completed":5,"elapsedMs":105781}
+{"seed":1000125,"scores":[32,46],"completed":6,"elapsedMs":98581}
+{"seed":1000126,"scores":[30,47],"completed":7,"elapsedMs":94714}
+{"seed":1000127,"scores":[29,45],"completed":8,"elapsedMs":98019}
+{"seed":1000128,"scores":[48,48],"completed":9,"elapsedMs":104483}
+{"seed":1000129,"scores":[46,33],"completed":10,"elapsedMs":99123}
+{"games": 170, "trainRows": 19062, "validationRMSE": 13.061976432800293, "architecture": [4096, 16, 7], "pureLearned": true}
+/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0013/after.wasm
+{ checked: 1124, predictions: 616, passed: true }
+{"time":"2026-11-04T18:43:20.379Z","type":"checkpoint","elapsedHours":3.850545,"metrics":{"generation":13,"training_games":123,"buffer_games":100,"validation_rmse":13.061976432800293},"model":"03dd4c04c7c57eac7430e86b3b92579028c744e45398ebb88742026467fa6f2a"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":14}
+{"seed":1000130,"scores":[34,30],"completed":1,"elapsedMs":84823}
+{"seed":1000131,"scores":[47,33],"completed":2,"elapsedMs":91449}
+{"seed":1000132,"scores":[30,51],"completed":3,"elapsedMs":93368}
+{"seed":1000133,"scores":[34,31],"completed":4,"elapsedMs":96403}
+{"games": 170, "trainRows": 19072, "validationRMSE": 13.115152359008789, "architecture": [4096, 16, 7], "pureLearned": true}
+/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0014/after.wasm
+{ checked: 1124, predictions: 616, passed: true }
+{"time":"2026-11-04T18:49:38.098Z","type":"checkpoint","elapsedHours":3.9554669444444444,"metrics":{"generation":14,"training_games":127,"buffer_games":100,"validation_rmse":13.115152359008789},"model":"a66e8b724e636dd1e72f44e7650977c9bc35971cb2a648a249db983b7bdabdcd"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":15}
+{"time":"2026-11-04T18:52:18.422Z","type":"evaluation-start","elapsedHours":4.000001388888889,"metrics":{"scheduled_hour":4,"games":20},"model":"a66e8b724e636dd1e72f44e7650977c9bc35971cb2a648a249db983b7bdabdcd"}
+{"progress":1,"seed":2000010,"currentSeat":0,"completedRound":1,"elapsedMs":42579}
+{"progress":1,"seed":2000010,"currentSeat":0,"completedRound":2,"elapsedMs":76831}
+{"completed":1,"seed":2000010,"currentSeat":0,"scores":[48,58],"winnerVersion":"before","elapsedMs":99507}
+{"progress":2,"seed":2000010,"currentSeat":1,"completedRound":1,"elapsedMs":40810}
+{"progress":2,"seed":2000010,"currentSeat":1,"completedRound":2,"elapsedMs":77149}
+{"completed":2,"seed":2000010,"currentSeat":1,"scores":[64,46],"winnerVersion":"before","elapsedMs":99893}
+{"progress":3,"seed":2000011,"currentSeat":0,"completedRound":1,"elapsedMs":33219}
+{"progress":3,"seed":2000011,"currentSeat":0,"completedRound":2,"elapsedMs":67832}
+{"completed":3,"seed":2000011,"currentSeat":0,"scores":[41,57],"winnerVersion":"before","elapsedMs":89954}
+{"progress":4,"seed":2000011,"currentSeat":1,"completedRound":1,"elapsedMs":33004}
+{"progress":4,"seed":2000011,"currentSeat":1,"completedRound":2,"elapsedMs":63848}
+{"completed":4,"seed":2000011,"currentSeat":1,"scores":[51,37],"winnerVersion":"before","elapsedMs":86547}
+{"progress":5,"seed":2000012,"currentSeat":0,"completedRound":1,"elapsedMs":39638}
+{"progress":5,"seed":2000012,"currentSeat":0,"completedRound":2,"elapsedMs":70090}
+{"completed":5,"seed":2000012,"currentSeat":0,"scores":[22,57],"winnerVersion":"before","elapsedMs":97647}
+{"progress":6,"seed":2000012,"currentSeat":1,"completedRound":1,"elapsedMs":37679}
+{"progress":6,"seed":2000012,"currentSeat":1,"completedRound":2,"elapsedMs":67856}
+{"completed":6,"seed":2000012,"currentSeat":1,"scores":[53,27],"winnerVersion":"before","elapsedMs":94867}
+{"progress":7,"seed":2000013,"currentSeat":0,"completedRound":1,"elapsedMs":39307}
+{"progress":7,"seed":2000013,"currentSeat":0,"completedRound":2,"elapsedMs":75594}
+{"completed":7,"seed":2000013,"currentSeat":0,"scores":[36,53],"winnerVersion":"before","elapsedMs":97780}
+{"progress":8,"seed":2000013,"currentSeat":1,"completedRound":1,"elapsedMs":39466}
+{"progress":8,"seed":2000013,"currentSeat":1,"completedRound":2,"elapsedMs":75253}
+{"completed":8,"seed":2000013,"currentSeat":1,"scores":[55,43],"winnerVersion":"before","elapsedMs":97433}
+{"progress":9,"seed":2000014,"currentSeat":0,"completedRound":1,"elapsedMs":40181}
+{"progress":9,"seed":2000014,"currentSeat":0,"completedRound":2,"elapsedMs":71387}
+{"completed":9,"seed":2000014,"currentSeat":0,"scores":[24,54],"winnerVersion":"before","elapsedMs":95107}
+{"progress":10,"seed":2000014,"currentSeat":1,"completedRound":1,"elapsedMs":37669}
+{"progress":10,"seed":2000014,"currentSeat":1,"completedRound":2,"elapsedMs":72701}
+{"completed":10,"seed":2000014,"currentSeat":1,"scores":[72,38],"winnerVersion":"before","elapsedMs":95398}
+{"progress":11,"seed":2000015,"currentSeat":0,"completedRound":1,"elapsedMs":38541}
+{"progress":11,"seed":2000015,"currentSeat":0,"completedRound":2,"elapsedMs":70503}
+{"completed":11,"seed":2000015,"currentSeat":0,"scores":[49,71],"winnerVersion":"before","elapsedMs":93182}
+{"progress":12,"seed":2000015,"currentSeat":1,"completedRound":1,"elapsedMs":38168}
+{"progress":12,"seed":2000015,"currentSeat":1,"completedRound":2,"elapsedMs":72463}
+{"completed":12,"seed":2000015,"currentSeat":1,"scores":[60,19],"winnerVersion":"before","elapsedMs":95637}
+{"progress":13,"seed":2000016,"currentSeat":0,"completedRound":1,"elapsedMs":40044}
+{"progress":13,"seed":2000016,"currentSeat":0,"completedRound":2,"elapsedMs":69581}
+{"completed":13,"seed":2000016,"currentSeat":0,"scores":[30,58],"winnerVersion":"before","elapsedMs":92766}
+{"progress":14,"seed":2000016,"currentSeat":1,"completedRound":1,"elapsedMs":37252}
+{"progress":14,"seed":2000016,"currentSeat":1,"completedRound":2,"elapsedMs":66123}
+{"completed":14,"seed":2000016,"currentSeat":1,"scores":[70,39],"winnerVersion":"before","elapsedMs":93705}
+{"progress":15,"seed":2000017,"currentSeat":0,"completedRound":1,"elapsedMs":40031}
+{"progress":15,"seed":2000017,"currentSeat":0,"completedRound":2,"elapsedMs":76390}
+{"completed":15,"seed":2000017,"currentSeat":0,"scores":[45,73],"winnerVersion":"before","elapsedMs":99048}
+{"progress":16,"seed":2000017,"currentSeat":1,"completedRound":1,"elapsedMs":33332}
+{"progress":16,"seed":2000017,"currentSeat":1,"completedRound":2,"elapsedMs":68632}
+{"completed":16,"seed":2000017,"currentSeat":1,"scores":[71,34],"winnerVersion":"before","elapsedMs":91837}
+{"progress":17,"seed":2000018,"currentSeat":0,"completedRound":1,"elapsedMs":40725}
+{"progress":17,"seed":2000018,"currentSeat":0,"completedRound":2,"elapsedMs":69775}
+{"completed":17,"seed":2000018,"currentSeat":0,"scores":[32,53],"winnerVersion":"before","elapsedMs":92999}
+{"progress":18,"seed":2000018,"currentSeat":1,"completedRound":1,"elapsedMs":36506}
+{"progress":18,"seed":2000018,"currentSeat":1,"completedRound":2,"elapsedMs":63500}
+{"completed":18,"seed":2000018,"currentSeat":1,"scores":[78,36],"winnerVersion":"before","elapsedMs":91608}
+{"progress":19,"seed":2000019,"currentSeat":0,"completedRound":1,"elapsedMs":35331}
+{"progress":19,"seed":2000019,"currentSeat":0,"completedRound":2,"elapsedMs":70826}
+{"completed":19,"seed":2000019,"currentSeat":0,"scores":[26,59],"winnerVersion":"before","elapsedMs":97312}
+{"progress":20,"seed":2000019,"currentSeat":1,"completedRound":1,"elapsedMs":34236}
+{"progress":20,"seed":2000019,"currentSeat":1,"completedRound":2,"elapsedMs":61752}
+{"completed":20,"seed":2000019,"currentSeat":1,"scores":[61,31],"winnerVersion":"before","elapsedMs":84944}
+{
+  "complete": true,
+  "runPath": "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/evaluations/hour-04",
+  "before": {
+    "games": 20,
+    "wins": 20,
+    "meanScore": 61.4,
+    "minimumScore": 51,
+    "maximumScore": 78,
+    "nodes": 845315114,
+    "decisions": 2171,
+    "diceNodes": 717423019,
+    "diceCoreMs": {
+      "count": 180,
+      "mean": 4437.93943912221,
+      "median": 4400.0597510000225,
+      "p95": 4940.075206000096,
+      "max": 4940.122083000024
+    },
+    "diceWallMs": {
+      "count": 180,
+      "mean": 4438.566641361069,
+      "median": 4400.765873999917,
+      "p95": 4941.004874999868,
+      "max": 4941.5126669999445
+    },
+    "diceCpuMs": {
+      "count": 180,
+      "mean": 4418.295927777778,
+      "median": 4380.603999999999,
+      "p95": 4918.967,
+      "max": 4946.134000000001
+    },
+    "diceWorlds": {
+      "count": 180,
+      "mean": 2199.6944444444443,
+      "median": 90,
+      "p95": 3172,
+      "max": 260861
+    },
+    "diceTreeEvaluations": {
+      "count": 180,
+      "mean": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "diceNodesByRound": [
+      {
+        "round": 1,
+        "count": 60,
+        "mean": 4029575.283333333,
+        "median": 3975746,
+        "p95": 4618212,
+        "max": 4699879
+      },
+      {
+        "round": 2,
+        "count": 60,
+        "mean": 3967963.2666666666,
+        "median": 3950344,
+        "p95": 4381400,
+        "max": 4490503
+      },
+      {
+        "round": 3,
+        "count": 60,
+        "mean": 3959511.7666666666,
+        "median": 4113299,
+        "p95": 5018750,
+        "max": 9411009
+      }
+    ],
+    "diceActionsOverBudget": 0
+  },
+  "after": {
+    "games": 20,
+    "wins": 0,
+    "meanScore": 35.15,
+    "minimumScore": 19,
+    "maximumScore": 49,
+    "nodes": 113424151,
+    "decisions": 1473,
+    "diceNodes": 93490683,
+    "diceCoreMs": {
+      "count": 180,
+      "mean": 4269.473693377774,
+      "median": 4400.093208999955,
+      "p95": 4940.117540999898,
+      "max": 4940.668584000086
+    },
+    "diceWallMs": {
+      "count": 180,
+      "mean": 4269.914554461119,
+      "median": 4400.544749999652,
+      "p95": 4940.877292999532,
+      "max": 4941.215792000527
+    },
+    "diceCpuMs": {
+      "count": 180,
+      "mean": 4249.814961111109,
+      "median": 4380.227999999999,
+      "p95": 4918.251,
+      "max": 4919.7660000000005
+    },
+    "diceWorlds": {
+      "count": 180,
+      "mean": 230.23888888888888,
+      "median": 3,
+      "p95": 433,
+      "max": 27186
+    },
+    "diceTreeEvaluations": {
+      "count": 180,
+      "mean": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "diceNodesByRound": [
+      {
+        "round": 1,
+        "count": 60,
+        "mean": 522529.6666666667,
+        "median": 513675,
+        "p95": 584943,
+        "max": 598941
+      },
+      {
+        "round": 2,
+        "count": 60,
+        "mean": 529573.2166666667,
+        "median": 515429,
+        "p95": 587747,
+        "max": 592229
+      },
+      {
+        "round": 3,
+        "count": 60,
+        "mean": 506075.1666666667,
+        "median": 564721,
+        "p95": 807007,
+        "max": 1341510
+      }
+    ],
+    "diceActionsOverBudget": 0
+  }
+}
+{ games: 20, transitions: 3684, passed: true }
+{"time":"2026-11-04T19:23:47.563Z","type":"evaluation-complete","elapsedHours":4.524762777777778,"metrics":{"scheduled_hour":4,"wins":0,"win_rate":0,"mean_score":35.15,"baseline_mean_score":61.4,"mean_difference":-26.25,"dice_ms":4269.473693377774,"over_budget":0},"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/evaluations/hour-04"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":16}
+{"seed":1000140,"scores":[48,80],"completed":1,"elapsedMs":94787}
+{"seed":1000141,"scores":[31,37],"completed":2,"elapsedMs":98918}
+{"seed":1000142,"scores":[29,45],"completed":3,"elapsedMs":91378}
+{"seed":1000143,"scores":[35,26],"completed":4,"elapsedMs":85882}
+{"seed":1000144,"scores":[36,85],"completed":5,"elapsedMs":100540}
+{"seed":1000145,"scores":[25,47],"completed":6,"elapsedMs":95252}
+{"seed":1000146,"scores":[30,42],"completed":7,"elapsedMs":91395}
+{"seed":1000147,"scores":[57,46],"completed":8,"elapsedMs":104076}
+{"seed":1000148,"scores":[34,53],"completed":9,"elapsedMs":100779}
+{"seed":1000149,"scores":[31,39],"completed":10,"elapsedMs":90827}
+{"games": 170, "trainRows": 19072, "validationRMSE": 13.301379203796387, "architecture": [4096, 16, 7], "pureLearned": true}
+/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0015/after.wasm
+{ checked: 1124, predictions: 616, passed: true }
+{"time":"2026-11-04T19:39:53.517Z","type":"checkpoint","elapsedHours":4.793083333333334,"metrics":{"generation":15,"training_games":137,"buffer_games":100,"validation_rmse":13.301379203796387},"model":"efd4424d5700b2f84ffc81511ab0ee88d2b1100a61169329207d067059ad549a"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":17}
+{"seed":1000150,"scores":[27,48],"completed":1,"elapsedMs":86498}
+{"seed":1000151,"scores":[28,44],"completed":2,"elapsedMs":86438}
+{"seed":1000152,"scores":[30,45],"completed":3,"elapsedMs":92051}
+{"seed":1000153,"scores":[40,33],"completed":4,"elapsedMs":98070}
+{"seed":1000154,"scores":[29,40],"completed":5,"elapsedMs":103553}
+{"seed":1000155,"scores":[38,28],"completed":6,"elapsedMs":90311}
+{"seed":1000156,"scores":[39,50],"completed":7,"elapsedMs":91929}
+{"seed":1000157,"scores":[35,24],"completed":8,"elapsedMs":86479}
+{"seed":1000158,"scores":[35,29],"completed":9,"elapsedMs":89751}
+{"seed":1000159,"scores":[42,41],"completed":10,"elapsedMs":89801}
+{"games": 170, "trainRows": 19046, "validationRMSE": 12.511833190917969, "architecture": [4096, 16, 7], "pureLearned": true}
+/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0016/after.wasm
+{ checked: 1124, predictions: 616, passed: true }
+{"time":"2026-11-04T19:55:20.479Z","type":"checkpoint","elapsedHours":5.050572777777778,"metrics":{"generation":16,"training_games":147,"buffer_games":100,"validation_rmse":12.511833190917969},"model":"1c0267698367d8183ba5008ae1913f086f99a12b2ec79c49c3a6498be571d4f1"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":18}
+{"seed":1000160,"scores":[38,87],"completed":1,"elapsedMs":96655}
+{"seed":1000161,"scores":[52,29],"completed":2,"elapsedMs":103524}
+{"seed":1000162,"scores":[53,40],"completed":3,"elapsedMs":98604}
+{"seed":1000163,"scores":[30,32],"completed":4,"elapsedMs":89226}
+{"seed":1000164,"scores":[40,67],"completed":5,"elapsedMs":102962}
+{"seed":1000165,"scores":[54,43],"completed":6,"elapsedMs":99227}
+{"seed":1000166,"scores":[36,44],"completed":7,"elapsedMs":89767}
+{"seed":1000167,"scores":[63,33],"completed":8,"elapsedMs":97917}
+{"seed":1000168,"scores":[19,74],"completed":9,"elapsedMs":92066}
+{"seed":1000169,"scores":[23,44],"completed":10,"elapsedMs":95260}
+{"games": 170, "trainRows": 19030, "validationRMSE": 13.622252464294434, "architecture": [4096, 16, 7], "pureLearned": true}
+/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0017/after.wasm
+{ checked: 1124, predictions: 616, passed: true }
+{"time":"2026-11-04T20:11:37.888Z","type":"checkpoint","elapsedHours":5.322075277777778,"metrics":{"generation":17,"training_games":157,"buffer_games":100,"validation_rmse":13.622252464294434},"model":"8221d2fba9d37eecdee97cde825a1d37ec3e3d02c32a38b58948d2e7a8305a71"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":19}
+{"seed":1000170,"scores":[50,47],"completed":1,"elapsedMs":92496}
+{"seed":1000171,"scores":[30,37],"completed":2,"elapsedMs":90402}
+{"seed":1000172,"scores":[28,50],"completed":3,"elapsedMs":85693}
+{"seed":1000173,"scores":[38,30],"completed":4,"elapsedMs":94621}
+{"seed":1000174,"scores":[35,43],"completed":5,"elapsedMs":100731}
+{"seed":1000175,"scores":[48,40],"completed":6,"elapsedMs":91421}
+{"seed":1000176,"scores":[33,55],"completed":7,"elapsedMs":93025}
+{"seed":1000177,"scores":[36,33],"completed":8,"elapsedMs":90325}
+{"seed":1000178,"scores":[47,49],"completed":9,"elapsedMs":89829}
+{"seed":1000179,"scores":[35,42],"completed":10,"elapsedMs":94698}
+{"games": 170, "trainRows": 19032, "validationRMSE": 13.498056411743164, "architecture": [4096, 16, 7], "pureLearned": true}
+/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0018/after.wasm
+{ checked: 1124, predictions: 616, passed: true }
+{"time":"2026-11-04T20:27:13.236Z","type":"checkpoint","elapsedHours":5.581894166666666,"metrics":{"generation":18,"training_games":167,"buffer_games":100,"validation_rmse":13.498056411743164},"model":"97b3e28de7081bea00fb0ac3a9b8ab0dd200f3863400337a71c83a72876b6961"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":20}
+{"seed":1000180,"scores":[49,60],"completed":1,"elapsedMs":97321}
+{"seed":1000181,"scores":[29,60],"completed":2,"elapsedMs":87118}
+{"seed":1000182,"scores":[39,49],"completed":3,"elapsedMs":103076}
+{"seed":1000183,"scores":[43,58],"completed":4,"elapsedMs":99135}
+{"seed":1000184,"scores":[31,45],"completed":5,"elapsedMs":94811}
+{"seed":1000185,"scores":[38,18],"completed":6,"elapsedMs":98012}
+{"seed":1000186,"scores":[34,40],"completed":7,"elapsedMs":91524}
+{"seed":1000187,"scores":[29,44],"completed":8,"elapsedMs":94695}
+{"seed":1000188,"scores":[38,50],"completed":9,"elapsedMs":94691}
+{"seed":1000189,"scores":[27,28],"completed":10,"elapsedMs":94154}
+{"games": 170, "trainRows": 19026, "validationRMSE": 13.95544147491455, "architecture": [4096, 16, 7], "pureLearned": true}
+/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0019/after.wasm
+{ checked: 1124, predictions: 616, passed: true }
+{"time":"2026-11-04T20:43:19.978Z","type":"checkpoint","elapsedHours":5.850433611111111,"metrics":{"generation":19,"training_games":177,"buffer_games":100,"validation_rmse":13.95544147491455},"model":"2207a8ebb0521c983c33eb5589f1385c018b631ffa30da6a1244e1b1c9aade96"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":21}
+{"seed":1000190,"scores":[57,39],"completed":1,"elapsedMs":99145}
+{"seed":1000191,"scores":[37,50],"completed":2,"elapsedMs":91391}
+{"seed":1000192,"scores":[45,45],"completed":3,"elapsedMs":90854}
+{"seed":1000193,"scores":[25,43],"completed":4,"elapsedMs":90854}
+{"games": 170, "trainRows": 19044, "validationRMSE": 14.217796325683594, "architecture": [4096, 16, 7], "pureLearned": true}
+/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0020/after.wasm
+{ checked: 1124, predictions: 616, passed: true }
+{"time":"2026-11-04T20:49:44.006Z","type":"checkpoint","elapsedHours":5.957108055555556,"metrics":{"generation":20,"training_games":181,"buffer_games":100,"validation_rmse":14.217796325683594},"model":"5f485fa55f561d237a4049bfba3b22bb778eacc9439730ba30fe04458f7fc52a"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":22}
+{"time":"2026-11-04T20:52:18.421Z","type":"evaluation-start","elapsedHours":6.000001111111111,"metrics":{"scheduled_hour":6,"games":20},"model":"5f485fa55f561d237a4049bfba3b22bb778eacc9439730ba30fe04458f7fc52a"}
+{"progress":1,"seed":2000020,"currentSeat":0,"completedRound":1,"elapsedMs":40744}
+{"progress":1,"seed":2000020,"currentSeat":0,"completedRound":2,"elapsedMs":77098}
+{"completed":1,"seed":2000020,"currentSeat":0,"scores":[36,73],"winnerVersion":"before","elapsedMs":100294}
+{"progress":2,"seed":2000020,"currentSeat":1,"completedRound":1,"elapsedMs":40176}
+{"progress":2,"seed":2000020,"currentSeat":1,"completedRound":2,"elapsedMs":68241}
+{"completed":2,"seed":2000020,"currentSeat":1,"scores":[53,12],"winnerVersion":"before","elapsedMs":90356}
+{"progress":3,"seed":2000021,"currentSeat":0,"completedRound":1,"elapsedMs":40731}
+{"progress":3,"seed":2000021,"currentSeat":0,"completedRound":2,"elapsedMs":69907}
+{"completed":3,"seed":2000021,"currentSeat":0,"scores":[36,58],"winnerVersion":"before","elapsedMs":92038}
+{"progress":4,"seed":2000021,"currentSeat":1,"completedRound":1,"elapsedMs":37606}
+{"progress":4,"seed":2000021,"currentSeat":1,"completedRound":2,"elapsedMs":68913}
+{"completed":4,"seed":2000021,"currentSeat":1,"scores":[63,42],"winnerVersion":"before","elapsedMs":95949}
+{"progress":5,"seed":2000022,"currentSeat":0,"completedRound":1,"elapsedMs":37240}
+{"progress":5,"seed":2000022,"currentSeat":0,"completedRound":2,"elapsedMs":69169}
+{"completed":5,"seed":2000022,"currentSeat":0,"scores":[29,62],"winnerVersion":"before","elapsedMs":95656}
+{"progress":6,"seed":2000022,"currentSeat":1,"completedRound":1,"elapsedMs":40690}
+{"progress":6,"seed":2000022,"currentSeat":1,"completedRound":2,"elapsedMs":74567}
+{"completed":6,"seed":2000022,"currentSeat":1,"scores":[86,38],"winnerVersion":"before","elapsedMs":97759}
+{"progress":7,"seed":2000023,"currentSeat":0,"completedRound":1,"elapsedMs":40727}
+{"progress":7,"seed":2000023,"currentSeat":0,"completedRound":2,"elapsedMs":72504}
+{"completed":7,"seed":2000023,"currentSeat":0,"scores":[28,42],"winnerVersion":"before","elapsedMs":100056}
+{"progress":8,"seed":2000023,"currentSeat":1,"completedRound":1,"elapsedMs":40722}
+{"progress":8,"seed":2000023,"currentSeat":1,"completedRound":2,"elapsedMs":73190}
+{"completed":8,"seed":2000023,"currentSeat":1,"scores":[47,34],"winnerVersion":"before","elapsedMs":96451}
+{"progress":9,"seed":2000024,"currentSeat":0,"completedRound":1,"elapsedMs":37031}
+{"progress":9,"seed":2000024,"currentSeat":0,"completedRound":2,"elapsedMs":69592}
+{"completed":9,"seed":2000024,"currentSeat":0,"scores":[40,77],"winnerVersion":"before","elapsedMs":92782}
+{"progress":10,"seed":2000024,"currentSeat":1,"completedRound":1,"elapsedMs":33143}
+{"progress":10,"seed":2000024,"currentSeat":1,"completedRound":2,"elapsedMs":60659}
+{"completed":10,"seed":2000024,"currentSeat":1,"scores":[66,29],"winnerVersion":"before","elapsedMs":88237}
+{"progress":11,"seed":2000025,"currentSeat":0,"completedRound":1,"elapsedMs":42067}
+{"progress":11,"seed":2000025,"currentSeat":0,"completedRound":2,"elapsedMs":76675}
+{"completed":11,"seed":2000025,"currentSeat":0,"scores":[41,85],"winnerVersion":"before","elapsedMs":103720}
+{"progress":12,"seed":2000025,"currentSeat":1,"completedRound":1,"elapsedMs":41699}
+{"progress":12,"seed":2000025,"currentSeat":1,"completedRound":2,"elapsedMs":74118}
+{"completed":12,"seed":2000025,"currentSeat":1,"scores":[41,42],"winnerVersion":"after","elapsedMs":96728}
+{"progress":13,"seed":2000026,"currentSeat":0,"completedRound":1,"elapsedMs":35773}
+{"progress":13,"seed":2000026,"currentSeat":0,"completedRound":2,"elapsedMs":65166}
+{"completed":13,"seed":2000026,"currentSeat":0,"scores":[19,57],"winnerVersion":"before","elapsedMs":91645}
+{"progress":14,"seed":2000026,"currentSeat":1,"completedRound":1,"elapsedMs":35774}
+{"progress":14,"seed":2000026,"currentSeat":1,"completedRound":2,"elapsedMs":64643}
+{"completed":14,"seed":2000026,"currentSeat":1,"scores":[51,39],"winnerVersion":"before","elapsedMs":86803}
+{"progress":15,"seed":2000027,"currentSeat":0,"completedRound":1,"elapsedMs":39465}
+{"progress":15,"seed":2000027,"currentSeat":0,"completedRound":2,"elapsedMs":66996}
+{"completed":15,"seed":2000027,"currentSeat":0,"scores":[33,62],"winnerVersion":"before","elapsedMs":93495}
+{"progress":16,"seed":2000027,"currentSeat":1,"completedRound":1,"elapsedMs":33234}
+{"progress":16,"seed":2000027,"currentSeat":1,"completedRound":2,"elapsedMs":60767}
+{"completed":16,"seed":2000027,"currentSeat":1,"scores":[59,38],"winnerVersion":"before","elapsedMs":87253}
+{"progress":17,"seed":2000028,"currentSeat":0,"completedRound":1,"elapsedMs":34102}
+{"progress":17,"seed":2000028,"currentSeat":0,"completedRound":2,"elapsedMs":61076}
+{"completed":17,"seed":2000028,"currentSeat":0,"scores":[23,37],"winnerVersion":"before","elapsedMs":83697}
+{"progress":18,"seed":2000028,"currentSeat":1,"completedRound":1,"elapsedMs":36318}
+{"progress":18,"seed":2000028,"currentSeat":1,"completedRound":2,"elapsedMs":68230}
+{"completed":18,"seed":2000028,"currentSeat":1,"scores":[54,40],"winnerVersion":"before","elapsedMs":96344}
+{"progress":19,"seed":2000029,"currentSeat":0,"completedRound":1,"elapsedMs":38758}
+{"progress":19,"seed":2000029,"currentSeat":0,"completedRound":2,"elapsedMs":71478}
+{"completed":19,"seed":2000029,"currentSeat":0,"scores":[33,56],"winnerVersion":"before","elapsedMs":94685}
+{"progress":20,"seed":2000029,"currentSeat":1,"completedRound":1,"elapsedMs":39168}
+{"progress":20,"seed":2000029,"currentSeat":1,"completedRound":2,"elapsedMs":69349}
+{"completed":20,"seed":2000029,"currentSeat":1,"scores":[53,23],"winnerVersion":"before","elapsedMs":92008}
+{
+  "complete": true,
+  "runPath": "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/evaluations/hour-06",
+  "before": {
+    "games": 20,
+    "wins": 19,
+    "meanScore": 59.1,
+    "minimumScore": 37,
+    "maximumScore": 86,
+    "nodes": 851482836,
+    "decisions": 2111,
+    "diceNodes": 732789704,
+    "diceCoreMs": {
+      "count": 180,
+      "mean": 4477.055940016658,
+      "median": 4400.064460000489,
+      "p95": 4940.083124000172,
+      "max": 4940.120080999797
+    },
+    "diceWallMs": {
+      "count": 180,
+      "mean": 4477.686435755575,
+      "median": 4400.811708000023,
+      "p95": 4940.986415000167,
+      "max": 4941.873625999899
+    },
+    "diceCpuMs": {
+      "count": 180,
+      "mean": 4456.461211111114,
+      "median": 4380.305,
+      "p95": 4918.61,
+      "max": 4953.643000000001
+    },
+    "diceWorlds": {
+      "count": 180,
+      "mean": 1942.85,
+      "median": 93,
+      "p95": 2107,
+      "max": 265641
+    },
+    "diceTreeEvaluations": {
+      "count": 180,
+      "mean": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "diceNodesByRound": [
+      {
+        "round": 1,
+        "count": 60,
+        "mean": 4103062.8666666667,
+        "median": 4085324,
+        "p95": 4666732,
+        "max": 4755165
+      },
+      {
+        "round": 2,
+        "count": 60,
+        "mean": 4070643.3666666667,
+        "median": 4089287,
+        "p95": 4644240,
+        "max": 4775399
+      },
+      {
+        "round": 3,
+        "count": 60,
+        "mean": 4039455.5,
+        "median": 4127033,
+        "p95": 4767888,
+        "max": 9585441
+      }
+    ],
+    "diceActionsOverBudget": 0
+  },
+  "after": {
+    "games": 20,
+    "wins": 1,
+    "meanScore": 32.75,
+    "minimumScore": 12,
+    "maximumScore": 42,
+    "nodes": 112181335,
+    "decisions": 1301,
+    "diceNodes": 95534703,
+    "diceCoreMs": {
+      "count": 180,
+      "mean": 4329.515567877798,
+      "median": 4400.140374999959,
+      "p95": 4940.149917000206,
+      "max": 4940.729667000007
+    },
+    "diceWallMs": {
+      "count": 180,
+      "mean": 4329.920175538887,
+      "median": 4400.5694179998245,
+      "p95": 4940.824584999937,
+      "max": 4941.098749000346
+    },
+    "diceCpuMs": {
+      "count": 180,
+      "mean": 4309.5852388888925,
+      "median": 4379.828,
+      "p95": 4918.0689999999995,
+      "max": 4943.352
+    },
+    "diceWorlds": {
+      "count": 180,
+      "mean": 744.0166666666667,
+      "median": 3,
+      "p95": 858,
+      "max": 48617
+    },
+    "diceTreeEvaluations": {
+      "count": 180,
+      "mean": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "diceNodesByRound": [
+      {
+        "round": 1,
+        "count": 60,
+        "mean": 486861.61666666664,
+        "median": 478269,
+        "p95": 543913,
+        "max": 545591
+      },
+      {
+        "round": 2,
+        "count": 60,
+        "mean": 498803.26666666666,
+        "median": 485794,
+        "p95": 554539,
+        "max": 561268
+      },
+      {
+        "round": 3,
+        "count": 60,
+        "mean": 606580.1666666666,
+        "median": 545175,
+        "p95": 1840914,
+        "max": 2676147
+      }
+    ],
+    "diceActionsOverBudget": 0
+  }
+}
+{ games: 20, transitions: 3452, passed: true }
+{"time":"2026-11-04T21:23:36.188Z","type":"evaluation-complete","elapsedHours":6.5216030555555555,"metrics":{"scheduled_hour":6,"wins":1,"win_rate":0.05,"mean_score":32.75,"baseline_mean_score":59.1,"mean_difference":-26.35,"dice_ms":4329.515567877798,"over_budget":0},"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/evaluations/hour-06"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":23}
+{"seed":1000200,"scores":[25,74],"completed":1,"elapsedMs":98225}
+{"seed":1000201,"scores":[28,55],"completed":2,"elapsedMs":98818}
+{"seed":1000202,"scores":[66,34],"completed":3,"elapsedMs":95801}
+{"seed":1000203,"scores":[37,38],"completed":4,"elapsedMs":95261}
+{"seed":1000204,"scores":[39,69],"completed":5,"elapsedMs":92376}
+{"seed":1000205,"scores":[45,35],"completed":6,"elapsedMs":85956}
+{"seed":1000206,"scores":[26,21],"completed":7,"elapsedMs":94691}
+{"seed":1000207,"scores":[25,21],"completed":8,"elapsedMs":101987}
+{"seed":1000208,"scores":[39,69],"completed":9,"elapsedMs":95257}
+{"seed":1000209,"scores":[38,51],"completed":10,"elapsedMs":99650}
+{"games": 170, "trainRows": 19036, "validationRMSE": 15.139725685119629, "architecture": [4096, 16, 7], "pureLearned": true}
+/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0021/after.wasm
+{ checked: 1124, predictions: 616, passed: true }
+{"time":"2026-11-04T21:39:46.422Z","type":"checkpoint","elapsedHours":6.7911125,"metrics":{"generation":21,"training_games":191,"buffer_games":100,"validation_rmse":15.139725685119629},"model":"0b630550fcac6795dbee14129a5c68d051ffe8455466a8631fe83ee9f7b86fca"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":24}
+{"seed":1000210,"scores":[41,29],"completed":1,"elapsedMs":91434}
+{"seed":1000211,"scores":[44,46],"completed":2,"elapsedMs":95841}
+{"seed":1000212,"scores":[32,75],"completed":3,"elapsedMs":91773}
+{"seed":1000213,"scores":[28,24],"completed":4,"elapsedMs":97466}
+{"seed":1000214,"scores":[38,26],"completed":5,"elapsedMs":90859}
+{"seed":1000215,"scores":[47,74],"completed":6,"elapsedMs":99659}
+{"seed":1000216,"scores":[30,48],"completed":7,"elapsedMs":97636}
+{"seed":1000217,"scores":[42,42],"completed":8,"elapsedMs":98862}
+{"seed":1000218,"scores":[30,51],"completed":9,"elapsedMs":104141}
+{"seed":1000219,"scores":[49,36],"completed":10,"elapsedMs":94880}
+{"games": 170, "trainRows": 19030, "validationRMSE": 14.744483947753906, "architecture": [4096, 16, 7], "pureLearned": true}
+/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0022/after.wasm
+{ checked: 1124, predictions: 616, passed: true }
+{"time":"2026-11-04T21:56:01.141Z","type":"checkpoint","elapsedHours":7.061867777777778,"metrics":{"generation":22,"training_games":201,"buffer_games":100,"validation_rmse":14.744483947753906},"model":"f01245d3544146064691ef5fc5fd47cda67c42ba6d64c9b7946191df92cbc918"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":25}
+{"seed":1000220,"scores":[33,57],"completed":1,"elapsedMs":94192}
+{"seed":1000221,"scores":[43,37],"completed":2,"elapsedMs":99643}
+{"seed":1000222,"scores":[29,40],"completed":3,"elapsedMs":90281}
+{"seed":1000223,"scores":[31,33],"completed":4,"elapsedMs":85458}
+{"seed":1000224,"scores":[35,69],"completed":5,"elapsedMs":91423}
+{"seed":1000225,"scores":[41,50],"completed":6,"elapsedMs":100189}
+{"seed":1000226,"scores":[24,29],"completed":7,"elapsedMs":84838}
+{"seed":1000227,"scores":[35,46],"completed":8,"elapsedMs":94268}
+{"seed":1000228,"scores":[32,53],"completed":9,"elapsedMs":89747}
+{"seed":1000229,"scores":[28,29],"completed":10,"elapsedMs":90853}
+{"games": 170, "trainRows": 19032, "validationRMSE": 15.674756050109863, "architecture": [4096, 16, 7], "pureLearned": true}
+/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0023/after.wasm
+{ checked: 1124, predictions: 616, passed: true }
+{"time":"2026-11-04T22:11:34.113Z","type":"checkpoint","elapsedHours":7.321026666666667,"metrics":{"generation":23,"training_games":211,"buffer_games":100,"validation_rmse":15.674756050109863},"model":"8ed072afed096a24d09360bf20e40d765fe937ee864a0bf3314d7f15c48a598a"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":26}
+{"seed":1000230,"scores":[25,27],"completed":1,"elapsedMs":89200}
+{"seed":1000231,"scores":[57,44],"completed":2,"elapsedMs":95856}
+{"seed":1000232,"scores":[45,71],"completed":3,"elapsedMs":89953}
+{"seed":1000233,"scores":[38,40],"completed":4,"elapsedMs":95267}
+{"seed":1000234,"scores":[59,34],"completed":5,"elapsedMs":98612}
+{"seed":1000235,"scores":[36,48],"completed":6,"elapsedMs":99660}
+{"seed":1000236,"scores":[45,68],"completed":7,"elapsedMs":99106}
+{"seed":1000237,"scores":[32,55],"completed":8,"elapsedMs":89773}
+{"seed":1000238,"scores":[33,39],"completed":9,"elapsedMs":107350}
+{"seed":1000239,"scores":[58,28],"completed":10,"elapsedMs":87101}
+{"games": 170, "trainRows": 19032, "validationRMSE": 13.849104881286621, "architecture": [4096, 16, 7], "pureLearned": true}
+/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0024/after.wasm
+{ checked: 1124, predictions: 616, passed: true }
+{"time":"2026-11-04T22:27:38.145Z","type":"checkpoint","elapsedHours":7.588813333333333,"metrics":{"generation":24,"training_games":221,"buffer_games":100,"validation_rmse":13.849104881286621},"model":"7ad47fafbb9eaa42a7fd5b8e319f6b848861bf0dbb7ae7a947d108603321f41c"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":27}
+{"seed":1000240,"scores":[40,64],"completed":1,"elapsedMs":86375}
+{"seed":1000241,"scores":[34,47],"completed":2,"elapsedMs":99106}
+{"seed":1000242,"scores":[33,43],"completed":3,"elapsedMs":95347}
+{"seed":1000243,"scores":[32,37],"completed":4,"elapsedMs":92240}
+{"seed":1000244,"scores":[29,59],"completed":5,"elapsedMs":91465}
+{"seed":1000245,"scores":[48,37],"completed":6,"elapsedMs":104603}
+{"seed":1000246,"scores":[39,28],"completed":7,"elapsedMs":86018}
+{"seed":1000247,"scores":[38,36],"completed":8,"elapsedMs":95258}
+{"seed":1000248,"scores":[31,65],"completed":9,"elapsedMs":97529}
+{"seed":1000249,"scores":[43,33],"completed":10,"elapsedMs":108995}
+{"games": 170, "trainRows": 19054, "validationRMSE": 13.413872718811035, "architecture": [4096, 16, 7], "pureLearned": true}
+/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0025/after.wasm
+{ checked: 1124, predictions: 616, passed: true }
+{"time":"2026-11-04T22:43:47.270Z","type":"checkpoint","elapsedHours":7.858014722222222,"metrics":{"generation":25,"training_games":231,"buffer_games":100,"validation_rmse":13.413872718811035},"model":"15c6b0e872320da967323fb700946f336cc13cf72b3ee91b63d74f5d347a009f"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":28}
+{"seed":1000250,"scores":[42,31],"completed":1,"elapsedMs":94743}
+{"seed":1000251,"scores":[51,31],"completed":2,"elapsedMs":104049}
+{"seed":1000252,"scores":[46,81],"completed":3,"elapsedMs":107368}
+{"games": 170, "trainRows": 19052, "validationRMSE": 12.766945838928223, "architecture": [4096, 16, 7], "pureLearned": true}
+/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0026/after.wasm
+{ checked: 1124, predictions: 616, passed: true }
+{"time":"2026-11-04T22:49:05.210Z","type":"checkpoint","elapsedHours":7.946331388888889,"metrics":{"generation":26,"training_games":234,"buffer_games":100,"validation_rmse":12.766945838928223},"model":"4168dfb8f87d4b4577fc3ffb8c040cc2ff401803ed169c00112cec21f8966541"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":29}
+{"time":"2026-11-04T22:52:18.421Z","type":"evaluation-start","elapsedHours":8.00000111111111,"metrics":{"scheduled_hour":8,"games":20},"model":"4168dfb8f87d4b4577fc3ffb8c040cc2ff401803ed169c00112cec21f8966541"}
+{"progress":1,"seed":2000030,"currentSeat":0,"completedRound":1,"elapsedMs":40733}
+{"progress":1,"seed":2000030,"currentSeat":0,"completedRound":2,"elapsedMs":75410}
+{"completed":1,"seed":2000030,"currentSeat":0,"scores":[39,53],"winnerVersion":"before","elapsedMs":98659}
+{"progress":2,"seed":2000030,"currentSeat":1,"completedRound":1,"elapsedMs":42563}
+{"progress":2,"seed":2000030,"currentSeat":1,"completedRound":2,"elapsedMs":75353}
+{"completed":2,"seed":2000030,"currentSeat":1,"scores":[60,46],"winnerVersion":"before","elapsedMs":98551}
+{"progress":3,"seed":2000031,"currentSeat":0,"completedRound":1,"elapsedMs":33267}
+{"progress":3,"seed":2000031,"currentSeat":0,"completedRound":2,"elapsedMs":68493}
+{"completed":3,"seed":2000031,"currentSeat":0,"scores":[30,71],"winnerVersion":"before","elapsedMs":95010}
+{"progress":4,"seed":2000031,"currentSeat":1,"completedRound":1,"elapsedMs":37036}
+{"progress":4,"seed":2000031,"currentSeat":1,"completedRound":2,"elapsedMs":72834}
+{"completed":4,"seed":2000031,"currentSeat":1,"scores":[57,32],"winnerVersion":"before","elapsedMs":100384}
+{"progress":5,"seed":2000032,"currentSeat":0,"completedRound":1,"elapsedMs":40342}
+{"progress":5,"seed":2000032,"currentSeat":0,"completedRound":2,"elapsedMs":72269}
+{"completed":5,"seed":2000032,"currentSeat":0,"scores":[41,58],"winnerVersion":"before","elapsedMs":99300}
+{"progress":6,"seed":2000032,"currentSeat":1,"completedRound":1,"elapsedMs":32542}
+{"progress":6,"seed":2000032,"currentSeat":1,"completedRound":2,"elapsedMs":60065}
+{"completed":6,"seed":2000032,"currentSeat":1,"scores":[47,27],"winnerVersion":"before","elapsedMs":83254}
+{"progress":7,"seed":2000033,"currentSeat":0,"completedRound":1,"elapsedMs":42895}
+{"progress":7,"seed":2000033,"currentSeat":0,"completedRound":2,"elapsedMs":74813}
+{"completed":7,"seed":2000033,"currentSeat":0,"scores":[43,42],"winnerVersion":"after","elapsedMs":97992}
+{"progress":8,"seed":2000033,"currentSeat":1,"completedRound":1,"elapsedMs":37961}
+{"progress":8,"seed":2000033,"currentSeat":1,"completedRound":2,"elapsedMs":70933}
+{"completed":8,"seed":2000033,"currentSeat":1,"scores":[59,40],"winnerVersion":"before","elapsedMs":94656}
+{"progress":9,"seed":2000034,"currentSeat":0,"completedRound":1,"elapsedMs":34956}
+{"progress":9,"seed":2000034,"currentSeat":0,"completedRound":2,"elapsedMs":66350}
+{"completed":9,"seed":2000034,"currentSeat":0,"scores":[51,49],"winnerVersion":"after","elapsedMs":89570}
+{"progress":10,"seed":2000034,"currentSeat":1,"completedRound":1,"elapsedMs":45127}
+{"progress":10,"seed":2000034,"currentSeat":1,"completedRound":2,"elapsedMs":82020}
+{"completed":10,"seed":2000034,"currentSeat":1,"scores":[60,42],"winnerVersion":"before","elapsedMs":104693}
+{"progress":11,"seed":2000035,"currentSeat":0,"completedRound":1,"elapsedMs":34308}
+{"progress":11,"seed":2000035,"currentSeat":0,"completedRound":2,"elapsedMs":63420}
+{"completed":11,"seed":2000035,"currentSeat":0,"scores":[23,55],"winnerVersion":"before","elapsedMs":86036}
+{"progress":12,"seed":2000035,"currentSeat":1,"completedRound":1,"elapsedMs":33884}
+{"progress":12,"seed":2000035,"currentSeat":1,"completedRound":2,"elapsedMs":67458}
+{"completed":12,"seed":2000035,"currentSeat":1,"scores":[61,39],"winnerVersion":"before","elapsedMs":94488}
+{"progress":13,"seed":2000036,"currentSeat":0,"completedRound":1,"elapsedMs":39754}
+{"progress":13,"seed":2000036,"currentSeat":0,"completedRound":2,"elapsedMs":67274}
+{"completed":13,"seed":2000036,"currentSeat":0,"scores":[48,35],"winnerVersion":"after","elapsedMs":90003}
+{"progress":14,"seed":2000036,"currentSeat":1,"completedRound":1,"elapsedMs":41526}
+{"progress":14,"seed":2000036,"currentSeat":1,"completedRound":2,"elapsedMs":77628}
+{"completed":14,"seed":2000036,"currentSeat":1,"scores":[62,39],"winnerVersion":"before","elapsedMs":105755}
+{"progress":15,"seed":2000037,"currentSeat":0,"completedRound":1,"elapsedMs":33239}
+{"progress":15,"seed":2000037,"currentSeat":0,"completedRound":2,"elapsedMs":61893}
+{"completed":15,"seed":2000037,"currentSeat":0,"scores":[40,42],"winnerVersion":"before","elapsedMs":84546}
+{"progress":16,"seed":2000037,"currentSeat":1,"completedRound":1,"elapsedMs":32766}
+{"progress":16,"seed":2000037,"currentSeat":1,"completedRound":2,"elapsedMs":64688}
+{"completed":16,"seed":2000037,"currentSeat":1,"scores":[51,32],"winnerVersion":"before","elapsedMs":87957}
+{"progress":17,"seed":2000038,"currentSeat":0,"completedRound":1,"elapsedMs":33782}
+{"progress":17,"seed":2000038,"currentSeat":0,"completedRound":2,"elapsedMs":67179}
+{"completed":17,"seed":2000038,"currentSeat":0,"scores":[31,61],"winnerVersion":"before","elapsedMs":93660}
+{"progress":18,"seed":2000038,"currentSeat":1,"completedRound":1,"elapsedMs":37270}
+{"progress":18,"seed":2000038,"currentSeat":1,"completedRound":2,"elapsedMs":67604}
+{"completed":18,"seed":2000038,"currentSeat":1,"scores":[117,36],"winnerVersion":"before","elapsedMs":90309}
+{"progress":19,"seed":2000039,"currentSeat":0,"completedRound":1,"elapsedMs":34779}
+{"progress":19,"seed":2000039,"currentSeat":0,"completedRound":2,"elapsedMs":65368}
+{"completed":19,"seed":2000039,"currentSeat":0,"scores":[22,60],"winnerVersion":"before","elapsedMs":88033}
+{"progress":20,"seed":2000039,"currentSeat":1,"completedRound":1,"elapsedMs":32553}
+{"progress":20,"seed":2000039,"currentSeat":1,"completedRound":2,"elapsedMs":64502}
+{"completed":20,"seed":2000039,"currentSeat":1,"scores":[74,21],"winnerVersion":"before","elapsedMs":87155}
+{
+  "complete": true,
+  "runPath": "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/evaluations/hour-08",
+  "before": {
+    "games": 20,
+    "wins": 17,
+    "meanScore": 58.7,
+    "minimumScore": 35,
+    "maximumScore": 117,
+    "nodes": 852226585,
+    "decisions": 2077,
+    "diceNodes": 745639127,
+    "diceCoreMs": {
+      "count": 180,
+      "mean": 4549.6932424222405,
+      "median": 4400.0714159999625,
+      "p95": 4940.079543000029,
+      "max": 4940.162416999927
+    },
+    "diceWallMs": {
+      "count": 180,
+      "mean": 4550.338359638898,
+      "median": 4400.868208999978,
+      "p95": 4940.983208999969,
+      "max": 4941.500037000747
+    },
+    "diceCpuMs": {
+      "count": 180,
+      "mean": 4528.833677777774,
+      "median": 4380.251,
+      "p95": 4918.594999999999,
+      "max": 4941.150000000001
+    },
+    "diceWorlds": {
+      "count": 180,
+      "mean": 1262.4166666666667,
+      "median": 115,
+      "p95": 2313,
+      "max": 144441
+    },
+    "diceTreeEvaluations": {
+      "count": 180,
+      "mean": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "diceNodesByRound": [
+      {
+        "round": 1,
+        "count": 60,
+        "mean": 4120301.0166666666,
+        "median": 4133010,
+        "p95": 4684139,
+        "max": 4729375
+      },
+      {
+        "round": 2,
+        "count": 60,
+        "mean": 4097026.4,
+        "median": 4110156,
+        "p95": 4745378,
+        "max": 4794814
+      },
+      {
+        "round": 3,
+        "count": 60,
+        "mean": 4209991.366666666,
+        "median": 4207173,
+        "p95": 5107229,
+        "max": 6477929
+      }
+    ],
+    "diceActionsOverBudget": 0
+  },
+  "after": {
+    "games": 20,
+    "wins": 3,
+    "meanScore": 36.1,
+    "minimumScore": 21,
+    "maximumScore": 51,
+    "nodes": 131184487,
+    "decisions": 1431,
+    "diceNodes": 108532629,
+    "diceCoreMs": {
+      "count": 180,
+      "mean": 4181.47710850001,
+      "median": 4400.09933300002,
+      "p95": 4940.2522909999825,
+      "max": 4940.512038999936
+    },
+    "diceWallMs": {
+      "count": 180,
+      "mean": 4181.928954083325,
+      "median": 4400.515584999928,
+      "p95": 4941.017582,
+      "max": 4941.378459000029
+    },
+    "diceCpuMs": {
+      "count": 180,
+      "mean": 4162.028238888889,
+      "median": 4379.687000000001,
+      "p95": 4918.182000000002,
+      "max": 4950.756
+    },
+    "diceWorlds": {
+      "count": 180,
+      "mean": 2759.8277777777776,
+      "median": 4,
+      "p95": 363,
+      "max": 464394
+    },
+    "diceTreeEvaluations": {
+      "count": 180,
+      "mean": 0,
+      "median": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "diceNodesByRound": [
+      {
+        "round": 1,
+        "count": 60,
+        "mean": 575890.2,
+        "median": 570084,
+        "p95": 645495,
+        "max": 651624
+      },
+      {
+        "round": 2,
+        "count": 60,
+        "mean": 567738.05,
+        "median": 561736,
+        "p95": 629339,
+        "max": 646899
+      },
+      {
+        "round": 3,
+        "count": 60,
+        "mean": 665248.9,
+        "median": 604391,
+        "p95": 1266407,
+        "max": 9291768
+      }
+    ],
+    "diceActionsOverBudget": 0
+  }
+}
+{ games: 20, transitions: 3548, passed: true }
+{"time":"2026-11-04T23:23:30.250Z","type":"evaluation-complete","elapsedHours":8.519953611111111,"metrics":{"scheduled_hour":8,"wins":3,"win_rate":0.15,"mean_score":36.1,"baseline_mean_score":58.7,"mean_difference":-22.6,"dice_ms":4181.47710850001,"over_budget":0},"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/evaluations/hour-08"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":30}
+{"seed":1000260,"scores":[30,53],"completed":1,"elapsedMs":88768}
+{"seed":1000261,"scores":[17,30],"completed":2,"elapsedMs":85942}
+{"seed":1000262,"scores":[24,43],"completed":3,"elapsedMs":96794}
+{"seed":1000263,"scores":[30,30],"completed":4,"elapsedMs":88861}
+{"seed":1000264,"scores":[41,64],"completed":5,"elapsedMs":96514}
+{"seed":1000265,"scores":[29,57],"completed":6,"elapsedMs":94749}
+{"seed":1000266,"scores":[29,46],"completed":7,"elapsedMs":89835}
+{"seed":1000267,"scores":[54,34],"completed":8,"elapsedMs":90366}
+{"seed":1000268,"scores":[32,55],"completed":9,"elapsedMs":89665}
+{"seed":1000269,"scores":[39,30],"completed":10,"elapsedMs":94406}
+{"games": 170, "trainRows": 19080, "validationRMSE": 15.314711570739746, "architecture": [4096, 16, 7], "pureLearned": true}
+/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0027/after.wasm
+{ checked: 1124, predictions: 616, passed: true }
+{"time":"2026-11-04T23:38:58.544Z","type":"checkpoint","elapsedHours":8.777813055555555,"metrics":{"generation":27,"training_games":244,"buffer_games":100,"validation_rmse":15.314711570739746},"model":"9a17c2d0577a83337b066897e0713607763f81371337dae7952cab3861fec920"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":31}
+{"seed":1000270,"scores":[35,45],"completed":1,"elapsedMs":104072}
+{"seed":1000271,"scores":[30,23],"completed":2,"elapsedMs":98036}
+{"seed":1000272,"scores":[41,78],"completed":3,"elapsedMs":95272}
+{"seed":1000273,"scores":[15,35],"completed":4,"elapsedMs":85332}
+{"seed":1000274,"scores":[35,43],"completed":5,"elapsedMs":102959}
+{"seed":1000275,"scores":[28,27],"completed":6,"elapsedMs":85898}
+{"seed":1000276,"scores":[16,50],"completed":7,"elapsedMs":94164}
+{"seed":1000277,"scores":[59,37],"completed":8,"elapsedMs":102980}
+{"seed":1000278,"scores":[54,52],"completed":9,"elapsedMs":104100}
+{"seed":1000279,"scores":[37,32],"completed":10,"elapsedMs":94164}
+{"games": 170, "trainRows": 19070, "validationRMSE": 15.09122371673584, "architecture": [4096, 16, 7], "pureLearned": true}
+/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0028/after.wasm
+{ checked: 1124, predictions: 616, passed: true }
+{"time":"2026-11-04T23:55:17.737Z","type":"checkpoint","elapsedHours":9.049811111111111,"metrics":{"generation":28,"training_games":254,"buffer_games":100,"validation_rmse":15.09122371673584},"model":"bbe18398ace6aab5b120790492323e3a3bfc77a9f8c1cf6f5b074052ed020693"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":32}
+{"seed":1000280,"scores":[39,66],"completed":1,"elapsedMs":90504}
+{"seed":1000281,"scores":[35,43],"completed":2,"elapsedMs":105135}
+{"seed":1000282,"scores":[33,32],"completed":3,"elapsedMs":99713}
+{"seed":1000283,"scores":[33,43],"completed":4,"elapsedMs":95823}
+{"seed":1000284,"scores":[33,73],"completed":5,"elapsedMs":92793}
+{"seed":1000285,"scores":[39,25],"completed":6,"elapsedMs":98557}
+{"seed":1000286,"scores":[29,53],"completed":7,"elapsedMs":95352}
+{"seed":1000287,"scores":[34,37],"completed":8,"elapsedMs":98021}
+{"seed":1000288,"scores":[47,57],"completed":9,"elapsedMs":88359}
+{"seed":1000289,"scores":[32,32],"completed":10,"elapsedMs":94695}
+{"games": 170, "trainRows": 19076, "validationRMSE": 15.329292297363281, "architecture": [4096, 16, 7], "pureLearned": true}
+/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0029/after.wasm
+{ checked: 1124, predictions: 616, passed: true }
+{"time":"2026-11-05T00:11:29.620Z","type":"checkpoint","elapsedHours":9.319778611111111,"metrics":{"generation":29,"training_games":264,"buffer_games":100,"validation_rmse":15.329292297363281},"model":"ca3763bb4afb9e893eb813522c0a64b4a92585528269e72741bc536681deb61c"}
+{"report":"/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/index.html","sections":33}
+{"time":"2026-11-05T00:12:11.619Z","type":"stopped","elapsedHours":9.331445,"metrics":{},"error":"Error: selfplay exited SIGTERM"}

@@ -6,3 +6,7 @@ artifacts/
 # Local delivery copies, workbook render diagnostics and duplicate archives.
 outputs/
 audits/*.zip
+
+# SwanLab transport caches stay local; scientific metrics/replays/models are archived.
+audits/rl20h-20261104-neural/swanlog/
+audits/rl20h-20261104-neural/swanlab-settings/

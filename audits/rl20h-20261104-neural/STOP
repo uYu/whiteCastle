@@ -1,0 +1,5 @@
+{
+  "requestedBy": "user",
+  "requestedAt": "2026-11-05T00:12:11.614Z",
+  "reason": "Stop training and archive experiment before commit/push"
+}

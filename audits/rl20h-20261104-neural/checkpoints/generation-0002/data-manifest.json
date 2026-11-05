@@ -1,0 +1,26 @@
+{
+  "historical": "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/historical-trajectories.json.gz",
+  "replayFiles": [
+    "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/selfplay/generation-0001/data/game-1000000.json.gz",
+    "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/selfplay/generation-0001/data/game-1000001.json.gz",
+    "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/selfplay/generation-0001/data/game-1000002.json.gz",
+    "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/selfplay/generation-0001/data/game-1000003.json.gz",
+    "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/selfplay/generation-0001/data/game-1000004.json.gz",
+    "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/selfplay/generation-0001/data/game-1000005.json.gz",
+    "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/selfplay/generation-0001/data/game-1000006.json.gz",
+    "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/selfplay/generation-0001/data/game-1000007.json.gz",
+    "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/selfplay/generation-0001/data/game-1000008.json.gz",
+    "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/selfplay/generation-0001/data/game-1000009.json.gz",
+    "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/selfplay/generation-0002/data/game-1000010.json.gz",
+    "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/selfplay/generation-0002/data/game-1000011.json.gz",
+    "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/selfplay/generation-0002/data/game-1000012.json.gz",
+    "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/selfplay/generation-0002/data/game-1000013.json.gz",
+    "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/selfplay/generation-0002/data/game-1000014.json.gz",
+    "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/selfplay/generation-0002/data/game-1000015.json.gz",
+    "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/selfplay/generation-0002/data/game-1000016.json.gz",
+    "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/selfplay/generation-0002/data/game-1000017.json.gz",
+    "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/selfplay/generation-0002/data/game-1000018.json.gz",
+    "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/selfplay/generation-0002/data/game-1000019.json.gz"
+  ],
+  "previousModel": "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0001/model.json"
+}

@@ -1,0 +1,2921 @@
+{
+  "createdAt": "2026-11-05T00:11:19.028Z",
+  "status": {
+    "startedAt": "2026-11-04T14:52:18.416Z",
+    "startedAtMs": 1793803938417,
+    "nextGeneration": 29,
+    "nextEvaluation": 5,
+    "latest": "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/checkpoints/generation-0028/after.wasm",
+    "trainingGames": 254,
+    "generations": 28,
+    "evaluations": [
+      {
+        "hour": 2,
+        "folder": "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/evaluations/hour-02",
+        "modelSha256": "da4f655feb065f9b7e1592bcbb83419081b2eba5f37f8b261f45630fba49ed68",
+        "wins": 1,
+        "meanScore": 35.65,
+        "baselineMeanScore": 59.85,
+        "meanDifference": -24.2
+      },
+      {
+        "hour": 4,
+        "folder": "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/evaluations/hour-04",
+        "modelSha256": "a66e8b724e636dd1e72f44e7650977c9bc35971cb2a648a249db983b7bdabdcd",
+        "wins": 0,
+        "meanScore": 35.15,
+        "baselineMeanScore": 61.4,
+        "meanDifference": -26.25
+      },
+      {
+        "hour": 6,
+        "folder": "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/evaluations/hour-06",
+        "modelSha256": "5f485fa55f561d237a4049bfba3b22bb778eacc9439730ba30fe04458f7fc52a",
+        "wins": 1,
+        "meanScore": 32.75,
+        "baselineMeanScore": 59.1,
+        "meanDifference": -26.35
+      },
+      {
+        "hour": 8,
+        "folder": "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/evaluations/hour-08",
+        "modelSha256": "4168dfb8f87d4b4577fc3ffb8c040cc2ff401803ed169c00112cec21f8966541",
+        "wins": 3,
+        "meanScore": 36.1,
+        "baselineMeanScore": 58.7,
+        "meanDifference": -22.6
+      }
+    ],
+    "status": "running",
+    "pid": 63750,
+    "updatedAt": "2026-11-05T00:11:17.584Z",
+    "heartbeatAt": "2026-11-05T00:11:17.584Z",
+    "deadline": "2026-11-05T10:52:18.417Z",
+    "nextEvaluationAt": "2026-11-05T00:52:18.417Z",
+    "phase": "train",
+    "childCommand": "/Users/franzyu/Documents/script/whiteCastle/audits/rl20h-20261104-neural/runtime/scripts/train-neural-value.py"
+  },
+  "stages": [
+    {
+      "hour": 2,
+      "wins": 1,
+      "modelMean": 35.65,
+      "baselineMean": 59.85,
+      "difference": -24.2,
+      "coverage": {
+        "before": {
+          "legal": 5596,
+          "generated": 5585,
+          "compared": 5585,
+          "noCompleteComparison": 0,
+          "medianWorlds": 97,
+          "diceNodes": 742816310,
+          "meanDiceMs": 4556.06171101111
+        },
+        "after": {
+          "legal": 5174,
+          "generated": 5173,
+          "compared": 5173,
+          "noCompleteComparison": 0,
+          "medianWorlds": 3,
+          "diceNodes": 91607816,
+          "meanDiceMs": 4130.021404305572
+        }
+      },
+      "components": [
+        {
+          "label": "家族分",
+          "model": 5.65,
+          "baseline": 10.65
+        },
+        {
+          "label": "钱币与印章",
+          "model": 1.05,
+          "baseline": 0.6
+        },
+        {
+          "label": "剩余资源",
+          "model": 2.1,
+          "baseline": 1.2
+        },
+        {
+          "label": "岁时影响力",
+          "model": 0.15,
+          "baseline": 2.55
+        },
+        {
+          "label": "家臣",
+          "model": 13.6,
+          "baseline": 20.9
+        },
+        {
+          "label": "武士",
+          "model": 5.9,
+          "baseline": 10.85
+        },
+        {
+          "label": "园丁",
+          "model": 7.2,
+          "baseline": 13.1
+        }
+      ],
+      "validated": true
+    },
+    {
+      "hour": 4,
+      "wins": 0,
+      "modelMean": 35.15,
+      "baselineMean": 61.4,
+      "difference": -26.25,
+      "coverage": {
+        "before": {
+          "legal": 5808,
+          "generated": 5801,
+          "compared": 5801,
+          "noCompleteComparison": 0,
+          "medianWorlds": 84,
+          "diceNodes": 717423019,
+          "meanDiceMs": 4437.93943912221
+        },
+        "after": {
+          "legal": 5075,
+          "generated": 5074,
+          "compared": 5020,
+          "noCompleteComparison": 1,
+          "medianWorlds": 3,
+          "diceNodes": 93490683,
+          "meanDiceMs": 4269.473693377774
+        }
+      },
+      "components": [
+        {
+          "label": "家族分",
+          "model": 4.65,
+          "baseline": 7.65
+        },
+        {
+          "label": "钱币与印章",
+          "model": 0.5,
+          "baseline": 0.6
+        },
+        {
+          "label": "剩余资源",
+          "model": 2.05,
+          "baseline": 1.2
+        },
+        {
+          "label": "岁时影响力",
+          "model": 1.35,
+          "baseline": 2.25
+        },
+        {
+          "label": "家臣",
+          "model": 13.65,
+          "baseline": 18.95
+        },
+        {
+          "label": "武士",
+          "model": 4.45,
+          "baseline": 16.35
+        },
+        {
+          "label": "园丁",
+          "model": 8.5,
+          "baseline": 14.4
+        }
+      ],
+      "validated": true
+    },
+    {
+      "hour": 6,
+      "wins": 1,
+      "modelMean": 32.75,
+      "baselineMean": 59.1,
+      "difference": -26.35,
+      "coverage": {
+        "before": {
+          "legal": 5740,
+          "generated": 5712,
+          "compared": 5712,
+          "noCompleteComparison": 0,
+          "medianWorlds": 91,
+          "diceNodes": 732789704,
+          "meanDiceMs": 4477.055940016658
+        },
+        "after": {
+          "legal": 5311,
+          "generated": 5306,
+          "compared": 5306,
+          "noCompleteComparison": 0,
+          "medianWorlds": 3,
+          "diceNodes": 95534703,
+          "meanDiceMs": 4329.515567877798
+        }
+      },
+      "components": [
+        {
+          "label": "家族分",
+          "model": 4.45,
+          "baseline": 7.9
+        },
+        {
+          "label": "钱币与印章",
+          "model": 0.65,
+          "baseline": 0.65
+        },
+        {
+          "label": "剩余资源",
+          "model": 2.2,
+          "baseline": 2.1
+        },
+        {
+          "label": "岁时影响力",
+          "model": 1.2,
+          "baseline": 1.35
+        },
+        {
+          "label": "家臣",
+          "model": 15.6,
+          "baseline": 19.1
+        },
+        {
+          "label": "武士",
+          "model": 4.45,
+          "baseline": 14.35
+        },
+        {
+          "label": "园丁",
+          "model": 4.2,
+          "baseline": 13.65
+        }
+      ],
+      "validated": true
+    },
+    {
+      "hour": 8,
+      "wins": 3,
+      "modelMean": 36.1,
+      "baselineMean": 58.7,
+      "difference": -22.6,
+      "coverage": {
+        "before": {
+          "legal": 5656,
+          "generated": 5640,
+          "compared": 5640,
+          "noCompleteComparison": 0,
+          "medianWorlds": 106,
+          "diceNodes": 745639127,
+          "meanDiceMs": 4549.6932424222405
+        },
+        "after": {
+          "legal": 4994,
+          "generated": 4993,
+          "compared": 4993,
+          "noCompleteComparison": 0,
+          "medianWorlds": 4,
+          "diceNodes": 108532629,
+          "meanDiceMs": 4181.47710850001
+        }
+      },
+      "components": [
+        {
+          "label": "家族分",
+          "model": 5.45,
+          "baseline": 10.2
+        },
+        {
+          "label": "钱币与印章",
+          "model": 0.55,
+          "baseline": 0.9
+        },
+        {
+          "label": "剩余资源",
+          "model": 2.15,
+          "baseline": 1.7
+        },
+        {
+          "label": "岁时影响力",
+          "model": 0,
+          "baseline": 1.35
+        },
+        {
+          "label": "家臣",
+          "model": 13.35,
+          "baseline": 19.85
+        },
+        {
+          "label": "武士",
+          "model": 4.7,
+          "baseline": 13.6
+        },
+        {
+          "label": "园丁",
+          "model": 9.9,
+          "baseline": 11.1
+        }
+      ],
+      "validated": true
+    }
+  ],
+  "selectionPhaseCounts": {
+    "terminal-fit": 24,
+    "TD-lambda": 4
+  },
+  "games": [
+    {
+      "hour": 2,
+      "number": 1,
+      "seed": 2000000,
+      "currentSeat": 0,
+      "scores": [
+        46,
+        48
+      ],
+      "breakdown": [
+        {
+          "家族分": 8,
+          "钱币与印章": 1,
+          "剩余资源": 2,
+          "岁时影响力": 0,
+          "家臣": 19,
+          "武士": 16,
+          "园丁": 0
+        },
+        {
+          "家族分": 2,
+          "钱币与印章": 1,
+          "剩余资源": 1,
+          "岁时影响力": 0,
+          "家臣": 19,
+          "武士": 16,
+          "园丁": 9
+        }
+      ],
+      "replay": "evaluations/hour-02/replays/game-1.json",
+      "details": "evaluations/hour-02/games/game-1.json"
+    },
+    {
+      "hour": 2,
+      "number": 2,
+      "seed": 2000000,
+      "currentSeat": 1,
+      "scores": [
+        58,
+        42
+      ],
+      "breakdown": [
+        {
+          "家族分": 12,
+          "钱币与印章": 0,
+          "剩余资源": 2,
+          "岁时影响力": 3,
+          "家臣": 18,
+          "武士": 18,
+          "园丁": 5
+        },
+        {
+          "家族分": 9,
+          "钱币与印章": 1,
+          "剩余资源": 1,
+          "岁时影响力": 0,
+          "家臣": 13,
+          "武士": 15,
+          "园丁": 3
+        }
+      ],
+      "replay": "evaluations/hour-02/replays/game-2.json",
+      "details": "evaluations/hour-02/games/game-2.json"
+    },
+    {
+      "hour": 2,
+      "number": 3,
+      "seed": 2000001,
+      "currentSeat": 0,
+      "scores": [
+        32,
+        77
+      ],
+      "breakdown": [
+        {
+          "家族分": 1,
+          "钱币与印章": 0,
+          "剩余资源": 4,
+          "岁时影响力": 0,
+          "家臣": 10,
+          "武士": 6,
+          "园丁": 11
+        },
+        {
+          "家族分": 11,
+          "钱币与印章": 1,
+          "剩余资源": 1,
+          "岁时影响力": 6,
+          "家臣": 22,
+          "武士": 20,
+          "园丁": 16
+        }
+      ],
+      "replay": "evaluations/hour-02/replays/game-3.json",
+      "details": "evaluations/hour-02/games/game-3.json"
+    },
+    {
+      "hour": 2,
+      "number": 4,
+      "seed": 2000001,
+      "currentSeat": 1,
+      "scores": [
+        75,
+        43
+      ],
+      "breakdown": [
+        {
+          "家族分": 4,
+          "钱币与印章": 1,
+          "剩余资源": 1,
+          "岁时影响力": 3,
+          "家臣": 30,
+          "武士": 24,
+          "园丁": 12
+        },
+        {
+          "家族分": 6,
+          "钱币与印章": 0,
+          "剩余资源": 2,
+          "岁时影响力": 0,
+          "家臣": 21,
+          "武士": 3,
+          "园丁": 11
+        }
+      ],
+      "replay": "evaluations/hour-02/replays/game-4.json",
+      "details": "evaluations/hour-02/games/game-4.json"
+    },
+    {
+      "hour": 2,
+      "number": 5,
+      "seed": 2000002,
+      "currentSeat": 0,
+      "scores": [
+        32,
+        71
+      ],
+      "breakdown": [
+        {
+          "家族分": 4,
+          "钱币与印章": 2,
+          "剩余资源": 3,
+          "岁时影响力": 0,
+          "家臣": 10,
+          "武士": 10,
+          "园丁": 3
+        },
+        {
+          "家族分": 19,
+          "钱币与印章": 1,
+          "剩余资源": 1,
+          "岁时影响力": 3,
+          "家臣": 32,
+          "武士": 6,
+          "园丁": 9
+        }
+      ],
+      "replay": "evaluations/hour-02/replays/game-5.json",
+      "details": "evaluations/hour-02/games/game-5.json"
+    },
+    {
+      "hour": 2,
+      "number": 6,
+      "seed": 2000002,
+      "currentSeat": 1,
+      "scores": [
+        76,
+        47
+      ],
+      "breakdown": [
+        {
+          "家族分": 16,
+          "钱币与印章": 1,
+          "剩余资源": 2,
+          "岁时影响力": 3,
+          "家臣": 25,
+          "武士": 12,
+          "园丁": 17
+        },
+        {
+          "家族分": 9,
+          "钱币与印章": 1,
+          "剩余资源": 2,
+          "岁时影响力": 0,
+          "家臣": 18,
+          "武士": 12,
+          "园丁": 5
+        }
+      ],
+      "replay": "evaluations/hour-02/replays/game-6.json",
+      "details": "evaluations/hour-02/games/game-6.json"
+    },
+    {
+      "hour": 2,
+      "number": 7,
+      "seed": 2000003,
+      "currentSeat": 0,
+      "scores": [
+        39,
+        54
+      ],
+      "breakdown": [
+        {
+          "家族分": 0,
+          "钱币与印章": 3,
+          "剩余资源": 3,
+          "岁时影响力": 0,
+          "家臣": 14,
+          "武士": 4,
+          "园丁": 15
+        },
+        {
+          "家族分": 14,
+          "钱币与印章": 1,
+          "剩余资源": 1,
+          "岁时影响力": 3,
+          "家臣": 23,
+          "武士": 4,
+          "园丁": 8
+        }
+      ],
+      "replay": "evaluations/hour-02/replays/game-7.json",
+      "details": "evaluations/hour-02/games/game-7.json"
+    },
+    {
+      "hour": 2,
+      "number": 8,
+      "seed": 2000003,
+      "currentSeat": 1,
+      "scores": [
+        75,
+        47
+      ],
+      "breakdown": [
+        {
+          "家族分": 7,
+          "钱币与印章": 0,
+          "剩余资源": 0,
+          "岁时影响力": 3,
+          "家臣": 20,
+          "武士": 20,
+          "园丁": 25
+        },
+        {
+          "家族分": 8,
+          "钱币与印章": 1,
+          "剩余资源": 0,
+          "岁时影响力": 0,
+          "家臣": 19,
+          "武士": 12,
+          "园丁": 7
+        }
+      ],
+      "replay": "evaluations/hour-02/replays/game-8.json",
+      "details": "evaluations/hour-02/games/game-8.json"
+    },
+    {
+      "hour": 2,
+      "number": 9,
+      "seed": 2000004,
+      "currentSeat": 0,
+      "scores": [
+        36,
+        55
+      ],
+      "breakdown": [
+        {
+          "家族分": 2,
+          "钱币与印章": 1,
+          "剩余资源": 0,
+          "岁时影响力": 0,
+          "家臣": 21,
+          "武士": 12,
+          "园丁": 0
+        },
+        {
+          "家族分": 8,
+          "钱币与印章": 1,
+          "剩余资源": 2,
+          "岁时影响力": 3,
+          "家臣": 25,
+          "武士": 6,
+          "园丁": 10
+        }
+      ],
+      "replay": "evaluations/hour-02/replays/game-9.json",
+      "details": "evaluations/hour-02/games/game-9.json"
+    },
+    {
+      "hour": 2,
+      "number": 10,
+      "seed": 2000004,
+      "currentSeat": 1,
+      "scores": [
+        31,
+        42
+      ],
+      "breakdown": [
+        {
+          "家族分": 6,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 0,
+          "家臣": 19,
+          "武士": 2,
+          "园丁": 3
+        },
+        {
+          "家族分": 2,
+          "钱币与印章": 0,
+          "剩余资源": 4,
+          "岁时影响力": 0,
+          "家臣": 11,
+          "武士": 4,
+          "园丁": 21
+        }
+      ],
+      "replay": "evaluations/hour-02/replays/game-10.json",
+      "details": "evaluations/hour-02/games/game-10.json"
+    },
+    {
+      "hour": 2,
+      "number": 11,
+      "seed": 2000005,
+      "currentSeat": 0,
+      "scores": [
+        44,
+        65
+      ],
+      "breakdown": [
+        {
+          "家族分": 4,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 0,
+          "家臣": 17,
+          "武士": 6,
+          "园丁": 16
+        },
+        {
+          "家族分": 19,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 3,
+          "家臣": 14,
+          "武士": 6,
+          "园丁": 22
+        }
+      ],
+      "replay": "evaluations/hour-02/replays/game-11.json",
+      "details": "evaluations/hour-02/games/game-11.json"
+    },
+    {
+      "hour": 2,
+      "number": 12,
+      "seed": 2000005,
+      "currentSeat": 1,
+      "scores": [
+        65,
+        33
+      ],
+      "breakdown": [
+        {
+          "家族分": 10,
+          "钱币与印章": 0,
+          "剩余资源": 0,
+          "岁时影响力": 0,
+          "家臣": 22,
+          "武士": 6,
+          "园丁": 27
+        },
+        {
+          "家族分": 13,
+          "钱币与印章": 1,
+          "剩余资源": 5,
+          "岁时影响力": 0,
+          "家臣": 6,
+          "武士": 0,
+          "园丁": 8
+        }
+      ],
+      "replay": "evaluations/hour-02/replays/game-12.json",
+      "details": "evaluations/hour-02/games/game-12.json"
+    },
+    {
+      "hour": 2,
+      "number": 13,
+      "seed": 2000006,
+      "currentSeat": 0,
+      "scores": [
+        24,
+        49
+      ],
+      "breakdown": [
+        {
+          "家族分": 5,
+          "钱币与印章": 1,
+          "剩余资源": 1,
+          "岁时影响力": 0,
+          "家臣": 10,
+          "武士": 6,
+          "园丁": 1
+        },
+        {
+          "家族分": 11,
+          "钱币与印章": 1,
+          "剩余资源": 2,
+          "岁时影响力": 3,
+          "家臣": 18,
+          "武士": 9,
+          "园丁": 5
+        }
+      ],
+      "replay": "evaluations/hour-02/replays/game-13.json",
+      "details": "evaluations/hour-02/games/game-13.json"
+    },
+    {
+      "hour": 2,
+      "number": 14,
+      "seed": 2000006,
+      "currentSeat": 1,
+      "scores": [
+        53,
+        27
+      ],
+      "breakdown": [
+        {
+          "家族分": 13,
+          "钱币与印章": 0,
+          "剩余资源": 0,
+          "岁时影响力": 3,
+          "家臣": 19,
+          "武士": 8,
+          "园丁": 10
+        },
+        {
+          "家族分": 6,
+          "钱币与印章": 0,
+          "剩余资源": 2,
+          "岁时影响力": 0,
+          "家臣": 12,
+          "武士": 4,
+          "园丁": 3
+        }
+      ],
+      "replay": "evaluations/hour-02/replays/game-14.json",
+      "details": "evaluations/hour-02/games/game-14.json"
+    },
+    {
+      "hour": 2,
+      "number": 15,
+      "seed": 2000007,
+      "currentSeat": 0,
+      "scores": [
+        29,
+        40
+      ],
+      "breakdown": [
+        {
+          "家族分": 3,
+          "钱币与印章": 1,
+          "剩余资源": 2,
+          "岁时影响力": 0,
+          "家臣": 20,
+          "武士": 3,
+          "园丁": 0
+        },
+        {
+          "家族分": 13,
+          "钱币与印章": 0,
+          "剩余资源": 3,
+          "岁时影响力": 0,
+          "家臣": 14,
+          "武士": 0,
+          "园丁": 10
+        }
+      ],
+      "replay": "evaluations/hour-02/replays/game-15.json",
+      "details": "evaluations/hour-02/games/game-15.json"
+    },
+    {
+      "hour": 2,
+      "number": 16,
+      "seed": 2000007,
+      "currentSeat": 1,
+      "scores": [
+        49,
+        24
+      ],
+      "breakdown": [
+        {
+          "家族分": 12,
+          "钱币与印章": 0,
+          "剩余资源": 2,
+          "岁时影响力": 3,
+          "家臣": 13,
+          "武士": 4,
+          "园丁": 15
+        },
+        {
+          "家族分": 6,
+          "钱币与印章": 0,
+          "剩余资源": 2,
+          "岁时影响力": 0,
+          "家臣": 13,
+          "武士": 0,
+          "园丁": 3
+        }
+      ],
+      "replay": "evaluations/hour-02/replays/game-16.json",
+      "details": "evaluations/hour-02/games/game-16.json"
+    },
+    {
+      "hour": 2,
+      "number": 17,
+      "seed": 2000008,
+      "currentSeat": 0,
+      "scores": [
+        21,
+        60
+      ],
+      "breakdown": [
+        {
+          "家族分": 6,
+          "钱币与印章": 2,
+          "剩余资源": 3,
+          "岁时影响力": 0,
+          "家臣": 7,
+          "武士": 0,
+          "园丁": 3
+        },
+        {
+          "家族分": 10,
+          "钱币与印章": 3,
+          "剩余资源": 1,
+          "岁时影响力": 3,
+          "家臣": 23,
+          "武士": 12,
+          "园丁": 8
+        }
+      ],
+      "replay": "evaluations/hour-02/replays/game-17.json",
+      "details": "evaluations/hour-02/games/game-17.json"
+    },
+    {
+      "hour": 2,
+      "number": 18,
+      "seed": 2000008,
+      "currentSeat": 1,
+      "scores": [
+        62,
+        24
+      ],
+      "breakdown": [
+        {
+          "家族分": 7,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 3,
+          "家臣": 18,
+          "武士": 9,
+          "园丁": 24
+        },
+        {
+          "家族分": 4,
+          "钱币与印章": 2,
+          "剩余资源": 2,
+          "岁时影响力": 3,
+          "家臣": 9,
+          "武士": 0,
+          "园丁": 4
+        }
+      ],
+      "replay": "evaluations/hour-02/replays/game-18.json",
+      "details": "evaluations/hour-02/games/game-18.json"
+    },
+    {
+      "hour": 2,
+      "number": 19,
+      "seed": 2000009,
+      "currentSeat": 0,
+      "scores": [
+        42,
+        74
+      ],
+      "breakdown": [
+        {
+          "家族分": 8,
+          "钱币与印章": 4,
+          "剩余资源": 1,
+          "岁时影响力": 0,
+          "家臣": 11,
+          "武士": 3,
+          "园丁": 15
+        },
+        {
+          "家族分": 10,
+          "钱币与印章": 1,
+          "剩余资源": 2,
+          "岁时影响力": 3,
+          "家臣": 23,
+          "武士": 20,
+          "园丁": 15
+        }
+      ],
+      "replay": "evaluations/hour-02/replays/game-19.json",
+      "details": "evaluations/hour-02/games/game-19.json"
+    },
+    {
+      "hour": 2,
+      "number": 20,
+      "seed": 2000009,
+      "currentSeat": 1,
+      "scores": [
+        60,
+        39
+      ],
+      "breakdown": [
+        {
+          "家族分": 9,
+          "钱币与印章": 0,
+          "剩余资源": 0,
+          "岁时影响力": 3,
+          "家臣": 21,
+          "武士": 15,
+          "园丁": 12
+        },
+        {
+          "家族分": 9,
+          "钱币与印章": 0,
+          "剩余资源": 2,
+          "岁时影响力": 0,
+          "家臣": 11,
+          "武士": 2,
+          "园丁": 15
+        }
+      ],
+      "replay": "evaluations/hour-02/replays/game-20.json",
+      "details": "evaluations/hour-02/games/game-20.json"
+    },
+    {
+      "hour": 4,
+      "number": 1,
+      "seed": 2000010,
+      "currentSeat": 0,
+      "scores": [
+        48,
+        58
+      ],
+      "breakdown": [
+        {
+          "家族分": 6,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 3,
+          "家臣": 15,
+          "武士": 2,
+          "园丁": 21
+        },
+        {
+          "家族分": 8,
+          "钱币与印章": 1,
+          "剩余资源": 1,
+          "岁时影响力": 3,
+          "家臣": 17,
+          "武士": 6,
+          "园丁": 22
+        }
+      ],
+      "replay": "evaluations/hour-04/replays/game-1.json",
+      "details": "evaluations/hour-04/games/game-1.json"
+    },
+    {
+      "hour": 4,
+      "number": 2,
+      "seed": 2000010,
+      "currentSeat": 1,
+      "scores": [
+        64,
+        46
+      ],
+      "breakdown": [
+        {
+          "家族分": 4,
+          "钱币与印章": 0,
+          "剩余资源": 0,
+          "岁时影响力": 3,
+          "家臣": 20,
+          "武士": 12,
+          "园丁": 25
+        },
+        {
+          "家族分": 4,
+          "钱币与印章": 0,
+          "剩余资源": 2,
+          "岁时影响力": 3,
+          "家臣": 17,
+          "武士": 4,
+          "园丁": 16
+        }
+      ],
+      "replay": "evaluations/hour-04/replays/game-2.json",
+      "details": "evaluations/hour-04/games/game-2.json"
+    },
+    {
+      "hour": 4,
+      "number": 3,
+      "seed": 2000011,
+      "currentSeat": 0,
+      "scores": [
+        41,
+        57
+      ],
+      "breakdown": [
+        {
+          "家族分": 4,
+          "钱币与印章": 2,
+          "剩余资源": 1,
+          "岁时影响力": 3,
+          "家臣": 12,
+          "武士": 2,
+          "园丁": 17
+        },
+        {
+          "家族分": 8,
+          "钱币与印章": 1,
+          "剩余资源": 0,
+          "岁时影响力": 3,
+          "家臣": 18,
+          "武士": 12,
+          "园丁": 15
+        }
+      ],
+      "replay": "evaluations/hour-04/replays/game-3.json",
+      "details": "evaluations/hour-04/games/game-3.json"
+    },
+    {
+      "hour": 4,
+      "number": 4,
+      "seed": 2000011,
+      "currentSeat": 1,
+      "scores": [
+        51,
+        37
+      ],
+      "breakdown": [
+        {
+          "家族分": 5,
+          "钱币与印章": 1,
+          "剩余资源": 1,
+          "岁时影响力": 3,
+          "家臣": 17,
+          "武士": 12,
+          "园丁": 12
+        },
+        {
+          "家族分": 0,
+          "钱币与印章": 1,
+          "剩余资源": 2,
+          "岁时影响力": 0,
+          "家臣": 12,
+          "武士": 0,
+          "园丁": 22
+        }
+      ],
+      "replay": "evaluations/hour-04/replays/game-4.json",
+      "details": "evaluations/hour-04/games/game-4.json"
+    },
+    {
+      "hour": 4,
+      "number": 5,
+      "seed": 2000012,
+      "currentSeat": 0,
+      "scores": [
+        22,
+        57
+      ],
+      "breakdown": [
+        {
+          "家族分": 0,
+          "钱币与印章": 0,
+          "剩余资源": 2,
+          "岁时影响力": 0,
+          "家臣": 14,
+          "武士": 6,
+          "园丁": 0
+        },
+        {
+          "家族分": 6,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 0,
+          "家臣": 13,
+          "武士": 18,
+          "园丁": 19
+        }
+      ],
+      "replay": "evaluations/hour-04/replays/game-5.json",
+      "details": "evaluations/hour-04/games/game-5.json"
+    },
+    {
+      "hour": 4,
+      "number": 6,
+      "seed": 2000012,
+      "currentSeat": 1,
+      "scores": [
+        53,
+        27
+      ],
+      "breakdown": [
+        {
+          "家族分": 4,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 3,
+          "家臣": 13,
+          "武士": 10,
+          "园丁": 22
+        },
+        {
+          "家族分": 5,
+          "钱币与印章": 0,
+          "剩余资源": 2,
+          "岁时影响力": 0,
+          "家臣": 17,
+          "武士": 3,
+          "园丁": 0
+        }
+      ],
+      "replay": "evaluations/hour-04/replays/game-6.json",
+      "details": "evaluations/hour-04/games/game-6.json"
+    },
+    {
+      "hour": 4,
+      "number": 7,
+      "seed": 2000013,
+      "currentSeat": 0,
+      "scores": [
+        36,
+        53
+      ],
+      "breakdown": [
+        {
+          "家族分": 3,
+          "钱币与印章": 1,
+          "剩余资源": 2,
+          "岁时影响力": 0,
+          "家臣": 15,
+          "武士": 4,
+          "园丁": 11
+        },
+        {
+          "家族分": 7,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 3,
+          "家臣": 15,
+          "武士": 14,
+          "园丁": 13
+        }
+      ],
+      "replay": "evaluations/hour-04/replays/game-7.json",
+      "details": "evaluations/hour-04/games/game-7.json"
+    },
+    {
+      "hour": 4,
+      "number": 8,
+      "seed": 2000013,
+      "currentSeat": 1,
+      "scores": [
+        55,
+        43
+      ],
+      "breakdown": [
+        {
+          "家族分": 2,
+          "钱币与印章": 1,
+          "剩余资源": 2,
+          "岁时影响力": 3,
+          "家臣": 16,
+          "武士": 24,
+          "园丁": 7
+        },
+        {
+          "家族分": 7,
+          "钱币与印章": 0,
+          "剩余资源": 2,
+          "岁时影响力": 3,
+          "家臣": 18,
+          "武士": 3,
+          "园丁": 10
+        }
+      ],
+      "replay": "evaluations/hour-04/replays/game-8.json",
+      "details": "evaluations/hour-04/games/game-8.json"
+    },
+    {
+      "hour": 4,
+      "number": 9,
+      "seed": 2000014,
+      "currentSeat": 0,
+      "scores": [
+        24,
+        54
+      ],
+      "breakdown": [
+        {
+          "家族分": 4,
+          "钱币与印章": 0,
+          "剩余资源": 2,
+          "岁时影响力": 3,
+          "家臣": 8,
+          "武士": 2,
+          "园丁": 5
+        },
+        {
+          "家族分": 11,
+          "钱币与印章": 0,
+          "剩余资源": 0,
+          "岁时影响力": 3,
+          "家臣": 16,
+          "武士": 21,
+          "园丁": 3
+        }
+      ],
+      "replay": "evaluations/hour-04/replays/game-9.json",
+      "details": "evaluations/hour-04/games/game-9.json"
+    },
+    {
+      "hour": 4,
+      "number": 10,
+      "seed": 2000014,
+      "currentSeat": 1,
+      "scores": [
+        72,
+        38
+      ],
+      "breakdown": [
+        {
+          "家族分": 8,
+          "钱币与印章": 1,
+          "剩余资源": 2,
+          "岁时影响力": 3,
+          "家臣": 20,
+          "武士": 24,
+          "园丁": 14
+        },
+        {
+          "家族分": 4,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 0,
+          "家臣": 7,
+          "武士": 8,
+          "园丁": 18
+        }
+      ],
+      "replay": "evaluations/hour-04/replays/game-10.json",
+      "details": "evaluations/hour-04/games/game-10.json"
+    },
+    {
+      "hour": 4,
+      "number": 11,
+      "seed": 2000015,
+      "currentSeat": 0,
+      "scores": [
+        49,
+        71
+      ],
+      "breakdown": [
+        {
+          "家族分": 10,
+          "钱币与印章": 2,
+          "剩余资源": 4,
+          "岁时影响力": 3,
+          "家臣": 13,
+          "武士": 3,
+          "园丁": 14
+        },
+        {
+          "家族分": 16,
+          "钱币与印章": 1,
+          "剩余资源": 0,
+          "岁时影响力": 6,
+          "家臣": 25,
+          "武士": 15,
+          "园丁": 8
+        }
+      ],
+      "replay": "evaluations/hour-04/replays/game-11.json",
+      "details": "evaluations/hour-04/games/game-11.json"
+    },
+    {
+      "hour": 4,
+      "number": 12,
+      "seed": 2000015,
+      "currentSeat": 1,
+      "scores": [
+        60,
+        19
+      ],
+      "breakdown": [
+        {
+          "家族分": 8,
+          "钱币与印章": 0,
+          "剩余资源": 0,
+          "岁时影响力": 3,
+          "家臣": 21,
+          "武士": 18,
+          "园丁": 10
+        },
+        {
+          "家族分": 3,
+          "钱币与印章": 1,
+          "剩余资源": 4,
+          "岁时影响力": 0,
+          "家臣": 6,
+          "武士": 4,
+          "园丁": 1
+        }
+      ],
+      "replay": "evaluations/hour-04/replays/game-12.json",
+      "details": "evaluations/hour-04/games/game-12.json"
+    },
+    {
+      "hour": 4,
+      "number": 13,
+      "seed": 2000016,
+      "currentSeat": 0,
+      "scores": [
+        30,
+        58
+      ],
+      "breakdown": [
+        {
+          "家族分": 2,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 3,
+          "家臣": 18,
+          "武士": 6,
+          "园丁": 0
+        },
+        {
+          "家族分": 13,
+          "钱币与印章": 1,
+          "剩余资源": 4,
+          "岁时影响力": 0,
+          "家臣": 23,
+          "武士": 2,
+          "园丁": 15
+        }
+      ],
+      "replay": "evaluations/hour-04/replays/game-13.json",
+      "details": "evaluations/hour-04/games/game-13.json"
+    },
+    {
+      "hour": 4,
+      "number": 14,
+      "seed": 2000016,
+      "currentSeat": 1,
+      "scores": [
+        70,
+        39
+      ],
+      "breakdown": [
+        {
+          "家族分": 12,
+          "钱币与印章": 0,
+          "剩余资源": 2,
+          "岁时影响力": 3,
+          "家臣": 24,
+          "武士": 9,
+          "园丁": 20
+        },
+        {
+          "家族分": 9,
+          "钱币与印章": 0,
+          "剩余资源": 2,
+          "岁时影响力": 3,
+          "家臣": 18,
+          "武士": 0,
+          "园丁": 7
+        }
+      ],
+      "replay": "evaluations/hour-04/replays/game-14.json",
+      "details": "evaluations/hour-04/games/game-14.json"
+    },
+    {
+      "hour": 4,
+      "number": 15,
+      "seed": 2000017,
+      "currentSeat": 0,
+      "scores": [
+        45,
+        73
+      ],
+      "breakdown": [
+        {
+          "家族分": 8,
+          "钱币与印章": 1,
+          "剩余资源": 1,
+          "岁时影响力": 0,
+          "家臣": 22,
+          "武士": 8,
+          "园丁": 5
+        },
+        {
+          "家族分": 8,
+          "钱币与印章": 0,
+          "剩余资源": 3,
+          "岁时影响力": 0,
+          "家臣": 23,
+          "武士": 20,
+          "园丁": 19
+        }
+      ],
+      "replay": "evaluations/hour-04/replays/game-15.json",
+      "details": "evaluations/hour-04/games/game-15.json"
+    },
+    {
+      "hour": 4,
+      "number": 16,
+      "seed": 2000017,
+      "currentSeat": 1,
+      "scores": [
+        71,
+        34
+      ],
+      "breakdown": [
+        {
+          "家族分": 15,
+          "钱币与印章": 1,
+          "剩余资源": 1,
+          "岁时影响力": 3,
+          "家臣": 24,
+          "武士": 12,
+          "园丁": 15
+        },
+        {
+          "家族分": 5,
+          "钱币与印章": 0,
+          "剩余资源": 3,
+          "岁时影响力": 3,
+          "家臣": 9,
+          "武士": 8,
+          "园丁": 6
+        }
+      ],
+      "replay": "evaluations/hour-04/replays/game-16.json",
+      "details": "evaluations/hour-04/games/game-16.json"
+    },
+    {
+      "hour": 4,
+      "number": 17,
+      "seed": 2000018,
+      "currentSeat": 0,
+      "scores": [
+        32,
+        53
+      ],
+      "breakdown": [
+        {
+          "家族分": 0,
+          "钱币与印章": 1,
+          "剩余资源": 3,
+          "岁时影响力": 0,
+          "家臣": 9,
+          "武士": 12,
+          "园丁": 7
+        },
+        {
+          "家族分": 6,
+          "钱币与印章": 1,
+          "剩余资源": 3,
+          "岁时影响力": 0,
+          "家臣": 17,
+          "武士": 16,
+          "园丁": 10
+        }
+      ],
+      "replay": "evaluations/hour-04/replays/game-17.json",
+      "details": "evaluations/hour-04/games/game-17.json"
+    },
+    {
+      "hour": 4,
+      "number": 18,
+      "seed": 2000018,
+      "currentSeat": 1,
+      "scores": [
+        78,
+        36
+      ],
+      "breakdown": [
+        {
+          "家族分": 8,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 0,
+          "家臣": 26,
+          "武士": 28,
+          "园丁": 15
+        },
+        {
+          "家族分": 1,
+          "钱币与印章": 0,
+          "剩余资源": 3,
+          "岁时影响力": 0,
+          "家臣": 20,
+          "武士": 12,
+          "园丁": 0
+        }
+      ],
+      "replay": "evaluations/hour-04/replays/game-18.json",
+      "details": "evaluations/hour-04/games/game-18.json"
+    },
+    {
+      "hour": 4,
+      "number": 19,
+      "seed": 2000019,
+      "currentSeat": 0,
+      "scores": [
+        26,
+        59
+      ],
+      "breakdown": [
+        {
+          "家族分": 9,
+          "钱币与印章": 1,
+          "剩余资源": 2,
+          "岁时影响力": 0,
+          "家臣": 11,
+          "武士": 0,
+          "园丁": 3
+        },
+        {
+          "家族分": 0,
+          "钱币与印章": 1,
+          "剩余资源": 0,
+          "岁时影响力": 3,
+          "家臣": 15,
+          "武士": 30,
+          "园丁": 10
+        }
+      ],
+      "replay": "evaluations/hour-04/replays/game-19.json",
+      "details": "evaluations/hour-04/games/game-19.json"
+    },
+    {
+      "hour": 4,
+      "number": 20,
+      "seed": 2000019,
+      "currentSeat": 1,
+      "scores": [
+        61,
+        31
+      ],
+      "breakdown": [
+        {
+          "家族分": 4,
+          "钱币与印章": 2,
+          "剩余资源": 1,
+          "岁时影响力": 0,
+          "家臣": 16,
+          "武士": 24,
+          "园丁": 14
+        },
+        {
+          "家族分": 9,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 0,
+          "家臣": 12,
+          "武士": 2,
+          "园丁": 7
+        }
+      ],
+      "replay": "evaluations/hour-04/replays/game-20.json",
+      "details": "evaluations/hour-04/games/game-20.json"
+    },
+    {
+      "hour": 6,
+      "number": 1,
+      "seed": 2000020,
+      "currentSeat": 0,
+      "scores": [
+        36,
+        73
+      ],
+      "breakdown": [
+        {
+          "家族分": 4,
+          "钱币与印章": 0,
+          "剩余资源": 0,
+          "岁时影响力": 3,
+          "家臣": 13,
+          "武士": 8,
+          "园丁": 8
+        },
+        {
+          "家族分": 16,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 0,
+          "家臣": 21,
+          "武士": 15,
+          "园丁": 20
+        }
+      ],
+      "replay": "evaluations/hour-06/replays/game-1.json",
+      "details": "evaluations/hour-06/games/game-1.json"
+    },
+    {
+      "hour": 6,
+      "number": 2,
+      "seed": 2000020,
+      "currentSeat": 1,
+      "scores": [
+        53,
+        12
+      ],
+      "breakdown": [
+        {
+          "家族分": 7,
+          "钱币与印章": 0,
+          "剩余资源": 3,
+          "岁时影响力": 0,
+          "家臣": 18,
+          "武士": 12,
+          "园丁": 13
+        },
+        {
+          "家族分": 0,
+          "钱币与印章": 0,
+          "剩余资源": 3,
+          "岁时影响力": 0,
+          "家臣": 3,
+          "武士": 3,
+          "园丁": 3
+        }
+      ],
+      "replay": "evaluations/hour-06/replays/game-2.json",
+      "details": "evaluations/hour-06/games/game-2.json"
+    },
+    {
+      "hour": 6,
+      "number": 3,
+      "seed": 2000021,
+      "currentSeat": 0,
+      "scores": [
+        36,
+        58
+      ],
+      "breakdown": [
+        {
+          "家族分": 8,
+          "钱币与印章": 1,
+          "剩余资源": 3,
+          "岁时影响力": 3,
+          "家臣": 12,
+          "武士": 3,
+          "园丁": 6
+        },
+        {
+          "家族分": 0,
+          "钱币与印章": 3,
+          "剩余资源": 3,
+          "岁时影响力": 0,
+          "家臣": 15,
+          "武士": 30,
+          "园丁": 7
+        }
+      ],
+      "replay": "evaluations/hour-06/replays/game-3.json",
+      "details": "evaluations/hour-06/games/game-3.json"
+    },
+    {
+      "hour": 6,
+      "number": 4,
+      "seed": 2000021,
+      "currentSeat": 1,
+      "scores": [
+        63,
+        42
+      ],
+      "breakdown": [
+        {
+          "家族分": 11,
+          "钱币与印章": 1,
+          "剩余资源": 3,
+          "岁时影响力": 3,
+          "家臣": 21,
+          "武士": 12,
+          "园丁": 12
+        },
+        {
+          "家族分": 12,
+          "钱币与印章": 0,
+          "剩余资源": 4,
+          "岁时影响力": 0,
+          "家臣": 18,
+          "武士": 3,
+          "园丁": 5
+        }
+      ],
+      "replay": "evaluations/hour-06/replays/game-4.json",
+      "details": "evaluations/hour-06/games/game-4.json"
+    },
+    {
+      "hour": 6,
+      "number": 5,
+      "seed": 2000022,
+      "currentSeat": 0,
+      "scores": [
+        29,
+        62
+      ],
+      "breakdown": [
+        {
+          "家族分": 0,
+          "钱币与印章": 0,
+          "剩余资源": 0,
+          "岁时影响力": 3,
+          "家臣": 20,
+          "武士": 3,
+          "园丁": 3
+        },
+        {
+          "家族分": 15,
+          "钱币与印章": 0,
+          "剩余资源": 3,
+          "岁时影响力": 3,
+          "家臣": 23,
+          "武士": 8,
+          "园丁": 10
+        }
+      ],
+      "replay": "evaluations/hour-06/replays/game-5.json",
+      "details": "evaluations/hour-06/games/game-5.json"
+    },
+    {
+      "hour": 6,
+      "number": 6,
+      "seed": 2000022,
+      "currentSeat": 1,
+      "scores": [
+        86,
+        38
+      ],
+      "breakdown": [
+        {
+          "家族分": 21,
+          "钱币与印章": 0,
+          "剩余资源": 2,
+          "岁时影响力": 3,
+          "家臣": 16,
+          "武士": 24,
+          "园丁": 20
+        },
+        {
+          "家族分": 12,
+          "钱币与印章": 0,
+          "剩余资源": 5,
+          "岁时影响力": 0,
+          "家臣": 14,
+          "武士": 4,
+          "园丁": 3
+        }
+      ],
+      "replay": "evaluations/hour-06/replays/game-6.json",
+      "details": "evaluations/hour-06/games/game-6.json"
+    },
+    {
+      "hour": 6,
+      "number": 7,
+      "seed": 2000023,
+      "currentSeat": 0,
+      "scores": [
+        28,
+        42
+      ],
+      "breakdown": [
+        {
+          "家族分": 1,
+          "钱币与印章": 1,
+          "剩余资源": 3,
+          "岁时影响力": 3,
+          "家臣": 17,
+          "武士": 0,
+          "园丁": 3
+        },
+        {
+          "家族分": 2,
+          "钱币与印章": 1,
+          "剩余资源": 3,
+          "岁时影响力": 0,
+          "家臣": 9,
+          "武士": 15,
+          "园丁": 12
+        }
+      ],
+      "replay": "evaluations/hour-06/replays/game-7.json",
+      "details": "evaluations/hour-06/games/game-7.json"
+    },
+    {
+      "hour": 6,
+      "number": 8,
+      "seed": 2000023,
+      "currentSeat": 1,
+      "scores": [
+        47,
+        34
+      ],
+      "breakdown": [
+        {
+          "家族分": 2,
+          "钱币与印章": 1,
+          "剩余资源": 4,
+          "岁时影响力": 0,
+          "家臣": 13,
+          "武士": 15,
+          "园丁": 12
+        },
+        {
+          "家族分": 5,
+          "钱币与印章": 1,
+          "剩余资源": 2,
+          "岁时影响力": 0,
+          "家臣": 23,
+          "武士": 0,
+          "园丁": 3
+        }
+      ],
+      "replay": "evaluations/hour-06/replays/game-8.json",
+      "details": "evaluations/hour-06/games/game-8.json"
+    },
+    {
+      "hour": 6,
+      "number": 9,
+      "seed": 2000024,
+      "currentSeat": 0,
+      "scores": [
+        40,
+        77
+      ],
+      "breakdown": [
+        {
+          "家族分": 7,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 3,
+          "家臣": 23,
+          "武士": 3,
+          "园丁": 3
+        },
+        {
+          "家族分": 14,
+          "钱币与印章": 0,
+          "剩余资源": 2,
+          "岁时影响力": 3,
+          "家臣": 27,
+          "武士": 18,
+          "园丁": 13
+        }
+      ],
+      "replay": "evaluations/hour-06/replays/game-9.json",
+      "details": "evaluations/hour-06/games/game-9.json"
+    },
+    {
+      "hour": 6,
+      "number": 10,
+      "seed": 2000024,
+      "currentSeat": 1,
+      "scores": [
+        66,
+        29
+      ],
+      "breakdown": [
+        {
+          "家族分": 5,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 3,
+          "家臣": 23,
+          "武士": 24,
+          "园丁": 10
+        },
+        {
+          "家族分": 3,
+          "钱币与印章": 1,
+          "剩余资源": 0,
+          "岁时影响力": 0,
+          "家臣": 19,
+          "武士": 6,
+          "园丁": 0
+        }
+      ],
+      "replay": "evaluations/hour-06/replays/game-10.json",
+      "details": "evaluations/hour-06/games/game-10.json"
+    },
+    {
+      "hour": 6,
+      "number": 11,
+      "seed": 2000025,
+      "currentSeat": 0,
+      "scores": [
+        41,
+        85
+      ],
+      "breakdown": [
+        {
+          "家族分": 0,
+          "钱币与印章": 0,
+          "剩余资源": 2,
+          "岁时影响力": 0,
+          "家臣": 17,
+          "武士": 12,
+          "园丁": 10
+        },
+        {
+          "家族分": 14,
+          "钱币与印章": 0,
+          "剩余资源": 3,
+          "岁时影响力": 0,
+          "家臣": 15,
+          "武士": 30,
+          "园丁": 23
+        }
+      ],
+      "replay": "evaluations/hour-06/replays/game-11.json",
+      "details": "evaluations/hour-06/games/game-11.json"
+    },
+    {
+      "hour": 6,
+      "number": 12,
+      "seed": 2000025,
+      "currentSeat": 1,
+      "scores": [
+        41,
+        42
+      ],
+      "breakdown": [
+        {
+          "家族分": 2,
+          "钱币与印章": 1,
+          "剩余资源": 4,
+          "岁时影响力": 0,
+          "家臣": 12,
+          "武士": 12,
+          "园丁": 10
+        },
+        {
+          "家族分": 5,
+          "钱币与印章": 0,
+          "剩余资源": 4,
+          "岁时影响力": 0,
+          "家臣": 17,
+          "武士": 6,
+          "园丁": 10
+        }
+      ],
+      "replay": "evaluations/hour-06/replays/game-12.json",
+      "details": "evaluations/hour-06/games/game-12.json"
+    },
+    {
+      "hour": 6,
+      "number": 13,
+      "seed": 2000026,
+      "currentSeat": 0,
+      "scores": [
+        19,
+        57
+      ],
+      "breakdown": [
+        {
+          "家族分": 0,
+          "钱币与印章": 1,
+          "剩余资源": 2,
+          "岁时影响力": 0,
+          "家臣": 14,
+          "武士": 2,
+          "园丁": 0
+        },
+        {
+          "家族分": 11,
+          "钱币与印章": 0,
+          "剩余资源": 0,
+          "岁时影响力": 3,
+          "家臣": 22,
+          "武士": 6,
+          "园丁": 15
+        }
+      ],
+      "replay": "evaluations/hour-06/replays/game-13.json",
+      "details": "evaluations/hour-06/games/game-13.json"
+    },
+    {
+      "hour": 6,
+      "number": 14,
+      "seed": 2000026,
+      "currentSeat": 1,
+      "scores": [
+        51,
+        39
+      ],
+      "breakdown": [
+        {
+          "家族分": 3,
+          "钱币与印章": 0,
+          "剩余资源": 0,
+          "岁时影响力": 0,
+          "家臣": 24,
+          "武士": 9,
+          "园丁": 15
+        },
+        {
+          "家族分": 5,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 0,
+          "家臣": 17,
+          "武士": 9,
+          "园丁": 7
+        }
+      ],
+      "replay": "evaluations/hour-06/replays/game-14.json",
+      "details": "evaluations/hour-06/games/game-14.json"
+    },
+    {
+      "hour": 6,
+      "number": 15,
+      "seed": 2000027,
+      "currentSeat": 0,
+      "scores": [
+        33,
+        62
+      ],
+      "breakdown": [
+        {
+          "家族分": 6,
+          "钱币与印章": 1,
+          "剩余资源": 2,
+          "岁时影响力": 0,
+          "家臣": 17,
+          "武士": 6,
+          "园丁": 1
+        },
+        {
+          "家族分": 12,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 3,
+          "家臣": 28,
+          "武士": 6,
+          "园丁": 12
+        }
+      ],
+      "replay": "evaluations/hour-06/replays/game-15.json",
+      "details": "evaluations/hour-06/games/game-15.json"
+    },
+    {
+      "hour": 6,
+      "number": 16,
+      "seed": 2000027,
+      "currentSeat": 1,
+      "scores": [
+        59,
+        38
+      ],
+      "breakdown": [
+        {
+          "家族分": 12,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 0,
+          "家臣": 25,
+          "武士": 9,
+          "园丁": 12
+        },
+        {
+          "家族分": 7,
+          "钱币与印章": 0,
+          "剩余资源": 3,
+          "岁时影响力": 3,
+          "家臣": 18,
+          "武士": 2,
+          "园丁": 5
+        }
+      ],
+      "replay": "evaluations/hour-06/replays/game-16.json",
+      "details": "evaluations/hour-06/games/game-16.json"
+    },
+    {
+      "hour": 6,
+      "number": 17,
+      "seed": 2000028,
+      "currentSeat": 0,
+      "scores": [
+        23,
+        37
+      ],
+      "breakdown": [
+        {
+          "家族分": 3,
+          "钱币与印章": 2,
+          "剩余资源": 2,
+          "岁时影响力": 3,
+          "家臣": 12,
+          "武士": 1,
+          "园丁": 0
+        },
+        {
+          "家族分": 2,
+          "钱币与印章": 1,
+          "剩余资源": 2,
+          "岁时影响力": 0,
+          "家臣": 23,
+          "武士": 6,
+          "园丁": 3
+        }
+      ],
+      "replay": "evaluations/hour-06/replays/game-17.json",
+      "details": "evaluations/hour-06/games/game-17.json"
+    },
+    {
+      "hour": 6,
+      "number": 18,
+      "seed": 2000028,
+      "currentSeat": 1,
+      "scores": [
+        54,
+        40
+      ],
+      "breakdown": [
+        {
+          "家族分": 4,
+          "钱币与印章": 3,
+          "剩余资源": 0,
+          "岁时影响力": 0,
+          "家臣": 15,
+          "武士": 20,
+          "园丁": 12
+        },
+        {
+          "家族分": 11,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 3,
+          "家臣": 25,
+          "武士": 0,
+          "园丁": 0
+        }
+      ],
+      "replay": "evaluations/hour-06/replays/game-18.json",
+      "details": "evaluations/hour-06/games/game-18.json"
+    },
+    {
+      "hour": 6,
+      "number": 19,
+      "seed": 2000029,
+      "currentSeat": 0,
+      "scores": [
+        33,
+        56
+      ],
+      "breakdown": [
+        {
+          "家族分": 0,
+          "钱币与印章": 2,
+          "剩余资源": 2,
+          "岁时影响力": 0,
+          "家臣": 7,
+          "武士": 8,
+          "园丁": 14
+        },
+        {
+          "家族分": 3,
+          "钱币与印章": 1,
+          "剩余资源": 2,
+          "岁时影响力": 3,
+          "家臣": 18,
+          "武士": 12,
+          "园丁": 17
+        }
+      ],
+      "replay": "evaluations/hour-06/replays/game-19.json",
+      "details": "evaluations/hour-06/games/game-19.json"
+    },
+    {
+      "hour": 6,
+      "number": 20,
+      "seed": 2000029,
+      "currentSeat": 1,
+      "scores": [
+        53,
+        23
+      ],
+      "breakdown": [
+        {
+          "家族分": 2,
+          "钱币与印章": 1,
+          "剩余资源": 4,
+          "岁时影响力": 3,
+          "家臣": 14,
+          "武士": 4,
+          "园丁": 25
+        },
+        {
+          "家族分": 0,
+          "钱币与印章": 3,
+          "剩余资源": 4,
+          "岁时影响力": 0,
+          "家臣": 6,
+          "武士": 10,
+          "园丁": 0
+        }
+      ],
+      "replay": "evaluations/hour-06/replays/game-20.json",
+      "details": "evaluations/hour-06/games/game-20.json"
+    },
+    {
+      "hour": 8,
+      "number": 1,
+      "seed": 2000030,
+      "currentSeat": 0,
+      "scores": [
+        39,
+        53
+      ],
+      "breakdown": [
+        {
+          "家族分": 6,
+          "钱币与印章": 3,
+          "剩余资源": 3,
+          "岁时影响力": 0,
+          "家臣": 18,
+          "武士": 4,
+          "园丁": 5
+        },
+        {
+          "家族分": 17,
+          "钱币与印章": 0,
+          "剩余资源": 5,
+          "岁时影响力": 0,
+          "家臣": 14,
+          "武士": 2,
+          "园丁": 15
+        }
+      ],
+      "replay": "evaluations/hour-08/replays/game-1.json",
+      "details": "evaluations/hour-08/games/game-1.json"
+    },
+    {
+      "hour": 8,
+      "number": 2,
+      "seed": 2000030,
+      "currentSeat": 1,
+      "scores": [
+        60,
+        46
+      ],
+      "breakdown": [
+        {
+          "家族分": 9,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 0,
+          "家臣": 15,
+          "武士": 20,
+          "园丁": 15
+        },
+        {
+          "家族分": 5,
+          "钱币与印章": 0,
+          "剩余资源": 2,
+          "岁时影响力": 0,
+          "家臣": 13,
+          "武士": 4,
+          "园丁": 22
+        }
+      ],
+      "replay": "evaluations/hour-08/replays/game-2.json",
+      "details": "evaluations/hour-08/games/game-2.json"
+    },
+    {
+      "hour": 8,
+      "number": 3,
+      "seed": 2000031,
+      "currentSeat": 0,
+      "scores": [
+        30,
+        71
+      ],
+      "breakdown": [
+        {
+          "家族分": 2,
+          "钱币与印章": 0,
+          "剩余资源": 3,
+          "岁时影响力": 0,
+          "家臣": 6,
+          "武士": 3,
+          "园丁": 16
+        },
+        {
+          "家族分": 21,
+          "钱币与印章": 2,
+          "剩余资源": 3,
+          "岁时影响力": 0,
+          "家臣": 24,
+          "武士": 6,
+          "园丁": 15
+        }
+      ],
+      "replay": "evaluations/hour-08/replays/game-3.json",
+      "details": "evaluations/hour-08/games/game-3.json"
+    },
+    {
+      "hour": 8,
+      "number": 4,
+      "seed": 2000031,
+      "currentSeat": 1,
+      "scores": [
+        57,
+        32
+      ],
+      "breakdown": [
+        {
+          "家族分": 10,
+          "钱币与印章": 1,
+          "剩余资源": 2,
+          "岁时影响力": 3,
+          "家臣": 16,
+          "武士": 15,
+          "园丁": 10
+        },
+        {
+          "家族分": 2,
+          "钱币与印章": 0,
+          "剩余资源": 4,
+          "岁时影响力": 0,
+          "家臣": 9,
+          "武士": 8,
+          "园丁": 9
+        }
+      ],
+      "replay": "evaluations/hour-08/replays/game-4.json",
+      "details": "evaluations/hour-08/games/game-4.json"
+    },
+    {
+      "hour": 8,
+      "number": 5,
+      "seed": 2000032,
+      "currentSeat": 0,
+      "scores": [
+        41,
+        58
+      ],
+      "breakdown": [
+        {
+          "家族分": 6,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 0,
+          "家臣": 20,
+          "武士": 6,
+          "园丁": 8
+        },
+        {
+          "家族分": 11,
+          "钱币与印章": 1,
+          "剩余资源": 0,
+          "岁时影响力": 0,
+          "家臣": 28,
+          "武士": 9,
+          "园丁": 9
+        }
+      ],
+      "replay": "evaluations/hour-08/replays/game-5.json",
+      "details": "evaluations/hour-08/games/game-5.json"
+    },
+    {
+      "hour": 8,
+      "number": 6,
+      "seed": 2000032,
+      "currentSeat": 1,
+      "scores": [
+        47,
+        27
+      ],
+      "breakdown": [
+        {
+          "家族分": 8,
+          "钱币与印章": 2,
+          "剩余资源": 1,
+          "岁时影响力": 0,
+          "家臣": 23,
+          "武士": 8,
+          "园丁": 5
+        },
+        {
+          "家族分": 4,
+          "钱币与印章": 1,
+          "剩余资源": 3,
+          "岁时影响力": 0,
+          "家臣": 16,
+          "武士": 3,
+          "园丁": 0
+        }
+      ],
+      "replay": "evaluations/hour-08/replays/game-6.json",
+      "details": "evaluations/hour-08/games/game-6.json"
+    },
+    {
+      "hour": 8,
+      "number": 7,
+      "seed": 2000033,
+      "currentSeat": 0,
+      "scores": [
+        43,
+        42
+      ],
+      "breakdown": [
+        {
+          "家族分": 9,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 0,
+          "家臣": 9,
+          "武士": 8,
+          "园丁": 16
+        },
+        {
+          "家族分": 2,
+          "钱币与印章": 1,
+          "剩余资源": 1,
+          "岁时影响力": 0,
+          "家臣": 18,
+          "武士": 6,
+          "园丁": 14
+        }
+      ],
+      "replay": "evaluations/hour-08/replays/game-7.json",
+      "details": "evaluations/hour-08/games/game-7.json"
+    },
+    {
+      "hour": 8,
+      "number": 8,
+      "seed": 2000033,
+      "currentSeat": 1,
+      "scores": [
+        59,
+        40
+      ],
+      "breakdown": [
+        {
+          "家族分": 6,
+          "钱币与印章": 0,
+          "剩余资源": 2,
+          "岁时影响力": 0,
+          "家臣": 20,
+          "武士": 18,
+          "园丁": 13
+        },
+        {
+          "家族分": 8,
+          "钱币与印章": 0,
+          "剩余资源": 2,
+          "岁时影响力": 0,
+          "家臣": 4,
+          "武士": 3,
+          "园丁": 23
+        }
+      ],
+      "replay": "evaluations/hour-08/replays/game-8.json",
+      "details": "evaluations/hour-08/games/game-8.json"
+    },
+    {
+      "hour": 8,
+      "number": 9,
+      "seed": 2000034,
+      "currentSeat": 0,
+      "scores": [
+        51,
+        49
+      ],
+      "breakdown": [
+        {
+          "家族分": 15,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 0,
+          "家臣": 26,
+          "武士": 9,
+          "园丁": 0
+        },
+        {
+          "家族分": 9,
+          "钱币与印章": 1,
+          "剩余资源": 3,
+          "岁时影响力": 3,
+          "家臣": 20,
+          "武士": 3,
+          "园丁": 10
+        }
+      ],
+      "replay": "evaluations/hour-08/replays/game-9.json",
+      "details": "evaluations/hour-08/games/game-9.json"
+    },
+    {
+      "hour": 8,
+      "number": 10,
+      "seed": 2000034,
+      "currentSeat": 1,
+      "scores": [
+        60,
+        42
+      ],
+      "breakdown": [
+        {
+          "家族分": 12,
+          "钱币与印章": 2,
+          "剩余资源": 1,
+          "岁时影响力": 3,
+          "家臣": 25,
+          "武士": 9,
+          "园丁": 8
+        },
+        {
+          "家族分": 8,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 0,
+          "家臣": 16,
+          "武士": 12,
+          "园丁": 5
+        }
+      ],
+      "replay": "evaluations/hour-08/replays/game-10.json",
+      "details": "evaluations/hour-08/games/game-10.json"
+    },
+    {
+      "hour": 8,
+      "number": 11,
+      "seed": 2000035,
+      "currentSeat": 0,
+      "scores": [
+        23,
+        55
+      ],
+      "breakdown": [
+        {
+          "家族分": 3,
+          "钱币与印章": 1,
+          "剩余资源": 2,
+          "岁时影响力": 0,
+          "家臣": 10,
+          "武士": 2,
+          "园丁": 5
+        },
+        {
+          "家族分": 11,
+          "钱币与印章": 1,
+          "剩余资源": 0,
+          "岁时影响力": 0,
+          "家臣": 18,
+          "武士": 12,
+          "园丁": 13
+        }
+      ],
+      "replay": "evaluations/hour-08/replays/game-11.json",
+      "details": "evaluations/hour-08/games/game-11.json"
+    },
+    {
+      "hour": 8,
+      "number": 12,
+      "seed": 2000035,
+      "currentSeat": 1,
+      "scores": [
+        61,
+        39
+      ],
+      "breakdown": [
+        {
+          "家族分": 6,
+          "钱币与印章": 1,
+          "剩余资源": 0,
+          "岁时影响力": 0,
+          "家臣": 21,
+          "武士": 24,
+          "园丁": 9
+        },
+        {
+          "家族分": 10,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 0,
+          "家臣": 10,
+          "武士": 2,
+          "园丁": 16
+        }
+      ],
+      "replay": "evaluations/hour-08/replays/game-12.json",
+      "details": "evaluations/hour-08/games/game-12.json"
+    },
+    {
+      "hour": 8,
+      "number": 13,
+      "seed": 2000036,
+      "currentSeat": 0,
+      "scores": [
+        48,
+        35
+      ],
+      "breakdown": [
+        {
+          "家族分": 10,
+          "钱币与印章": 1,
+          "剩余资源": 3,
+          "岁时影响力": 0,
+          "家臣": 12,
+          "武士": 10,
+          "园丁": 12
+        },
+        {
+          "家族分": 6,
+          "钱币与印章": 0,
+          "剩余资源": 3,
+          "岁时影响力": 3,
+          "家臣": 12,
+          "武士": 4,
+          "园丁": 7
+        }
+      ],
+      "replay": "evaluations/hour-08/replays/game-13.json",
+      "details": "evaluations/hour-08/games/game-13.json"
+    },
+    {
+      "hour": 8,
+      "number": 14,
+      "seed": 2000036,
+      "currentSeat": 1,
+      "scores": [
+        62,
+        39
+      ],
+      "breakdown": [
+        {
+          "家族分": 15,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 3,
+          "家臣": 21,
+          "武士": 12,
+          "园丁": 10
+        },
+        {
+          "家族分": 8,
+          "钱币与印章": 0,
+          "剩余资源": 2,
+          "岁时影响力": 0,
+          "家臣": 17,
+          "武士": 6,
+          "园丁": 6
+        }
+      ],
+      "replay": "evaluations/hour-08/replays/game-14.json",
+      "details": "evaluations/hour-08/games/game-14.json"
+    },
+    {
+      "hour": 8,
+      "number": 15,
+      "seed": 2000037,
+      "currentSeat": 0,
+      "scores": [
+        40,
+        42
+      ],
+      "breakdown": [
+        {
+          "家族分": 8,
+          "钱币与印章": 0,
+          "剩余资源": 2,
+          "岁时影响力": 0,
+          "家臣": 14,
+          "武士": 4,
+          "园丁": 12
+        },
+        {
+          "家族分": 4,
+          "钱币与印章": 0,
+          "剩余资源": 3,
+          "岁时影响力": 0,
+          "家臣": 17,
+          "武士": 6,
+          "园丁": 12
+        }
+      ],
+      "replay": "evaluations/hour-08/replays/game-15.json",
+      "details": "evaluations/hour-08/games/game-15.json"
+    },
+    {
+      "hour": 8,
+      "number": 16,
+      "seed": 2000037,
+      "currentSeat": 1,
+      "scores": [
+        51,
+        32
+      ],
+      "breakdown": [
+        {
+          "家族分": 13,
+          "钱币与印章": 0,
+          "剩余资源": 2,
+          "岁时影响力": 3,
+          "家臣": 18,
+          "武士": 15,
+          "园丁": 0
+        },
+        {
+          "家族分": 1,
+          "钱币与印章": 0,
+          "剩余资源": 3,
+          "岁时影响力": 0,
+          "家臣": 12,
+          "武士": 1,
+          "园丁": 15
+        }
+      ],
+      "replay": "evaluations/hour-08/replays/game-16.json",
+      "details": "evaluations/hour-08/games/game-16.json"
+    },
+    {
+      "hour": 8,
+      "number": 17,
+      "seed": 2000038,
+      "currentSeat": 0,
+      "scores": [
+        31,
+        61
+      ],
+      "breakdown": [
+        {
+          "家族分": 1,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 0,
+          "家臣": 13,
+          "武士": 4,
+          "园丁": 12
+        },
+        {
+          "家族分": 11,
+          "钱币与印章": 1,
+          "剩余资源": 2,
+          "岁时影响力": 3,
+          "家臣": 23,
+          "武士": 16,
+          "园丁": 5
+        }
+      ],
+      "replay": "evaluations/hour-08/replays/game-17.json",
+      "details": "evaluations/hour-08/games/game-17.json"
+    },
+    {
+      "hour": 8,
+      "number": 18,
+      "seed": 2000038,
+      "currentSeat": 1,
+      "scores": [
+        117,
+        36
+      ],
+      "breakdown": [
+        {
+          "家族分": 15,
+          "钱币与印章": 3,
+          "剩余资源": 1,
+          "岁时影响力": 0,
+          "家臣": 25,
+          "武士": 50,
+          "园丁": 23
+        },
+        {
+          "家族分": 0,
+          "钱币与印章": 1,
+          "剩余资源": 2,
+          "岁时影响力": 0,
+          "家臣": 21,
+          "武士": 4,
+          "园丁": 8
+        }
+      ],
+      "replay": "evaluations/hour-08/replays/game-18.json",
+      "details": "evaluations/hour-08/games/game-18.json"
+    },
+    {
+      "hour": 8,
+      "number": 19,
+      "seed": 2000039,
+      "currentSeat": 0,
+      "scores": [
+        22,
+        60
+      ],
+      "breakdown": [
+        {
+          "家族分": 2,
+          "钱币与印章": 1,
+          "剩余资源": 3,
+          "岁时影响力": 0,
+          "家臣": 11,
+          "武士": 0,
+          "园丁": 5
+        },
+        {
+          "家族分": 8,
+          "钱币与印章": 0,
+          "剩余资源": 1,
+          "岁时影响力": 3,
+          "家臣": 17,
+          "武士": 12,
+          "园丁": 19
+        }
+      ],
+      "replay": "evaluations/hour-08/replays/game-19.json",
+      "details": "evaluations/hour-08/games/game-19.json"
+    },
+    {
+      "hour": 8,
+      "number": 20,
+      "seed": 2000039,
+      "currentSeat": 1,
+      "scores": [
+        74,
+        21
+      ],
+      "breakdown": [
+        {
+          "家族分": 10,
+          "钱币与印章": 2,
+          "剩余资源": 2,
+          "岁时影响力": 3,
+          "家臣": 22,
+          "武士": 25,
+          "园丁": 10
+        },
+        {
+          "家族分": 1,
+          "钱币与印章": 3,
+          "剩余资源": 3,
+          "岁时影响力": 0,
+          "家臣": 10,
+          "武士": 1,
+          "园丁": 3
+        }
+      ],
+      "replay": "evaluations/hour-08/replays/game-20.json",
+      "details": "evaluations/hour-08/games/game-20.json"
+    }
+  ],
+  "sampledLatestGameNumbers": [
+    1,
+    4,
+    5,
+    8,
+    9,
+    12,
+    13,
+    16,
+    17,
+    20
+  ],
+  "aggregate": {
+    "games": 80,
+    "wins": 5,
+    "modelMean": 34.9125,
+    "baselineMean": 59.7625
+  },
+  "findings": {
+    "confirmed": [
+      "Neural searches finish far fewer common scenario batches under the same 5-second macro allowance.",
+      "Encoder key(parent,field) has systematic pre-bucket aliases: key(17,0)==key(18,1), key(17,1)==key(18,0). Consequently garden cost/points and yard cost/multiplier fields can share exact signed feature keys.",
+      "24 of 28 saved checkpoint winners came from terminal-fit, 4 from TD-lambda."
+    ],
+    "hypotheses": [
+      "4096 hashed inputs compressed into 16 hidden units may inadequately express resource/action/opponent interactions.",
+      "Mixed-policy terminal regression can learn weak continuation values; lower fit loss is not proof of action-ranking quality."
+    ],
+    "limits": [
+      "No architecture or encoding ablation has been run; individual causal contributions are not established.",
+      "Validation pools change as new replay games enter the buffer; raw RMSE across generations is not a fixed-test trend.",
+      "Scenario batch counts and node counts are influenced by different game trajectories; they indicate practical throughput loss, not an isolated inference microbenchmark.",
+      "Old model weights cannot be used with a changed encoder; a corrected encoder needs a new isolated experiment."
+    ]
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "any-die": {
+    "alt": "any Die tile action in the Castle",
+    "aspect": "64 / 64",
+    "position": "0% 0px",
+    "src": "https://www.ludex.dev/icon-sprites/the-white-castle.webp"
+  },
+  "black-die": {
+    "alt": "black Die tile action",
+    "aspect": "64 / 64",
+    "position": "3.9976% 0px",
+    "src": "https://www.ludex.dev/icon-sprites/the-white-castle.webp"
+  },
+  "blue-curtain": {
+    "alt": "a blue-curtain action without paying a Daimyo Seal",
+    "aspect": "69 / 64",
+    "position": "8.0189% 0px",
+    "src": "https://www.ludex.dev/icon-sprites/the-white-castle.webp"
+  },
+  "chasen": {
+    "alt": "Chasen",
+    "aspect": "55 / 64",
+    "position": "12.2222% 0px",
+    "src": "https://www.ludex.dev/icon-sprites/the-white-castle.webp"
+  },
+  "coin": {
+    "alt": "coins",
+    "aspect": "64 / 64",
+    "position": "15.7554% 0px",
+    "src": "https://www.ludex.dev/icon-sprites/the-white-castle.webp"
+  },
+  "coral-die": {
+    "alt": "coral Die tile action",
+    "aspect": "64 / 64",
+    "position": "19.7531% 0px",
+    "src": "https://www.ludex.dev/icon-sprites/the-white-castle.webp"
+  },
+  "courtier": {
+    "alt": "Courtier action",
+    "aspect": "64 / 64",
+    "position": "23.7507% 0px",
+    "src": "https://www.ludex.dev/icon-sprites/the-white-castle.webp"
+  },
+  "dark-action": {
+    "alt": "dark-background Castle action",
+    "aspect": "64 / 64",
+    "position": "27.7484% 0px",
+    "src": "https://www.ludex.dev/icon-sprites/the-white-castle.webp"
+  },
+  "domain": {
+    "alt": "Personal Domain action",
+    "aspect": "64 / 64",
+    "position": "31.746% 0px",
+    "src": "https://www.ludex.dev/icon-sprites/the-white-castle.webp"
+  },
+  "food": {
+    "alt": "Food",
+    "aspect": "66 / 64",
+    "position": "35.7858% 0px",
+    "src": "https://www.ludex.dev/icon-sprites/the-white-castle.webp"
+  },
+  "gardener": {
+    "alt": "Gardener action",
+    "aspect": "64 / 64",
+    "position": "39.8589% 0px",
+    "src": "https://www.ludex.dev/icon-sprites/the-white-castle.webp"
+  },
+  "geisha": {
+    "alt": "Geisha action",
+    "aspect": "64 / 64",
+    "position": "43.8566% 0px",
+    "src": "https://www.ludex.dev/icon-sprites/the-white-castle.webp"
+  },
+  "influence": {
+    "alt": "Influence (Passage of Time)",
+    "aspect": "64 / 64",
+    "position": "47.8542% 0px",
+    "src": "https://www.ludex.dev/icon-sprites/the-white-castle.webp"
+  },
+  "iron": {
+    "alt": "Iron",
+    "aspect": "65 / 64",
+    "position": "51.8824% 0px",
+    "src": "https://www.ludex.dev/icon-sprites/the-white-castle.webp"
+  },
+  "lantern": {
+    "alt": "Lantern Reward",
+    "aspect": "64 / 64",
+    "position": "55.9083% 0px",
+    "src": "https://www.ludex.dev/icon-sprites/the-white-castle.webp"
+  },
+  "light-action": {
+    "alt": "light-background Castle action",
+    "aspect": "64 / 64",
+    "position": "59.9059% 0px",
+    "src": "https://www.ludex.dev/icon-sprites/the-white-castle.webp"
+  },
+  "outskirts-both": {
+    "alt": "both actions of an Outskirts card",
+    "aspect": "70 / 64",
+    "position": "64.1298% 0px",
+    "src": "https://www.ludex.dev/icon-sprites/the-white-castle.webp"
+  },
+  "pearl": {
+    "alt": "Mother-of-Pearl",
+    "aspect": "55 / 64",
+    "position": "67.8947% 0px",
+    "src": "https://www.ludex.dev/icon-sprites/the-white-castle.webp"
+  },
+  "points": {
+    "alt": "Clan Points",
+    "aspect": "64 / 64",
+    "position": "71.7225% 0px",
+    "src": "https://www.ludex.dev/icon-sprites/the-white-castle.webp"
+  },
+  "pond": {
+    "alt": "the 3 Water Lily rewards",
+    "aspect": "64 / 64",
+    "position": "75.7202% 0px",
+    "src": "https://www.ludex.dev/icon-sprites/the-white-castle.webp"
+  },
+  "resource": {
+    "alt": "a Resource of your choice",
+    "aspect": "63 / 64",
+    "position": "79.671% 0px",
+    "src": "https://www.ludex.dev/icon-sprites/the-white-castle.webp"
+  },
+  "seal": {
+    "alt": "Daimyo Seal",
+    "aspect": "64 / 64",
+    "position": "83.6567% 0px",
+    "src": "https://www.ludex.dev/icon-sprites/the-white-castle.webp"
+  },
+  "warrior": {
+    "alt": "Warrior action",
+    "aspect": "64 / 64",
+    "position": "87.6543% 0px",
+    "src": "https://www.ludex.dev/icon-sprites/the-white-castle.webp"
+  },
+  "well": {
+    "alt": "Well action",
+    "aspect": "64 / 64",
+    "position": "91.652% 0px",
+    "src": "https://www.ludex.dev/icon-sprites/the-white-castle.webp"
+  },
+  "white-die": {
+    "alt": "white Die tile action",
+    "aspect": "64 / 64",
+    "position": "95.6496% 0px",
+    "src": "https://www.ludex.dev/icon-sprites/the-white-castle.webp"
+  },
+  "yellow-curtain": {
+    "alt": "a yellow-curtain action",
+    "aspect": "66 / 64",
+    "position": "99.7646% 0px",
+    "src": "https://www.ludex.dev/icon-sprites/the-white-castle.webp"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "included": {
+    "publicBoard": [
+      "bridge dice: color/value/position, counts and edge availability",
+      "all 11 location values and all 14 shared/personal occupied slots",
+      "5 room cards: tiers, every row, lantern, row colors",
+      "6 gardens: costs, points, effects, associated bridges",
+      "3 training yards: costs, multipliers, all effects",
+      "well effects",
+      "daimyo rewards and relative claimant",
+      "all printed domain cells, revealed cell counts",
+      "visible draft offers: gains, lanterns, decrees, cards",
+      "remaining deck sizes only"
+    ],
+    "bothPlayers": [
+      "all six currency/resource values",
+      "influence, arrival time, completed turns, order",
+      "all courtier floor/room positions",
+      "all gardener presence and warrior multiplicities",
+      "entire ordered lantern stacks and effect trees",
+      "current card and its colored domain actions",
+      "current seven exact rule-score components"
+    ],
+    "actionContext": [
+      "phase, round, actor-relative perspective, turn, influence clock",
+      "relative turn order and draft queue",
+      "entire pending effect tree and used domain colors",
+      "legal placement mask from C++ canPlace"
+    ]
+  },
+  "excluded": {
+    "hidden": [
+      "deck identities and order",
+      "future RNG and random seed"
+    ],
+    "representationOnly": [
+      "temporary card/effect/die IDs",
+      "display labels, names, ref log tags",
+      "log and step counters; UI reward-confirmation flags"
+    ]
+  },
+  "representation": "4096 signed semantic hashes, followed by shared MLP 16-ReLU-7. Hash collisions are possible; all encoded fields are not a lossless serialization.",
+  "noHandcraftedValues": [
+    "resourceValueAt",
+    "resourceValue",
+    "effectValue",
+    "investment/lantern/garden heuristic bonuses",
+    "pending-reward heuristic bonus",
+    "path-length .002 value penalty"
+  ]
+}

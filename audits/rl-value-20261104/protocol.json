@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-04",
+  "purpose": "Offline fitted TD(lambda) learned-value correction, isolated from production",
+  "training": "70 historical C++ replayed games; 56 training, 14 validation grouped by seed modulo 5",
+  "model": "48 shared per-player linear residual features, exact zero correction at terminal",
+  "learning": "MC warm start then 8 fitted TD(lambda=0.9) iterations with 0.5 relaxation; lambda decays only when (round-1)*6+turn increases; all 70 games assert exactly 18 boundaries",
+  "selection": "validation RMSE chooses ridge 1/10/100/500 and strength .25/.5/1 before test",
+  "test": "Seeds 47000 through 47004, swapped seats, ten games; no training or model selection on test outcomes",
+  "time": "Production normal 5 seconds per complete dice action, all linked choices share budget; sequential searches; no synthetic clock",
+  "adoption": "Keep experimental; ten-game pilot alone does not establish stable strength",
+  "report": "All ten games: seven score components for both players, all search records and replay archives; no screenshots",
+  "reproduce": [
+    "node scripts/build-value-experiment.mjs",
+    "node --experimental-strip-types scripts/export-value-trajectories.ts",
+    "python3 scripts/train-value.py (requires NumPy)",
+    "node scripts/build-value-experiment.mjs audits/rl-value-20261104 candidate",
+    "node --experimental-strip-types scripts/check-value-experiment.ts",
+    "node --experimental-strip-types scripts/compare-equal-time.ts audits/rl-value-20261104/before.wasm 5 47000 normal --strategy --current=audits/rl-value-20261104/after.wasm --output=audits/rl-value-20261104",
+    "python3 scripts/analyze-value-training.py (requires NumPy; run after timed games)",
+    "node --experimental-strip-types scripts/report-value-experiment.ts"
+  ],
+  "supersededPilot": "../rl-value-20261104-boundary-v0/SUPERSEDED.json",
+  "runtime": {
+    "python": "/Users/franzyu/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "numpy": "2.3.5"
+  },
+  "validation": {
+    "targetedNativeTests": 6,
+    "typecheck": "passed",
+    "modelAndRuleChecks": "validation.json",
+    "timedGames": 10,
+    "newReplayTransitions": 2089
+  }
+}

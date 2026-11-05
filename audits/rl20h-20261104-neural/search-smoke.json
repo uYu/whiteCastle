@@ -1,0 +1,28 @@
+{
+  "action": {
+    "type": "place",
+    "color": "white",
+    "side": "left",
+    "space": "room0"
+  },
+  "nodes": 535142,
+  "elapsedMs": 4400.506709,
+  "diagnostics": {
+    "candidates": 53,
+    "worlds": 1,
+    "active": 53,
+    "reason": 3,
+    "candidateWorlds": 3,
+    "eliminated": 0,
+    "replanning": 0,
+    "remainingMs": 5000,
+    "allowanceMs": 4400,
+    "legalActions": 45,
+    "generatedRoots": 45,
+    "retainedRoots": 45,
+    "comparedRoots": 45,
+    "planLength": 9,
+    "cacheHit": 0
+  },
+  "backend": "C++ / WebAssembly"
+}

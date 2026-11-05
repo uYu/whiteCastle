@@ -1,0 +1,15 @@
+C++ replay transitions: 1071
+✔ C++ ABI and malformed input are checked (1.619167ms)
+✔ five-piece storage preserves every entry and rejects a sixth piece (6.776542ms)
+✔ C++ instances replay complete games identically, including logs and rerolls (853.435459ms)
+✔ C++ targeted courtier, domain, overflow, garden and influence continuations agree (22.451916ms)
+✔ every randomized Yard face settles identically in independent C++ instances (48.456792ms)
+✔ original starting cards award all setup money once and the banner resource on each lantern (26.675ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1062.2805

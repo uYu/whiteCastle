@@ -1,0 +1,7 @@
+{
+  "status": "superseded-before-completing-test",
+  "reason": "TD trace incorrectly decayed at every Turn-phase state, including pre-placement exchanges; fixed to count exactly 18 completed dice actions per replay",
+  "completedGames": 2,
+  "unfinishedGameDiscarded": true,
+  "extraNote": "An unsaved game-2 attempt overlapped a long regression test and was discarded before resuming. No results from this superseded pilot are used for final acceptance."
+}

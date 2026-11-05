@@ -1,0 +1,42 @@
+{
+  "name": "white-castle",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "node scripts/verify-wasm.mjs && tsc -b && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node scripts/verify-wasm.mjs && node --experimental-strip-types --test tests/*.test.ts",
+    "simulate": "node --experimental-strip-types scripts/simulate.ts",
+    "build:wasm": "node scripts/build-wasm.mjs",
+    "verify:wasm": "node scripts/verify-wasm.mjs",
+    "build:native": "node scripts/build-native.mjs",
+    "test:native": "npm run build:native && node scripts/build-native.mjs --test-storage && node --experimental-strip-types scripts/check-native.ts",
+    "benchmark:ai": "node --experimental-strip-types scripts/benchmark-ai.ts",
+    "benchmark:engineering": "node --experimental-strip-types scripts/benchmark-engineering.ts",
+    "compare:equal-time": "node --experimental-strip-types scripts/compare-equal-time.ts",
+    "compare:equal-time:report": "node --experimental-strip-types scripts/report-equal-time.ts",
+    "compare:fixed-time:build": "node scripts/build-fixed-time.mjs",
+    "benchmark:ai:summary": "node --experimental-strip-types scripts/aggregate-ai-benchmarks.ts",
+    "selfplay:ai": "node --experimental-strip-types scripts/selfplay-ai.ts",
+    "selfplay:ai:report": "node --experimental-strip-types scripts/report-selfplay-ai.ts"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "prettier": "^3.9.7",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

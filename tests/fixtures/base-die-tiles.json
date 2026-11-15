@@ -1,0 +1,113 @@
+{
+  "source": "https://steamcommunity.com/sharedfiles/filedetails/?id=3056172019",
+  "sourceFileSha256": "bcc8a06d00c86a2c13c11af8b0c4f9b43ee23bd8b8220aeb103c5331b91382aa",
+  "checkedOn": "2026-11-14",
+  "note": "Original scanned components. Excludes three Promo replacements and three Matcha Chasen replacements. URLs and GUIDs retained to audit physical front/back pairings.",
+  "tiles": [
+    {
+      "guid": "b20b5f",
+      "color": "coral",
+      "reward": "food",
+      "front": "https://steamusercontent-a.akamaihd.net/ugc/2153342442631897317/998186423717753101A5744C028686D20EE972A7/",
+      "back": "https://steamusercontent-a.akamaihd.net/ugc/2153342442631897140/C526E23029CE2EECD114419471543F1F53EC0608/"
+    },
+    {
+      "guid": "9ffcc4",
+      "color": "white",
+      "reward": "food",
+      "front": "https://steamusercontent-a.akamaihd.net/ugc/2153342442631896869/A193662503BD21583547E2CFE7D63841FE492C05/",
+      "back": "https://steamusercontent-a.akamaihd.net/ugc/2153342442631897140/C526E23029CE2EECD114419471543F1F53EC0608/"
+    },
+    {
+      "guid": "2d352a",
+      "color": "black",
+      "reward": "food",
+      "front": "https://steamusercontent-a.akamaihd.net/ugc/2153342442631897374/04B49DC292E016692C5FD7FDF18C4A9B46C09061/",
+      "back": "https://steamusercontent-a.akamaihd.net/ugc/2153342442631897140/C526E23029CE2EECD114419471543F1F53EC0608/"
+    },
+    {
+      "guid": "096cf3",
+      "color": "coral",
+      "reward": "pearl",
+      "front": "https://steamusercontent-a.akamaihd.net/ugc/2153342442631897317/998186423717753101A5744C028686D20EE972A7/",
+      "back": "https://steamusercontent-a.akamaihd.net/ugc/2153342442631897064/5523FDD49AE2728F7D86836919558FDF0FCB2DE5/"
+    },
+    {
+      "guid": "c10c8c",
+      "color": "white",
+      "reward": "pearl",
+      "front": "https://steamusercontent-a.akamaihd.net/ugc/2153342442631896869/A193662503BD21583547E2CFE7D63841FE492C05/",
+      "back": "https://steamusercontent-a.akamaihd.net/ugc/2153342442631897064/5523FDD49AE2728F7D86836919558FDF0FCB2DE5/"
+    },
+    {
+      "guid": "1b9ecb",
+      "color": "black",
+      "reward": "pearl",
+      "front": "https://steamusercontent-a.akamaihd.net/ugc/2153342442631897374/04B49DC292E016692C5FD7FDF18C4A9B46C09061/",
+      "back": "https://steamusercontent-a.akamaihd.net/ugc/2153342442631897064/5523FDD49AE2728F7D86836919558FDF0FCB2DE5/"
+    },
+    {
+      "guid": "658a13",
+      "color": "white",
+      "reward": "iron",
+      "front": "https://steamusercontent-a.akamaihd.net/ugc/2153342442631896869/A193662503BD21583547E2CFE7D63841FE492C05/",
+      "back": "https://steamusercontent-a.akamaihd.net/ugc/2153342442631897000/1DA23186013F38B961981243A1FA45EC61711448/"
+    },
+    {
+      "guid": "bda121",
+      "color": "coral",
+      "reward": "iron",
+      "front": "https://steamusercontent-a.akamaihd.net/ugc/2153342442631897317/998186423717753101A5744C028686D20EE972A7/",
+      "back": "https://steamusercontent-a.akamaihd.net/ugc/2153342442631897000/1DA23186013F38B961981243A1FA45EC61711448/"
+    },
+    {
+      "guid": "844f1c",
+      "color": "black",
+      "reward": "iron",
+      "front": "https://steamusercontent-a.akamaihd.net/ugc/2153342442631897374/04B49DC292E016692C5FD7FDF18C4A9B46C09061/",
+      "back": "https://steamusercontent-a.akamaihd.net/ugc/2153342442631897000/1DA23186013F38B961981243A1FA45EC61711448/"
+    },
+    {
+      "guid": "2cbd9b",
+      "color": "white",
+      "reward": "resource",
+      "front": "https://steamusercontent-a.akamaihd.net/ugc/2153342442631896869/A193662503BD21583547E2CFE7D63841FE492C05/",
+      "back": "https://steamusercontent-a.akamaihd.net/ugc/2153342442631896942/3B82F5BAB14D2F10204A4798BC91D60A733909FF/"
+    },
+    {
+      "guid": "eff96f",
+      "color": "coral",
+      "reward": "resource",
+      "front": "https://steamusercontent-a.akamaihd.net/ugc/2153342442631897317/998186423717753101A5744C028686D20EE972A7/",
+      "back": "https://steamusercontent-a.akamaihd.net/ugc/2153342442631896942/3B82F5BAB14D2F10204A4798BC91D60A733909FF/"
+    },
+    {
+      "guid": "13ced9",
+      "color": "black",
+      "reward": "resource",
+      "front": "https://steamusercontent-a.akamaihd.net/ugc/2153342442631897374/04B49DC292E016692C5FD7FDF18C4A9B46C09061/",
+      "back": "https://steamusercontent-a.akamaihd.net/ugc/2153342442631896942/3B82F5BAB14D2F10204A4798BC91D60A733909FF/"
+    },
+    {
+      "guid": "b985ce",
+      "color": "coral",
+      "reward": "coin",
+      "front": "https://steamusercontent-a.akamaihd.net/ugc/2153342442631897317/998186423717753101A5744C028686D20EE972A7/",
+      "back": "https://steamusercontent-a.akamaihd.net/ugc/2153342442631897198/EF6FED631806057123340A0379EE41B024650024/"
+    },
+    {
+      "guid": "a4535a",
+      "color": "black",
+      "reward": "coin",
+      "front": "https://steamusercontent-a.akamaihd.net/ugc/2153342442631897374/04B49DC292E016692C5FD7FDF18C4A9B46C09061/",
+      "back": "https://steamusercontent-a.akamaihd.net/ugc/2153342442631897198/EF6FED631806057123340A0379EE41B024650024/"
+    },
+    {
+      "guid": "9aa657",
+      "color": "white",
+      "reward": "coin",
+      "front": "https://steamusercontent-a.akamaihd.net/ugc/2153342442631896869/A193662503BD21583547E2CFE7D63841FE492C05/",
+      "back": "https://steamusercontent-a.akamaihd.net/ugc/2153342442631897198/EF6FED631806057123340A0379EE41B024650024/"
+    }
+  ]
+}

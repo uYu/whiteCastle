@@ -128,12 +128,14 @@ test("courtier gate and climb occur at most once each, in either order", () => {
   let s = resolve({ kind: "court", gate: true, climb: true });
   s = advance(s, { type: "gate" });
   assert.ok(!legalActions(s).some((a) => a.type === "gate"));
+  const deckSize = s.decks[0].length;
   s = advance(s, { type: "climb", courtier: 0, steps: 1, room: "room0" });
   assert.equal(s.players[0].courtiers[0].floor, 1);
   assert.equal(s.players[0].card.tier, 1);
   assert.equal(s.players[0].lanterns.length, 2);
-  assert.equal(s.decks[0].length, 5);
+  assert.equal(s.decks[0].length, deckSize);
   s = finish(s);
+  assert.equal(s.decks[0].length, deckSize - 1);
   assert.equal(s.players[0].courtiers.length, 1);
   s = resolve({ kind: "court", gate: true, climb: true });
   s.players[0].courtiers = [{ floor: 0, room: "gate" }];

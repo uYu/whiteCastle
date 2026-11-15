@@ -13,6 +13,64 @@ export type ResourceFlight = {
   to: { x: number; y: number };
   delay: number;
 };
+export type ResourceReceiptData = {
+  id: number;
+  rewards: ResourceFlight[];
+  before?: Game;
+  action?: Action;
+};
+
+export function ResourceReceipt({
+  receipt,
+  players,
+  duration,
+  onFinish,
+}: {
+  receipt: ResourceReceiptData;
+  players: string[];
+  duration: number;
+  onFinish: (id: number) => void;
+}) {
+  const finish = useRef(onFinish);
+  finish.current = onFinish;
+  useEffect(() => {
+    const timer = setTimeout(() => finish.current(receipt.id), duration);
+    return () => clearTimeout(timer);
+  }, [receipt.id, duration]);
+  return (
+    <aside
+      className="tabletop-action-guide resource-receipt"
+      aria-label="资源到账动画"
+      role="status"
+      style={{ "--receipt-duration": `${duration}ms` } as CSSProperties}
+    >
+      <div className="action-guide-heading">
+        <strong>获得资源</strong>
+        <p>正在收入家族储备…</p>
+      </div>
+      <div className="resource-receipt-grid">
+        {receipt.rewards.map((reward) => (
+          <div
+            className="resource-receipt-item"
+            key={reward.id}
+            data-reward-resource={reward.resource}
+          >
+            <small>{players[reward.player]}</small>
+            <span className="resource-receipt-token">
+              <Glyph kind={reward.resource} size={64} />
+              <b>+{reward.amount}</b>
+            </span>
+            <span>{LABEL[reward.resource]}</span>
+          </div>
+        ))}
+      </div>
+      <div className="resource-receipt-progress" aria-hidden="true">
+        <span />
+      </div>
+      <p className="resource-receipt-note">动画结束后自动继续</p>
+    </aside>
+  );
+}
 const center = (
   element: Element | null,
   fallback: { x: number; y: number },
@@ -29,9 +87,7 @@ export function resourceFlights(
   after: Game,
   action: Action,
 ): ResourceFlight[] {
-  const player = before.actor,
-    old = before.players[player],
-    next = after.players[player],
+  const old = before.players[before.actor],
     costs: Partial<Record<Currency, number>> = {};
   if (action.type === "place") {
     const ds = before.bridges[action.color],
@@ -75,40 +131,47 @@ export function resourceFlights(
   const origin = center(originElement, fallback);
   const flights: ResourceFlight[] = [];
   let sequence = 0;
-  for (const resource of [
-    "food",
-    "iron",
-    "pearl",
-    "coin",
-    "seal",
-    "point",
-    "influence",
-  ] as const) {
-    const resourceElement =
-      document.querySelector(
-        `[data-resource-motion-target="${player}-${resource}"]`,
-      ) ??
-      document.querySelector(
-        `[data-resource-anchor="${player}-${resource}"]`,
-      ) ??
-      document.querySelector(`.player-summary.p${player}`);
-    const endpoint = center(resourceElement, {
-        x: 80 + sequence * 35,
-        y: window.innerHeight - 35,
-      }),
-      cost = resource === "influence" ? 0 : (costs[resource] ?? 0),
-      gain = next[resource] - old[resource] + cost;
-    for (const amount of [-cost, gain]) {
-      if (amount === 0) continue;
-      flights.push({
-        id: `${after.steps}-${resource}-${amount > 0 ? "in" : "out"}`,
-        player,
-        resource,
-        amount,
-        from: amount > 0 ? origin : endpoint,
-        to: amount > 0 ? endpoint : origin,
-        delay: sequence++ * 70,
-      });
+  for (let player = 0; player < before.players.length; player++) {
+    const oldPlayer = before.players[player],
+      next = after.players[player];
+    for (const resource of [
+      "food",
+      "iron",
+      "pearl",
+      "coin",
+      "seal",
+      "point",
+      "influence",
+    ] as const) {
+      const resourceElement =
+        document.querySelector(
+          `[data-resource-motion-target="${player}-${resource}"]`,
+        ) ??
+        document.querySelector(
+          `[data-resource-anchor="${player}-${resource}"]`,
+        ) ??
+        document.querySelector(`.player-summary.p${player}`);
+      const endpoint = center(resourceElement, {
+          x: 80 + sequence * 35,
+          y: window.innerHeight - 35,
+        }),
+        cost =
+          resource === "influence" || player !== before.actor
+            ? 0
+            : (costs[resource] ?? 0),
+        gain = next[resource] - oldPlayer[resource] + cost;
+      for (const amount of [-cost, gain]) {
+        if (amount === 0) continue;
+        flights.push({
+          id: `${after.steps}-${player}-${resource}-${amount > 0 ? "in" : "out"}`,
+          player,
+          resource,
+          amount,
+          from: amount > 0 ? origin : endpoint,
+          to: amount > 0 ? endpoint : origin,
+          delay: sequence++ * 70,
+        });
+      }
     }
   }
   return flights;

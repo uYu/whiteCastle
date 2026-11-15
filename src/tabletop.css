@@ -546,22 +546,6 @@
   isolation: isolate;
   z-index: 3;
 }
-.lantern-decree-card {
-  margin-left: 5px;
-  background: #edd9b2;
-  border: 1px solid #b29761;
-  aspect-ratio: 2/3;
-  height: 78%;
-  padding: 7px 5px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  box-shadow: 1px 2px 3px #353b2830;
-  font-family: serif;
-  font-size: 10px;
-}
 .physical-lantern-caption {
   position: absolute;
   top: 104%;

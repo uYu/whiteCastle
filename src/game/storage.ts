@@ -35,22 +35,70 @@ export function parseSave(raw: string): Save {
       pending.start < 0 ||
       pending.start >= v.actions.length ||
       pending.end !== v.actions.length ||
-      v.actions[pending.start]?.type !== "place")
+      (pending.kind !== undefined && pending.kind !== "round") ||
+      !(pending.kind === "round" ? ["next"] : ["place", "trade"]).includes(
+        v.actions[pending.start]?.type,
+      ))
   )
     throw Error("行动确认记录无效");
   const state = replay(v);
+  if (v.undoStart !== undefined) {
+    if (
+      !Number.isInteger(v.undoStart) ||
+      v.undoStart < 0 ||
+      v.undoStart >= v.actions.length
+    )
+      throw Error("行动撤回记录无效");
+    const before = replay(v, v.undoStart);
+    const first = v.actions[v.undoStart];
+    const validStart =
+      first.type === "next"
+        ? before.phase === "round"
+        : ["trade", "place"].includes(first.type) &&
+          before.phase === "turn" &&
+          before.players[before.actor].human;
+    const validEnd = pending
+      ? pending.start === v.undoStart
+      : before.round === state.round &&
+        before.turn === state.turn &&
+        (first.type === "next"
+          ? state.phase === "resolve"
+          : before.actor === state.actor);
+    if (!validStart || !validEnd) throw Error("行动撤回范围无效");
+  }
   if (pending) {
     const before = replay(v, pending.start);
     const last = replay(v, v.actions.length - 1);
-    if (
-      !before.players[before.actor].human ||
-      before.phase !== "turn" ||
-      before.actor !== last.actor ||
-      state.round !== before.round ||
-      state.turn !== before.turn + 1 ||
-      v.actions
+    const diceActions = v.actions.slice(pending.start) as Action[];
+    const placeIndex = diceActions.findIndex(
+      (action) => action.type === "place",
+    );
+    const validRound =
+      pending.kind === "round" &&
+      before.phase === "round" &&
+      state.phase === "turn" &&
+      state.round === before.round + 1 &&
+      state.turn === 0 &&
+      last.round === before.round &&
+      !v.actions
         .slice(pending.start + 1)
-        .some((action: Action) => action.type === "place")
+        .some(
+          (action: Action) => action.type === "place" || action.type === "next",
+        );
+    if (
+      pending.kind === "round"
+        ? !validRound
+        : !before.players[before.actor].human ||
+          before.phase !== "turn" ||
+          before.actor !== last.actor ||
+          state.round !== before.round ||
+          state.turn !== before.turn + 1 ||
+          placeIndex < 0 ||
+          diceActions.filter((action) => action.type === "place").length !==
+            1 ||
+          diceActions
+            .slice(0, placeIndex)
+            .some((action) => action.type !== "trade")
     )
       throw Error("行动确认范围无效");
   }

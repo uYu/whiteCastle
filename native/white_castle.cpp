@@ -78,7 +78,8 @@ enum Kind {
   Overflow,
   Actor,
   EndTurn,
-  EndRound
+  EndRound,
+  RefillRoom
 };
 enum Phase { Draft, Turn, Resolve, Round, Over };
 enum Act {
@@ -467,6 +468,15 @@ void normalize(State &s) {
     case Courtier:
       s.pending[0] = make(Court, 1, 1);
       break;
+    case RefillRoom: {
+      eraseFront(s);
+      auto &deck = s.decks[t.a < 3 ? 0 : 1];
+      if (!deck.empty()) {
+        s.rooms[t.a] = deck[0];
+        deck.erase(deck.begin());
+      }
+      break;
+    }
     case Lantern:
       eraseFront(s);
       emit(2, s);
@@ -697,13 +707,15 @@ State advance(State s, const Action &a) {
         if (!dark(row))
           e.kids.push_back(row);
       e.ref = -4;
+      e.a = c.room + 1; // Source room survives the bridge round trip.
       auto &deck = s.decks[c.floor - 1];
       if (!deck.empty()) {
         p.lantern.push_back(cards[p.card].lantern);
         p.card = id;
-        s.rooms[c.room] = deck[0];
-        deck.erase(deck.begin());
         emit(16, s, id);
+        // Finish the acquired card's light action before revealing the next
+        // room card. The old Domain card is already part of Lantern rewards.
+        push(s, make(RefillRoom, c.room));
       }
       push(s, e);
     }
@@ -936,11 +948,97 @@ double value(const State &s, int index) {
   return v;
 }
 
-vector<Action> useful(const State &s) {
+bool rewardHasRoom(const Effect &e, const Player &p) {
+  if (e.k == Resource)
+    return e.a > 0 && (p.res[0] < 7 || p.res[1] < 7 || p.res[2] < 7);
+  if (e.k != Gain || e.a < 0 || e.a >= 6 || e.b <= 0)
+    return false;
+  const int cap = e.a == 4 ? 5 : e.a < 3 ? 7 : 2147483647;
+  return int64_t(p.res[e.a]) + e.b <= cap;
+}
+// A remaining single group child may normalize automatically. Only these
+// frames can be abandoned before paying, moving influence or deploying pieces.
+bool rewardRemainsOptional(const Effect &e, int depth = 0) {
+  if (depth > 32) return false;
+  switch (e.k) {
+  case Pay: case Influence: case Resource: case Gardener: case Warrior:
+  case Courtier: case Court: case Favor: case Domain: case Castle: case Overflow:
+    return true;
+  case Group: case Choice:
+    return e.kids.size() != 1 || rewardRemainsOptional(effects[e.kids[0]], depth + 1);
+  default:
+    return false;
+  }
+}
+bool freeRewardStopDominated(const State &s) {
+  if (s.phase != Resolve || s.pending.empty())
+    return false;
+  const auto &reward = s.pending.front();
+  const auto &p = s.players[s.actor];
+  if (reward.k == Resource)
+    return rewardHasRoom(reward, p);
+  if (reward.k == Pay && reward.b == 0 && reward.kids.size() == 1)
+    return rewardHasRoom(effects[reward.kids[0]], p);
+  if ((reward.k != Group && reward.k != Choice) || reward.kids.empty())
+    return false;
+  if (reward.k == Choice)
+    return std::any_of(reward.kids.begin(), reward.kids.end(),
+                      [&](int id) { return rewardHasRoom(effects[id], p); });
+  // In a mixed group, take the free gain before declining the optional cost.
+  // With >=3 children the remainder stays an explicit group. With two, ensure
+  // automatic normalization of the last child cannot introduce a forced cost.
+  for (size_t i = 0; i < reward.kids.size(); i++) {
+    const auto &e = effects[reward.kids[i]];
+    if (e.k == Gain && rewardHasRoom(e, p) &&
+        (reward.kids.size() > 2 || (reward.kids.size() == 2 &&
+          rewardRemainsOptional(effects[reward.kids[1 - i]]))))
+      return true;
+  }
+  // Taking a positive, direct gain cannot cost an action or reveal information.
+  // Be conservative: exclude mixed effects, negative gains and ALL overflow,
+  // including repeated gains of the same resource within a group. Legal human
+  // actions remain untouched; only a dominated search continuation is removed.
+  std::array<int64_t, 6> gains{};
+  bool positive = false;
+  for (int id : reward.kids) {
+    const auto &e = effects[id];
+    if (e.k != Gain || e.a < 0 || e.a >= 6 || e.b < 0)
+      return false;
+    gains[e.a] += e.b;
+    positive |= e.b > 0;
+  }
+  for (int r = 0; r < 6; r++) {
+    const int cap = r == 4 ? 5 : r < 3 ? 7 : 2147483647;
+    if (int64_t(p.res[r]) + gains[r] > cap)
+      return false;
+  }
+  return positive;
+}
+vector<Action> searchActions(const State &s) {
   // Do not prune exchanges at resource 3: buying a fifth iron or fifth pearl
   // often unlocks the strongest action. All exchanges are finite and legal.
-  return legal(s);
+  auto actions = legal(s);
+  const bool collect = freeRewardStopDominated(s);
+  const bool canStop = std::find(actions.begin(), actions.end(), Action{StopA}) != actions.end();
+  if (collect || (s.phase == Resolve && !s.pending.empty() &&
+                 s.pending.front().k == Resource && canStop))
+    actions.erase(std::remove_if(actions.begin(), actions.end(),
+                                 [&](const Action &a) {
+                                   if (collect && a.t == StopA) return true;
+                                   if (a.t == ResourceA && s.players[s.actor].res[a.a] >= 7)
+                                     return true;
+                                   if (collect && a.t == ChooseA && s.pending.front().k == Choice) {
+                                     const auto &e = effects[s.pending.front().kids[a.a]];
+                                     return e.k == Gain && e.a >= 0 && e.a < 6 &&
+                                       (e.b == 0 || (e.b > 0 && e.a < 3 &&
+                                         s.players[s.actor].res[e.a] >= 7));
+                                   }
+                                   return false;
+                                 }),
+                  actions.end());
+  return actions;
 }
+vector<Action> useful(const State &s) { return searchActions(s); }
 struct Node {
   State s;
   Action root;
@@ -1414,7 +1512,7 @@ static SearchDiagnostics diagnostics;
 Action search(const State &s, int difficulty, int &nodes) {
   diagnostics = {};
   const auto actions = useful(s);
-  diagnostics.legalActions = int(actions.size());
+  diagnostics.legalActions = int(legal(s).size());
   if (actions.empty()) {
     invalid = true;
     return {};
@@ -1434,7 +1532,8 @@ Action search(const State &s, int difficulty, int &nodes) {
     cached.difficulty = difficulty;
   }
   if (s.phase == Turn) cached.diceStarted = true;
-  if (sameMacro && key == cached.lastKey && cached.lastStep == s.steps) {
+  if (sameMacro && key == cached.lastKey && cached.lastStep == s.steps &&
+      std::find(actions.begin(), actions.end(), cached.lastAction) != actions.end()) {
     diagnostics.cacheHit = 1;
     return cached.lastAction;
   }
@@ -1795,7 +1894,9 @@ bool check(const State &s) {
   auto eff = [](int id) { return id >= 0 && id < int(effects.size()); };
   auto card = [](int id) { return id >= 0 && id < int(cards.size()); };
   auto task = [&](const Effect &e) {
-    if (e.k < 0 || e.k > EndRound)
+    if (e.k < 0 || e.k > RefillRoom)
+      return false;
+    if (e.k == RefillRoom && (e.a < 0 || e.a >= 5))
       return false;
     for (int id : e.kids)
       if (!eff(id))
@@ -1887,6 +1988,59 @@ bool check(const State &s) {
       return false;
   return true;
 }
+// UI collection policy. Return legal actions without changing normalization or
+// archived action sequences. Choices and payments remain player decisions.
+bool fixedReward(const Effect &e, int depth = 0) {
+  if (depth > 32) return false;
+  if (e.k == Gain) return e.a >= 0 && e.a < 6 && e.b >= 0;
+  if (e.k != Group && !(e.k == Choice && e.kids.size() == 1)) return false;
+  return std::all_of(e.kids.begin(), e.kids.end(),
+                    [&](int id) { return fixedReward(effects[id], depth + 1); });
+}
+std::pair<vector<Action>, bool> rewardInteraction(const State &s) {
+  if (s.phase != Resolve || s.pending.empty()) return {{}, true};
+  const auto &t = s.pending.front();
+  const auto &p = s.players[s.actor];
+  const auto actions = legal(s, false);
+  auto automatic = [&](Action a) -> std::pair<vector<Action>, bool> {
+    if (std::find(actions.begin(), actions.end(), a) != actions.end())
+      return {{a}, false};
+    return {{}, true};
+  };
+  if (t.k == Group) {
+    const bool allFixed = fixedReward(t);
+    for (int i = 0; i < int(t.kids.size()); i++) {
+      const auto &child = effects[t.kids[i]];
+      if (fixedReward(child) && (allFixed || rewardHasRoom(child, p)))
+        return automatic({ChooseA, i});
+    }
+  }
+  if (t.k == Choice) {
+    if (t.kids.size() == 1 && fixedReward(effects[t.kids[0]]))
+      return automatic({ChooseA, 0});
+    if (!t.kids.empty() && std::all_of(t.kids.begin(), t.kids.end(),
+          [&](int id) { return fixedReward(effects[id]) || effects[id].k == Resource; }))
+      return {{}, false};
+  }
+  if (t.k == Resource) {
+    if (p.res[0] == 7 && p.res[1] == 7 && p.res[2] == 7 &&
+        std::find(actions.begin(), actions.end(), Action{StopA}) != actions.end())
+      return automatic({StopA});
+    return {{}, false};
+  }
+  if (t.k == Pay && t.b == 0 && t.kids.size() == 1 && fixedReward(effects[t.kids[0]]))
+    return automatic({PayA});
+  if (t.k == Influence) {
+    const int next = p.influence + 1;
+    if (next != 6 && next != 11 && next != 15) return automatic({PayA});
+  }
+  if (t.k == Overflow) {
+    // Keep the exchange opportunity before discarding excess seals.
+    if (p.res[4] == 0) return automatic({PayA});
+    return {{}, false};
+  }
+  return {{}, true};
+}
 extern "C" {
 int abi_version() { return 1; }
 double *input_ptr() { return input; }
@@ -1897,7 +2051,7 @@ int run(int op, int length, int difficulty) {
   ri = wi = 0;
   ilen = length;
   events.clear();
-  if (length < 1 || length > CAP || op < 0 || op > 3 || difficulty < 0 ||
+  if (length < 1 || length > CAP || op < 0 || op > 4 || difficulty < 0 ||
       difficulty > 2)
     return -1;
   int inputVersion = get();
@@ -1941,6 +2095,11 @@ int run(int op, int length, int difficulty) {
     for (int i = 0; i < 2; i++)
       for (int n : score(s, i))
         put(n);
+  } else if (op == 4) {
+    const auto [automatic, canSkip] = rewardInteraction(s);
+    put(canSkip);
+    put(automatic.size());
+    for (const auto &a : automatic) writeAction(a);
   } else {
     int nodes = 0;
     double start = wc_now();

@@ -5,6 +5,7 @@ import { initialize } from "./game/runtime.ts";
 import "./style.css";
 import "./original-art.css";
 import "./tabletop.css";
+import "./castle-theme.css";
 const container = document.getElementById("root")!;
 container.innerHTML =
   '<div class="engine-loading"><img src="./castle.svg" alt=""/><h2>白鹭将至</h2><p>正在加载 C++ / WebAssembly 游戏核心…</p></div>';

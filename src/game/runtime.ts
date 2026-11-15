@@ -32,6 +32,9 @@ export function advance(s: Game, a: Action) {
 export function legalActions(s: Game) {
   return native().actions(s);
 }
+export function rewardInteraction(s: Game) {
+  return native().rewardInteraction(s);
+}
 export function legalOptions(s: Game): Option[] {
   return legalActions(s).map(action => formatAction(s, action));
 }

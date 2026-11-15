@@ -535,6 +535,24 @@
       "componentSource": "https://steamcommunity.com/sharedfiles/filedetails/?id=3635207715",
       "bytes": 1023044,
       "conversion": "lossless PNG to WebP; unrotated original pixels"
+    },
+    {
+      "label": "Starting Decree card: point",
+      "file": "art/original/decree-point.webp",
+      "source": "https://cdn.steamusercontent.com/ugc/2153342442641512388/338A547899A2AAA28123B9C95DCFDBBB77CE1272/",
+      "bytes": 997102
+    },
+    {
+      "label": "Starting Decree card: seal",
+      "file": "art/original/decree-seal.webp",
+      "source": "https://cdn.steamusercontent.com/ugc/2153342442641512462/584E9497099D300E0B0DD507221B23C672134D85/",
+      "bytes": 740322
+    },
+    {
+      "label": "Starting Decree card: coin",
+      "file": "art/original/decree-coin.webp",
+      "source": "https://cdn.steamusercontent.com/ugc/2153342442641512544/7B50385464E92002614B47FC362D9AB7C3366AD6/",
+      "bytes": 1154570
     }
   ]
 }

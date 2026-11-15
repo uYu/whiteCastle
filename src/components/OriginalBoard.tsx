@@ -24,9 +24,10 @@ import {
   actionBack,
 } from "../game/art.ts";
 import { DieFace, Glyph } from "./Art.tsx";
-import { ReservePieces, useTabletop } from "./TabletopInteraction.tsx";
+import { useTabletop } from "./TabletopInteraction.tsx";
+import { reviewCardRows } from "../game/action-review.ts";
 import { cardRowBounds } from "../game/card-layout.ts";
-import { lanternHistory, pieceActions } from "../game/tabletop.ts";
+import { lanternHistory, pieceActions, roomRowActions } from "../game/tabletop.ts";
 import { yardFaceFor } from "../game/yards.ts";
 export type Inspection = {
   title: string;
@@ -89,6 +90,7 @@ export function OriginalCard({
   onInspect,
   rowActions = [],
   activeRows = [],
+  reviewRows = [],
 }: {
   card: Card;
   colors?: Color[];
@@ -96,9 +98,11 @@ export function OriginalCard({
   onInspect?: (i: Inspection) => void;
   rowActions?: { row: number; action: Action; label: string }[];
   activeRows?: number[];
+  reviewRows?: number[];
 }) {
   const table = useTabletop();
-  const hasRows = activeRows.length > 0 || rowActions.length > 0;
+  const hasRows =
+    activeRows.length > 0 || rowActions.length > 0 || reviewRows.length > 0;
   return (
     <div
       className={`original-card ${compact ? "compact" : ""} card-${card.tier} ${hasRows ? "has-row-focus" : ""}`}
@@ -135,6 +139,7 @@ export function OriginalCard({
       {hasRows &&
         card.rows.map((effect, row) => {
           const active =
+            reviewRows.includes(row) ||
             activeRows.includes(row) ||
             rowActions.some((target) => target.row === row);
           const { top, height } = cardRowBounds(card, row);
@@ -149,6 +154,12 @@ export function OriginalCard({
                 : table.tip("本次骰子触发此行", describe(effect)))}
               disabled={!action}
               data-row={row}
+              data-ai-review={reviewRows.includes(row) ? "true" : undefined}
+              aria-label={
+                reviewRows.includes(row)
+                  ? `AI 刚刚触发：${card.name}第 ${row + 1} 行，${describe(effect)}`
+                  : action?.label
+              }
             >
               <img
                 src={cardArt(card.id)}
@@ -176,7 +187,7 @@ export function OriginalCard({
                     }
                   : undefined
               }
-              className={`original-die-tile ${c} ${activeRows.includes(i) || rowActions.some((row) => row.row === i) ? "tile-active" : ""}`}
+              className={`original-die-tile ${c} ${reviewRows.includes(i) || activeRows.includes(i) || rowActions.some((row) => row.row === i) ? "tile-active" : ""}`}
             >
               <DieFace color={c} value={1} size={18} />
             </span>
@@ -241,6 +252,7 @@ function CourtPieces({
 export function OriginalBoard({
   game: s,
   reviewAction,
+  reviewBefore,
   selected,
   playable,
   onSelect,
@@ -249,6 +261,7 @@ export function OriginalBoard({
 }: {
   game: Game;
   reviewAction?: Action;
+  reviewBefore?: Game;
   selected: { color: Color; side: "left" | "right" } | null;
   playable: boolean;
   onSelect: (selection: { color: Color; side: "left" | "right" }) => void;
@@ -258,37 +271,18 @@ export function OriginalBoard({
   const [zoom, setZoom] = useState(1);
   const table = useTabletop();
   const focused = table.focused;
+  const review =
+    reviewBefore && reviewAction
+      ? reviewCardRows(reviewBefore, reviewAction)
+      : null;
   const currentActions = table.held
     ? pieceActions(table.held, optionsFromGame())
     : [];
   function optionsFromGame() {
     return table.options;
   }
-  function matchingRows(card: Card, room: number) {
-    const rows: { row: number; action: Action; label: string }[] = [];
-    if (!playable) return rows;
-    const task = s.pending[0];
-    for (const option of optionsFromGame()) {
-      if (option.action.type === "castle" && option.action.room === room)
-        rows.push({
-          row: option.action.row,
-          action: option.action,
-          label: option.label,
-        });
-      else if (
-        option.action.type === "choose" &&
-        task?.kind === "group" &&
-        task.label === `${s.rooms[room].name} · 行动顺序`
-      ) {
-        const effect = task.effects[option.action.index];
-        card.rows.forEach((row, i) => {
-          if (JSON.stringify(row) === JSON.stringify(effect))
-            rows.push({ row: i, action: option.action, label: option.label });
-        });
-      }
-    }
-    return rows;
-  }
+  const matchingRows = (room: number) =>
+    playable ? roomRowActions(s, room, optionsFromGame()) : [];
   const destinationRooms = [
     { id: "room0", name: "松之间", x: 47.8, y: 66, w: 5.9, h: 15.9 },
     { id: "room1", name: "竹之间", x: 70.0, y: 66, w: 5.8, h: 15.9 },
@@ -413,8 +407,7 @@ export function OriginalBoard({
           </button>
         </div>
       </div>
-      <ReservePieces />
-      <div className="original-board-scroll">
+      <div className={`original-board-scroll ${zoom > 1 ? "is-zoomed" : ""}`}>
         <div
           className="original-board-stage"
           style={{ width: `${zoom * 100}%` }}
@@ -606,19 +599,26 @@ export function OriginalBoard({
               </button>
             );
           })}
-          {s.rooms.map((room, i) => {
+          {s.rooms.map((currentRoom, i) => {
+            // Keep the old face visible while its final reward animation or
+            // opponent review is playing; reveal the replacement afterwards.
+            const room = reviewBefore && reviewBefore.rooms[i].card.id !== currentRoom.card.id
+              ? { ...currentRoom, card: reviewBefore.rooms[i].card }
+              : currentRoom;
             const pos = roomCards[i];
             return (
               <div
                 key={room.id}
-                className={`physical-room-card ${(selected && s.phase === "turn" && room.colors.includes(selected.color) && placementReason(s, selected.color, selected.side, room.id) === null) || matchingRows(room.card, i).length ? "is-actionable" : ""}`}
+                className={`physical-room-card ${(selected && s.phase === "turn" && room.colors.includes(selected.color) && placementReason(s, selected.color, selected.side, room.id) === null) || matchingRows(i).length ? "is-actionable" : ""}`}
                 style={at(pos.x, pos.y, pos.w)}
               >
                 <OriginalCard
+                  key={room.card.id}
                   card={room.card}
                   colors={room.colors}
                   onInspect={onInspect}
-                  rowActions={matchingRows(room.card, i)}
+                  rowActions={matchingRows(i)}
+                  reviewRows={review?.room === i ? review.rows : []}
                   activeRows={
                     selected &&
                     s.phase === "turn" &&
@@ -832,6 +832,8 @@ export function OriginalBoard({
 export function OriginalDomain({
   game: s,
   player,
+  reviewBefore,
+  reviewAction,
   selected,
   playable,
   onAction,
@@ -840,6 +842,8 @@ export function OriginalDomain({
 }: {
   game: Game;
   player: number;
+  reviewBefore?: Game;
+  reviewAction?: Action;
   selected: { color: Color; side: "left" | "right" } | null;
   playable: boolean;
   onAction: (a: Action) => void;
@@ -847,6 +851,10 @@ export function OriginalDomain({
   children?: ReactNode;
 }) {
   const p = s.players[player];
+  const review =
+    reviewBefore && reviewAction
+      ? reviewCardRows(reviewBefore, reviewAction)
+      : null;
   const table = useTabletop(),
     history = lanternHistory(s, player);
   const task = s.pending[0];
@@ -983,7 +991,17 @@ export function OriginalDomain({
           );
         })}
         <div className="domain-original-action" style={at(80.9, 17.0, 18.4)}>
-          <OriginalCard card={p.card} onInspect={onInspect} />
+          <OriginalCard
+            card={p.card}
+            onInspect={onInspect}
+            rowActions={
+              playable && player === s.actor && task?.kind === "choice" &&
+              task.room !== undefined && s.rooms[task.room].card.id === p.card.id
+                ? roomRowActions(s, task.room, table.options)
+                : []
+            }
+            reviewRows={review?.player === player ? review.rows : []}
+          />
         </div>
         <div
           className="domain-lantern-display physical-lantern-cards"
@@ -995,7 +1013,7 @@ export function OriginalDomain({
               data-card-face="back"
               style={{
                 aspectRatio:
-                  (history.retired.length ? 0.38 : 1) /
+                  (history.retired.length || history.starting.decree ? 0.38 : 1) /
                   artAspect(startingBack(history.starting.id)),
               }}
               aria-label={`已翻面 · 起始资源卡 · ${history.starting.name}`}
@@ -1019,6 +1037,28 @@ export function OriginalDomain({
               <OriginalLanternBack name={startingBack(history.starting.id)} />
             </button>
           )}
+          {history.starting?.decree && (() => {
+            const resource = history.starting.decree;
+            const name = `decree-${resource}`;
+            const effect: Effect = { kind: "gain", resource, n: 1 };
+            const choice = lanternChoice(effect);
+            return (
+              <button
+                className={`lantern-retired-card lantern-decree-card ${choice ? "lantern-can-resolve" : ""}`}
+                style={{ aspectRatio: (history.retired.length ? 0.38 : 1) / artAspect(name) }}
+                aria-label={`起始诏令 · 灯笼获得1${LABEL[resource]}`}
+                {...table.tip("起始诏令", `每次灯笼获得1${LABEL[resource]}`, art(name))}
+                onClick={(event) => choice ? table.perform(choice.action, event) : onInspect({
+                  title: "起始诏令",
+                  image: art(name),
+                  effects: [effect],
+                  description: `这张牌由起始资源卡授予，放在灯笼区。每次灯笼获得1${LABEL[resource]}。`,
+                })}
+              >
+                <OriginalLanternBack name={name} />
+              </button>
+            );
+          })()}
           {history.retired.map((card, index) => (
             <button
               className={`lantern-retired-card back-${card.tier} ${lanternChoice(card.lantern) ? "lantern-can-resolve" : ""}`}
@@ -1051,18 +1091,6 @@ export function OriginalDomain({
               <OriginalLanternBack name={actionBack(card.tier)} />
             </button>
           ))}
-          {history.starting?.decree && (
-            <span
-              className="lantern-decree-card"
-              {...table.tip(
-                "起始诏令",
-                `每次灯笼额外获得 1 ${LABEL[history.starting.decree]}`,
-              )}
-            >
-              <span>诏令</span>
-              <Glyph kind={history.starting.decree} size={23} />
-            </span>
-          )}
           <span className="physical-lantern-caption">
             <Glyph kind="lantern" size={14} /> 灯笼区 · 底部奖励全部触发
           </span>

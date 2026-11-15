@@ -11,7 +11,7 @@ export type Effect =
     }
   | { kind: "castle"; color?: Color; light?: boolean }
   | { kind: "group"; effects: Effect[]; label?: string }
-  | { kind: "choice"; effects: Effect[]; label?: string }
+  | { kind: "choice"; effects: Effect[]; label?: string; room?: number }
   | { kind: "pay"; resource: "coin" | "seal"; n: number; effect: Effect };
 export type Card = {
   id: string;
@@ -73,12 +73,14 @@ export type Task =
   | { kind: "favor" }
   | { kind: "overflow"; n: number }
   | { kind: "actor"; player: number }
+  | { kind: "refillRoom"; room: number }
   | { kind: "endTurn" | "endRound" };
 export type Config = {
   seed: number;
   difficulty: "easy" | "normal" | "hard";
   humanFirst: boolean;
   yardSetup?: "random" | "intro";
+  dieSetup?: "random-v1";
   confirmRewardsAfterStep?: number;
 };
 export type Game = {
@@ -127,5 +129,6 @@ export type Save = {
   rulesVersion: 2;
   config: Config;
   actions: Action[];
-  pendingConfirmation?: { start: number; end: number };
+  undoStart?: number;
+  pendingConfirmation?: { start: number; end: number; kind?: "round" };
 };

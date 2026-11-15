@@ -7,6 +7,29 @@ import {
   STEWARDS,
 } from "./data.ts";
 export type HeldPiece = { kind: Clan; index: number | null };
+// Map legal UI choices back to the printed rows of their source card.
+export function roomRowActions(game: Game, room: number, options: Option[]) {
+  const card = game.rooms[room].card;
+  const task = game.pending[0];
+  return options.flatMap<{ row: number; action: Action; label: string }>(({ action, label }) => {
+    if (action.type === "castle" && action.room === room)
+      return [{ row: action.row, action, label }];
+    if (
+      action.type === "choose" &&
+      ((task?.kind === "choice" && task.room === room) ||
+        (task?.kind === "group" &&
+          task.label === `${game.rooms[room].name} · 行动顺序`))
+    ) {
+      const effect = task.effects[action.index];
+      return card.rows.flatMap((row, index) =>
+        JSON.stringify(row) === JSON.stringify(effect)
+          ? [{ row: index, action, label }]
+          : [],
+      );
+    }
+    return [];
+  });
+}
 export function pieceActions(piece: HeldPiece, options: Option[]): Action[] {
   return options
     .map((o) => o.action)

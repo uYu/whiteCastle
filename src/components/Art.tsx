@@ -2,29 +2,41 @@ import originalIcons from "../game/original-icons.json";
 import { art } from "../game/art.ts";
 import type { Color, Effect } from "../game/types.ts";
 import { describe, isDark } from "../game/data.ts";
+// The local sprite is a contiguous strip. Exact frame coordinates avoid the
+// drift in the source website's percentage positions and preserve non-square icons.
+const iconFrames: Record<string, { x: number; width: number; height: number }> =
+  {};
+let iconStripWidth = 0;
+for (const [kind, icon] of Object.entries(originalIcons)) {
+  const [width, height] = icon.aspect.split("/").map(Number);
+  iconFrames[kind] = { x: iconStripWidth, width, height };
+  iconStripWidth += width;
+}
 export function Glyph({ kind, size = 20 }: { kind: string; size?: number }) {
   const key =
     kind === "point" ? "points" : kind === "castle" ? "light-action" : kind;
-  const icon = (
-    originalIcons as Record<string, { position: string; aspect: string }>
-  )[key];
+  const icon = iconFrames[key];
   if (icon) {
-    const ratio =
-      Number(icon.aspect.split("/")[0]) / Number(icon.aspect.split("/")[1]);
+    const ratio = icon.width / icon.height;
     return (
-      <img
+      <svg
         className="original-glyph"
-        src={art("icons")}
-        alt=""
+        width={size * ratio}
+        height={size}
+        viewBox={`0 0 ${icon.width} ${icon.height}`}
+        preserveAspectRatio="xMidYMid meet"
+        overflow="hidden"
         aria-hidden="true"
-        draggable={false}
-        style={{
-          height: size,
-          width: size * ratio,
-          objectFit: "cover",
-          objectPosition: icon.position,
-        }}
-      />
+        style={{ height: size, width: size * ratio, aspectRatio: ratio }}
+      >
+        <image
+          href={art("icons")}
+          x={-icon.x}
+          y="0"
+          width={iconStripWidth}
+          height={icon.height}
+        />
+      </svg>
     );
   }
   const props = {

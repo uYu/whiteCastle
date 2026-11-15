@@ -85,5 +85,8 @@
   "start-res-iron-back": 0.6320224719101124,
   "start-res-food-back": 0.6460674157303371,
   "steward-back": 0.64733395696913,
-  "diplomat-back": 0.6615969581749049
+  "diplomat-back": 0.6615969581749049,
+  "decree-point": 0.6559241706161137,
+  "decree-seal": 0.6393596986817326,
+  "decree-coin": 0.6346516007532956
 }

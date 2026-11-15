@@ -1,5 +1,7 @@
 import type { Game, Option } from "../game/types.ts";
 import { DieFace, EffectLine, Glyph } from "./Art.tsx";
+import { art, cardArt } from "../game/art.ts";
+import { describe } from "../game/data.ts";
 import { getDie, spaceName, spaceValue } from "../game/engine.ts";
 
 // Use the same card symbols in every place that offers a chain choice.
@@ -85,25 +87,38 @@ export function ActionOption({ game, option }: { game: Game; option: Option }) {
         <small>派家臣到城门</small>
       </span>
     );
-  if (action.type === "climb")
+  if (action.type === "climb") {
+    const room = game.rooms.find((room) => room.id === action.room);
+    const daimyo = action.room === "daimyo";
+    const image = room
+      ? cardArt(room.card.id)
+      : daimyo
+        ? art(`daimyo-${game.daimyo.id}`)
+        : null;
+    const name = room?.name ?? "大名居室";
+    const effects = room ? room.card.rows : game.daimyo.effects;
     return (
-      <span className="action-symbol-option">
-        <span className="effect-line">
-          <EffectLine
-            effect={{
-              kind: "gain",
-              resource: "pearl",
-              n: action.steps === 1 ? 2 : 5,
-            }}
-            compact
+      <span className="action-symbol-option climb-card-option">
+        <strong className="climb-card-heading">{name}</strong>
+        {image && (
+          <img
+            className="climb-card-face"
+            src={image}
+            alt={`${name}当前卡牌：${room?.card.name ?? `大名卡 ${game.daimyo.id}`}`}
+            title={effects.map(describe).join("；")}
+            draggable={false}
           />
-          <i>→</i>
-          <EffectLine effect={{ kind: "courtier" }} compact />
+        )}
+        <span className="effect-line climb-card-cost">
+          <Glyph kind="pearl" size={26} />
+          <b>{action.steps === 1 ? 2 : 5}</b>
+          <span>珍珠母</span>
         </span>
-        <small>
-          {option.label} · 晋升 {action.steps} 层
+        <small className="climb-card-detail">
+          家臣 {action.courtier + 1} · 晋升 {action.steps} 层
         </small>
       </span>
     );
+  }
   return <>{option.label}</>;
 }

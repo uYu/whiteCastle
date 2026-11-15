@@ -31,6 +31,7 @@ import {
   group,
   isDark,
 } from "./data.ts";
+import { dealDieTiles } from "./die-tiles.ts";
 import { BLUE_YARD_FACES, YELLOW_YARD_FACES } from "./yards.ts";
 export const DEFAULT_CONFIG: Config = {
   seed: 1761,
@@ -102,6 +103,7 @@ function blank(name: string, human: boolean): Player {
 }
 export function newGame(config: Config = DEFAULT_CONFIG): Game {
   if (
+    (config.dieSetup !== undefined && config.dieSetup !== "random-v1") ||
     !Number.isSafeInteger(config.seed) ||
     !["easy", "normal", "hard"].includes(config.difficulty) ||
     typeof config.humanFirst !== "boolean" ||
@@ -159,7 +161,7 @@ export function newGame(config: Config = DEFAULT_CONFIG): Game {
       ),
     ).size === 1
   );
-  // Reserve the introductory Well tiles: coral / pearl and black / iron.
+  // Prepare room cards before dealing the physical die tiles.
   s.rooms = [0, 1, 2, 3, 4].map((i) => ({
     id: `room${i}`,
     floor: i < 3 ? 1 : 2,
@@ -168,21 +170,30 @@ export function newGame(config: Config = DEFAULT_CONFIG): Game {
     card: i < 3 ? ss.shift()! : ds.shift()!,
     colors: [],
   }));
-  do {
-    const tiles = shuffle(s, [
-      ...Array<Color>(4).fill("coral"),
-      ...Array<Color>(4).fill("black"),
-      ...Array<Color>(5).fill("white"),
-    ]);
-    const first = shuffle(s, COLORS);
-    for (const color of first) tiles.splice(tiles.indexOf(color), 1);
+  if (config.dieSetup === "random-v1") {
+    const tiles = dealDieTiles((items) => shuffle(s, items));
     s.rooms.forEach((room, i) => {
-      room.colors =
-        i < 3
-          ? [first[i], tiles.pop()!, tiles.pop()!]
-          : [tiles.pop()!, tiles.pop()!];
+      room.colors = tiles.rooms[i].map((tile) => tile.color);
     });
-  } while (s.rooms.some((room) => new Set(room.colors).size < 2));
+    s.well = structuredClone(tiles.well.map((tile) => tile.reward));
+  } else {
+    // Old archives retain the introductory Well and original RNG sequence.
+    do {
+      const tiles = shuffle(s, [
+        ...Array<Color>(4).fill("coral"),
+        ...Array<Color>(4).fill("black"),
+        ...Array<Color>(5).fill("white"),
+      ]);
+      const first = shuffle(s, COLORS);
+      for (const color of first) tiles.splice(tiles.indexOf(color), 1);
+      s.rooms.forEach((room, i) => {
+        room.colors =
+          i < 3
+            ? [first[i], tiles.pop()!, tiles.pop()!]
+            : [tiles.pop()!, tiles.pop()!];
+      });
+    } while (s.rooms.some((room) => new Set(room.colors).size < 2));
+  }
   s.decks = [ss, ds];
   const daimyo = Math.floor(random(s) * DAIMYO.length);
   s.daimyo = {

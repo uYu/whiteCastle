@@ -268,7 +268,10 @@ test("an expired dice budget does not restart search after the cached plan chang
   assert.equal(decision.diagnostics?.remainingMs, 0);
   assert.equal(decision.diagnostics?.reason, 4);
   assert.equal(decision.diagnostics?.worlds, 0);
-  assert.equal(decision.nodes, instance.actions(changed).length);
+  assert.equal(changed.pending[0].kind, "group");
+  assert.equal(decision.nodes, 2, "Expiry evaluates both collectible well rewards, excluding dominated group skip");
+  assert.notEqual(decision.action.type, "stop");
+  assert.ok(instance.actions(changed).some(a => a.type === "stop"), "Human rule actions remain available");
 });
 
 test("wide dice/destination searches compare every first action before extra continuations", async () => {

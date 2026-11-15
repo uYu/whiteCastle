@@ -325,7 +325,9 @@ function ActionGuide({ diceSelected }: { diceSelected: boolean }) {
           ? "点击下方牌面图标，领取最后一项奖励。"
           : `还有 ${task.effects.length} 项待结算，直接点击下方奖励选择顺序。`
         : task?.kind === "choice"
-          ? "从下方选择一项奖励。完成后会自动进入下一步。"
+          ? task.room !== undefined
+            ? "点击原牌上发光的浅色行。奖励结算完成后，再翻出房间的新牌。"
+            : "从下方选择一项奖励。完成后会自动进入下一步。"
           : task?.kind === "court"
             ? "点击下方「2 钱币 → 家臣」派家臣到城门；晋升另付 2 / 5 珍珠母。也可拿起家臣后选择目的地，谒见与晋升各至多一次。"
             : task?.kind === "gardener" || task?.kind === "warrior"
@@ -384,15 +386,30 @@ function ActionGuide({ diceSelected }: { diceSelected: boolean }) {
               ? "② 放置骰子"
               : "① 选择骰子"}
         </span>
-        <strong>{resolving ? prompt(game) : "现在做什么"}</strong>
+        <strong>
+          {resolving
+            ? prompt(game)
+            : diceSelected
+              ? "选择发光的骰位放置"
+              : "从桥的两端拿取一枚骰子"}
+        </strong>
         <p>{instruction}</p>
       </div>
+      <ReservePieces />
       {!!choices.length && (
-        <div className="action-guide-choices">
+        <div
+          className={`action-guide-choices ${choices.some((option) => option.action.type === "climb") ? "has-climb-cards" : ""}`}
+        >
           {choices.map((option) => (
             <button
               key={actionKey(option.action)}
-              className={option.action.type === "stop" ? "guide-skip" : ""}
+              className={
+                option.action.type === "stop"
+                  ? "guide-skip"
+                  : option.action.type === "climb"
+                    ? "guide-climb-card"
+                    : ""
+              }
               {...table.target(option.action, option.label, option.detail)}
             >
               <ActionOption game={game} option={option} />

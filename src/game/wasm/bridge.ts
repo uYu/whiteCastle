@@ -39,6 +39,7 @@ const kinds = [
   "actor",
   "endTurn",
   "endRound",
+  "refillRoom",
 ];
 const phases = ["draft", "turn", "resolve", "round", "over"] as const;
 const currencies = ["food", "iron", "pearl", "coin", "seal", "point"] as const;
@@ -230,7 +231,10 @@ export class Codec {
     else if (e.kind === "castle") {
       a = e.color ? COLORS.indexOf(e.color) : -1;
       b = Number(!!e.light);
-    } else if (e.kind === "group" || e.kind === "choice")
+    } else if (e.kind === "choice") {
+      a = e.room === undefined ? 0 : e.room + 1;
+      kids = e.effects.map((e) => this.effect(e));
+    } else if (e.kind === "group")
       kids = e.effects.map((e) => this.effect(e));
     else if (e.kind === "pay") {
       a = currencies.indexOf(e.resource);
@@ -240,6 +244,7 @@ export class Codec {
       a = Number(e.gate);
       b = Number(e.climb);
     } else if (e.kind === "actor") a = e.player;
+    else if (e.kind === "refillRoom") a = e.room;
     return [kinds.indexOf(e.kind), a, b, this.effect(e), kids.length, ...kids];
   }
   die(d?: Die) {
@@ -401,6 +406,7 @@ export class Codec {
         kind,
         effects: kids.map((id) => structuredClone(this.effects[id]) as Effect),
         ...(label ? { label } : {}),
+        ...(kind === "choice" && a > 0 ? { room: a - 1 } : {}),
       };
     }
     if (kind === "pay")
@@ -412,6 +418,7 @@ export class Codec {
       };
     if (kind === "court") return { kind, gate: !!a, climb: !!b };
     if (kind === "actor") return { kind, player: a };
+    if (kind === "refillRoom") return { kind, room: a };
     return { kind } as Task;
   }
   readDie(r: Reader): Die | undefined {
@@ -600,6 +607,12 @@ export class NativeCore {
   actions(s: Game) {
     const { reader: r } = this.run(s, 0);
     return Array.from({ length: r.n() }, () => decodeAction(r));
+  }
+  rewardInteraction(s: Game) {
+    const { reader: r } = this.run(s, 4);
+    const canSkip = !!r.n();
+    const automatic = r.n() ? decodeAction(r) : null;
+    return { canSkip, automatic };
   }
   advance(s: Game, a: Action) {
     const { codec, reader } = this.run(s, 1, a);

@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdirSync,existsSync,realpathSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+const parent=resolve('outputs/mcts-draft-r1-vs-r2-20261113-10s/match');
+const root=resolve(process.argv[2]??'outputs/mcts-draft-r1-vs-r2-20261113-10s/performance/pooled');
+assert.ok(!existsSync(join(root,'build.json')),'Preserve previous measurements');mkdirSync(root,{recursive:true});
+const protocol=JSON.parse(readFileSync(join(parent,'protocol.json'),'utf8'));
+const planner=readFileSync('scripts/pooled-planner.hpp','utf8'),sha=x=>createHash('sha256').update(x).digest('hex'),builds=[];
+for(const b of protocol.builds){
+ const original=readFileSync(join(parent,'cores',b.name+'.cpp'),'utf8');assert.equal(sha(original),b.sourceSha256);let source=original;
+ source=source.replace('#include <vector>','#include <vector>\n#include <memory>');
+ const ruleStart=source.indexOf('State advance(State s, const Action &a) {'),ruleEnd=source.indexOf('\nstd::array<int, 7> score(',ruleStart);
+ assert.ok(ruleStart>0&&ruleEnd>ruleStart);
+ const originalRule=source.slice(ruleStart,ruleEnd);
+ assert.equal(originalRule.split('return s;').length,3);
+ const mutation=originalRule.replace('State advance(State s, const Action &a) {','void advanceInPlace(State &s, const Action &a) {').replaceAll('return s;','return;');
+ const wrapper='\nState advance(State s,const Action &a) {advanceInPlace(s,a);return s;}\n';
+ source=source.slice(0,ruleStart)+mutation+wrapper+source.slice(ruleEnd);
+ assert.equal(mutation.replace('void advanceInPlace(State &s, const Action &a) {','State advance(State s, const Action &a) {').replaceAll('return;','return s;'),originalRule);
+ const start=source.indexOf('vector<Node> planTurn('),end=source.indexOf('// Semantic public-state fingerprint:',start);
+ assert.ok(start>0&&end>start);source=source.slice(0,start)+planner+'\n'+source.slice(end);
+ source=source.replace('op != 17 && op != 18)','op != 17 && op != 18 && op != 19)');
+ source=source.replace('  } else if(op==18){writeRoundHorizonTrace();',`  } else if(op==19){put(1);put(plannerArena.storage.size());put(plannerArena.free.size());put(plannerArena.live);put(plannerArena.peakLive);put(plannerArena.acquired);put(plannerArena.recycled);
+  } else if(op==18){writeRoundHorizonTrace();`);
+ assert.ok(source.includes('op==19'));
+ const cpp=join(root,b.name+'.cpp'),wasm=join(root,b.name+'.wasm');writeFileSync(cpp,source);
+ const result=spawnSync(process.env.EMXX??'em++',[cpp,...b.flags,'-o',wasm],{stdio:'inherit',env:{...process.env,EM_CACHE:join(realpathSync(tmpdir()),'whitecastle-emscripten-cache')}});
+ if(result.error)throw result.error;assert.equal(result.status,0);
+ builds.push({name:b.name,draftEndRound:b.draftEndRound,parentSourceSha256:b.sourceSha256,parentWasmSha256:b.wasmSha256,sourceSha256:sha(source),wasmSha256:sha(readFileSync(wasm)),flags:b.flags});
+}
+writeFileSync(join(root,'build.json'),JSON.stringify({scope:'Isolated reusable planner slots and State/vector capacities. One rule body shared by in-place transition and by-value ABI wrapper; no changes to valuation, candidate retention/order, RNG sampling, time checks or horizons.',builds},null,2));console.log(root);

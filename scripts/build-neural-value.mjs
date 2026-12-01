@@ -5,12 +5,14 @@ import {tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {withSearchBudgetControl,withSearchBudgetExport} from './search-budget-control.mjs';
+import {applyValueSearchHooks, VALUE_HOOK_MODES} from './value-search-hooks.mjs';
 
 const dir = resolve(process.argv[2]);
 const mode = process.argv[3] ?? 'candidate';
+const hookMode = mode === 'extract' ? 'candidate' : mode;
 const boundaryRollout = mode === 'rollout-boundary';
 const simd = process.argv.slice(4).includes('--simd');
-assert.ok(mode === 'extract' || mode === 'candidate' || boundaryRollout);
+assert.ok(mode === 'extract' || VALUE_HOOK_MODES.includes(mode), `Unknown value hook mode: ${mode}`);
 assert.ok(!simd || mode !== 'extract', 'SIMD is an experimental inference build option');
 assert.ok(!existsSync(join(dir, 'archive-validation.json')), 'Build in a fresh experiment directory');
 
@@ -21,15 +23,13 @@ assert.equal(hash(source), manifest.sourceSha256);
 const begin = source.indexOf('double resourceValueAt(');
 const end = source.indexOf('vector<Action> useful(', begin);
 assert.ok(begin > 0 && end > begin);
-const rolloutPriority = boundaryRollout
-  ? source.slice(begin, end)
-    .replace('double evaluate(', 'double rolloutEvaluate(')
-    .replace('double positionValue(', 'double rolloutPositionValue(')
-    .replace('return evaluate(s, index) - evaluate(s, 1 - index);',
-      'return rolloutEvaluate(s, index) - rolloutEvaluate(s, 1 - index);')
-    .replace('double value(', 'double rolloutPriority(')
-    .replace('double v = positionValue(s, index);', 'double v = rolloutPositionValue(s, index);')
-  : '';
+const defaultEvaluator = source.slice(begin, end)
+  .replace('double evaluate(', 'double defaultEvaluate(')
+  .replace('double positionValue(', 'double defaultPositionValue(')
+  .replace('return evaluate(s, index) - evaluate(s, 1 - index);',
+    'return defaultEvaluate(s, index) - defaultEvaluate(s, 1 - index);')
+  .replace('double value(', 'double defaultValue(')
+  .replace('double v = positionValue(s, index);', 'double v = defaultPositionValue(s, index);');
 
 const encoding = readFileSync(new URL('./value-neural-encoder.hpp', import.meta.url), 'utf8');
 const featureVersion = Number(encoding.match(/LEARN_FEATURE_VERSION = (\d+)/)[1]);
@@ -85,16 +85,17 @@ double predictionTotal(const std::array<float, LEARN_O> &prediction) {
   for (float v : prediction) result += v;
   return result;
 }
-double positionValue(const State &s, int index) {
+double neuralPositionValue(const State &s, int index) {
   if (s.phase == Over) return total(s, index) - total(s, 1 - index);
   const PublicFeatureFacts facts(s);
   const auto own = neuralPrediction(PublicFeatureEncoder(s, index, facts));
   const auto other = neuralPrediction(PublicFeatureEncoder(s, 1 - index, facts));
   return predictionTotal(own) - predictionTotal(other);
 }
-double value(const State &s, int index) { return positionValue(s, index); }
+
 `;
-source = source.slice(0, begin) + encoding + '\n' + weights + value + rolloutPriority + source.slice(end);
+source = source.slice(0, begin) + defaultEvaluator + encoding + '\n' + weights + value + source.slice(end);
+source = applyValueSearchHooks(source, hookMode);
 function replace(search, replacement) {
   assert.equal(source.split(search).length, 2, `Unexpected neural source anchor: ${search}`);
   source = source.replace(search, replacement);
@@ -126,7 +127,7 @@ vector<int> visible(const State &s, int player, int color) {
 const dispatch = '  } else if (op == 2) {';
 assert.ok(source.includes('op > 3') && source.includes(dispatch));
 assert.ok(source.includes('  readGlobals();'));
-source = source.replace('op > 3', 'op > 5')
+source = source.replace('op > 3', 'op > 8')
   .replace('  readGlobals();', '  featureBoardReady = false;\n  readGlobals();')
   .replace(dispatch, `  } else if (op == 4) {
     put(LEARN_D); put(LEARN_FEATURE_VERSION);
@@ -143,46 +144,9 @@ source = source.replace('op > 3', 'op > 5')
       put(s.phase == Over ? total(s, p) : predictionTotal(prediction));
     }
 ` + dispatch);
-const depthPenalty = 'value(next, index) - (depth + 1) * .002';
-const repeatedEvaluation = '        node.v = positionValue(node.s, index);\n';
-assert.ok(source.includes(depthPenalty) && source.includes(repeatedEvaluation));
-// Learned value has no search-depth adjustment, so a completed chain can
-// keep the exact value already computed when its last action was expanded.
-source = source.replace(depthPenalty, 'value(next, index)').replace(repeatedEvaluation, '');
-if (boundaryRollout) {
-  replace('vector<Node> planTurn(const State &start, int width, int count,\n                      SearchBudget &budget) {', `
-static int rolloutPriorityCalls = 0, rolloutModelValues = 0;
-double countRolloutPriority(const State &s, int index) {
-  ++rolloutPriorityCalls;
-  return rolloutPriority(s, index);
-}
-vector<Node> planTurn(const State &start, int width, int count,
-                      SearchBudget &budget, bool rolloutOnly = false) {`);
-  const planStart = source.indexOf('vector<Node> planTurn(');
-  const planEnd = source.indexOf('uint64_t publicHash(', planStart);
-  let planner = source.slice(planStart, planEnd);
-  // Only complete simulated chains are compared by the model. Beam pruning
-  // uses the default priority consistently at each depth for every branch.
-  planner = planner
-    .replace('  auto actions = useful(start);', '  auto priority = rolloutOnly ? countRolloutPriority : value;\n  auto actions = useful(start);')
-    .replace('value(n, index)', 'priority(n, index)')
-    .replace('value(next, index)', 'priority(next, index)')
-    .replace('value(start, index)', 'priority(start, index)')
-    .replace('      if (turnDone(node.s, start)) {', `      if (turnDone(node.s, start)) {
-        if (rolloutOnly) {
-          rolloutModelValues += node.s.phase != Over;
-          node.v = positionValue(node.s, index);
-        }`);
-  assert.ok(planStart >= 0 && planEnd > planStart && planner.includes('rolloutModelValues +=') &&
-    !planner.includes('value(n, index)') && !planner.includes('value(next, index)') && !planner.includes('value(start, index)'));
-  source = source.slice(0, planStart) + planner + source.slice(planEnd);
-  replace('auto plan = planTurn(s, width, 1, local);', 'auto plan = planTurn(s, width, 1, local, true);');
-  replace('double v = value(n, actor);', 'double v = countRolloutPriority(n, actor);');
-  replace('  diagnostics = {};', '  diagnostics = {};\n  rolloutPriorityCalls = rolloutModelValues = 0;');
-  replace('    put(diagnostics.cacheHit);', '    put(diagnostics.cacheHit);\n    put(rolloutPriorityCalls);\n    put(rolloutModelValues);');
-} else {
-  assert.ok(!source.includes('effectValue(') && !source.includes('resourceValueAt('), 'No handcrafted evaluator in learned core');
-}
+const diagnosticsHeader = readFileSync(new URL('./value-search-diagnostics.hpp', import.meta.url), 'utf8');
+replace('extern \"C\" {\nint abi_version()', diagnosticsHeader + '\nextern \"C\" {\nint abi_version()');
+replace('  } else if (op == 4) {', '  } else if (op >= 6) {\n    runValueDiagnostic(s, op);\n  } else if (op == 4) {');
 
 source = withSearchBudgetControl(source);
 const name = mode === 'extract' ? 'extract' : 'after';
@@ -205,7 +169,8 @@ assert.equal(r.status, 0);
 const build = {
   ...manifest, source: sourcePath, target, compiler, flags,
   sourceSha256: hash(source), wasmSha256: hash(readFileSync(target)),
-  learnedOnly: !boundaryRollout, architecture, featureVersion,
+  learnedOnly: hookMode === 'candidate', architecture, featureVersion,
+  valueHooks: hookMode, mode, diagnosticVersion: 1,
   configurableActionBudget: true,
   ...(simd && {inferenceTarget: 'WebAssembly SIMD128'}),
   ...(boundaryRollout && {

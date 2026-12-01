@@ -8,10 +8,10 @@ import {
   unlinkSync,
 } from "node:fs";
 import { resolve } from "node:path";
-import { createHash } from "node:crypto";
 import { instantiateCore } from "../src/game/wasm/bridge.ts";
-import { newGame, DEFAULT_CONFIG, core as referee } from "./native-runtime.ts";
+import { newGame, core as referee } from "./native-runtime.ts";
 import {neuralTrajectory,writeNeuralData} from "./value-neural-data.ts";
+import { ensureBatchPlan, slotsForWorker, assertSlotRecord, batchSummary, sha256 } from "./value-batch-plan.mjs";
 import type { Save, Action } from "../src/game/types.ts";
 const [folder, modelPath, seedText, countText, deadlineText] =
   process.argv.slice(2);
@@ -29,21 +29,18 @@ assert.ok(Number.isInteger(workers) && workers > 0 && Number.isInteger(worker) &
 const progressName = workerArg ? `progress-worker-${worker}.json` : "progress.json";
 const summaryName = workerArg ? `summary-worker-${worker}.json` : "summary.json";
 assert.ok(Number.isSafeInteger(firstSeed) && count > 0);
-for (const s of ["games", "replays", "data"])
-  mkdirSync(resolve(dir, s), { recursive: true });
 const atomic = (p: string, x: unknown) => {
   writeFileSync(p + ".tmp", JSON.stringify(x));
   renameSync(p + ".tmp", p);
 };
-const sha = (b: Uint8Array) => createHash("sha256").update(b).digest("hex");
 const modelBytes = readFileSync(modelPath),
-  modelHash = sha(modelBytes);
+  modelHash = sha256(modelBytes);
 const runRoot = resolve(dir, "../..");
 const runConfig = JSON.parse(readFileSync(resolve(runRoot, "config.json"), "utf8"));
-const actionBudgetMs = runConfig.trainingActionBudgetMs ?? 5000;
-const opponentPolicy = runConfig.opponentPolicy ?? "baseline-and-selfplay";
-assert.ok(["baseline-initial-selfplay", "baseline-and-selfplay"].includes(opponentPolicy));
-assert.ok(Number.isInteger(actionBudgetMs) && actionBudgetMs >= 100 && actionBudgetMs <= 10000);
+const plan = ensureBatchPlan({ folder: dir, modelPath, firstSeed, count, runConfig });
+const { actionBudgetMs, opponentPolicy } = plan;
+for (const s of ["games", "replays", "data"])
+  mkdirSync(resolve(dir, s), { recursive: true });
 const featureCore = await instantiateCore(
   readFileSync(resolve(runRoot, "extract.wasm")),
 );
@@ -57,16 +54,13 @@ const labels = [
   "园丁",
 ];
 const results: any[] = [];
-for (let i = 0; i < count; i++) {
-  if (i % workers !== worker) continue;
-  const seed = firstSeed + i,
+for (const slot of slotsForWorker(plan, worker, workers)) {
+  const { seed, currentSeat, opponentType } = slot,
     gameFile = resolve(dir, `games/game-${seed}.json`),
     partial = resolve(dir, `partial-${seed}.json`);
   if (existsSync(gameFile)) {
     const g = JSON.parse(readFileSync(gameFile, "utf8"));
-    assert.equal(g.modelSha256, modelHash);
-    assert.equal(g.actionBudgetMs ?? 5000, actionBudgetMs);
-    assert.equal(g.opponentPolicy ?? "baseline-initial-selfplay", opponentPolicy);
+    assertSlotRecord(g, slot, plan);
     results.push(g);
     continue;
   }
@@ -74,22 +68,16 @@ for (let i = 0; i < count; i++) {
   const imported: Save | undefined = importPath
     ? JSON.parse(readFileSync(importPath, "utf8"))
     : undefined;
-  const config = imported?.config ?? {
-    ...DEFAULT_CONFIG,
-    seed,
-    difficulty: "normal" as const,
-    humanFirst: i % 2 === 0,
+  const config = slot.config;
+  if (imported) assert.deepEqual(imported.config, config, "Imported replay does not match the frozen sampling slot");
+  const opponentBytes = readFileSync(slot.opponentPath);
+  assert.equal(sha256(opponentBytes), slot.opponentSha256);
+  const identity = {
+    batchPlanSha256: plan.sha256, globalId: slot.globalId, seed, dataSplit: slot.dataSplit,
+    config, currentSeat, initialFirstSeat: slot.initialFirstSeat,
+    modelSha256: modelHash, opponentSha256: slot.opponentSha256,
+    actionBudgetMs, opponentPolicy, opponentType,
   };
-  const opponentType = seed % 4 === 0 ? "baseline"
-    : opponentPolicy === "baseline-initial-selfplay" && seed % 4 === 1 ? "initial" : "self";
-  const opponentPath =
-    opponentType === "baseline"
-      ? resolve(runRoot, actionBudgetMs === 5000 ? "before.wasm" : "sampling-baseline.wasm")
-      : opponentType === "initial"
-        ? resolve(runRoot, actionBudgetMs === 5000 ? "initial.wasm" : "sampling-initial.wasm")
-        : modelPath;
-  const opponentBytes = readFileSync(opponentPath),
-    currentSeat = i % 2;
   const cores = await Promise.all(
     [0, 1].map((p) =>
       instantiateCore(p === currentSeat ? modelBytes : opponentBytes),
@@ -104,10 +92,7 @@ for (let i = 0; i < count; i++) {
     timings: any[] = [];
   if (existsSync(partial) && !imported) {
     const p = JSON.parse(readFileSync(partial, "utf8"));
-    assert.equal(p.modelSha256, modelHash);
-    assert.equal(p.actionBudgetMs ?? 5000, actionBudgetMs);
-    assert.equal(p.opponentPolicy ?? "baseline-initial-selfplay", opponentPolicy);
-    assert.deepEqual(p.config, config);
+    assertSlotRecord(p, slot, plan, { partial: true });
     actions = p.actions;
     timings = p.timings;
     for (const a of actions) s = referee.advance(s, a);
@@ -142,7 +127,7 @@ for (let i = 0; i < count; i++) {
     // Only persist between whole dice actions (or after round-end resolution).
     // An interrupted atomic continuation is replayed from the previous macro boundary.
     if ((s.round - 1) * 6 + s.turn > completed || s.round !== old.round) {
-      atomic(partial, { config, actions, timings, modelSha256: modelHash, actionBudgetMs, opponentPolicy });
+      atomic(partial, { ...identity, actions, timings });
       atomic(resolve(dir, progressName), {
         seed,
         completed: results.length,
@@ -163,14 +148,7 @@ for (let i = 0; i < count; i++) {
     Object.fromEntries(labels.map((l, i) => [l, v[i]])),
   );
   const result = {
-    seed,
-    config,
-    modelSha256: modelHash,
-    opponentSha256: sha(opponentBytes),
-    opponentPolicy,
-    opponentType,
-    currentSeat,
-    actionBudgetMs,
+    ...identity,
     scores: scores.map((v) => v.reduce((a, b) => a + b, 0)),
     breakdown,
     timings,
@@ -178,23 +156,16 @@ for (let i = 0; i < count; i++) {
     replay: replayPath,
     elapsedMs: Date.now() - started,
   };
-  writeNeuralData(resolve(dir, `data/game-${seed}.json.gz`),neuralTrajectory(featureCore,save,replayPath));
+  writeNeuralData(resolve(dir, `data/game-${seed}.json.gz`), {
+    ...neuralTrajectory(featureCore, save, replayPath),
+    dataSplit: slot.dataSplit, globalId: slot.globalId, batchPlanSha256: plan.sha256,
+    modelSha256: slot.modelSha256, opponentSha256: slot.opponentSha256,
+    currentSeat, initialFirstSeat: slot.initialFirstSeat, opponentType, actionBudgetMs,
+  });
   atomic(gameFile, result);
   if (existsSync(partial)) unlinkSync(partial);
   results.push(result);
-  atomic(resolve(dir, summaryName), {
-    planned: count,
-    completed: results.length,
-    firstSeed,
-    modelSha256: modelHash,
-    actionBudgetMs,
-    games: results,
-    opponentPolicy,
-    samples: Array.from(
-      { length: Math.min(10, count) },
-      (_, i) => firstSeed + Math.floor((i * count) / Math.min(10, count)),
-    ),
-  });
+  atomic(resolve(dir, summaryName), batchSummary(dir, plan, { workers }));
   console.log(
     JSON.stringify({
       seed,
@@ -204,3 +175,6 @@ for (let i = 0; i < count; i++) {
     }),
   );
 }
+// Also refresh summaries when resuming an already-complete batch or stopping
+// before a new slot. The controller only trains after checking every identity.
+atomic(resolve(dir, summaryName), batchSummary(dir, plan, { workers }));

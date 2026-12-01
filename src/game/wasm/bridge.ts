@@ -631,6 +631,11 @@ export class NativeCore {
     const action = decodeAction(r),
       nodes = r.n(),
       elapsedMs = r.n();
+    const tail = r.values.length - 3;
+    const scoring = tail >= r.index && r.values[tail] === 0x43564e31
+      ? { scoringCandidates: r.values[tail + 1], selectedScoringCandidate: r.values[tail + 2] }
+      : undefined;
+    if (scoring) r.values = r.values.subarray(0, tail);
     // Older frozen baselines return only the original seven fields.
     const baseDiagnostics = r.index < r.values.length ? {
       candidates: r.n(), worlds: r.n(), active: r.n(), reason: r.n(),
@@ -638,6 +643,7 @@ export class NativeCore {
     } : undefined;
     const diagnostics = baseDiagnostics ? {
       ...baseDiagnostics,
+      ...scoring,
       ...(r.index + 3 <= r.values.length ? {
         replanning: r.n(), remainingMs: r.n(), allowanceMs: r.n(),
       } : {}),

@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { existsSync,mkdirSync,mkdtempSync,renameSync,writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { Codec,encodeAction } from '../src/game/wasm/bridge.ts';
+import { matchDir,reviewDir,read } from './mcts-resource-positions.mjs';
+const full=process.argv.includes('--full-tree');
+const out=join(reviewDir,full?'tree-coverage':'root-coverage');
+mkdirSync(out,{recursive:true});
+const binary=join(mkdtempSync(join(tmpdir(),'wc-lookup-endpoints-')),'lookup');
+execFileSync(process.env.CXX??'c++',['-std=c++20','-O3','scripts/mcts-resource-alternatives.cpp','-o',binary]);
+for(const m of read(join(matchDir,'resource-audit.json')).filter(m=>m.role===1)){
+  const key=m.game+'-'+m.firstStep,name='case-'+key+'.json';
+  const candidate=read(join(reviewDir,'alternatives',name)),root=read(join(reviewDir,'alternatives','root-'+key+'.json'));
+  const nameInTree='g'+m.game+'-s'+m.firstStep+'.json';
+  const original=read(join(reviewDir,'reconstructed',nameInTree));assert.equal(original.bad,0);
+  const tree=full?read(join(reviewDir,'fixed-tree',nameInTree)):original.t;
+  const branches=tree.branches.map((b,i)=>({...b,edgeIndex:i})).filter(b=>b.visits>0 && (!full || b.prepared&&b.complete));
+  const state=new Codec(root).encode();
+  const encodePath=path=>[path.length,...path.flatMap(encodeAction)].join(' ');
+  const requests=[...branches.map(b=>b.path),candidate.actual];
+  const input=[state.length,state.join(' '),0,requests.length,...requests.map(encodePath)].join('\n')+'\n';
+  const indices=execFileSync(binary,['--lookup'],{input,encoding:'utf8'}).trim().split('\n').map(Number);
+  assert.equal(indices.pop(),candidate.actualEndpoint);
+  const hits=branches.map((b,i)=>({...b,index:indices[i]})).filter(b=>b.index>=0);
+  assert.ok(hits.some(x=>x.index===candidate.actualEndpoint));
+  const final=join(out,name);
+  writeFileSync(final+'.tmp',JSON.stringify(hits)+'\n');renameSync(final+'.tmp',final);
+  const include=join(reviewDir,'screen-include',name);
+  const old=existsSync(include)?read(include):[];
+  writeFileSync(include,JSON.stringify([...new Set([...old,...hits.filter(x=>!full||x.afterVisits>0).map(x=>x.index)])]));
+  console.log(name,branches.length,hits.length);
+}

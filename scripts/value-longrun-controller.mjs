@@ -14,11 +14,13 @@ import {
 import { resolve, join } from "node:path";
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
+import { ensureBatchPlan, collectBatchGames, assertCompleteBatch } from "./value-batch-plan.mjs";
 const root = resolve(process.argv[2]),
   config = JSON.parse(readFileSync(join(root, "config.json"), "utf8"));
 const stopAtMs = config.stopAt ? Date.parse(config.stopAt) : Infinity;
 assert.ok(stopAtMs === Infinity || Number.isFinite(stopAtMs));
-const evaluationGames = config.evalGames ?? 20;
+assert.equal(config.batchGames, 10, "Training updates require fixed ten-game batches");
+const evaluationGames = config.evalGames ?? 10;
 assert.ok(Number.isInteger(evaluationGames) && evaluationGames >= 10 && evaluationGames % 2 === 0);
 const atomic = (p, x) => {
   writeFileSync(p + ".tmp", JSON.stringify(x, null, 2) + "\n");
@@ -258,6 +260,13 @@ try {
     mkdirSync(checkpoint, { recursive: true });
     const input = join(batch, "input-model.wasm");
     if (!existsSync(input)) cpSync(state.latest, input);
+    const globalStart = (generation - 1) * config.batchGames;
+    const firstSeed = config.trainFirstSeed + globalStart;
+    const plan = ensureBatchPlan({ folder: batch, modelPath: input, firstSeed,
+      count: config.batchGames, globalStart, runConfig: config });
+    // Evaluation never changes this generation's input model or its slot IDs.
+    save({ activeBatch: batch, activeBatchPlanSha256: plan.sha256,
+      activeBatchModelSha256: plan.modelSha256 });
     await run(
       node,
       [
@@ -267,7 +276,7 @@ try {
           : "scripts/value-longrun-selfplay.ts"),
         batch,
         input,
-        String(config.trainFirstSeed + (generation - 1) * config.batchGames),
+        String(firstSeed),
         String(config.batchGames),
         String(due - 30000),
       ],
@@ -278,13 +287,26 @@ try {
       continue;
     }
     const batchSummary = read(join(batch, "summary.json"));
-    const completed = batchSummary.completed;
-    assert.ok(completed > 0);
+    const completed = collectBatchGames(batch, plan).length;
+    if (completed !== plan.count) {
+      save({ phase: "incomplete-batch", activeBatchCompleted: completed });
+      // Keep nextGeneration/input-model fixed. A due assessment runs at the top
+      // of this loop, then these same missing slots resume with the same model.
+      continue;
+    }
+    assertCompleteBatch(batch, plan, batchSummary);
+    if (stoppingRequested()) continue;
     // Keep all archives, while fitting on a bounded replay buffer plus fixed
     // historical games. Evaluation seeds are excluded from this data source.
     const all = [];
     for (const name of readdirSync(join(root, "selfplay")).sort()) {
-      const p = join(root, "selfplay", name, "data");
+      const directory = join(root, "selfplay", name);
+      const priorPlan = join(directory, "batch-plan.json");
+      if (existsSync(priorPlan)) {
+        const frozen = read(priorPlan);
+        if (collectBatchGames(directory, frozen).length !== frozen.count) continue;
+      }
+      const p = join(directory, "data");
       if (existsSync(p))
         for (const n of readdirSync(p)
           .filter((n) => n.endsWith(".json.gz"))
@@ -292,7 +314,16 @@ try {
           all.push(join(p, n));
     }
     const recent=all.slice(-config.replayBufferGames);
-    atomic(join(checkpoint,"data-manifest.json"),{historical:join(root,"historical-trajectories.json.gz"),replayFiles:recent,previousModel:state.latest.replace(/[^/]+$/, "model.json")});
+    const scheduledEvaluationSeeds = Array.from({ length: config.evaluations * evaluationGames / 2 }, (_, i) => config.evalFirstSeed + i);
+    atomic(join(checkpoint,"data-manifest.json"), {
+      historical: join(root,"historical-trajectories.json.gz"), replayFiles: recent,
+      previousModel: state.latest.replace(/[^/]+$/, "model.json"),
+      batchPlan: join(batch, "batch-plan.json"), batchPlanSha256: plan.sha256,
+      dataSplit: config.dataSplit ?? {},
+      diagnosticSeeds: config.diagnosticSeeds ?? [],
+      evaluationSeeds: [...new Set([...(config.evaluationSeeds ?? []), ...scheduledEvaluationSeeds])],
+      confirmationSeeds: config.confirmationSeeds ?? [],
+    });
     for (const f of [
       "baseline-source.cpp",
       "baseline-build.json",
@@ -332,6 +363,10 @@ try {
       nextGeneration: generation + 1,
       generations: state.generations + 1,
       trainingGames: state.trainingGames + completed,
+      activeBatch: null,
+      activeBatchPlanSha256: null,
+      activeBatchModelSha256: null,
+      activeBatchCompleted: null,
     });
     event(
       "checkpoint",

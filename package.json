@@ -9,6 +9,9 @@
     "preview": "vite preview --host 127.0.0.1",
     "test": "node scripts/verify-wasm.mjs && node --experimental-strip-types --test tests/*.test.ts",
     "simulate": "node --experimental-strip-types scripts/simulate.ts",
+    "build:mcts": "node scripts/build-mcts-continuation-ab.mjs outputs/mcts-current",
+    "build:mcts:reply": "node scripts/build-mcts-reply-graph.mjs outputs/mcts-reply-current",
+    "build:mcts:chain-race": "node scripts/build-mcts-chain-race.mjs outputs/mcts-chain-race-current",
     "build:wasm": "node scripts/build-wasm.mjs",
     "verify:wasm": "node scripts/verify-wasm.mjs",
     "build:native": "node scripts/build-native.mjs",
@@ -20,7 +23,8 @@
     "compare:fixed-time:build": "node scripts/build-fixed-time.mjs",
     "benchmark:ai:summary": "node --experimental-strip-types scripts/aggregate-ai-benchmarks.ts",
     "selfplay:ai": "node --experimental-strip-types scripts/selfplay-ai.ts",
-    "selfplay:ai:report": "node --experimental-strip-types scripts/report-selfplay-ai.ts"
+    "selfplay:ai:report": "node --experimental-strip-types scripts/report-selfplay-ai.ts",
+    "train:policy": "node scripts/run-policy-training.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

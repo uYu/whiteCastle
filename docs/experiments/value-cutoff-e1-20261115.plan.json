@@ -1,0 +1,326 @@
+{
+  "kind": "experiment_design",
+  "experiment_id": "E1-value-cutoff-frozen-v1",
+  "status": "design_only",
+  "execution_authorized": false,
+  "purpose": "Only replace existing roundHorizonValue in qualified complete-action macro MCTS; no training or policy change.",
+  "baseline": {
+    "commit": "93f2943e3db91da12ba4e7c99a96f597a3e87bd9",
+    "source_sha256": "725c5701f47cfac52ea06a527a462fdeb83aae13dc535ef4e428095b7c31b0f4",
+    "wasm_sha256": "7a65d26e116591caeba7cb9583bac854d654028041b0140a1277a53f8bb1b5bb",
+    "role": "frozen product anchor, not an arm in this experiment"
+  },
+  "model": {
+    "path": "outputs/uct-value-offline-20261107/model.json",
+    "sha256": "c25e85f1cd46e343e3a34ae9da27c1eff33fb30ee07dc1f6df9c8d21d33d90c7",
+    "architecture": [
+      4096,
+      16,
+      1
+    ],
+    "activation": "tanh",
+    "feature_version": 3,
+    "representation": "antisymmetric-terminal-margin-residual-v1",
+    "residual_scale": 50,
+    "output_unit": "raw_game_score_margin_p0",
+    "training_updates": 0,
+    "reference_inference_source_sha256": "8b18ebd0f42f48a1d6608ffbbcd45fe8d3358470c3da60a0d36dd468df328a2f"
+  },
+  "arms": [
+    {
+      "id": "B-H",
+      "leaf_mode": "legacy_position_value"
+    },
+    {
+      "id": "B-V",
+      "leaf_mode": "frozen_learned_value"
+    }
+  ],
+  "common_search": {
+    "family": "complete_action_macro_mcts",
+    "single_binary": true,
+    "cutoff_site": "roundHorizonValue",
+    "cutoff_guard": {
+      "round": 3,
+      "phase": "turn",
+      "turn": 0,
+      "pending_empty": true,
+      "round2_gardens_settled": true
+    },
+    "activation": "all pre-existing calls to this cutoff; no new phase exclusions",
+    "unchanged": [
+      "root_candidates",
+      "intermediate_heuristic_ranking",
+      "legacy_bias",
+      "legacy_rollout",
+      "exploration",
+      "hidden_world_sampling",
+      "cache",
+      "reserves",
+      "true_terminal_scoring"
+    ],
+    "update_unit": "one_complete_mcts_simulation_path",
+    "discard_on_timeout": "no visit/value backup for current incomplete simulation",
+    "new_paired_root_batches": false,
+    "scenario_generation_reuse": false,
+    "template_source_sha256": "314ecb6f58dbce02dcaa66d37f3af241268f838bc260407678ce415bbf4f6ada",
+    "locked_parameters": {
+      "uct_exploration": 20,
+      "root_generation_worlds": 3,
+      "root_beam_width": 128,
+      "root_plan_count_per_world": 16,
+      "rollout_width": 16,
+      "rollout_local_node_allowance": 2200
+    }
+  },
+  "game_config": {
+    "difficulty": "normal",
+    "humanFirst": true,
+    "yardSetup": "random",
+    "dieSetup": "random-v1"
+  },
+  "budget": {
+    "whole_dice_action_ms": 5000,
+    "setup_chain_per_player_ms": 5000,
+    "whole_round_settlement_chain_ms": 5000,
+    "shared_across_actor_switch": true,
+    "first_call_reserve_max_ms": 600,
+    "replan_reserve_max_ms": 100,
+    "hard_overrun_alarm_ms": 5050,
+    "alarm_tolerance_is_extra_search_budget": false,
+    "count_features_and_inference": true,
+    "execution": "single_process_serial"
+  },
+  "qualification": {
+    "new_complete_games": 0,
+    "existing_replay_ids": [
+      1,
+      2,
+      13,
+      14,
+      25,
+      26,
+      37,
+      38,
+      49,
+      50
+    ],
+    "existing_replay_root": "outputs/opening-resources-20261114/replays",
+    "inference_tolerance": 1e-06,
+    "required": [
+      "current_cpp_rule_and_abi_replay_equivalence",
+      "legacy_adapter_fixed_work_equivalence",
+      "public_information_only",
+      "reference_prediction_equivalence",
+      "terminal_bypass_and_no_neural_exact_solve",
+      "whole_macro_budget_and_frozen_model_set"
+    ]
+  },
+  "offline_gate": {
+    "data_role": "selfplay_test",
+    "controllers": [
+      "B-H",
+      "B-H"
+    ],
+    "batches": [
+      [
+        810001,
+        810002,
+        810003,
+        810004,
+        810005,
+        810006,
+        810007,
+        810008,
+        810009,
+        810010
+      ],
+      [
+        810011,
+        810012,
+        810013,
+        810014,
+        810015,
+        810016,
+        810017,
+        810018,
+        810019,
+        810020
+      ],
+      [
+        810021,
+        810022,
+        810023,
+        810024,
+        810025,
+        810026,
+        810027,
+        810028,
+        810029,
+        810030
+      ]
+    ],
+    "games": 30,
+    "one_observation_per_game": "actual first round3 turn0 after all round2 settlement",
+    "target": "cpp_final_total_p0_minus_p1",
+    "independent_units": "30 environment seeds, not 60 player views",
+    "primary_metric": "seed_equal_weight_rmse",
+    "references": [
+      "legacy_positionValue",
+      "current_cpp_margin"
+    ],
+    "bootstrap": {
+      "resamples": 20000,
+      "analysis_seed": 20261115,
+      "confidence": 0.95,
+      "interval": "percentile",
+      "resample_unit": "whole_seed",
+      "improvement": "rmse_legacy_minus_rmse_learned"
+    },
+    "analyze_only_after_all_30_complete": true,
+    "pass": {
+      "point_rmse_beats_both_references": true,
+      "improvement_ci_lower_bound_gt": 0,
+      "all_contracts_pass": true
+    },
+    "on_fail": "stop_E1_no_retrain_no_automatic_extension"
+  },
+  "match_gate": {
+    "requires": "offline_gate_pass",
+    "games": 10,
+    "batches": [
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    ],
+    "matchups": [
+      {
+        "game": 1,
+        "seed": 820001,
+        "B_V_seat": 0,
+        "B_H_seat": 1
+      },
+      {
+        "game": 2,
+        "seed": 820001,
+        "B_V_seat": 1,
+        "B_H_seat": 0
+      },
+      {
+        "game": 3,
+        "seed": 820002,
+        "B_V_seat": 0,
+        "B_H_seat": 1
+      },
+      {
+        "game": 4,
+        "seed": 820002,
+        "B_V_seat": 1,
+        "B_H_seat": 0
+      },
+      {
+        "game": 5,
+        "seed": 820003,
+        "B_V_seat": 0,
+        "B_H_seat": 1
+      },
+      {
+        "game": 6,
+        "seed": 820003,
+        "B_V_seat": 1,
+        "B_H_seat": 0
+      },
+      {
+        "game": 7,
+        "seed": 820004,
+        "B_V_seat": 0,
+        "B_H_seat": 1
+      },
+      {
+        "game": 8,
+        "seed": 820004,
+        "B_V_seat": 1,
+        "B_H_seat": 0
+      },
+      {
+        "game": 9,
+        "seed": 820005,
+        "B_V_seat": 0,
+        "B_H_seat": 1
+      },
+      {
+        "game": 10,
+        "seed": 820005,
+        "B_V_seat": 1,
+        "B_H_seat": 0
+      }
+    ],
+    "primary_metric": "mean_of_5_swapped_seed_mean_raw_margins_BV_minus_BH",
+    "confidence_interval": {
+      "method": "paired_seed_student_t",
+      "confidence": 0.95,
+      "independent_seed_pairs": 5,
+      "df": 4,
+      "critical_value": 2.776445105
+    },
+    "pass": {
+      "mean_margin_gt": 0,
+      "ci_lower_bound_gt": 0,
+      "all_contracts_coverage_and_budgets_pass": true
+    },
+    "on_inconclusive": "report_unconfirmed_no_automatic_extension",
+    "auto_promote_product_baseline": false
+  },
+  "failure_policy": {
+    "stop_on_contract_error": true,
+    "silent_retry": false,
+    "replace_failed_seed": false,
+    "mix_source_versions_to_complete_batch": false,
+    "preserve_completed_games_and_failed_attempts": true,
+    "early_stop_on_interim_scores": false
+  },
+  "delivery": {
+    "every_complete_game": [
+      "both_seven_part_scores",
+      "raw_totals_and_winner",
+      "cpp_verified_replay",
+      "macro_budgets",
+      "search_and_inference_diagnostics"
+    ],
+    "every_10_game_batch": "full per-game score table",
+    "screenshots": false,
+    "max_new_complete_games": 40,
+    "new_training_runs": 0
+  },
+  "blocking_freeze_items": {
+    "b0_source_sha256": null,
+    "common_binary_sha256": null,
+    "observation_schema_sha256": null,
+    "feature_adapter_sha256": null,
+    "action_schema_sha256": null,
+    "executor_sha256": null,
+    "qualification_replay_hashes": null,
+    "full_search_config_sha256": null,
+    "compiler_and_host_manifest": null
+  },
+  "record_schema": {
+    "path": "docs/learned-search-data-v1.schema.json",
+    "sha256": "75c148346ef05c1c9236e1840f2e0a9002e3ef8c0c4bbe2818b266f9f0844d5f"
+  },
+  "seed_audit": {
+    "checked_on": "2026-11-15",
+    "model_dataset_manifest_sha256": "1e40750142e21b86e9c5231a07d7f3a744d0be795f7f9493e6bc258a68a2d262",
+    "overlap_with_model_dataset": 0,
+    "overlap_with_existing_evaluation_protocols": 0,
+    "must_recheck_before_freeze": true
+  }
+}

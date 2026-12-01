@@ -1201,8 +1201,36 @@ public:
 // Complete atomic action chains before comparing turns. Deduplicate commuting
 // reward orders, and retain root diversity so one promising action cannot use
 // every beam slot before a longer combination has finished.
+// The input is sorted by the ordinary planner. Offer one additional completed
+// path per root when it has already scored more outside the two stock categories.
+// This is a proposal criterion only. The root search still compares both paths
+// by the complete seven-category terminal result in common sampled worlds.
+void collectScoringContinuations(const vector<Node> &finished, int actor,
+                                 vector<Node> &proposals) {
+  struct Root {
+    Action action;
+    int points;
+    const Node *alternative;
+  };
+  vector<Root> roots;
+  for (const auto &node : finished) {
+    const auto scores = score(node.s, actor);
+    const int points = scores[0] + scores[3] + scores[4] + scores[5] + scores[6];
+    auto root = std::find_if(roots.begin(), roots.end(),
+                             [&](const Root &r) { return r.action == node.root; });
+    if (root == roots.end())
+      roots.push_back({node.root, points, nullptr});
+    else if (points > root->points) {
+      root->points = points;
+      root->alternative = &node;
+    }
+  }
+  for (const auto &root : roots)
+    if (root.alternative)
+      proposals.push_back(*root.alternative);
+}
 vector<Node> planTurn(const State &start, int width, int count,
-                      SearchBudget &budget) {
+                      SearchBudget &budget, vector<Node> *scoring = nullptr) {
   // planTurn is nonrecursive; completed plans own their states and paths, so
   // no reference to this scratch storage escapes a planning call.
   static SearchKeySet seen;
@@ -1284,6 +1312,7 @@ vector<Node> planTurn(const State &start, int width, int count,
   }
   rankNodes(finished);
   vector<Node> result;
+  if (scoring) collectScoringContinuations(finished, index, *scoring);
   seen.clear();
   // Cover distinct first actions before spending spare slots on materially
   // different completed continuations. No location or profession is special.
@@ -1410,11 +1439,66 @@ uint64_t publicHash(const State &s) {
     effect(e);
   return h;
 }
+// A secondary preference for a completed dice action, never a score bonus.
+// Keep one baseline across exchanges, rewards and replanning after reveals.
+using MainActionSignature = std::array<int, 4>;
+MainActionSignature mainActionSignature(const State &s, int actor) {
+  const auto &p = s.players[actor];
+  int floors = 0;
+  for (const auto &c : p.court) floors += c.floor;
+  return {int(p.court.size()), int(p.garden.size()), int(p.warrior.size()), floors};
+}
+bool completedMainAction(const MainActionSignature &before, const State &after,
+                         int actor) {
+  const auto now = mainActionSignature(after, actor);
+  for (size_t i = 0; i < before.size(); i++)
+    if (now[i] > before[i]) return true;
+  return false;
+}
+void observePublicMainAction(const MainActionSignature &baseline,
+                            const State &after, int actor,
+                            uint32_t previousRng,
+                            const std::array<size_t, 2> &previousDeckSizes,
+                            bool &publicPrefix, bool &mainAction) {
+  // The revealing action itself can already deploy/promote a piece. Later
+  // choices behind that reveal are not guaranteed by the present plan.
+  if (publicPrefix)
+    mainAction |= completedMainAction(baseline, after, actor);
+  if (after.rng != previousRng || after.decks[0].size() != previousDeckSizes[0] ||
+      after.decks[1].size() != previousDeckSizes[1])
+    publicPrefix = false;
+}
+struct MainActionOption {
+  double score;
+  bool mainAction, terminal;
+};
+constexpr double mainActionTieMargin = .5;
+size_t preferMainAction(const vector<MainActionOption> &options,
+                       const vector<size_t> &active, size_t best,
+                       double margin = mainActionTieMargin) {
+  if (active.empty() || !std::isfinite(margin) || margin < 0) return best;
+  // Terminal points and the real initiative tiebreak remain decisive.
+  for (size_t i : active)
+    if (options[i].terminal) return best;
+  const double maximum = options[best].score;
+  if (!std::isfinite(maximum) || options[best].mainAction) return best;
+  size_t chosen = best;
+  // Anchor the band to the numeric maximum. Pairwise epsilon comparators
+  // would be non-transitive and can drift outside the intended score band.
+  for (size_t i : active)
+    if (options[i].mainAction && std::isfinite(options[i].score) &&
+        options[i].score >= maximum - margin &&
+        (!options[chosen].mainAction || options[i].score > options[chosen].score))
+      chosen = i;
+  return chosen;
+}
 struct CachedPlan {
   uint32_t seed = 0;
   int round = -1, turn = -1, actor = -1, difficulty = -1, lastStep = -1;
   double spent = 0;
   bool diceStarted = false;
+  MainActionSignature mainStart{};
+  bool mainStartKnown = false;
   vector<Action> actions;
   vector<uint64_t> keys;
   size_t cursor = 0;
@@ -1482,10 +1566,23 @@ struct Trial {
   double sum = 0;
   vector<double> outcomes;
   vector<uint64_t> keys{};
+  bool mainAction = false;
   double rank() const {
     return outcomes.empty() ? -1e99 : sum / outcomes.size();
   }
 };
+size_t preferMainActionTrial(const vector<Trial> &trials,
+                            const vector<size_t> &active, size_t best) {
+  if (active.empty() || trials[best].outcomes.empty()) return best;
+  const size_t samples = trials[best].outcomes.size();
+  for (size_t i : active)
+    if (trials[i].outcomes.size() != samples) return best;
+  vector<MainActionOption> options;
+  options.reserve(trials.size());
+  for (const auto &t : trials)
+    options.push_back({t.rank(), t.mainAction, t.plan.s.phase == Over});
+  return preferMainAction(options, active, best);
+}
 // Candidates share worlds, so uncertainty belongs to their paired differences,
 // not independent score variances. A one-point margin guards tiny samples.
 bool convincinglyWorse(const Trial &best, const Trial &other) {
@@ -1501,6 +1598,7 @@ bool convincinglyWorse(const Trial &best, const Trial &other) {
   return mean > 2.5 * std::sqrt(variance / n) + 1.0;
 }
 struct SearchDiagnostics {
+  int scoringCandidates = 0, selectedScoringCandidate = 0;
   int candidates = 0, worlds = 0, active = 0, reason = 0,
       candidateWorlds = 0, eliminated = 0;
   int replanning = 0;
@@ -1531,7 +1629,13 @@ Action search(const State &s, int difficulty, int &nodes) {
     cached.actor = s.actor;
     cached.difficulty = difficulty;
   }
-  if (s.phase == Turn) cached.diceStarted = true;
+  if (s.phase == Turn) {
+    if (!cached.diceStarted) {
+      cached.mainStart = mainActionSignature(s, s.actor);
+      cached.mainStartKnown = true;
+    }
+    cached.diceStarted = true;
+  }
   if (sameMacro && key == cached.lastKey && cached.lastStep == s.steps &&
       std::find(actions.begin(), actions.end(), cached.lastAction) != actions.end()) {
     diagnostics.cacheHit = 1;
@@ -1607,6 +1711,7 @@ Action search(const State &s, int difficulty, int &nodes) {
   const int candidateCount = primary ? std::max(24, int(actions.size()) + 8)
                                     : replanning ? std::max(8, int(actions.size()) + 4) : 1;
   vector<vector<Node>> generated;
+  vector<vector<Node>> scoring(generationWorlds);
   vector<uint32_t> salts;
   for (int world = 0; world < generationWorlds; world++) {
     uint32_t salt = world == 0 ? 0 : uint32_t(world) * 0xc2b2ae35u;
@@ -1616,7 +1721,8 @@ Action search(const State &s, int difficulty, int &nodes) {
             ? std::min(150.0, allowance * .2)
             : 500.0 * (world + 1) / generationWorlds))};
     generated.push_back(planTurn(sampleHidden(s, salt),
-        difficulty == 2 ? 192 : 128, candidateCount, initial));
+        difficulty == 2 ? 192 : 128, candidateCount, initial,
+        diceSearch ? &scoring[world] : nullptr));
     salts.push_back(salt);
     diagnostics.candidateWorlds++;
   }
@@ -1628,9 +1734,29 @@ Action search(const State &s, int difficulty, int &nodes) {
       if (turnDone(n.s, s) && std::find(generatedRoots.begin(), generatedRoots.end(), n.root) == generatedRoots.end())
         generatedRoots.push_back(n.root);
   diagnostics.generatedRoots = int(generatedRoots.size());
-  // Across sampled worlds, reserve one trial per root before admitting
-  // alternative small-choice paths. Fixed global caps must not silently drop
-  // most dice/destination combinations before their first terminal trial.
+  auto admit = [&](Node &n, uint32_t salt) {
+      if (std::any_of(trials.begin(), trials.end(),
+          [&](const auto &t) { return t.plan.path == n.path; })) return;
+      Trial trial;
+      trial.plan = std::move(n);
+      trial.salt = salt;
+      trial.mainAction = cached.mainStartKnown &&
+          completedMainAction(cached.mainStart, s, index);
+      State expected = sampleHidden(s, trial.salt);
+      bool publicPrefix = true;
+      for (const auto &a : trial.plan.path) {
+        trial.keys.push_back(publicHash(expected));
+        const uint32_t previousRng = expected.rng;
+        const std::array<size_t, 2> previousDeckSizes = {
+            expected.decks[0].size(), expected.decks[1].size()};
+        expected = advance(std::move(expected), a);
+        if (cached.mainStartKnown)
+          observePublicMainAction(cached.mainStart, expected, index, previousRng,
+                                  previousDeckSizes, publicPrefix, trial.mainAction);
+      }
+      trials.push_back(std::move(trial));
+  };
+  // Reserve a trial per root before considering alternative small-choice paths.
   for (int pass = 0; pass < 2; pass++)
   for (size_t row = 0; row < size_t(candidateCount) && trials.size() < size_t(candidateCount); row++) {
     for (size_t world = 0; world < generated.size() && trials.size() < size_t(candidateCount); world++) {
@@ -1639,19 +1765,19 @@ Action search(const State &s, int difficulty, int &nodes) {
       if (n.path.empty()) continue;
       if (pass == 0 && std::any_of(trials.begin(), trials.end(),
           [&](const auto &t) { return t.plan.root == n.root; })) continue;
-      if (std::any_of(trials.begin(), trials.end(),
-          [&](const auto &t) { return t.plan.path == n.path; })) continue;
-      Trial trial;
-      trial.plan = std::move(n);
-      trial.salt = salts[world];
-      State expected = sampleHidden(s, trial.salt);
-      for (const auto &a : trial.plan.path) {
-        trial.keys.push_back(publicHash(expected));
-        expected = advance(std::move(expected), a);
-      }
-      trials.push_back(std::move(trial));
+      admit(n, salts[world]);
     }
   }
+  const size_t ordinaryCount = trials.size();
+  for (size_t world = 0; world < scoring.size(); ++world) {
+    for (auto &n : scoring[world]) {
+      // Keep at most one extra trial per root across proposal worlds.
+      if (std::none_of(trials.begin() + ordinaryCount, trials.end(),
+                       [&](const auto &t) { return t.plan.root == n.root; }))
+        admit(n, salts[world]);
+    }
+  }
+  diagnostics.scoringCandidates = int(trials.size() - ordinaryCount);
   diagnostics.candidates = int(trials.size());
   vector<Action> retainedRoots;
   for (const auto &t : trials)
@@ -1732,7 +1858,15 @@ Action search(const State &s, int difficulty, int &nodes) {
       }
     }
   }
+  // Keep numerical bests for exploration and elimination. Only the final
+  // choice may prefer a proven main-action prefix within half a mean point.
+  // Every active trial must have the same committed paired-world evidence.
+  if (diceSearch && cached.mainStartKnown && diagnostics.worlds > 0 &&
+      !exactTerminalComparison && !active.empty()) {
+    best = preferMainActionTrial(trials, active, best);
+  }
   diagnostics.active = int(active.size());
+  diagnostics.selectedScoringCandidate = best >= ordinaryCount;
   diagnostics.reason = trials.size() == 1 ? 1 : exactTerminalComparison ? 5
       : budget.exhausted() ? 3 : 2;
   remember(s, trials[best].plan.path, trials[best].salt);
@@ -2122,6 +2256,9 @@ int run(int op, int length, int difficulty) {
     put(diagnostics.comparedRoots);
     put(diagnostics.planLength);
     put(diagnostics.cacheHit);
+    put(0x43564e31); // CVN1, optional scoring-continuation diagnostics.
+    put(diagnostics.scoringCandidates);
+    put(diagnostics.selectedScoringCandidate);
   }
   return invalid ? -5 : wi;
 }

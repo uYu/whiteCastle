@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:white-castle:learned-search-data:v1",
+  "title": "White Castle actual-trajectory learning records v1",
+  "description": "Design only. Structural validation does not establish C++ legality, public-information safety, visit coverage, budget accounting, or label correctness.",
+  "oneOf": [
+    {"$ref": "#/$defs/game"},
+    {"$ref": "#/$defs/decision"}
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "nullableHash": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+    "ref": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "bundle": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "policy_model_sha256", "value_model_sha256", "observation_schema_sha256", "feature_schema_sha256", "action_schema_sha256"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "policy_model_sha256": {"$ref": "#/$defs/nullableHash"},
+        "value_model_sha256": {"$ref": "#/$defs/nullableHash"},
+        "observation_schema_sha256": {"$ref": "#/$defs/sha256"},
+        "feature_schema_sha256": {"$ref": "#/$defs/sha256"},
+        "action_schema_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "scoreRow": {
+      "type": "array", "minItems": 7, "maxItems": 7,
+      "description": "C++ order: family points, coins/seals, remaining resources, influence, courtiers, warriors, gardeners.",
+      "items": {"type": "integer", "minimum": 0}
+    },
+    "final": {
+      "type": "object", "additionalProperties": false,
+      "required": ["score_components", "totals", "raw_margin_p0", "winner", "cpp_replay_verified"],
+      "properties": {
+        "score_components": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/scoreRow"}},
+        "totals": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0}},
+        "raw_margin_p0": {"type": "integer", "description": "Exactly totals[0]-totals[1], never the legacy +/-0.25 tiebreak utility."},
+        "winner": {"enum": [0, 1]},
+        "cpp_replay_verified": {"const": true}
+      }
+    },
+    "game": {
+      "type": "object", "additionalProperties": false,
+      "required": ["record_type", "schema_version", "game_id", "seed_group", "environment_seed", "status", "dataset_role", "baseline_commit", "rules_core_sha256", "search_config", "game_config", "controllers", "replay", "final"],
+      "properties": {
+        "record_type": {"const": "game"},
+        "schema_version": {"const": "learned-search-data-v1"},
+        "game_id": {"type": "string", "minLength": 1},
+        "seed_group": {"type": "string", "minLength": 1, "description": "All swapped seats and variants inherit the same split group."},
+        "environment_seed": {"type": "integer", "minimum": 0, "maximum": 4294967295, "description": "Metadata only; never a model feature."},
+        "status": {"enum": ["complete", "aborted"]},
+        "dataset_role": {"enum": ["train", "validation", "selfplay_test", "baseline_eval", "archive_only"]},
+        "baseline_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "rules_core_sha256": {"$ref": "#/$defs/sha256"},
+        "search_config": {"$ref": "#/$defs/ref"},
+        "game_config": {"$ref": "#/$defs/ref"},
+        "controllers": {
+          "type": "array", "minItems": 2, "maxItems": 2,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["seat", "kind", "bundle"],
+            "properties": {
+              "seat": {"enum": [0, 1]},
+              "kind": {"enum": ["baseline_beam", "macro_mcts", "learned_search"]},
+              "bundle": {"$ref": "#/$defs/bundle"}
+            }
+          }
+        },
+        "replay": {"$ref": "#/$defs/ref"},
+        "final": {"oneOf": [{"$ref": "#/$defs/final"}, {"type": "null"}]}
+      },
+      "allOf": [
+        {"if": {"properties": {"status": {"const": "complete"}}}, "then": {"properties": {"final": {"$ref": "#/$defs/final"}}}},
+        {"if": {"properties": {"status": {"const": "aborted"}}}, "then": {"properties": {"final": {"type": "null"}, "dataset_role": {"const": "archive_only"}}}}
+      ]
+    },
+    "action": {
+      "type": "object", "additionalProperties": false,
+      "required": ["key", "semantic_ref"],
+      "properties": {
+        "key": {"type": "string", "minLength": 1, "description": "C++ canonical public action key, not a transient Codec pool index."},
+        "semantic_ref": {"$ref": "#/$defs/ref"}
+      }
+    },
+    "budget": {
+      "type": "object", "additionalProperties": false,
+      "required": ["token", "owner", "limit_ms", "spent_before_ms", "spent_after_ms", "core_ms", "wall_ms", "feature_ms", "policy_inference_ms", "value_inference_ms"],
+      "properties": {
+        "token": {"type": "string", "minLength": 1},
+        "owner": {"enum": [0, 1]},
+        "limit_ms": {"type": "integer", "exclusiveMinimum": 0, "maximum": 10000},
+        "spent_before_ms": {"type": "number", "minimum": 0},
+        "spent_after_ms": {"type": "number", "minimum": 0},
+        "core_ms": {"type": "number", "minimum": 0},
+        "wall_ms": {"type": "number", "minimum": 0},
+        "feature_ms": {"type": "number", "minimum": 0},
+        "policy_inference_ms": {"type": "number", "minimum": 0},
+        "value_inference_ms": {"type": "number", "minimum": 0}
+      }
+    },
+    "search": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "backend", "support", "full_root_coverage", "committed_simulations", "counts", "sampled_terminal_returns", "learned_leaf_returns", "legacy_leaf_returns", "discarded_simulations"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "backend": {"enum": ["macro_mcts", "legacy_beam", "other_diagnostic"]},
+        "support": {"enum": ["complete_admissible_first_actions", "partial_admissible_first_actions", "candidate_pool"]},
+        "full_root_coverage": {"type": "boolean"},
+        "committed_simulations": {"type": "integer", "minimum": 0},
+        "counts": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["action_key", "visits"],
+            "properties": {
+              "action_key": {"type": "string", "minLength": 1},
+              "visits": {"type": "integer", "minimum": 0}
+            }
+          }
+        },
+        "sampled_terminal_returns": {"type": "integer", "minimum": 0},
+        "learned_leaf_returns": {"type": "integer", "minimum": 0},
+        "legacy_leaf_returns": {"type": "integer", "minimum": 0},
+        "discarded_simulations": {"type": "integer", "minimum": 0},
+        "discarded_paired_batches": {"type": "integer", "minimum": 0, "description": "Optional legacy beam diagnostic; not a macro-MCTS update unit."}
+      }
+    },
+    "labels": {
+      "type": "object", "additionalProperties": false,
+      "required": ["value", "policy"],
+      "properties": {
+        "value": {
+          "type": "object", "additionalProperties": false,
+          "required": ["enabled", "source", "margin_p0"],
+          "properties": {
+            "enabled": {"type": "boolean"},
+            "source": {"enum": ["actual_terminal_margin", "unavailable"]},
+            "margin_p0": {"type": ["integer", "null"]}
+          },
+          "allOf": [
+            {"if": {"properties": {"enabled": {"const": true}}}, "then": {"properties": {"source": {"const": "actual_terminal_margin"}, "margin_p0": {"type": "integer"}}}},
+            {"if": {"properties": {"enabled": {"const": false}}}, "then": {"properties": {"source": {"const": "unavailable"}, "margin_p0": {"type": "null"}}}}
+          ]
+        },
+        "policy": {
+          "type": "object", "additionalProperties": false,
+          "required": ["enabled", "normalization", "source_search_id"],
+          "properties": {
+            "enabled": {"type": "boolean"},
+            "normalization": {"enum": ["root_first_action_visits_v1", "unavailable"]},
+            "source_search_id": {"type": ["string", "null"]}
+          },
+          "allOf": [
+            {"if": {"properties": {"enabled": {"const": true}}}, "then": {"properties": {"normalization": {"const": "root_first_action_visits_v1"}, "source_search_id": {"type": "string", "minLength": 1}}}},
+            {"if": {"properties": {"enabled": {"const": false}}}, "then": {"properties": {"normalization": {"const": "unavailable"}, "source_search_id": {"type": "null"}}}}
+          ]
+        }
+      }
+    },
+    "decision": {
+      "type": "object", "additionalProperties": false,
+      "required": ["record_type", "schema_version", "sample_id", "game_id", "trajectory_step", "origin", "actor", "macro_id", "macro_kind", "macro_model_set_sha256", "phase", "source_kind", "observation", "features", "observation_schema_sha256", "feature_schema_sha256", "action_schema_sha256", "public_state_sha256", "bundle", "legal_actions", "admissible_action_keys", "proof_pruned_actions", "chosen_action_key", "budget", "search", "labels"],
+      "properties": {
+        "record_type": {"const": "decision"},
+        "schema_version": {"const": "learned-search-data-v1"},
+        "sample_id": {"type": "string", "minLength": 1},
+        "game_id": {"type": "string", "minLength": 1},
+        "trajectory_step": {"type": "integer", "minimum": 0},
+        "origin": {"const": "actual_trajectory"},
+        "actor": {"enum": [0, 1]},
+        "macro_id": {"type": "string", "minLength": 1},
+        "macro_kind": {"enum": ["dice", "setup", "round_settlement"]},
+        "macro_model_set_sha256": {"$ref": "#/$defs/sha256"},
+        "phase": {"enum": ["draft", "turn", "resolve", "round"]},
+        "source_kind": {"enum": ["search", "cache", "unique", "automatic", "budget_fallback", "baseline"]},
+        "observation": {"$ref": "#/$defs/ref"},
+        "features": {"$ref": "#/$defs/ref"},
+        "observation_schema_sha256": {"$ref": "#/$defs/sha256"},
+        "feature_schema_sha256": {"$ref": "#/$defs/sha256"},
+        "action_schema_sha256": {"$ref": "#/$defs/sha256"},
+        "public_state_sha256": {"$ref": "#/$defs/sha256"},
+        "bundle": {"$ref": "#/$defs/bundle"},
+        "legal_actions": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/action"}},
+        "admissible_action_keys": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "proof_pruned_actions": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["action_key", "proof_id"],
+            "properties": {
+              "action_key": {"type": "string", "minLength": 1},
+              "proof_id": {"type": "string", "minLength": 1}
+            }
+          }
+        },
+        "chosen_action_key": {"type": "string", "minLength": 1},
+        "budget": {"$ref": "#/$defs/budget"},
+        "search": {"oneOf": [{"$ref": "#/$defs/search"}, {"type": "null"}]},
+        "labels": {"$ref": "#/$defs/labels"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"labels": {"properties": {"policy": {"properties": {"enabled": {"const": true}}}}}}},
+          "then": {
+            "properties": {
+              "source_kind": {"const": "search"},
+              "search": {
+                "allOf": [
+                  {"$ref": "#/$defs/search"},
+                  {"properties": {"backend": {"const": "macro_mcts"}, "support": {"const": "complete_admissible_first_actions"}, "full_root_coverage": {"const": true}, "committed_simulations": {"type": "integer", "minimum": 1}, "counts": {"minItems": 1, "items": {"properties": {"visits": {"type": "integer", "minimum": 1}}}}}}
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

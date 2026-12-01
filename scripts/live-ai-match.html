@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MCTS 对战 · 实时监控</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,"PingFang SC",system-ui,sans-serif;background:#08111f;color:#e8f1fc}*{box-sizing:border-box}body{max-width:1250px;margin:0 auto;padding:30px 22px 60px}h1{font-size:30px;margin:0 0 6px}h2{font-size:19px;margin:28px 0 12px}.muted{color:#91a8bf;font-size:13px}.top{display:flex;justify-content:space-between;align-items:center;gap:20px}.badge{background:#173951;border:1px solid #376484;border-radius:30px;padding:7px 16px;font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:23px 0}.card,.panel{border:1px solid #263d55;background:#101f31;border-radius:16px;padding:20px}.card.new{border-top:3px solid #49d7c3}.card.old{border-top:3px solid #ffb66e}.number{font-size:64px;font-weight:700;line-height:1.2}.newText{color:#49d7c3}.oldText{color:#ffb66e}.resources{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:#aebfd1}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:11px 8px;border-bottom:1px solid #26394e;text-align:right;white-space:nowrap}td:first-child,th:first-child{text-align:left}button{background:#1c3851;color:#ceeaff;border:1px solid #3e6481;border-radius:7px;padding:5px 9px;cursor:pointer}button:disabled{opacity:.35;cursor:default}svg{display:block;width:100%;height:210px}details{margin:10px 0}.progress{height:5px;background:#20394e;border-radius:9px;overflow:hidden;margin:14px 0}.progress>i{display:block;background:#49d7c3;height:100%}a{color:#8acbff}.error{color:#ff9d9d}@media(max-width:650px){.grid{gap:10px}.card{padding:15px}.number{font-size:46px}.top{display:block}.badge{display:inline-block;margin-top:10px}}
+</style>
+<div class="top"><div><h1 id="title">AI · 实时对战</h1><div class="muted" id="subtitle">正在读取对战配置…</div></div><span class="badge" id="badge">正在连接…</span></div>
+<div class="panel" style="margin-top:22px"><div class="row"><strong id="aggregate">新版 0 : 0 旧版</strong><span id="overall" class="muted">0 / 5 局完成</span></div><div class="progress"><i id="progress" style="width:0"></i></div><div id="context">等待启动</div><div class="muted" id="detail"></div></div>
+<div class="grid"><div class="card new"><div class="row"><strong id="newName">修复 MCTS</strong><span class="muted" id="newSeat"></span></div><div class="number newText" id="newScore">—</div><div class="muted">当前局面投影分</div><div class="resources" id="newResources"></div><div class="muted" id="newPieces"></div></div><div class="card old"><div class="row"><strong id="oldName">旧强 AI</strong><span class="muted" id="oldSeat"></span></div><div class="number oldText" id="oldScore">—</div><div class="muted">当前局面投影分</div><div class="resources" id="oldResources"></div><div class="muted" id="oldPieces"></div></div></div>
+<div class="muted">进行中分数由 C++ 按当前局面套用终局计分规则，不是已锁定收益，也不代表最终胜率。每局结束后，下表显示最终成绩。</div>
+<div class="panel" style="margin-top:18px"><div class="row"><strong id="chartTitle">本局分数轨迹</strong><span class="muted"><span class="newText" id="newLegend">● 修复 MCTS</span>　<span class="oldText" id="oldLegend">● 旧强 AI</span></span></div><svg id="chart" viewBox="0 0 1000 210"></svg></div>
+<h2 id="overviewTitle">对局总览</h2><div class="scroll"><table><thead><tr><th>局 / 种子</th><th>候选座位</th><th>状态</th><th id="newColumn">候选</th><th id="oldColumn">基线</th><th>结果</th><th>回放</th></tr></thead><tbody id="games"></tbody></table></div>
+<h2>逐项得分</h2><div class="scroll"><table><thead><tr><th>局 / AI</th><th>家族分</th><th>钱币与印章</th><th>剩余资源</th><th>岁时影响力</th><th>家臣</th><th>武士</th><th>园丁</th><th>总分</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p class="muted" id="method"></p><p class="muted" id="updated"></p><div id="errors" class="error"></div>
+<script>
+let snapshot=null;let names={new:'候选',old:'基线'};const $=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+const statusName={pending:'等待',preparing:'固定选牌准备中',running:'进行中',retrying:'重试中',complete:'已完成',failed:'失败',ready:'已就绪',complete_with_errors:'结束，部分失败'};
+function render(data){snapshot=data;const current=data.games.find(g=>g.game===data.currentGame)||data.games[0],seat=current.newSeat;
+ names=data.protocol.shortLabels||{new:'新版',old:'旧版'};
+ $('title').textContent=data.protocol.title||'新旧 AI · 实时对战';document.title=$('title').textContent;
+ $('subtitle').textContent=data.protocol.budgetDescription||`${data.protocol.games} 局 · 双方每完整骰子行动共享 ${data.protocol.budgetMs/1000} 秒 · 每秒刷新`;
+ for(const who of ['new','old']){$(who+'Name').textContent=data.protocol.labels[who];$(who+'Legend').textContent='● '+names[who];$(who+'Column').textContent=names[who];}
+ $('overviewTitle').textContent=`${data.protocol.games} 局总览`;
+ $('method').textContent=(data.protocol.description||'')+' 先手由游戏规则决定。全部完整回放、逐项得分与决策耗时保存在同目录 run.sqlite3；可下载各局存档。';
+ $('badge').textContent=statusName[data.status]||data.status;$('aggregate').textContent=`${names.new} ${data.wins.new} : ${data.wins.old} ${names.old}`;$('overall').textContent=`${data.completed} / ${data.protocol.games} 局完成`;
+ const moves=current.history?.length||0;$('progress').style.width=((data.completed*18+(current.status==='complete'?0:moves))/(data.protocol.games*18)*100)+'%';
+ const phase={draft:'起始奖励选择',turn:'骰子行动',resolve:'连锁奖励结算',round:'轮末结算',over:'终局'}[current.phase]||'等待';
+ $('context').textContent=`第 ${current.game} 局 · 种子 ${current.seed} · 第 ${current.round||1} 轮 · ${phase} · 已完成 ${moves}/18 整动`;
+ const thinking=data.thinking?`${names[data.thinking.controller]}思考中${data.thinking.budgetMs?'（本整动共享 '+data.thinking.budgetMs/1000+' 秒）':''}`:'等待下一步';
+ $('detail').textContent=thinking+(current.lastAction?` ｜ 上一步：${names[current.lastAction.controller]} · ${current.lastAction.text}`:'')+(current.lastMacro?` ｜ 上整动思考 ${(current.lastMacro.coreMs/1000).toFixed(2)} 秒`:'');
+ if(data.status==='preparing'){
+  const p=data.preparation;
+  $('context').textContent=`固定开局准备：${p.completed}/${p.total} 个已保存 · 当前种子 ${p.currentSeed??'—'}`;
+  $('detail').textContent=`双方均由当前版完成选牌和初始资源分配 · 当前开局已完成 ${p.steps||0} 个选择 · 随后自动开始 20 局换座对战`;
+  $('progress').style.width=(p.completed/p.total*100)+'%';
+ }
+ for(const [who,p]of [['new',seat],['old',1-seat]]){ $(who+'Score').textContent=current.totals?.[p]??'—';$(who+'Seat').textContent=`座位 ${p}`;
+  const rs=current.resources?.[p],ps=current.pieces?.[p];$(who+'Resources').innerHTML=rs?['粮','铁','珠','钱','纹'].map((name,i)=>`<span>${name} <b>${rs[i]}</b></span>`).join(''):'';$(who+'Pieces').textContent=ps?`家臣 ${ps[0]}　武士 ${ps[1]}　园丁 ${ps[2]}`:'';
+ }
+ $('games').innerHTML=data.games.map(g=>`<tr><td>${g.game} / ${g.seed}</td><td>${g.newSeat}</td><td>${statusName[g.status]||g.status}</td><td class="newText">${g.totals?.[g.newSeat]??'—'}</td><td class="oldText">${g.totals?.[1-g.newSeat]??'—'}</td><td>${g.winnerController?(names[g.winnerController]+'胜'):'—'}</td><td><button ${g.replay?'':'disabled'} onclick="download(${g.game})">下载存档</button></td></tr>`).join('');
+ $('scores').innerHTML=data.games.filter(g=>g.scores).flatMap(g=>[['new',g.newSeat],['old',1-g.newSeat]].map(([who,p])=>`<tr><td>${g.game} / ${names[who]}${g.status==='complete'?'':'（投影）'}</td>${g.scores[p].map(n=>`<td>${n}</td>`).join('')}<td><b>${g.totals[p]}</b></td></tr>`)).join('');
+ const history=current.history||[],all=history.flatMap(h=>[h.newScore,h.oldScore]),max=Math.max(10,...all),min=Math.min(0,...all),y=v=>180-(v-min)/(max-min)*150,x=i=>40+(i+1)/18*920;
+ let svg='';for(let i=0;i<4;i++){const v=min+(max-min)*i/3,yy=y(v);svg+=`<line x1="40" y1="${yy}" x2="960" y2="${yy}" stroke="#2a4055"/><text x="6" y="${yy+4}" fill="#91a8bf" font-size="12">${Math.round(v)}</text>`;}
+ for(const [key,color]of [['newScore','#49d7c3'],['oldScore','#ffb66e']]){const points=history.map((h,i)=>`${x(i)},${y(h[key])}`).join(' ');svg+=`<polyline fill="none" stroke="${color}" stroke-width="3" points="${points}"/>`;if(history.length){let i=history.length-1;svg+=`<circle cx="${x(i)}" cy="${y(history[i][key])}" r="4" fill="${color}"/>`;}}
+ svg+='<text x="40" y="205" fill="#91a8bf" font-size="12">第 1 整动</text><text x="900" y="205" fill="#91a8bf" font-size="12">第 18 整动</text>';$('chart').innerHTML=svg;
+ $('chartTitle').textContent=`第 ${current.game} 局 · 每个完整骰子行动后的分数`;
+ $('updated').textContent='更新时间：'+new Date(data.updatedAt).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'})+' · 防休眠：'+(data.sleepGuardError?'未成功':data.sleepGuardPid?'运行期间已启用':'待启动');
+ $('errors').innerHTML=[data.error,...data.games.filter(g=>g.error).map(g=>`第${g.game}局：${g.error}`)].filter(Boolean).map(esc).join('<br>');
+}
+function download(game){const g=snapshot.games.find(g=>g.game===game);if(!g?.replay)return;const url=URL.createObjectURL(new Blob([JSON.stringify(g.replay,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=`${snapshot.protocol.downloadPrefix||'ai-'+snapshot.protocol.budgetMs/1000+'s'}-game-${game}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+async function poll(){try{const response=await fetch('status.json?t='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error(response.status);render(await response.json());}catch(error){$('badge').textContent='连接中…';$('updated').textContent='读取监控数据失败：'+error;}setTimeout(poll,1000);}poll();
+</script></html>

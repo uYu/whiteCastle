@@ -6,6 +6,9 @@ import {
   existsSync,
   cpSync,
   realpathSync,
+  mkdirSync,
+  mkdtempSync,
+  copyFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { resolve, join, dirname } from "node:path";
@@ -17,9 +20,39 @@ const cache =
   join(realpathSync(tmpdir()), "whitecastle-emscripten-cache");
 if (!existsSync(cache) && existsSync("/tmp/ra-emscripten-cache"))
   cpSync("/tmp/ra-emscripten-cache", cache, { recursive: true });
+const revision = process.argv.includes("--hybrid22")
+  ? 22
+  : process.argv.includes("--hybrid21")
+    ? 21
+    : 20;
+const hybrid = revision !== 20 || process.argv.includes("--hybrid");
+const name = hybrid
+  ? revision === 20
+    ? "hybrid"
+    : "hybrid" + revision
+  : "white-castle";
+const trial = process.argv.indexOf("--eval10");
+if (trial >= 0 && !process.argv[trial + 1])
+  throw Error("--eval10 requires an output directory");
+const dest = trial < 0 ? null : resolve(process.argv[trial + 1]);
+const headers = [
+  ...(revision >= 21 ? ["native/hybrid-replies.hpp"] : []),
+  ...(revision >= 22
+    ? [
+        "native/hybrid-chance.hpp",
+        "native/hybrid-guide.hpp",
+        "native/hybrid-weights.hpp",
+      ]
+    : []),
+];
 const source = "native/white_castle.cpp",
-  target = "src/game/wasm/white-castle.wasm";
+  target = dest
+    ? join(dest, name + ".wasm")
+    : "src/game/wasm/" + name + ".wasm";
+const header = "native/hybrid-search.hpp";
 const flags = [
+  ...(hybrid ? ["-DWC_HYBRID"] : []),
+  ...(revision >= 21 ? ["-DWC_HYBRID_REV=" + revision] : []),
   "-std=c++20",
   "-O3",
   "-Wall",
@@ -38,7 +71,25 @@ const flags = [
   '-sEXPORTED_FUNCTIONS=["_abi_version","_input_ptr","_output_ptr","_run"]',
 ];
 const env = { ...process.env, EM_CACHE: cache };
-const result = spawnSync(compiler, [source, ...flags, "-o", target], {
+let unit = source;
+if (dest) {
+  if (!hybrid) throw Error("Choose a hybrid revision for evaluation");
+  mkdirSync(dest, { recursive: true });
+  if (existsSync(target))
+    throw Error("Use a fresh directory for the frozen binary");
+  const temp = mkdtempSync(join(tmpdir(), "castle-eval10-"));
+  unit = join(temp, "white_castle.cpp");
+  const code = readFileSync(resolve(root, source), "utf8");
+  const needle = "const double totalBudget = difficulty == 2 ? 8000 : 5000;";
+  if (code.split(needle).length !== 2) throw Error("Unexpected time control");
+  writeFileSync(
+    unit,
+    code.replace(needle, "const double totalBudget = 10000;"),
+  );
+  for (const file of [header, ...headers])
+    copyFileSync(resolve(root, file), join(temp, file.slice(7)));
+}
+const result = spawnSync(compiler, [unit, ...flags, "-o", target], {
   cwd: root,
   env,
   stdio: "inherit",
@@ -52,16 +103,31 @@ const hash = (path) =>
 const version = spawnSync(compiler, ["--version"], { env, encoding: "utf8" });
 if (version.error || version.status !== 0) throw Error("无法读取编译器版本");
 writeFileSync(
-  resolve(root, "native/wasm-build.json"),
+  dest
+    ? join(dest, name + "-build.json")
+    : resolve(
+        root,
+        hybrid ? "native/" + name + "-build.json" : "native/wasm-build.json",
+      ),
   JSON.stringify(
     {
       abi: 1,
       source,
-      target,
-      sourceSha256: hash(source),
+      target: dest ? name + ".wasm" : target,
+      sourceSha256: hash(unit),
+      ...(dest ? { parentSourceSha256: hash(source), budgetMs: 10000 } : {}),
+      ...(headers.length
+        ? {
+            headers: Object.fromEntries(
+              headers.map((file) => [file, hash(file)]),
+            ),
+          }
+        : {}),
+      ...(hybrid ? { header, headerSha256: hash(header) } : {}),
       wasmSha256: hash(target),
       fixedWorkClockSafe: false,
-      diceSearchControl: "shared real-clock deadline; no top-level scenario/node early cap",
+      diceSearchControl:
+        "shared real-clock deadline; no top-level scenario/node early cap",
       compiler: version.stdout.split("\n")[0],
       flags,
     },

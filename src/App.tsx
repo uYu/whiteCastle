@@ -1,3 +1,4 @@
+import { SEARCH_ENGINES } from "./game/search-engines.ts";
 import {
   completedDiceReview,
   confirmDiceReview,
@@ -809,10 +810,30 @@ function App() {
         </select>
       </label>
       <p className="field-note">
-        标准与进阶按完整骰子行动规划，并模拟到终局；思考预算分别为 5 / 8
-        秒，连锁选择复用计划。AI 无额外资源。
+        {config.difficulty === "easy"
+          ? "入门使用快速估值。标准与进阶可选择搜索引擎。"
+          : SEARCH_ENGINES[config.aiEngine ?? "baseline"].note}
+        {config.difficulty !== "easy" &&
+          `每次落骰及连锁选择共用 ${config.difficulty === "hard" ? 8 : 5} 秒。`}
       </p>
       <div className="form-row">
+        {config.difficulty !== "easy" && (
+          <label>
+            搜索引擎
+            <select
+              value={config.aiEngine ?? "baseline"}
+              onChange={(e) =>
+                setConfig({ ...config, aiEngine: e.target.value as Config["aiEngine"] })
+              }
+            >
+              {Object.entries(SEARCH_ENGINES).map(([id, engine]) => (
+                <option key={id} value={id}>
+                  {engine.name}{id !== "baseline" && "（实验）"}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
         <label>
           首轮先手
           <select
@@ -1435,6 +1456,9 @@ function App() {
                 <div className="sidebar-bottom">
                   <span>
                     AI：{DIFFICULTY[shown.config.difficulty].split(" · ")[0]}
+                    {shown.config.aiEngine && shown.config.aiEngine !== "baseline" &&
+                      shown.config.difficulty !== "easy" &&
+                      " · " + SEARCH_ENGINES[shown.config.aiEngine].name}
                   </span>
                   <label>
                     播放速度{" "}

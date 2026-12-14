@@ -17,7 +17,7 @@ npm run dev -- --port 5176
 npm run build                 # C++ 源码 / Wasm 哈希、TypeScript、生产构建
 npm run preview -- --port 5176
 npm test                      # C++ 规则回归、确定性重放、C++ AI 完整对局
-npm run simulate -- 20 hard    # C++ / Wasm 自对弈，每步与 TS 参考核对并复核回放
+npm run simulate -- 20 hard    # C++ / Wasm 自对弈与重放
 npm run build:native           # 编译同一份 C++ 为本机命令行程序（输出到系统临时目录）
 npm run verify:wasm
 ```
@@ -49,6 +49,20 @@ node --experimental-strip-types scripts/predict-castle-tree.mjs outputs/castle-t
 ```sh
 node --experimental-strip-types scripts/check-castle-manual.mjs outputs/manual-check outputs/castle-tree-5647a6f-v1
 ```
+
+## 混合搜索 2.0、2.1 和 2.2（实验）
+
+在标准或进阶对局的「搜索引擎」菜单中选择版本，存档会保留选择。默认搜索和入门难度保持原行为。标准档每次落骰 5 秒，进阶档 8 秒，连锁选择共享剩余时间。
+
+|版本|新增能力|编译命令|
+|---|---|---|
+|2.0|公开局面行动树与确定性残局求解|npm run build:hybrid|
+|2.1|修正随机边回传，分层比较首动作和支付、奖励等后续组合，逐步生成新应手|npm run build:hybrid21|
+|2.2|在 2.1 上增加补牌期望求解、上下界缓存、渐进重试及模型排序|npm run build:hybrid22|
+
+混合搜索在落骰和连锁重规划时推演双方的选择，遇到新牌和新骰子后按公开局面继续决策。各版使用同一套 C++ 规则和计分。2.2 的模型权重和 Wasm 已随源码提供，运行和测试无需历史对局文件。
+
+修改共享 C++ 源码后，运行 `npm run build:wasm` 和表中三个编译命令。只修改混合搜索头文件时，重新构建引用它的版本即可。运行 `npm run test:hybrid` 和 `npm run test:revisions` 检查隐藏信息不变性、重规划预算、残局求解及模型排序。详见[原生实现与训练说明](native/README.md)。
 
 ## Jaipur 式胜负价值模型（离线试验）
 

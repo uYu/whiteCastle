@@ -1,3 +1,4 @@
+import type { SearchEngine } from "./search-engines.ts";
 export type Resource = "food" | "iron" | "pearl";
 export type Color = "coral" | "black" | "white";
 export type Clan = "courtier" | "gardener" | "warrior";
@@ -78,6 +79,7 @@ export type Task =
 export type Config = {
   seed: number;
   difficulty: "easy" | "normal" | "hard";
+  aiEngine?: SearchEngine;
   humanFirst: boolean;
   yardSetup?: "random" | "intro";
   dieSetup?: "random-v1";

@@ -37,6 +37,40 @@ test("AI values actual final scoring thresholds over unused resources", () => {
     resource: "food",
   });
 });
+test("baseline keeps sampling a final room refill even when the score is unchanged", async () => {
+  const s = lastTurn({ kind: "resource", n: 1 });
+  s.pending.splice(1, 0, { kind: "refillRoom", room: 0 });
+  s.players[0].food = 6;
+  assert.ok(s.decks[0].length > 1);
+  const results = [];
+  for (const deck of [s.decks[0], [...s.decks[0]].reverse()]) {
+    const state = structuredClone(s);
+    state.decks[0] = deck;
+    const instance = await instantiateCore(bytes);
+    const { action, diagnostics } = instance.choose(state);
+    assert.deepEqual(action, { type: "resource", resource: "food" });
+    assert.equal(diagnostics?.reason, 2);
+    assert.ok(diagnostics.worlds > 1);
+    const end = instance.advance(state, action);
+    assert.equal(end.phase, "over");
+    assert.equal(end.rooms[0].card.id, deck[0].id);
+    results.push({ scores: instance.scores(end), order: end.order });
+  }
+  assert.deepEqual(results[0], results[1]);
+});
+
+test("a reveal before another choice cannot become exact on a later step", () => {
+  const s = lastTurn({ kind: "resource", n: 1 });
+  s.pending.splice(1, 0, { kind: "refillRoom", room: 0 }, { kind: "resource", n: 1 });
+  const { action, diagnostics } = core.choose(s);
+  const after = core.advance(s, action);
+  assert.equal(after.phase, "resolve");
+  assert.equal(after.decks[0].length, s.decks[0].length - 1);
+  assert.ok(core.actions(after).length > 1);
+  assert.ok(diagnostics && diagnostics.worlds > 1);
+  assert.notEqual(diagnostics.reason, 5);
+});
+
 test("AI buys fourth and fifth iron to unlock a stronger final warrior", () => {
   let s = lastTurn({ kind: "warrior" });
   s.players[0].iron = 3;

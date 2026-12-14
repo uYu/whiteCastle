@@ -4,14 +4,16 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 const compiler = process.env.CXX || "c++";
 const storageTest = process.argv.includes("--test-storage");
+const hybrid = process.argv.includes("--hybrid");
 const source = storageTest
   ? "tests/search-storage.cpp"
   : "native/white_castle.cpp";
 const target = join(
   tmpdir(),
-  storageTest ? "white-castle-storage-test" : "white-castle-native",
+  `white-castle${hybrid ? "-hybrid" : ""}-${storageTest ? "storage-test" : "native"}`,
 );
 const flags = [
+  ...(hybrid ? ["-DWC_HYBRID"] : []),
   "-std=c++20",
   "-O3",
   "-Wall",

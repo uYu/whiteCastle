@@ -4,6 +4,45 @@
 #include <cassert>
 #include <limits>
 
+static void checkSinglePlan() {
+  State start;
+  start.phase = Resolve;
+  start.round = 3;
+  start.turn = 5;
+  start.order = {1, 0};
+  start.players[0].turns = 2;
+  start.players[1].turns = 3;
+  start.pending = {make(Resource, 3), make(EndTurn)};
+  for (const int width : {1, 16, 24, 48}) {
+    for (int amount : {0, 2, 6}) {
+      start.players[0].res = {amount, amount, amount, 0, 0, 0};
+      int nodes = 0;
+      SearchBudget budget{nodes, 2200, wc_now() + 5000};
+      const auto plans = planTurn(start, width, 1, budget);
+      assert(!budget.exhausted() && plans.size() == 1);
+      const auto &plan = plans.front();
+      assert(plan.path.size() == 3 && plan.path.front() == plan.root);
+      State replay = start;
+      for (const auto &action : plan.path) {
+        const auto choices = legal(replay);
+        assert(std::find(choices.begin(), choices.end(), action) != choices.end());
+        replay = advance(std::move(replay), action);
+      }
+      assert(replay.phase == Over && positionHash(replay) == positionHash(plan.s));
+      assert(plan.v == positionValue(replay, start.actor));
+      // All three terminal allocations tie at zero stock. A stable ranking
+      // takes the first generated action when the chain ends immediately.
+      if (amount == 0) {
+        State tie = start;
+        tie.pending.front().a = 1;
+        const auto tied = planTurn(tie, width, 1, budget);
+        assert(tied.front().path == vector<Action>({{ResourceA, 0}}));
+      }
+    }
+  }
+  assert(!invalid);
+}
+
 int main() {
   PieceList<int, 5> pieces;
   for (int i = 0; i < 5; i++)
@@ -40,5 +79,6 @@ int main() {
       checkKey(i << 32);
     }
   }
-  std::cout << "Piece storage bounds/copies and reusable full-key set match\n";
+  checkSinglePlan();
+  std::cout << "Piece storage, key reuse, single-plan paths and stable ties passed\n";
 }

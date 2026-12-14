@@ -652,6 +652,26 @@ export class NativeCore {
       ? { treeEvaluations: r.values[treeTail + 1] }
       : undefined;
     if (tree) r.values = r.values.subarray(0, treeTail);
+    const marker = r.values.length - 10;
+    const hybrid = marker >= r.index && r.values[marker] === 0x48594231
+      ? {
+          proofs: r.values[marker + 1], alphaBetaCuts: r.values[marker + 2],
+          proofHits: r.values[marker + 3], uncertainProofs: r.values[marker + 4],
+          stoppedProofs: r.values[marker + 5], provenRoot: r.values[marker + 6],
+          provenArms: r.values[marker + 7], reveals: r.values[marker + 8],
+          proofMs: r.values[marker + 9],
+        } : undefined;
+    if (hybrid) r.values = r.values.subarray(0, marker);
+    const details = r.values.length - 11;
+    const revision = details >= r.index && r.values[details] === 0x48594232
+      ? {
+          revision: r.values[details + 1], widenings: r.values[details + 2],
+          addedChains: r.values[details + 3], extraChains: r.values[details + 4],
+          chanceSamples: r.values[details + 5], drawBranches: r.values[details + 6],
+          expectations: r.values[details + 7], boundHits: r.values[details + 8],
+          guidedNodes: r.values[details + 9], reorderedNodes: r.values[details + 10],
+        } : undefined;
+    if (revision) r.values = r.values.subarray(0, details);
     // Older frozen baselines return only the original seven fields.
     const baseDiagnostics = r.index < r.values.length ? {
       candidates: r.n(), worlds: r.n(), active: r.n(), reason: r.n(),
@@ -662,6 +682,8 @@ export class NativeCore {
       ...scoring,
       ...linked,
       ...tree,
+      ...hybrid,
+      ...revision,
       ...(r.index + 3 <= r.values.length ? {
         replanning: r.n(), remainingMs: r.n(), allowanceMs: r.n(),
       } : {}),

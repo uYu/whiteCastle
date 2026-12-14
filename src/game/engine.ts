@@ -1,3 +1,4 @@
+import { SEARCH_ENGINES } from "./search-engines.ts";
 import type {
   Action,
   Card,
@@ -106,6 +107,9 @@ export function newGame(config: Config = DEFAULT_CONFIG): Game {
     (config.dieSetup !== undefined && config.dieSetup !== "random-v1") ||
     !Number.isSafeInteger(config.seed) ||
     !["easy", "normal", "hard"].includes(config.difficulty) ||
+    (config.aiEngine !== undefined &&
+      (typeof config.aiEngine !== "string" ||
+        !Object.hasOwn(SEARCH_ENGINES, config.aiEngine))) ||
     typeof config.humanFirst !== "boolean" ||
     (config.confirmRewardsAfterStep !== undefined &&
       (!Number.isSafeInteger(config.confirmRewardsAfterStep) ||

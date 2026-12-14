@@ -14,10 +14,13 @@ import {
   advance,
   legalActions,
 } from "./native-runtime.ts";
+const hybrid = process.argv.includes("--hybrid");
+const binary = hybrid ? "hybrid" : "white-castle";
+const executable = hybrid ? "white-castle-hybrid" : "white-castle";
 const core = await instantiateCore(
-  readFileSync(new URL("../src/game/wasm/white-castle.wasm", import.meta.url)),
+  readFileSync(new URL(`../src/game/wasm/${binary}.wasm`, import.meta.url)),
 );
-const storageTest = spawnSync(join(tmpdir(), "white-castle-storage-test"), [], {
+const storageTest = spawnSync(join(tmpdir(), executable + "-storage-test"), [], {
   encoding: "utf8",
 });
 if (storageTest.error) throw storageTest.error;
@@ -41,7 +44,7 @@ for (let seed = 800; seed < 804; seed++) {
     s = advance(s, action);
   }
 }
-const result = spawnSync(join(tmpdir(), "white-castle-native"), [], {
+const result = spawnSync(join(tmpdir(), executable + "-native"), [], {
   input: requests.join("\n") + "\n",
   encoding: "utf8",
   maxBuffer: 32 * 1024 * 1024,

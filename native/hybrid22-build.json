@@ -1,0 +1,38 @@
+{
+  "abi": 1,
+  "source": "native/white_castle.cpp",
+  "target": "src/game/wasm/hybrid22.wasm",
+  "sourceSha256": "a63dd7597bbd43b1ed85746409a1733107080ff8c910a19540b2a2299aecf090",
+  "headers": {
+    "native/hybrid-replies.hpp": "f4f36fd6d27b19c4251138adcac09d3e26fbafb656f8325df07c7c785454be87",
+    "native/hybrid-chance.hpp": "2448d4a14cee14124f42a1a57937604cdff473b8d767a13b2b626bc9699812f3",
+    "native/hybrid-guide.hpp": "9fab286774b0f65920187da3d338cb0393aad3d9f5c4d0fe33638e31420a3fcc",
+    "native/hybrid-weights.hpp": "2db99c423870bffbf911f71b50a4cd869bbcd3c989e4138dab38c87ddb746cdf"
+  },
+  "header": "native/hybrid-search.hpp",
+  "headerSha256": "9047c41fc7fa72bebb64fb7977fce082c11d251339645233dbf6bde0638cda76",
+  "wasmSha256": "bf3702fe18535acbd8851a7cabf52e7dbf2be5ebab8595026ae6ab28cdb39a57",
+  "fixedWorkClockSafe": false,
+  "diceSearchControl": "shared real-clock deadline; no top-level scenario/node early cap",
+  "compiler": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.12 (5488e0871d46d19a3209988190fa6a653126256f)",
+  "flags": [
+    "-DWC_HYBRID",
+    "-DWC_HYBRID_REV=22",
+    "-std=c++20",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-fno-exceptions",
+    "-fno-rtti",
+    "--no-entry",
+    "-sSTANDALONE_WASM=1",
+    "-sFILESYSTEM=0",
+    "-sMALLOC=emmalloc",
+    "-sINITIAL_MEMORY=33554432",
+    "-sALLOW_MEMORY_GROWTH=1",
+    "-sSTACK_SIZE=1048576",
+    "-sEXPORTED_FUNCTIONS=[\"_abi_version\",\"_input_ptr\",\"_output_ptr\",\"_run\"]"
+  ]
+}

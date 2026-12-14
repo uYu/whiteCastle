@@ -1062,6 +1062,10 @@ uint64_t cardHash(int id) {
   uint64_t h = mix(1469598103934665603ull, cards[id].tier);
   for (int row : cards[id].rows)
     h = (h ^ effectHash(effects[row])) * 1099511628211ull;
+#ifdef WC_HYBRID
+  // Cards with identical room rows can still offer different lanterns.
+  h = (h ^ effectHash(effects[cards[id].lantern])) * 1099511628211ull;
+#endif
   return h;
 }
 uint64_t positionHash(const State &s) {
@@ -1236,6 +1240,13 @@ vector<Node> planTurn(const State &start, int width, int count,
   static SearchKeySet seen;
   int index = start.actor;
   vector<Node> beam, finished;
+  // In a single-policy rollout, rank children by index. Copy the action
+  // history only when a child is selected for the next beam.
+  struct Edge {
+    size_t parent, child;
+    Action action;
+  };
+  vector<Edge> order;
   auto actions = useful(start);
   for (const auto &a : actions) {
     auto n = advance(start, a);
@@ -1247,8 +1258,10 @@ vector<Node> planTurn(const State &start, int width, int count,
   Action fallback = beam.empty() ? Action{} : beam[0].root;
   for (int depth = 0; depth < 80 && !beam.empty(); depth++) {
     vector<Node> children;
+    order.clear();
     seen.clear();
-    for (auto &node : beam) {
+    for (size_t parent = 0; parent < beam.size(); ++parent) {
+      auto &node = beam[parent];
       if (turnDone(node.s, start)) {
         node.v = positionValue(node.s, index);
         finished.push_back(std::move(node));
@@ -1262,12 +1275,22 @@ vector<Node> planTurn(const State &start, int width, int count,
         if (!seen.insert(positionHash(next)))
           continue;
         double v = value(next, index) - (depth + 1) * .002;
+        if (count == 1) {
+          order.push_back({parent, children.size(), a});
+          children.push_back({std::move(next), node.root, v});
+          continue;
+        }
         auto path = node.path;
         path.push_back(a);
         children.push_back({std::move(next), node.root, v, std::move(path)});
       }
     }
-    rankNodes(children);
+    if (count == 1)
+      std::stable_sort(order.begin(), order.end(), [&](const Edge &a, const Edge &b) {
+        return children[a.child].v > children[b.child].v;
+      });
+    else
+      rankNodes(children);
     vector<Node> kept;
     vector<std::pair<Action, int>> roots;
     // Candidate generation must first give each available first action a
@@ -1283,9 +1306,10 @@ vector<Node> planTurn(const State &start, int width, int count,
         if (int(kept.size()) >= width) break;
       }
     }
-    for (auto &n : children) {
+    for (size_t k = 0; k < children.size(); ++k) {
       if (int(kept.size()) >= width) break;
-      if (n.path.empty()) continue;
+      auto &n = children[count == 1 ? order[k].child : k];
+      if (count != 1 && n.path.empty()) continue;
       auto it = std::find_if(roots.begin(), roots.end(),
                              [&](const auto &r) { return r.first == n.root; });
       if (it == roots.end()) {
@@ -1294,6 +1318,13 @@ vector<Node> planTurn(const State &start, int width, int count,
       }
       if (it->second++ >= std::max(3, width / 4))
         continue;
+      if (count == 1) {
+        const auto &edge = order[k];
+        const auto &prefix = beam[edge.parent].path;
+        n.path.reserve(prefix.size() + 1);
+        n.path.insert(n.path.end(), prefix.begin(), prefix.end());
+        n.path.push_back(edge.action);
+      }
       kept.push_back(std::move(n));
       if (int(kept.size()) >= width)
         break;
@@ -1309,6 +1340,14 @@ vector<Node> planTurn(const State &start, int width, int count,
     beam = std::move(kept);
     if (budget.exhausted())
       break;
+  }
+  if (count == 1 && !scoring && !finished.empty()) {
+    // max_element returns the first maximum, preserving stable ties.
+    auto chosen = std::max_element(finished.begin(), finished.end(),
+                                  [](const Node &a, const Node &b) { return a.v < b.v; });
+    vector<Node> single;
+    single.push_back(std::move(*chosen));
+    return single;
   }
   rankNodes(finished);
   vector<Node> result;
@@ -1830,8 +1869,14 @@ size_t review(const State &source, const vector<Trial> &trials, size_t incumbent
   return best;
 }
 } // namespace linked
+#ifdef WC_HYBRID
+#include "hybrid-search.hpp"
+#endif
 Action search(const State &s, int difficulty, int &nodes) {
   diagnostics = {};
+#ifdef WC_HYBRID
+  hybrid::trace = {};
+#endif
   const auto actions = useful(s);
   diagnostics.legalActions = int(legal(s).size());
   if (actions.empty()) {
@@ -2001,6 +2046,16 @@ Action search(const State &s, int difficulty, int &nodes) {
     }
   }
   diagnostics.scoringCandidates = int(trials.size() - ordinaryCount);
+#ifdef WC_HYBRID
+  if (diceSearch) {
+    auto path = hybrid::decide(s, actions, trials, ordinaryCount, difficulty, budget);
+    remember(s, path, 0);
+    diagnostics.planLength = int(path.size());
+    cached.spent += wc_now() - begin;
+    cached.cursor = 1;
+    return deliver(path.front());
+  }
+#endif
   diagnostics.candidates = int(trials.size());
   vector<Action> retainedRoots;
   for (const auto &t : trials)
@@ -2473,12 +2528,16 @@ int run(int op, int length, int difficulty) {
     put(diagnostics.comparedRoots);
     put(diagnostics.planLength);
     put(diagnostics.cacheHit);
+#ifdef WC_HYBRID
+    hybrid::writeTrace();
+#else
     put(0x4c4e4b31); // LNK1, paired reply and follow-up diagnostics.
     put(diagnostics.linkedCandidates);
     put(diagnostics.linkedWorlds);
     put(diagnostics.linkedChanged);
     put(diagnostics.replyBranches);
     put(diagnostics.followBranches);
+#endif
     put(0x43564e31); // CVN1, optional scoring-continuation diagnostics.
     put(diagnostics.scoringCandidates);
     put(diagnostics.selectedScoringCandidate);

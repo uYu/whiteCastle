@@ -1,0 +1,47 @@
+{
+  "id": "opening-pick-adaptive-v1",
+  "name": "动态复评版 + 联动选牌",
+  "difficulty": "normal",
+  "completeDieBudgetMs": 5000,
+  "draftAndStartingRewards": {
+    "wasm": "opening-pick-adaptive-v1/draft.wasm",
+    "wasmSha256": "2f3a47fadd9d664f57e834e323e85987f2a3455cbd28cf81d98254d21205e9f1",
+    "sourceSha256": "125c22049a71e6921aa4e92e438d9318ad9d57e6d007bf4caa1a92604677df48",
+    "header": "scripts/linked-opening-pick.hpp",
+    "compose": "scripts/compose-opening-pick.mjs"
+  },
+  "fromFirstDie": {
+    "wasm": "opening-pick-adaptive-v1/die.wasm",
+    "wasmSha256": "668bc45c373dd73e80e2d3193473597790f8ac6e50ec6cc41391444d61952617",
+    "sourceSha256": "af789c3b25d989eae994ffbb65e7eaca0971c836cc3bf5594933db336af7d2e7",
+    "source": "native/baselines/opening-pick-adaptive-v1/die.cpp"
+  },
+  "selection": {
+    "vs": "动态复评版 + 原选牌",
+    "games": 100,
+    "wins": 60,
+    "pairedSeeds": 50,
+    "meanMargin": 2.98,
+    "seeds": [
+      7125201,
+      7125250
+    ]
+  },
+  "build": "native/baselines/opening-pick-adaptive-v1/compile.json",
+  "features": {
+    "triple": true,
+    "chain": true,
+    "robust": false,
+    "stockValue": true,
+    "chainHash": "51c75573442728d4e6d3f344769773057335de69062c4b663d1f3737dc8a00cb",
+    "stockScale": 0.8,
+    "pooledStock": true,
+    "advanceCheck": true,
+    "adaptiveReview": true
+  },
+  "reference": {
+    "commit": "5647a6fa8df8ad767bfb9458e8fdf1703e6d6174",
+    "sourceSha256": "f7e12790cc57d33a9b368c12f4726b54214f53f0e741ed181e2451013855385f",
+    "wasmSha256": "898039d0d486091735895c72e5e45a0ce0d13353f9bbb690aeecc850608137f4"
+  }
+}

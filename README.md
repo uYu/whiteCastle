@@ -24,6 +24,32 @@ npm run verify:wasm
 
 `dist/` 是可直接托管的静态产物，支持子目录部署。普通使用和前端构建不需要 C++ 编译器，Wasm 二进制随源码保留。
 
+## Burgundy 式终局分差估值（离线模型）
+
+模型在每次完整骰子行动开始前预测座位 0 减座位 1 的终局分差。用 C++ 重放每份存档，核验所有合法动作和双方七项得分，按每局 18 个时点提取特征。同一次行动中的印章兑换、支付和奖励不另取样。117 列中第一列为行动序号，其余为双方的公开局面差值。种子只用于开局和分组，模型看不到实际暗牌顺序、未来骰子或下一步行动。
+
+沿用 Burgundy 双人 CatBoost 方案。手工估值为 `positionValue(s, 0)`，树模型拟合实际终局分差与手工估值的差。训练时增加换座样本，按种子等权。推理时取两个视角修正量之差的一半，加回手工估值。终局直接使用 C++ 实分。模型只用于骰子行动起点，网页默认 AI 仍使用两动衔接搜索。
+
+本地复现需要 Node.js、C++20、Python 3.10、NumPy 1.26.4 和 CatBoost 1.2.8。默认读取 `outputs/jaipur-outcome-selfplay-24h-20261122` 中完整批次的同模型自弈存档，以及 `outputs/linked-search-5647a6f-100-v1` 的独立换座对战。可用 `--history` 和 `--match` 指定同格式目录。首次训练请使用新目录。
+
+```sh
+python3 scripts/run-castle-tree.py outputs/castle-tree-new
+python3 scripts/run-castle-tree.py outputs/castle-tree-new --verify-only
+node --experimental-strip-types scripts/predict-castle-tree.mjs outputs/castle-tree-new outputs/linked-search-5647a6f-100-v1/replays/game-1.json 7
+```
+
+最后一条命令只重放至全局第 7 次骰子行动开始前。输出原始分差估值、修正量和预测分差。换座时预测反号。模型文件为 `model.cbm` 和 `castle-tree-weights.hpp`，逐局得分及误差见 `games.csv`，逐动预测见 `positions.csv`。打开 `index.html` 可查分轮误差、资源行动后误差、配对重采样区间和全部外测回放。验证时重新导出权重，用独立编译的 C++ 程序逐项核对 Python 的预测。
+
+### 可拆解的人工估值
+
+`scripts/castle-manual-value.hpp` 在完整骰子行动开始时按双方的当前实分、剩余行动、库存溢价、发展潜力、灯笼与庭院、行动顺序六项估算终局分差。设某方剩余 r 动，行动本身的估值为 4r² / (r + 1)。库存扣去当前已计入的分数，随剩余行动减少而折减。庭院收益用公开桥面上仍有骰子的概率近似。以上系数来自人工判断，终局直接使用规则实分。这个实现供离线评估使用，未改动网页默认 AI 或正在进行的对照。
+
+下面的命令读取本地标准档 100 局、进阶档已完成 40 局和两组各 20 局的历史 15 秒对 10 秒存档。第二个参数指定已有树模型目录，省略后仅比较两种人工估值。可再追加一份已完成并通过核验的百局长思考对照目录，单独检验新开局。输出目录中的 `index.html` 包含每十局的七项终分、逐动估值和可重放存档。前四组用于检查并改进公式，不能据此推断胜率。
+
+```sh
+node --experimental-strip-types scripts/check-castle-manual.mjs outputs/manual-check outputs/castle-tree-5647a6f-v1
+```
+
 ## Jaipur 式胜负价值模型（离线试验）
 
 模型根据公开棋盘和候选骰子行动链，估计行动方的整局胜负价值 `Q(s,a)`。胜记 +1，负记 −1，同分由 C++ 按终局顺位判胜。`(Q+1)/2` 给出模型估计的胜率。行动链包含当时可规划的兑换、落骰、支付和奖励，遇到随机揭示即截断。
@@ -60,11 +86,73 @@ AI 使用完整回合束搜索与多情景蒙特卡洛模拟。标准 / 进阶�
 
 标准和进阶在生成骰子行动候选时，还会检查同一首动作下已走完的其他支付和奖励组合。如果某条路线在家族分、岁时影响力、家臣、武士和园丁五项上的合计高于该首动作的常规首选，搜索可补入一条这样的路线。它与备货路线共用同一批未来牌序和骰子，最终按双方七项终局分差比较。
 
+**两动衔接与应手搜索**在初筛后复评最多 5 条行动链。初筛使用约 58% 的当次搜索时间，至少完成 3 批终局比较才进入复评。候选优先保留初筛首选、派人或晋升情况不同的路线和不同首动作。复评按真实顺位走完当前行动、对手应手和己方下一次骰子行动。跨轮可能由同一方连走，庭园奖励单独结算。遇到新公开信息时按当前可见局面重新选择。对同一公开局面再做模拟时，按当前行动方的终局分差与探索项选择应手。
+
+每批各条路线使用相同的模拟牌序和掷骰，全部到达终局才累计。相对初筛首选的配对分差扣除一个标准误，再综合有限权重的初筛结果，评估是否改选。确定终局可直接完成。复评与后续连锁共用原时限。桥接诊断中的 `linkedWorlds` 表示完整复评批次，`replyBranches` 和 `followBranches` 分别累计实际模拟完成的对手和己方后续骰子行动，允许重复。`linkedChanged` 表示改选整条计划，可能只改变了后续兑换、支付或奖励。
+
 正式页面与 AI Worker 默认加载工程提速后的 Wasm，无需额外开关。默认实现包含人物内嵌存储、可复用去重表、资源估值及连续计划执行的复制消除；相同工作量对照已核验节点数与完整行动链一致。默认时间控制仍采用下述标准 / 进阶预算；固定 5 秒对照实验的构建仅用于测试，随机情景生成复用暂不启用。
 
 思考预算按**一次完整骰子行动**累计：标准 5 秒、进阶 8 秒。选定路线后缓存后续原子动作及可见局面指纹；领取资源、支付费用等步骤直接复用。新卡翻开或局面改变使计划失效时，只在同一次骰子行动的剩余预算内重新规划。Worker 持续持有 C++ 核心和计划缓存；界面会区分搜索与执行已有计划。入门使用较快的启发式选择。
 
 模拟不读取真实隐藏牌序或真实未来掷骰状态：牌堆先按卡面内容规范化后采样，未来骰子使用独立随机数。真实状态不被搜索修改，合法动作和结算沿用正式核心。新增的残局、印章兑换、对手应手、隐藏信息不变性及计划缓存测试位于 `tests/ai.test.ts`。
+
+### 十局或百局换座对照与实时监控
+
+在新的本地目录放入冻结的 `before.wasm` 和 `after.wasm`。下面的命令以提交 `5647a6f` 为基线，使用标准难度，五个开局分别交换座位。末尾的 `5` 为并行对局数。每方每动预算固定为 5 秒。实时时钟受机器负载影响，保存的回放可以逐步核验。
+
+```sh
+mkdir -p outputs
+match_dir=$(mktemp -d outputs/linked-search-XXXXXXXX)
+git show 5647a6f:src/game/wasm/white-castle.wasm > "$match_dir/before.wasm"
+cp src/game/wasm/white-castle.wasm "$match_dir/after.wasm"
+node --experimental-strip-types scripts/run-resource-search-ab.mjs "$match_dir" --linked-search 5
+node --experimental-strip-types scripts/report-linked-search-match.mjs "$match_dir"
+```
+
+使用独立目录和 `--linked-search 10 100` 可并行 10 局，按另一组 50 个种子换座打 100 局。对战启动后打开输出目录中的 `live.html`，每 2 秒更新进度和已核验对局的七项得分。相同参数重跑会核对已有存档并续跑未完成对局。报告命令追加 `--through 60` 可独立核验并查看前 60 局，每次选取完整的十局批次。全量报告生成后监控页停止刷新，`index.html` 包含全部计分、每动用时、资源衔接检查和可导入的回放。测试记录保留在本地 `outputs/` 目录。
+
+### 进阶估值对照和长思考对照
+
+第一组以当时训练的模型和进阶基线构建两份 5 秒实验程序。仅估值方在两动复评后将首个新行动起点的 CatBoost 分差与模拟终局分差各取一半，推演已到终局时保留实分。第二组使用之前 72 胜那场的标准档，仅将每次完整骰子行动延长到 15 秒，对阵第一组冻结的进阶基线 5 秒。两边都做两动衔接搜索，也都不加载树模型。时间和搜索档位同时变化，结果只适用于这两种配置。
+
+```sh
+node scripts/build-castle-tree-match.mjs outputs/tree-duel outputs/castle-tree-5647a6f-v1
+node --experimental-strip-types scripts/run-resource-search-ab.mjs outputs/tree-duel --tree-value 10 100
+node scripts/build-long-search-match.mjs outputs/long-duel outputs/linked-search-5647a6f-100-v1 outputs/tree-duel
+node --experimental-strip-types scripts/run-resource-search-ab.mjs outputs/long-duel --long-match 10 100
+node --experimental-strip-types scripts/report-linked-search-match.mjs outputs/long-duel
+```
+
+构建时使用新目录。长思考对照会核对原先的 72 胜记录、两份源代码和程序哈希。打开 `live.html` 查看九动曲线，纵轴为 C++ 核心在每方整动完成后按当前局面计算的得分。长思考监控按窗口宽度排列小图，可展开浏览所有完赛曲线。每个实验单独保存进度，同一对战命令可续跑，也支持上面的阶段报告。
+
+如需检验额外 10 秒的效果，等上一场结束后用相同的进阶基线、开局和座位顺序再打一轮。下面的复测只把标准档换回最初的 5 秒程序。比较脚本检查每个开局的配对关系、程序哈希和预算变更。统计时先对相同种子、相同座位的两场净分做差，再将两种座位取平均，以 50 个开局计算区间。两次实时时钟搜索即使同一开局也可能选出不同的行动。
+
+```sh
+node scripts/build-linked-retest.mjs outputs/short-duel outputs/long-duel
+node --experimental-strip-types scripts/run-resource-search-ab.mjs outputs/short-duel --long-match 10 100
+node --experimental-strip-types scripts/report-linked-search-match.mjs outputs/short-duel
+node scripts/compare-linked-budgets.mjs outputs/long-duel outputs/short-duel
+```
+
+复测目录的 `compare.html` 给出按开局配对的净分变化，链接到两场的逐项得分和存档。
+
+### 衔接候选覆盖实验
+
+实验版单独编译到输出目录。顶层生成候选时只合并同一首动作下的等价局面，避免不同的印章兑换或放骰起手互相挤掉。复评保留初筛首选，给已比较同样多次、当前七项实分更高的路线留一个位置。模拟对手及下一动时，在原有候选中补充一条实分更高的完整链，同一公开局面被重复访问后逐渐比较更多分支。宽局面按刚完成一批的耗时判断是否提前转入复评。至少三批完整配对复评后才允许改选，终局收益和五秒整动预算不变。
+
+```sh
+node scripts/build-linked-coverage.mjs outputs/coverage
+node --experimental-strip-types scripts/check-linked-roots.mjs outputs/coverage outputs/short-duel
+node --experimental-strip-types scripts/check-linked-coverage.mjs outputs/coverage outputs/short-duel verify
+node --experimental-strip-types scripts/check-linked-coverage.mjs outputs/coverage outputs/short-duel compare
+node scripts/report-linked-coverage.mjs outputs/coverage outputs/short-duel
+node --experimental-strip-types scripts/run-resource-search-ab.mjs outputs/coverage --long-match 10 10
+node --experimental-strip-types scripts/report-linked-search-match.mjs outputs/coverage
+```
+
+首动作覆盖核对使用原生 C++ 和固定的候选生成工作量。局面复算只选择原 5 秒对战中连续纯拿资源的第一段起点，以两份 Wasm 各重算一次完整行动，结果在 `positions.html`。验证模式针对归档第 44 局，检查改变未知牌序和未来随机状态后搜索结果是否一致。完整十局对照使用另一批种子，结果在 `index.html`。所有实验都不覆盖正式 Wasm。
+
+### 其他基准与历史实验
 
 对旧版本的交换座位基准测试使用 `scripts/benchmark-ai.ts`，以 C++ 核心作为裁判，并记录最低分、低于 40 分的对局、平均分、胜负、无需搜索的选择次数（缓存命中或唯一合法行动）及每次完整骰子行动的累计耗时：
 

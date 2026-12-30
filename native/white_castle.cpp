@@ -1516,7 +1516,7 @@ void remember(const State &source, const vector<Action> &path, uint32_t salt) {
     n = advance(std::move(n), a);
   }
 }
-bool rollout(State &s, SearchBudget &budget, int width) {
+bool rolloutPolicy(State &s, SearchBudget &budget, int width, int planCount) {
   // Complete both players' turns and the actual round-end garden phase. Future
   // dice use only the independent sampled RNG installed by sampleHidden().
   for (int segment = 0; s.phase != Over && segment < 60; segment++) {
@@ -1533,7 +1533,7 @@ bool rollout(State &s, SearchBudget &budget, int width) {
     // Both actors use the same generic action-chain search and value
     // function. Responses emerge from legal actions, with no turn-specific
     // opponent exceptions or scripted tactical preferences.
-    auto plan = planTurn(s, width, 1, local);
+    auto plan = planTurn(s, width, planCount, local);
     constexpr size_t pick = 0;
     if (turnDone(plan[pick].s, s))
       s = std::move(plan[pick].s);
@@ -1559,6 +1559,9 @@ bool rollout(State &s, SearchBudget &budget, int width) {
     }
   }
   return s.phase == Over;
+}
+bool rollout(State &s, SearchBudget &budget, int width) {
+  return rolloutPolicy(s, budget, width, 1);
 }
 struct Trial {
   Node plan;
@@ -1598,6 +1601,8 @@ bool convincinglyWorse(const Trial &best, const Trial &other) {
   return mean > 2.5 * std::sqrt(variance / n) + 1.0;
 }
 struct SearchDiagnostics {
+  int linkedCandidates = 0, linkedWorlds = 0, linkedChanged = 0,
+      replyBranches = 0, followBranches = 0;
   int scoringCandidates = 0, selectedScoringCandidate = 0;
   int candidates = 0, worlds = 0, active = 0, reason = 0,
       candidateWorlds = 0, eliminated = 0;
@@ -1607,6 +1612,224 @@ struct SearchDiagnostics {
       comparedRoots = 0, planLength = 0, cacheHit = 0;
 };
 static SearchDiagnostics diagnostics;
+
+double terminalMargin(const State &s, int actor) {
+  const double margin = total(s, actor) - total(s, 1 - actor);
+  if (margin != 0) return margin;
+  return s.order[0] == actor ? .25 : -.25;
+}
+
+// Stop at the last observation consistent with the proposed chain. Cards and
+// dice in a sampled world can differ from the ones used to propose the path.
+bool applyTrial(State &n, const Trial &trial, SearchBudget &budget) {
+  bool chanceFree = true;
+  for (size_t j = 0; j < trial.plan.path.size(); ++j) {
+    if (publicHash(n) != trial.keys[j]) break;
+    const auto rng = n.rng;
+    const auto lower = n.decks[0].size(), upper = n.decks[1].size();
+    n = advance(std::move(n), trial.plan.path[j]);
+    ++budget.nodes;
+    if (n.rng != rng || n.decks[0].size() != lower || n.decks[1].size() != upper)
+      chanceFree = false;
+  }
+  return chanceFree;
+}
+
+#include <unordered_map>
+namespace linked {
+// Each arm contains only actions up to the next reveal. Its return is measured
+// from the decision maker's seat, so the opponent learns their own response.
+struct Arm {
+  vector<Action> path;
+  int visits = 0;
+  double sum = 0;
+};
+struct Choice {
+  vector<Arm> arms;
+  Arm &select() {
+    int visits = 0;
+    for (auto &a : arms) {
+      if (!a.visits) return a;
+      visits += a.visits;
+    }
+    const double scale = 6 * std::sqrt(std::log(1.0 + visits));
+    auto priority = [scale](const Arm &a) {
+      return a.sum / a.visits + scale / std::sqrt(double(a.visits));
+    };
+    return *std::max_element(arms.begin(), arms.end(), [&](const Arm &a, const Arm &b) {
+      return priority(a) < priority(b);
+    });
+  }
+};
+
+// Do not plan on the rollout's private deck. The plan menu is a function of
+// the observation, and a card revealed inside an action starts a new menu.
+Choice propose(const State &s, SearchBudget &budget, int width) {
+  const State planning = sampleHidden(s, 0x3762dd45u ^ uint32_t(s.steps));
+  SearchBudget local{budget.nodes, std::min(budget.limit, budget.nodes + 9000),
+                     budget.deadline};
+  auto plans = planTurn(planning, width, 5, local);
+  Choice choice;
+  for (const auto &plan : plans) {
+    State t = planning;
+    vector<Action> path;
+    for (auto a : plan.path) {
+      path.push_back(a);
+      t = advance(std::move(t), a);
+      ++budget.nodes;
+      if (turnDone(t, planning) || t.rng != planning.rng ||
+          t.decks[0].size() != planning.decks[0].size() ||
+          t.decks[1].size() != planning.decks[1].size()) break;
+    }
+    if (!path.empty() && std::none_of(choice.arms.begin(), choice.arms.end(),
+        [&](const Arm &a) { return a.path == path; }))
+      choice.arms.push_back({std::move(path)});
+  }
+  return choice;
+}
+
+struct Sample {
+  vector<std::pair<Arm *, int>> decisions;
+  int replies = 0, follows = 0;
+  double margin = 0;
+};
+struct Candidate {
+  size_t id;
+  std::unordered_map<uint64_t, Choice> choices;
+  double sum = 0, squares = 0;
+  explicit Candidate(size_t i) : id(i) {}
+};
+
+// Finish the proposed die, then follow the real actor order up to and including
+// the next die of the same player. Garden resolution and exchanges do not
+// consume a die. The order can allow either player consecutive turns.
+bool simulate(State n, const State &source, const Trial &trial, Candidate &candidate,
+              SearchBudget &budget, int width, Sample &sample) {
+  applyTrial(n, trial, budget);
+  const int actor = source.actor;
+  const int nextDie = (source.round - 1) * 3 + source.players[actor].turns + 2;
+  while (n.phase != Over && (n.round - 1) * 3 + n.players[actor].turns < nextDie) {
+    if (budget.exhausted()) return false;
+    if (n.phase == Round) {
+      n = advance(std::move(n), {NextA});
+      ++budget.nodes;
+      continue;
+    }
+    const int seat = n.actor;
+    const int before = (n.round - 1) * 3 + n.players[seat].turns;
+    const auto key = publicHash(n);
+    auto it = candidate.choices.find(key);
+    // Keep the frequently revisited observations. Unique dice rolls beyond
+    // the storage bound still get a fresh plan without retaining their menu.
+    Choice transient;
+    if (it == candidate.choices.end()) {
+      transient = propose(n, budget, width * 3);
+      if (budget.exhausted() || transient.arms.empty()) return false;
+      if (candidate.choices.size() < 256)
+        it = candidate.choices.emplace(key, std::move(transient)).first;
+    }
+    const bool stored = it != candidate.choices.end();
+    Arm &arm = stored ? it->second.select() : transient.arms.front();
+    if (stored) sample.decisions.push_back({&arm, seat});
+    for (auto a : arm.path) {
+      n = advance(std::move(n), a);
+      ++budget.nodes;
+    }
+    if ((n.round - 1) * 3 + n.players[seat].turns > before) {
+      if (seat != actor) ++sample.replies;
+      else if (before == nextDie - 1) ++sample.follows;
+    }
+  }
+  if (!rolloutPolicy(n, budget, width, 2) || budget.exhausted()) return false;
+  sample.margin = terminalMargin(n, actor);
+  return true;
+}
+
+vector<Candidate> shortlist(const vector<Trial> &trials, size_t incumbent) {
+  vector<size_t> ranked;
+  for (size_t i = 0; i < trials.size(); ++i)
+    if (i != incumbent && !trials[i].outcomes.empty()) ranked.push_back(i);
+  std::stable_sort(ranked.begin(), ranked.end(), [&](size_t a, size_t b) {
+    const auto na = trials[a].outcomes.size(), nb = trials[b].outcomes.size();
+    return na != nb ? na > nb : trials[a].rank() > trials[b].rank();
+  });
+  vector<Candidate> result;
+  result.emplace_back(incumbent);
+  // Keep a contrasting continuation even if the fast policy pruned it.
+  // This reserves a comparison, never a score bonus or a forced action.
+  for (size_t i : ranked)
+    if (trials[i].mainAction != trials[incumbent].mainAction) {
+      result.emplace_back(i);
+      break;
+    }
+  for (bool distinct : {true, false}) {
+    for (size_t i : ranked) {
+      if (result.size() >= 5) break;
+      if (std::none_of(result.begin(), result.end(), [&](const Candidate &c) {
+            return c.id == i || (distinct && trials[c.id].plan.root == trials[i].plan.root);
+          })) result.emplace_back(i);
+    }
+  }
+  return result;
+}
+
+size_t review(const State &source, const vector<Trial> &trials, size_t incumbent,
+              SearchBudget &budget, int width) {
+  auto candidates = shortlist(trials, incumbent);
+  if (candidates.size() < 2) return incumbent;
+  diagnostics.linkedCandidates = int(candidates.size());
+  while (!budget.exhausted()) {
+    const auto salt = 0x40f71a23u ^ (uint32_t(diagnostics.linkedWorlds + 1) * 0x9e3779b9u);
+    vector<Sample> batch(candidates.size());
+    bool complete = true;
+    for (size_t i = 0; i < candidates.size(); ++i) {
+      auto &c = candidates[i];
+      if (!simulate(sampleHidden(source, salt), source, trials[c.id], c,
+                    budget, width, batch[i])) {
+        complete = false;
+        break;
+      }
+    }
+    if (!complete) break;
+    ++diagnostics.linkedWorlds;
+    for (size_t i = 0; i < candidates.size(); ++i) {
+      auto &c = candidates[i];
+      const auto &sample = batch[i];
+      diagnostics.replyBranches += sample.replies;
+      diagnostics.followBranches += sample.follows;
+      for (auto [arm, seat] : sample.decisions) {
+        ++arm->visits;
+        arm->sum += seat == source.actor ? sample.margin : -sample.margin;
+      }
+      const double delta = sample.margin - batch.front().margin;
+      c.sum += delta;
+      c.squares += delta * delta;
+    }
+  }
+  const int n = diagnostics.linkedWorlds;
+  if (n < 3) return incumbent;
+  double bestGain = 0;
+  size_t best = incumbent;
+  for (const auto &c : candidates) {
+    const double variance = std::max(0.0, (c.squares - c.sum * c.sum / n) / (n - 1));
+    // Discount noisy changes and retain a bounded prior from matched screening.
+    const auto &other = trials[c.id];
+    const auto &base = trials[incumbent];
+    const size_t common = std::min(other.outcomes.size(), base.outcomes.size());
+    double prior = 0;
+    for (size_t j = 0; j < common; ++j) prior += other.outcomes[j] - base.outcomes[j];
+    const double weight = std::min(6.0, std::sqrt(double(common)));
+    const double gain = (c.sum - std::sqrt(n * variance) + weight * prior / common) /
+                        (n + weight);
+    if (gain > bestGain) {
+      bestGain = gain;
+      best = c.id;
+    }
+  }
+  diagnostics.linkedChanged = best != incumbent;
+  return best;
+}
+} // namespace linked
 Action search(const State &s, int difficulty, int &nodes) {
   diagnostics = {};
   const auto actions = useful(s);
@@ -1799,17 +2022,7 @@ Action search(const State &s, int difficulty, int &nodes) {
       bool exactBatch = true;
       for (size_t i : active) {
         auto n = sampleHidden(s, uint32_t(world + 1) * 0x85ebca6bu);
-        bool chanceFree = true;
-        for (size_t j = 0; j < trials[i].plan.path.size(); j++) {
-          if (publicHash(n) != trials[i].keys[j])
-            break;
-          uint32_t previousRng = n.rng;
-          std::array<size_t, 2> deckSizes = {n.decks[0].size(), n.decks[1].size()};
-          n = advance(std::move(n), trials[i].plan.path[j]);
-          if (n.rng != previousRng || n.decks[0].size() != deckSizes[0] ||
-              n.decks[1].size() != deckSizes[1]) chanceFree = false;
-          nodes++;
-        }
+        const bool chanceFree = applyTrial(n, trials[i], budget);
         // Only a fully executed, chance-free path ending the real game has
         // an exact value. Repeating it cannot add information. Future turns,
         // sampled reveals and incomplete paths must keep comparing worlds.
@@ -1824,9 +2037,7 @@ Action search(const State &s, int difficulty, int &nodes) {
           complete = false;
           break;
         }
-        double v = total(n, index) - total(n, 1 - index);
-        // Equal scores follow the actual initiative tiebreak.
-        if (v == 0) v = n.order[0] == index ? .25 : -.25;
+        double v = terminalMargin(n, index);
         batch.push_back(v);
       }
       if (!complete)
@@ -1856,6 +2067,10 @@ Action search(const State &s, int difficulty, int &nodes) {
         }
         active = std::move(kept);
       }
+      // Change policy between complete batches only. The review shares this
+      // decision's deadline, including when replanning a revealed continuation.
+      if (diceSearch && diagnostics.worlds >= 3 && wc_now() >= begin + allowance * .58)
+        break;
     }
   }
   // Keep numerical bests for exploration and elimination. Only the final
@@ -1864,6 +2079,8 @@ Action search(const State &s, int difficulty, int &nodes) {
   if (diceSearch && cached.mainStartKnown && diagnostics.worlds > 0 &&
       !exactTerminalComparison && !active.empty()) {
     best = preferMainActionTrial(trials, active, best);
+    if (diagnostics.worlds >= 3 && !budget.exhausted())
+      best = linked::review(s, trials, best, budget, difficulty == 2 ? 24 : 16);
   }
   diagnostics.active = int(active.size());
   diagnostics.selectedScoringCandidate = best >= ordinaryCount;
@@ -2256,6 +2473,12 @@ int run(int op, int length, int difficulty) {
     put(diagnostics.comparedRoots);
     put(diagnostics.planLength);
     put(diagnostics.cacheHit);
+    put(0x4c4e4b31); // LNK1, paired reply and follow-up diagnostics.
+    put(diagnostics.linkedCandidates);
+    put(diagnostics.linkedWorlds);
+    put(diagnostics.linkedChanged);
+    put(diagnostics.replyBranches);
+    put(diagnostics.followBranches);
     put(0x43564e31); // CVN1, optional scoring-continuation diagnostics.
     put(diagnostics.scoringCandidates);
     put(diagnostics.selectedScoringCandidate);

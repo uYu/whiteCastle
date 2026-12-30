@@ -636,6 +636,22 @@ export class NativeCore {
       ? { scoringCandidates: r.values[tail + 1], selectedScoringCandidate: r.values[tail + 2] }
       : undefined;
     if (scoring) r.values = r.values.subarray(0, tail);
+    const link = r.values.length - 6;
+    const linked = link >= r.index && r.values[link] === 0x4c4e4b31
+      ? {
+          linkedCandidates: r.values[link + 1],
+          linkedWorlds: r.values[link + 2],
+          linkedChanged: r.values[link + 3],
+          replyBranches: r.values[link + 4],
+          followBranches: r.values[link + 5],
+        }
+      : undefined;
+    if (linked) r.values = r.values.subarray(0, link);
+    const treeTail = r.values.length - 2;
+    const tree = treeTail >= r.index && r.values[treeTail] === 0x54524531
+      ? { treeEvaluations: r.values[treeTail + 1] }
+      : undefined;
+    if (tree) r.values = r.values.subarray(0, treeTail);
     // Older frozen baselines return only the original seven fields.
     const baseDiagnostics = r.index < r.values.length ? {
       candidates: r.n(), worlds: r.n(), active: r.n(), reason: r.n(),
@@ -644,6 +660,8 @@ export class NativeCore {
     const diagnostics = baseDiagnostics ? {
       ...baseDiagnostics,
       ...scoring,
+      ...linked,
+      ...tree,
       ...(r.index + 3 <= r.values.length ? {
         replanning: r.n(), remainingMs: r.n(), allowanceMs: r.n(),
       } : {}),

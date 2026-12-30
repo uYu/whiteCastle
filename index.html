@@ -12,7 +12,31 @@
     <link rel="icon" href="./castle.svg" type="image/svg+xml" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="engine-loading" role="status">
+        <img src="./castle.svg" width="60" height="60" alt="" />
+        <h2>白鹭城下</h2>
+        <p id="boot-status">正在加载游戏…</p>
+        <button id="boot-retry" class="primary" hidden>重新加载</button>
+        <noscript>请在启用 JavaScript 的浏览器中打开游戏。</noscript>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var retry = document.getElementById("boot-retry");
+        retry.onclick = function () {
+          var url = new URL(location.href);
+          url.searchParams.set("retry", Date.now());
+          location.replace(url.href);
+        };
+        setTimeout(function () {
+          if (!document.getElementById("boot-retry")) return;
+          document.getElementById("boot-status").textContent =
+            "加载时间较长，可重新加载或在系统浏览器中打开。";
+          retry.hidden = false;
+        }, 12000);
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

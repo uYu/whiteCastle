@@ -17,10 +17,23 @@ export {
 } from "./engine.ts";
 let core: NativeCore | null = null;
 const scoreCache = new WeakMap<Game, number[][]>();
+async function loadCore(retry: boolean) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
+  try {
+    const response = await fetch(wasmUrl, {
+      signal: controller.signal,
+      cache: retry ? "reload" : "default",
+    });
+    if (!response.ok) throw Error(`C++ 核心加载失败（${response.status}）`);
+    return await instantiateCore(await response.arrayBuffer());
+  } finally {
+    clearTimeout(timeout);
+  }
+}
 export async function initialize() {
-  const response = await fetch(wasmUrl);
-  if (!response.ok) throw Error(`C++ 核心加载失败（${response.status}）`);
-  core = await instantiateCore(await response.arrayBuffer());
+  if (typeof WebAssembly === "undefined") throw Error("WebAssembly unavailable");
+  core = await loadCore(false).catch(() => loadCore(true));
   setStorageEngine(advance);
 }
 function native() {

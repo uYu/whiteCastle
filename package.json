@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "node scripts/verify-wasm.mjs && tsc -b && vite build",
+    "build:boardgame": "npm run build -- --mode boardgame",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node scripts/verify-wasm.mjs && node --experimental-strip-types --test tests/*.test.ts",
     "simulate": "node --experimental-strip-types scripts/simulate.ts",

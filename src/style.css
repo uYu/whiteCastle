@@ -4972,6 +4972,7 @@ small {
   font-size: 12px;
   color: #95a185;
 }
+.engine-loading [hidden] { display: none; }
 .engine-loading .primary {
   margin-top: 10px;
 }

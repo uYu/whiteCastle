@@ -15,6 +15,7 @@ npm run dev -- --port 5176
 
 ```sh
 npm run build                 # C++ 源码 / Wasm 哈希、TypeScript、生产构建
+npm run build:boardgame       # 桌游网关专用，入口脚本内嵌，路径 /boardgame/white-castle/
 npm run preview -- --port 5176
 npm test                      # C++ 规则回归、确定性重放、C++ AI 完整对局
 npm run simulate -- 20 hard    # C++ / Wasm 自对弈与重放

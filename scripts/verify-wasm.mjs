@@ -1,3 +1,4 @@
+import "./speed10.mjs";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 for (const [file, command] of [
@@ -28,5 +29,5 @@ for (const [file, command] of [
   }
 }
 console.log(
-  "C++ / Wasm ABI 1 · baseline and hybrid sources and binaries verified",
+  "C++ / Wasm ABI 1 · baseline, speed10 and hybrid sources and binaries verified",
 );

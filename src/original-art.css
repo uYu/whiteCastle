@@ -77,7 +77,7 @@ body {
 }
 .original-board-stage {
   position: relative;
-  aspect-ratio: 1600/866;
+  aspect-ratio: 1600/976;
   min-width: 740px;
   container-type: inline-size;
   isolation: isolate;
@@ -264,7 +264,7 @@ body {
 }
 .physical-garden .physical-piece-group {
   position: absolute;
-  bottom: calc(100% + 2px);
+  bottom: calc(100% + .1cqw);
   left: 0;
   width: 100%;
   max-width: none;
@@ -272,11 +272,12 @@ body {
   gap: 0;
   pointer-events: none;
 }
-.physical-garden .original-meeple {
-  width: 2.1cqw;
-  height: auto;
+/* The gap below each bridge fits two 3.25cqw markers per garden. */
+.physical-garden .physical-piece-group > .original-meeple {
+  width: 3.25cqw;
+  height: 3.25cqw;
   min-width: 0;
-  max-width: 25px;
+  filter: drop-shadow(0 1px 1px #20170d99);
 }
 .can-deploy {
   outline: 3px solid #e3b95d !important;
@@ -395,10 +396,10 @@ body {
   filter: drop-shadow(1px 2px 0 #1d2e2b90);
 }
 .original-meeple.p0 {
-  color: #337b85;
+  color: #007987;
 }
 .original-meeple.p1 {
-  color: #b63732;
+  color: #ca3722;
 }
 .physical-room-members .physical-piece-group {
   justify-content: flex-start;
@@ -452,6 +453,9 @@ body {
 }
 .top-floor-members {
   pointer-events: none;
+}
+.top-floor-members .physical-piece-group {
+  flex-wrap: wrap;
 }
 .physical-yard-tile {
   z-index: 2;

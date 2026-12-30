@@ -8,7 +8,7 @@ import {
   newGame,
 } from "../scripts/native-runtime.ts";
 import { G, START_CARD, STEWARDS } from "../src/game/data.ts";
-import { roomRowActions } from "../src/game/tabletop.ts";
+import { roomClimbs, roomRowActions } from "../src/game/tabletop.ts";
 import { reviewCardRows } from "../src/game/action-review.ts";
 
 function fixture() {
@@ -30,6 +30,20 @@ function fixture() {
   return s;
 }
 const climb = { type: "climb", courtier: 0, steps: 1, room: "room0" } as const;
+
+test("a highlighted card uses the exact room and selected courtier, including the daimyo", () => {
+  const s = fixture();
+  s.players[0].courtiers.push({ floor: 1, room: "room2" }, { floor: 2, room: "room4" });
+  const options = legalOptions(s);
+  assert.deepEqual(roomClimbs(options, "room0").map(o => o.action), [climb]);
+  assert.deepEqual(roomClimbs(options, "room3").map(o => o.action.steps), [2, 1]);
+  const held = { kind: "courtier", index: 1 } as const;
+  assert.deepEqual(roomClimbs(options, "room0", held), []);
+  assert.deepEqual(roomClimbs(options, "room3", held).map(o => o.action.courtier), [1]);
+  assert.deepEqual(roomClimbs(options, "daimyo", held).map(o => o.action.steps), [2]);
+  assert.deepEqual(roomClimbs(options, "room0", { kind: "courtier", index: null }), []);
+  assert.deepEqual(roomClimbs(legalOptions(advance(s, climb)), "room0"), []);
+});
 
 test("C++ reveals a replacement only after the entire light reward, across bridge round trips", () => {
   let s = fixture();

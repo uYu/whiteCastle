@@ -1,14 +1,18 @@
-import { SEARCH_ENGINES } from "./game/search-engines.ts";
+import {
+  ResourcePicker,
+  type ResourceAction,
+} from "./components/ResourcePicker.tsx";
+import { ScoreCard } from "./components/ScoreCard.tsx";
 import {
   completedDiceReview,
+  confirmationRows,
   confirmDiceReview,
   undoDiceReview,
-  currentRoundStart,
   trackOperation,
   undoOperation,
 } from "./game/turn-review.ts";
 import { createPortal } from "react-dom";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { DiceBridges, TurnSteps } from "./components/TabletopConsole.tsx";
 import { TabletopInteraction } from "./components/TabletopInteraction.tsx";
 import {
@@ -17,7 +21,7 @@ import {
   resourceFlights,
 } from "./components/ResourceMotion.tsx";
 import type {
-  ResourceFlight,
+  MotionHandle,
   ResourceReceiptData,
 } from "./components/ResourceMotion.tsx";
 import type { ReactNode } from "react";
@@ -30,31 +34,24 @@ import {
   History,
   Play,
   RotateCcw,
-  Settings2,
+  House,
   Upload,
   X,
   Check,
   Flag,
   HelpCircle,
 } from "lucide-react";
-import type {
-  Action,
-  Card,
-  Color,
-  Config,
-  Game,
-  Option,
-  Save,
-} from "./game/types.ts";
+import type { Action, Card, Color, Config, Game, Save } from "./game/types.ts";
 import {
   DEFAULT_CONFIG,
   advance,
+  legalActions,
   legalOptions,
   newGame,
   prompt,
   ranking,
   rewardInteraction,
-  score,
+  spaceName,
   total,
 } from "./game/runtime.ts";
 import {
@@ -72,12 +69,15 @@ import {
   LEGACY_SAVE_MESSAGE,
   append,
   downloadSave,
+  isGardenSettlement,
   parseSave,
   replay,
 } from "./game/storage.ts";
-import { reviewCardRows } from "./game/action-review.ts";
+import { AIPlayback } from "./components/AIPlayback.tsx";
+import { displayedProgress } from "./game/action-labels.ts";
+import { linkedPayment, roomClimbs } from "./game/tabletop.ts";
+import { thinkingBudget } from "./game/search-engines.ts";
 import { GameLogLine } from "./components/GameLogLine.tsx";
-import { ActionOption } from "./components/ActionOption.tsx";
 import { Crest, EffectLine, Glyph } from "./components/Art.tsx";
 import {
   OriginalBoard,
@@ -88,19 +88,6 @@ import type { Inspection } from "./components/OriginalBoard.tsx";
 import { art, gardenArt, startingArt } from "./game/art.ts";
 import { Rules } from "./components/Rules.tsx";
 import { StartingDraft } from "./components/StartingDraft.tsx";
-function actionAnchor(action: Action) {
-  return action.type === "place"
-    ? action.space
-    : action.type === "garden"
-      ? `garden-${action.index}`
-      : action.type === "warrior"
-        ? `yard-${action.yard}`
-        : action.type === "climb"
-          ? action.room
-          : action.type === "gate"
-            ? "gate"
-            : null;
-}
 function initial() {
   try {
     const raw = localStorage.getItem(SAVE_KEY);
@@ -137,11 +124,36 @@ function initial() {
   }
   return { save: null, game: null, error: "", legacySave: null };
 }
-const DIFFICULTY = {
-  easy: "入门 · 见习家老",
-  normal: "标准 · 城下谋士",
-  hard: "进阶 · 老练家老",
-};
+const DIFFICULTY = { easy: "入门", normal: "标准", hard: "进阶" };
+const FIRST_PLAYER = { random: "随机", human: "你先手", ai: "AI 先手" };
+
+function SetupChoice<T extends string>({
+  label,
+  choices,
+  value,
+  onChange,
+}: {
+  label: string;
+  choices: Record<T, string>;
+  value: T;
+  onChange: (key: T) => void;
+}) {
+  return (
+    <fieldset>
+      <legend>{label}</legend>
+      {(Object.keys(choices) as T[]).map((key) => (
+        <button
+          key={key}
+          aria-pressed={value === key}
+          onClick={() => onChange(key)}
+        >
+          {choices[key]}
+        </button>
+      ))}
+    </fieldset>
+  );
+}
+
 function Modal({
   title,
   onClose,
@@ -236,13 +248,50 @@ function ResourceBar({
     </div>
   );
 }
+type ThinkingClock = { startedAt: number; totalMs: number };
+
+function ThinkingGuide({ game, clock }: { game: Game; clock: ThinkingClock }) {
+  const [now, setNow] = useState(() => performance.now());
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(performance.now()), 100);
+    return () => window.clearInterval(timer);
+  }, []);
+  const elapsed = Math.max(0, now - clock.startedAt);
+  const remaining = Math.ceil((clock.totalMs - elapsed) / 1000);
+  const percent = clock.totalMs ? Math.min(100, elapsed * 100 / clock.totalMs) : 0;
+  const title =
+    game.phase === "draft"
+      ? "正在比较起始卡组合"
+      : game.phase === "turn"
+        ? "正在比较骰子和落点"
+        : "正在处理连锁选择";
+  return (
+    <div className="thinking-guide">
+      <strong role="status">{title}</strong>
+      {clock.totalMs > 0 && (
+        <div className="thinking-track" role="progressbar" aria-label="本次思考用时"
+          aria-valuenow={Math.floor(percent)}>
+          <span style={{ transform: `scaleX(${percent / 100})` }} />
+        </div>
+      )}
+      <div className="thinking-time">
+        <span>已用 {(elapsed / 1000).toFixed(1)} 秒</span>
+        {clock.totalMs > 0 && (
+          <span>{remaining > 0 ? `预计还需约 ${remaining} 秒` : "正在完成计算…"}</span>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function App() {
   const [loaded] = useState(initial),
     [save, setSave] = useState<Save | null>(loaded.save),
     [game, setGame] = useState<Game | null>(loaded.game),
+    [atMenu, setAtMenu] = useState(false),
     [notice, setNotice] = useState(loaded.error),
     [modal, setModal] = useState<
-      "rules" | "new" | "cards" | "score" | "inspect" | "log" | null
+      "rules" | "new" | "cards" | "score" | "domain" | "inspect" | "log" | { courtierRoom: string } | null
     >(null),
     [selected, setSelected] = useState<{
       color: Color;
@@ -250,12 +299,9 @@ function App() {
     } | null>(null),
     [pause, setPause] = useState(false),
     [speed, setSpeed] = useState(1),
-    [busy, setBusy] = useState(false),
-    [aiReview, setAIReview] = useState<{
-      before: Game;
-      option: Option;
-      log: string[];
-    } | null>(null),
+    [busy, setBusy] = useState<ThinkingClock | null>(null),
+    searchTime = useRef({ key: "", spent: 0 }),
+    [aiPreview, setAIPreview] = useState<Action | null>(null),
     [lastOperation, setLastOperation] = useState<{
       game: Game;
       save: Save;
@@ -267,15 +313,15 @@ function App() {
     [actionHost, setActionHost] = useState<HTMLDivElement | null>(null),
     [interactionReset, setInteractionReset] = useState(0),
     [aiReport, setAIReport] = useState(""),
-    [config, setConfig] = useState<Config>({
-      ...DEFAULT_CONFIG,
-      confirmRewardsAfterStep: 0,
-    }),
+    [difficulty, setDifficulty] = useState<Config["difficulty"]>(
+      loaded.game?.config.difficulty ?? DEFAULT_CONFIG.difficulty,
+    ),
+    [first, setFirst] = useState<keyof typeof FIRST_PLAYER>("random"),
     [viewPlayer, setViewPlayer] = useState(0),
     [historyIndex, setHistoryIndex] = useState<number | null>(null),
     [cardFilter, setCardFilter] = useState("all"),
     [inspection, setInspection] = useState<Inspection | null>(null),
-    [flights, setFlights] = useState<ResourceFlight[]>([]),
+    motionLayer = useRef<MotionHandle>(null),
     [receipt, setReceipt] = useState<ResourceReceiptData | null>(null);
   const fileInput = useRef<HTMLInputElement>(null),
     worker = useRef<Worker | null>(null),
@@ -283,10 +329,12 @@ function App() {
     coreError = useRef(false);
   const shown = useMemo(
     () =>
-      historyIndex !== null && save?.rulesVersion === RULES_VERSION
-        ? replay(save, historyIndex)
-        : game,
-    [game, save, historyIndex],
+      atMenu
+        ? null
+        : historyIndex !== null && save?.rulesVersion === RULES_VERSION
+          ? replay(save, historyIndex)
+          : game,
+    [game, save, historyIndex, atMenu],
   );
   const reward = useMemo(
     () => (shown ? rewardInteraction(shown) : null),
@@ -297,41 +345,66 @@ function App() {
       shown
         ? legalOptions(shown).filter(
             (option) =>
-              option.action.type !== "stop" || reward?.canSkip !== false,
+              (option.action.type !== "stop" || reward?.canSkip !== false) &&
+              (option.action.type !== "resource" ||
+                reward?.resourceRoom?.[option.action.resource] !== 0),
           )
         : [],
     [shown, reward],
   );
-  const roundStart = useMemo(
-    () =>
-      save && game && historyIndex === null
-        ? currentRoundStart(save, game)
-        : null,
-    [save, game, historyIndex],
-  );
   const pendingConfirmation = save?.pendingConfirmation;
+  const reviewRows = useMemo(
+    () => save?.pendingConfirmation ? confirmationRows(save, advance) : [],
+    [save],
+  );
+  const progress = shown && displayedProgress(
+    historyIndex === null ? (receipt?.before ?? shown) : shown,
+    historyIndex === null && !receipt ? pendingConfirmation : undefined,
+  );
   const playable =
     !!shown &&
     save?.rulesVersion === RULES_VERSION &&
     historyIndex === null &&
     !pause &&
-    !aiReview &&
+    !aiPreview &&
     !pendingConfirmation &&
     !receipt &&
     !reward?.automatic &&
     shown.players[shown.actor].human &&
     shown.phase !== "over";
   const active = shown?.players[shown.actor];
+  const task = shown?.pending[0];
+  const allocation =
+    playable && task?.kind === "resource" && task.n > 1 && reward?.resourceRoom
+      ? { count: task.n, room: reward.resourceRoom }
+      : null;
+
+  // Wait for the last animation and undo window before showing the result.
+  const finished = useRef<Game | null>(null);
+  useEffect(() => {
+    if (
+      !game ||
+      game.phase !== "over" ||
+      atMenu ||
+      historyIndex !== null ||
+      pendingConfirmation ||
+      receipt ||
+      modal ||
+      finished.current === game
+    )
+      return;
+    finished.current = game;
+    setModal("score");
+  }, [game, atMenu, historyIndex, pendingConfirmation, receipt, modal]);
   const currentUndoReason =
     historyIndex !== null
       ? "回放中不能撤回，请先返回对局。"
       : selected ||
           currentOperation ||
           pendingConfirmation ||
-          roundStart !== null ||
           save?.undoStart !== undefined
         ? ""
-        : game?.phase === "turn" && game.players[game.actor].human && !aiReview
+        : game?.phase === "turn" && game.players[game.actor].human && !aiPreview
           ? "还没有开始本次骰子行动，请先选择并放置骰子。"
           : "当前没有可撤回的本次行动。";
   const lastUndoReason =
@@ -340,7 +413,7 @@ function App() {
       : lastOperation || save?.undoStart !== undefined
         ? ""
         : "当前没有可撤回的上一步操作。已确认的行动不能撤回。";
-  function act(action: Action) {
+  function act(input: Action | ResourceAction[]) {
     if (
       !game ||
       !save ||
@@ -350,48 +423,45 @@ function App() {
     )
       return;
     try {
-      const next = advance(game, action);
-      const operation = trackOperation(save, game, action);
-      const confirmation = completedDiceReview(operation, game, next, action);
-      const roundAction = action.type === "next" || roundStart !== null;
-      const rewardPolicy = rewardInteraction(game);
-      const automatic =
-        JSON.stringify(rewardPolicy.automatic) === JSON.stringify(action);
-      const motion = resourceFlights(game, next, action);
+      const actions = Array.isArray(input) ? input : [input];
+      if (!actions.length) return;
+      const action = actions[0];
+      let next = game;
+      let operation = trackOperation(save, game, action, !!reward?.automatic);
+      let confirmation: Save["pendingConfirmation"];
+      const applyStep = (step: Action) => {
+        const before = next;
+        next = advance(before, step);
+        confirmation = completedDiceReview(operation, before, next, step);
+        operation = append(operation, step);
+      };
+      for (const step of actions) applyStep(step);
+      // Keep both native steps in the replay but render the click only once.
+      if (!Array.isArray(input) && !reward?.automatic) {
+        const pay = linkedPayment(game, input, next, legalActions);
+        if (pay) applyStep(pay);
+      }
+      const motion = resourceFlights(game, next, action, speed);
       const rewards = motion.filter((flight) => flight.amount > 0);
-      if (action.type === "next") setCurrentOperation({ game, save });
-      if (game.players[game.actor].human) {
-        setLastOperation({ game, save });
+      if (action.type === "next") {
+        setCurrentOperation(null);
+        setLastOperation(null);
+      } else if (game.players[game.actor].human) {
+        if (!isGardenSettlement(game)) setLastOperation({ game, save });
         if (action.type === "place") setCurrentOperation({ game, save });
         if (
-          !roundAction &&
-          (next.actor !== game.actor ||
-            next.turn !== game.turn ||
-            next.phase === "over")
+          next.actor !== game.actor ||
+          next.turn !== game.turn ||
+          next.phase === "over"
         )
           setCurrentOperation(null);
-      } else if (
-        action.type !== "next" &&
-        !automatic &&
-        !(rewardPolicy.canSkip === false && rewards.length)
-      ) {
-        setViewPlayer(game.actor);
-        const option = legalOptions(game).find(
-          (o) => JSON.stringify(o.action) === JSON.stringify(action),
-        );
-        setAIReview({
-          before: game,
-          option: option ?? { action, label: "AI 行动" },
-          log: next.log.slice(game.log.length),
-        });
-      }
-      if (motion.length)
-        setFlights((previous) => [...previous, ...motion].slice(-24));
+      } else setViewPlayer(next.actor);
+      if (motion.length) motionLayer.current?.play(motion);
       if (rewards.length)
         setReceipt({ id: next.steps, rewards, before: game, action });
       setGame(next);
       setSave({
-        ...append(operation, action),
+        ...operation,
         ...(confirmation ? { pendingConfirmation: confirmation } : {}),
       });
       setSelected(null);
@@ -410,14 +480,14 @@ function App() {
       historyIndex !== null ||
       pause ||
       modal ||
-      aiReview ||
+      aiPreview ||
       pendingConfirmation ||
       receipt
     )
       return;
     const timer = setTimeout(
       () => actRef.current(reward.automatic!),
-      350 / speed,
+      80 / speed,
     );
     return () => clearTimeout(timer);
   }, [
@@ -426,7 +496,7 @@ function App() {
     historyIndex,
     pause,
     modal,
-    aiReview,
+    aiPreview,
     pendingConfirmation,
     speed,
     receipt,
@@ -456,12 +526,13 @@ function App() {
   }, []);
   useEffect(() => {
     const id = ++requestId.current;
-    setBusy(false);
+    setBusy(null);
     if (
       !game ||
+      atMenu ||
       save?.rulesVersion !== RULES_VERSION ||
       historyIndex !== null ||
-      aiReview ||
+      aiPreview ||
       pendingConfirmation ||
       receipt ||
       pause ||
@@ -471,62 +542,74 @@ function App() {
       game.players[game.actor].human
     )
       return;
-    setBusy(true);
+    // Cached choices usually return before a thinking indicator is needed.
+    const { key, totalMs } = thinkingBudget(game);
+    const spent = searchTime.current.key === key ? searchTime.current.spent : 0;
+    const startedAt = performance.now() - spent;
+    const showThinking = window.setTimeout(() => setBusy({ startedAt, totalMs }), 120);
     let cancelled = false;
-    const timeout = setTimeout(
-      () => {
-        const w = worker.current;
-        const fallback = () => {
-          if (!cancelled) {
-            coreError.current = true;
-            setBusy(false);
-            setPause(true);
-            setNotice(
-              "C++ AI 计算失败，对局已暂停。请刷新页面重载核心，存档已保留。",
-            );
-          }
-        };
-        if (!w) {
-          fallback();
-          return;
+    const w = worker.current;
+    const fallback = () => {
+      if (!cancelled) {
+        clearTimeout(showThinking);
+        coreError.current = true;
+        setBusy(null);
+        setPause(true);
+        setNotice(
+          "C++ AI 计算失败，对局已暂停。请刷新页面重载核心，存档已保留。",
+        );
+      }
+    };
+    if (!w) {
+      fallback();
+      return;
+    }
+    w.onmessage = (
+      event: MessageEvent<{
+        id: number;
+        action?: Action;
+        error?: string;
+        nodes?: number;
+        elapsedMs?: number;
+        backend?: string;
+      }>,
+    ) => {
+      if (cancelled || event.data.id !== requestId.current) return;
+      clearTimeout(showThinking);
+      setBusy(null);
+      if (event.data.action) {
+        // Exclude playback and UI delays from the shared action clock.
+        searchTime.current = { key, spent: spent + (event.data.elapsedMs ?? 0) };
+        setAIReport(
+          event.data.nodes === 0
+            ? "执行本次骰子行动计划"
+            : `${event.data.nodes ?? 0} 节点 · ${Math.round(event.data.elapsedMs ?? 0)} ms`,
+        );
+        if (
+          reward?.automatic &&
+          JSON.stringify(reward.automatic) === JSON.stringify(event.data.action)
+        ) {
+          actRef.current(event.data.action);
+        } else {
+          setViewPlayer(game.actor);
+          setAIPreview(event.data.action);
         }
-        w.onmessage = (
-          event: MessageEvent<{
-            id: number;
-            action?: Action;
-            error?: string;
-            nodes?: number;
-            elapsedMs?: number;
-            backend?: string;
-          }>,
-        ) => {
-          if (cancelled || event.data.id !== requestId.current) return;
-          setBusy(false);
-          if (event.data.action) {
-            setAIReport(
-              event.data.nodes === 0
-                ? "执行本次骰子行动计划"
-                : `${event.data.nodes ?? 0} 节点 · ${Math.round(event.data.elapsedMs ?? 0)} ms`,
-            );
-            actRef.current(event.data.action);
-          } else fallback();
-        };
-        w.onerror = fallback;
-        w.postMessage({ id, game });
-      },
-      (game.phase === "turn" ? 550 : 260) / speed,
-    );
+      } else fallback();
+    };
+    w.onerror = fallback;
+    w.postMessage({ id, game });
     return () => {
+      clearTimeout(showThinking);
       cancelled = true;
-      clearTimeout(timeout);
     };
   }, [
     game,
+    atMenu,
+    reward,
     pause,
     modal,
-    speed,
     historyIndex,
-    aiReview,
+    aiPreview,
     pendingConfirmation,
     receipt,
   ]);
@@ -535,6 +618,18 @@ function App() {
     const t = setTimeout(() => setNotice(""), 7000);
     return () => clearTimeout(t);
   }, [notice]);
+  function returnToMenu() {
+    ++requestId.current;
+    setAtMenu(true);
+    setModal(null);
+    setHistoryIndex(null);
+    setSelected(null);
+    setReceipt(null);
+    setBusy(null);
+    motionLayer.current?.clear();
+    setInteractionReset((n) => n + 1);
+  }
+
   function start() {
     const legacy =
       save && save.rulesVersion !== RULES_VERSION
@@ -554,17 +649,25 @@ function App() {
       }
     }
     const gameConfig: Config = {
-      ...config,
+      ...DEFAULT_CONFIG,
+      difficulty,
+      aiEngine: "baseline",
+      confirmRewardsAfterStep: 0,
+      humanFirst:
+        first === "random"
+          ? crypto.getRandomValues(new Uint8Array(1))[0] < 128
+          : first === "human",
       seed: crypto.getRandomValues(new Uint32Array(1))[0] & 0x7fffffff,
       yardSetup: "random",
       dieSetup: "random-v1",
     };
     const state = newGame(gameConfig);
-    setAIReview(null);
+    setAIPreview(null);
     setLastOperation(null);
     setCurrentOperation(null);
     setReceipt(null);
-    setFlights([]);
+    motionLayer.current?.clear();
+    setAtMenu(false);
     setGame(state);
     setSave({
       version: 1,
@@ -590,15 +693,15 @@ function App() {
     }
     if (save?.undoStart !== undefined) {
       ++requestId.current;
-      const restored = undoOperation(save, current);
+      const restored = undoOperation(save, current, state => rewardInteraction(state).automatic);
       setGame(replay(restored));
       setSave(restored);
-      setAIReview(null);
-      setBusy(false);
+      setAIPreview(null);
+      setBusy(null);
       setLastOperation(null);
       setCurrentOperation(null);
       setSelected(null);
-      setFlights([]);
+      motionLayer.current?.clear();
       setReceipt(null);
       setInteractionReset((n) => n + 1);
       setNotice(
@@ -613,32 +716,22 @@ function App() {
       setInteractionReset((n) => n + 1);
       return;
     }
-    const snapshot = current
-      ? (currentOperation ??
-        (roundStart !== null && save
-          ? {
-              game: replay(save, roundStart),
-              save: { ...save, actions: save.actions.slice(0, roundStart) },
-            }
-          : null))
-      : lastOperation;
+    const snapshot = current ? currentOperation : lastOperation;
     if (!snapshot || historyIndex !== null) return;
     ++requestId.current;
-    setAIReview(null);
-    setBusy(false);
+    setAIPreview(null);
+    setBusy(null);
     setSave(snapshot.save);
     setGame(snapshot.game);
     setLastOperation(null);
     setCurrentOperation(null);
     setSelected(null);
-    setFlights([]);
+    motionLayer.current?.clear();
     setReceipt(null);
     setInteractionReset((n) => n + 1);
     setNotice(
       current
-        ? roundStart !== null
-          ? "已撤回整段轮末庭园行动及连锁奖励。"
-          : "已撤回当前骰子行动。"
+        ? "已撤回当前骰子行动。"
         : "已撤回最后一个操作。",
     );
   }
@@ -655,34 +748,35 @@ function App() {
     const restored = undoDiceReview(save);
     setGame(replay(restored));
     setSave(restored);
-    setAIReview(null);
-    setBusy(false);
+    setAIPreview(null);
+    setBusy(null);
     setLastOperation(null);
     setCurrentOperation(null);
     setSelected(null);
     setViewPlayer(0);
-    setFlights([]);
+    motionLayer.current?.clear();
     setReceipt(null);
     setInteractionReset((n) => n + 1);
     setNotice(
       isRound
-        ? "已撤回整段轮末庭园行动及连锁奖励。"
+        ? "已撤回你的轮末庭园选择。"
         : "已撤回本次骰子行动，可以重新选择骰子。",
     );
   }
   async function importFile(file: File) {
     try {
       const next = parseSave(await file.text());
-      setAIReview(null);
+      setAIPreview(null);
       setLastOperation(null);
       setCurrentOperation(null);
       setReceipt(null);
-      setFlights([]);
+      motionLayer.current?.clear();
       const restored = replay(next);
       if (next.config.confirmRewardsAfterStep === undefined) {
         next.config.confirmRewardsAfterStep = restored.steps;
         restored.config.confirmRewardsAfterStep = restored.steps;
       }
+      setAtMenu(false);
       setGame(restored);
       setSave(next);
       setHistoryIndex(null);
@@ -699,11 +793,13 @@ function App() {
     setModal("inspect");
   }
   const actions = options.filter((o) => o.action.type !== "trade");
-  const actionStep = aiReview
-    ? aiReview.option.action.type === "place"
-      ? 2
-      : 3
-    : shown?.phase === "resolve" || pendingConfirmation
+  const panel = useRef<HTMLElement>(null);
+  // Each decision starts at its heading, even after scrolling a long list.
+  useLayoutEffect(() => {
+    if (panel.current) panel.current.scrollTop = 0;
+  }, [shown, receipt, aiPreview, pendingConfirmation, historyIndex, pause]);
+  const actionStep =
+    shown?.phase === "resolve" || pendingConfirmation
       ? 3
       : shown?.phase === "turn"
         ? selected
@@ -723,7 +819,7 @@ function App() {
         href="#"
         onClick={(e) => {
           e.preventDefault();
-          if (game) setModal("new");
+          if (shown) returnToMenu();
         }}
       >
         <img src="./castle.svg" alt="" />
@@ -734,11 +830,11 @@ function App() {
         <img className="brand-heron" src="./heron.svg" alt="" />
       </a>
       {shown && (
-        <div className="header-round">
-          <span>第</span>
-          <strong>{shown.round}</strong>
-          <span>轮 / 三轮</span>
-          <i>落骰 {shown.turn} / 6</i>
+        <div
+          className="header-round"
+          title="每大轮有三小轮，每小轮双方各落骰一次"
+        >
+          {progress?.heading}
         </div>
       )}
       <nav aria-label="游戏菜单">
@@ -750,7 +846,7 @@ function App() {
           <span className="card-icon">▤</span>
           <span>卡牌图鉴</span>
         </button>
-        {game && (
+        {shown && (
           <>
             <button
               aria-label="对局手记"
@@ -773,88 +869,39 @@ function App() {
             >
               <Upload size={17} />
             </button>
+            <button className="nav-home" onClick={returnToMenu}>
+              <House size={16} />
+              返回主菜单
+            </button>
+            <button className="nav-new" onClick={() => setModal("new")}>
+              新开一局
+            </button>
           </>
         )}
-        <button
-          className="nav-new"
-          aria-label="对局设置"
-          onClick={() => setModal("new")}
-        >
-          <Settings2 size={16} />
-          <span>{game ? "设置" : "对局设置"}</span>
-        </button>
       </nav>
     </header>
   );
   const setup = (
     <div className="setup">
-      <p className="eyebrow">A CLAN'S LEGACY · 家名之始</p>
-      <h2>入城之前</h2>
-      <p>你执青岚，电脑执赤松。两位家主，各有九次落骰的机会。</p>
-      <label>
-        电脑对手
-        <select
-          value={config.difficulty}
-          onChange={(e) =>
-            setConfig({
-              ...config,
-              difficulty: e.target.value as Config["difficulty"],
-            })
-          }
-        >
-          {Object.entries(DIFFICULTY).map(([v, label]) => (
-            <option key={v} value={v}>
-              {label}
-            </option>
-          ))}
-        </select>
-      </label>
-      <p className="field-note">
-        {config.difficulty === "easy"
-          ? "入门使用快速估值。标准与进阶可选择搜索引擎。"
-          : SEARCH_ENGINES[config.aiEngine ?? "baseline"].note}
-        {config.difficulty !== "easy" &&
-          `每次落骰及连锁选择共用 ${config.difficulty === "hard" ? 8 : 5} 秒。`}
-      </p>
-      <div className="form-row">
-        {config.difficulty !== "easy" && (
-          <label>
-            搜索引擎
-            <select
-              value={config.aiEngine ?? "baseline"}
-              onChange={(e) =>
-                setConfig({ ...config, aiEngine: e.target.value as Config["aiEngine"] })
-              }
-            >
-              {Object.entries(SEARCH_ENGINES).map(([id, engine]) => (
-                <option key={id} value={id}>
-                  {engine.name}{id !== "baseline" && "（实验）"}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
-        <label>
-          首轮先手
-          <select
-            value={config.humanFirst ? "human" : "ai"}
-            onChange={(e) =>
-              setConfig({ ...config, humanFirst: e.target.value === "human" })
-            }
-          >
-            <option value="human">青岚家 · 你</option>
-            <option value="ai">赤松家 · AI</option>
-          </select>
-        </label>
-      </div>
+      <SetupChoice
+        label="对手难度"
+        choices={DIFFICULTY}
+        value={difficulty}
+        onChange={setDifficulty}
+      />
+      <SetupChoice
+        label="首轮先手"
+        choices={FIRST_PLAYER}
+        value={first}
+        onChange={setFirst}
+      />
+      <p className="field-note">后手先选起始卡，先手先拿骰子。</p>
       <button className="primary start-button" onClick={start}>
         开启对局 <ArrowRight size={18} />
       </button>
-      <p className="field-note centered">基础规则 · 双人对局 · 本地自动存档</p>
+
       {game && (
-        <p className="field-note centered">
-          开启新对局会替换当前自动存档。可先关闭此窗口并导出旧存档。
-        </p>
+        <p className="field-note centered">开启对局后将替换当前自动存档。</p>
       )}
     </div>
   );
@@ -862,20 +909,14 @@ function App() {
     <TabletopInteraction
       game={shown}
       options={options}
+      blockedCosts={reward?.blockedCosts}
       actionHost={actionHost}
       resetToken={interactionReset}
-      enabled={playable && !modal}
+      enabled={playable && !modal && !allocation}
       diceSelected={!!selected}
       onAction={act}
     >
-      <ResourceMotion
-        flights={flights}
-        onFinish={(id) =>
-          setFlights((previous) =>
-            previous.filter((flight) => flight.id !== id),
-          )
-        }
-      />
+      <ResourceMotion ref={motionLayer} />
       {header}
       {save && save.rulesVersion !== RULES_VERSION && (
         <div className="rules-correction-notice" role="alert">
@@ -935,8 +976,22 @@ function App() {
               className="primary hero-button"
               onClick={() => setModal("new")}
             >
-              进入姬路城 <ArrowRight size={19} />
+              新开一局 <ArrowRight size={19} />
             </button>
+            {game && (
+              <button className="resume-game" onClick={() => setAtMenu(false)}>
+                <Play size={16} />
+                {game.phase === "over" ? "查看上局" : "继续对局"}
+              </button>
+            )}
+            {game && save && (
+              <button
+                className="text-button"
+                onClick={() => downloadSave(save)}
+              >
+                <Download size={15} /> 导出存档
+              </button>
+            )}
             <button
               className="text-button"
               onClick={() => fileInput.current?.click()}
@@ -1029,15 +1084,29 @@ function App() {
                   <span className="action-guide-step">你的行动已完成</span>
                   <strong>
                     {pendingConfirmation.kind === "round"
-                      ? "确认轮末庭园行动"
+                      ? "确认你的庭园选择"
                       : "确认本次骰子行动"}
                   </strong>
-                  <p>
-                    {pendingConfirmation.kind === "round"
-                      ? "轮末庭园及连锁奖励已全部结算。确认后进入下一轮，也可以整段撤回重新选择。"
-                      : "本次行动及连锁奖励已全部结算。确认后继续对局，也可以撤回本次行动重新选择。"}
-                  </p>
                 </div>
+                <ol className="turn-action-list" aria-label="本次行动明细" tabIndex={0}>
+                  {reviewRows.map(({ title, changes, owner }, index) => (
+                    <li key={index}>
+                      <span>{owner && <small>{owner} · </small>}<GameLogLine text={title} /></span>
+                      {changes.length > 0 && (
+                        <span className="turn-changes">
+                          {changes.map(({ resource, amount }) => (
+                            <b key={resource} data-cost={amount < 0 || undefined}
+                              aria-label={`${LABEL[resource]} ${amount > 0 ? "+" : ""}${amount}`}
+                              title={LABEL[resource]}>
+                              <Glyph kind={resource} size={19} />
+                              {amount > 0 ? "+" : ""}{amount}
+                            </b>
+                          ))}
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ol>
                 <div className="action-guide-choices turn-confirmation-buttons">
                   <button className="primary" onClick={confirmTurn}>
                     确认行动 <Check size={16} />
@@ -1045,27 +1114,6 @@ function App() {
                   <button onClick={undoTurn}>
                     <RotateCcw size={16} /> 撤回本次行动
                   </button>
-                </div>
-              </aside>,
-              actionHost,
-            )}
-          {reward?.automatic &&
-            !receipt &&
-            shown.players[shown.actor].human &&
-            !pendingConfirmation &&
-            !aiReview &&
-            !pause &&
-            historyIndex === null &&
-            actionHost &&
-            createPortal(
-              <aside
-                className="tabletop-action-guide"
-                aria-label="自动领取收益"
-                aria-live="polite"
-              >
-                <div className="action-guide-heading">
-                  <strong>正在领取收益…</strong>
-                  <p>资源自动到账。</p>
                 </div>
               </aside>,
               actionHost,
@@ -1079,97 +1127,15 @@ function App() {
                 receipt={receipt}
                 players={shown.players.map((player) => player.name)}
                 duration={Math.max(
-                  1200,
-                  1800 / speed,
-                  ...receipt.rewards.map((reward) => 1100 + reward.delay),
+                  450,
+                  ...receipt.rewards.map(
+                    (reward) => reward.duration + reward.delay + 80,
+                  ),
                 )}
                 onFinish={(id) =>
                   setReceipt((current) => (current?.id === id ? null : current))
                 }
               />,
-              actionHost,
-            )}
-          {aiReview &&
-            !receipt &&
-            historyIndex === null &&
-            actionHost &&
-            createPortal(
-              <aside
-                className="tabletop-action-guide ai-action-review"
-                aria-label="AI 行动展示"
-              >
-                <div className="action-guide-heading" aria-live="polite">
-                  <span className="action-guide-step">赤松家 · 刚刚执行</span>
-                  <strong>
-                    {aiReview.option.action.type === "place"
-                      ? "取骰并放置"
-                      : "行动结果"}
-                  </strong>
-                  {aiReview.option.detail &&
-                    ![
-                      "place",
-                      "choose",
-                      "pay",
-                      "gate",
-                      "climb",
-                      "domain",
-                      "castle",
-                    ].includes(aiReview.option.action.type) && (
-                      <p>{aiReview.option.detail}</p>
-                    )}
-                </div>
-                <div className="action-guide-choices">
-                  <ActionOption
-                    game={aiReview.before}
-                    option={aiReview.option}
-                  />
-                </div>
-                {aiReview.option.action.type !== "place" &&
-                  !!aiReview.log.length && (
-                    <ul>
-                      {aiReview.log.map((line, i) => (
-                        <li key={i}>
-                          <GameLogLine text={line} />
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                <div className="action-guide-footer">
-                  <span>版图已更新，点击后继续</span>
-                  {(actionAnchor(aiReview.option.action) ||
-                    reviewCardRows(
-                      aiReview.before,
-                      aiReview.option.action,
-                    )) && (
-                    <button
-                      onClick={() => {
-                        document
-                          .querySelector(`[data-ai-review="true"]`)
-                          ?.scrollIntoView({
-                            block: "center",
-                            behavior: "smooth",
-                          });
-                      }}
-                    >
-                      定位 AI 行动 ↑
-                    </button>
-                  )}
-                  <button
-                    onClick={() => {
-                      setAIReview(null);
-                      setViewPlayer(shown.actor);
-                    }}
-                    disabled={pause}
-                  >
-                    {shown.phase === "over"
-                      ? "查看终局"
-                      : shown.players[shown.actor].human
-                        ? "看清了，开始我的操作"
-                        : "看清了，继续 AI 下一步"}{" "}
-                    →
-                  </button>
-                </div>
-              </aside>,
               actionHost,
             )}
           <div className="play-layout">
@@ -1212,17 +1178,18 @@ function App() {
                 game={shown}
                 reviewAction={
                   historyIndex === null
-                    ? (receipt?.action ?? aiReview?.option.action)
+                    ? (receipt?.action ?? aiPreview ?? undefined)
                     : undefined
                 }
                 reviewBefore={
                   historyIndex === null
-                    ? (receipt?.before ?? aiReview?.before)
+                    ? (receipt?.before ?? (aiPreview ? shown : undefined))
                     : undefined
                 }
                 selected={selected}
                 playable={playable}
                 onSelect={selectDie}
+                onChooseCourtier={(courtierRoom) => setModal({ courtierRoom })}
                 onAction={act}
                 onInspect={inspect}
               />
@@ -1249,14 +1216,11 @@ function App() {
                       </button>
                       <button
                         className="inspect-domain-button"
-                        onClick={() =>
-                          inspect({
-                            title: "原版个人领地",
-                            image: art("domain-board"),
-                            description:
-                              "从左到右派出族人，逐步揭开每行资源收益。放置同色骰子后获得可见收益，再执行右侧行动卡对应行。",
-                          })
-                        }
+                        aria-label={`放大${p.name}个人领地`}
+                        onClick={() => {
+                          setViewPlayer(i);
+                          setModal("domain");
+                        }}
                       >
                         放大 ↗
                       </button>
@@ -1266,12 +1230,12 @@ function App() {
                       player={i}
                       reviewBefore={
                         historyIndex === null
-                          ? (receipt?.before ?? aiReview?.before)
+                          ? (receipt?.before ?? (aiPreview ? shown : undefined))
                           : undefined
                       }
                       reviewAction={
                         historyIndex === null
-                          ? (receipt?.action ?? aiReview?.option.action)
+                          ? (receipt?.action ?? aiPreview ?? undefined)
                           : undefined
                       }
                       selected={selected}
@@ -1284,15 +1248,22 @@ function App() {
               </div>
             </div>
             <aside className="game-sidebar">
-              <section className={`decision-panel ${busy ? "thinking" : ""}`}>
+              <section
+                ref={panel}
+                className={`decision-panel ${busy ? "thinking" : ""}`}
+              >
                 <div className="decision-label">
                   <span className={`status-dot ${busy ? "pulse" : ""}`} />
                   {historyIndex !== null
                     ? "回放中"
-                    : receipt
-                      ? "资源到账"
-                      : aiReview
-                        ? "赤松家 · 行动回顾"
+                    : receipt ||
+                        (reward?.automatic &&
+                          active?.human &&
+                          !pendingConfirmation &&
+                          !pause)
+                      ? "结算奖励"
+                      : aiPreview
+                        ? "赤松家 · 正在行动"
                         : pendingConfirmation
                           ? "等待你确认"
                           : pause
@@ -1301,24 +1272,41 @@ function App() {
                               ? "终局"
                               : shown.phase === "round"
                                 ? "轮末结算"
-                                : active?.human
-                                  ? `你的回合 · ${actionStep === 1 ? "拿取骰子" : actionStep === 2 ? "放置骰子" : "执行行动"}`
-                                  : "赤松家 · 行动中"}
+                                : busy
+                                  ? "赤松家 · 思考中"
+                                  : shown.phase === "draft" && active?.human
+                                    ? "你的回合 · 选择起始卡"
+                                    : active?.human
+                                      ? `你的回合 · ${actionStep === 1 ? "拿取骰子" : actionStep === 2 ? "放置骰子" : "执行行动"}`
+                                      : "赤松家 · 行动中"}
                   <span>
-                    {shown.phase === "over"
-                      ? "終"
-                      : `0${Math.min(9, (shown.round - 1) * 3 + (active?.turns ?? 0) + 1)}`}{" "}
-                    / 09
+                    {progress?.counter} / 09
                   </span>
                 </div>
-                {["turn", "resolve"].includes(shown.phase) && (
-                  <TurnSteps step={actionStep} />
-                )}
+                {active?.human &&
+                  !busy &&
+                  !reward?.automatic &&
+                  !receipt &&
+                  !aiPreview &&
+                  !pendingConfirmation &&
+                  ["turn", "resolve"].includes(shown.phase) && (
+                    <TurnSteps step={actionStep} />
+                  )}
                 <div className="action-panel-host" ref={setActionHost} />
+                {allocation && active && (
+                  <ResourcePicker
+                    key={shown.steps}
+                    {...allocation}
+                    player={active}
+                    onConfirm={act}
+                  />
+                )}
                 {shown.phase === "turn" &&
+                  !busy &&
+                  active?.human &&
                   !receipt &&
                   !pendingConfirmation &&
-                  !aiReview && (
+                  !aiPreview && (
                     <DiceBridges
                       game={shown}
                       options={options}
@@ -1329,23 +1317,29 @@ function App() {
                   )}
                 {!pendingConfirmation &&
                   !receipt &&
-                  !aiReview &&
+                  !aiPreview &&
+                  !busy &&
                   (historyIndex !== null ||
                     pause ||
-                    ["draft", "round", "over"].includes(shown.phase)) && (
+                    ["round", "over"].includes(shown.phase)) && (
                     <h2>{pause ? "稍作歇息" : prompt(shown)}</h2>
                   )}
-                {busy && (
-                  <div className="thinking-row">
-                    <span />
-                    <span />
-                    <span />
-                    <small>赤松家正在运筹…</small>
-                  </div>
+                {busy && <ThinkingGuide key={shown.steps} game={shown} clock={busy} />}
+                {aiPreview && historyIndex === null && !modal && !pause && (
+                  <AIPlayback
+                    key={shown.steps}
+                    game={shown}
+                    action={aiPreview}
+                    speed={speed}
+                    onDone={() => {
+                      setAIPreview(null);
+                      act(aiPreview);
+                    }}
+                  />
                 )}
                 {!pendingConfirmation &&
                   !receipt &&
-                  !aiReview &&
+                  !aiPreview &&
                   (shown.phase === "over" ? (
                     <div className="over-summary">
                       <Flag size={30} />
@@ -1370,7 +1364,7 @@ function App() {
                         className="text-button"
                         onClick={() => setModal("new")}
                       >
-                        再开一局
+                        新开一局
                       </button>
                     </div>
                   ) : shown.phase === "round" ? (
@@ -1382,7 +1376,7 @@ function App() {
                         className="primary"
                         disabled={
                           historyIndex !== null ||
-                          !!aiReview ||
+                          !!aiPreview ||
                           !!pendingConfirmation ||
                           pause
                         }
@@ -1395,7 +1389,7 @@ function App() {
                     <button className="primary" onClick={() => setPause(false)}>
                       继续对局 <Play size={15} />
                     </button>
-                  ) : shown.phase === "draft" ? (
+                  ) : shown.phase === "draft" && !busy && active?.human ? (
                     <StartingDraft
                       game={shown}
                       options={actions}
@@ -1420,7 +1414,7 @@ function App() {
                 <nav className="game-tools" aria-label="对局工具">
                   <button
                     className="icon-button"
-                    title="撤回本次完整行动（含轮末庭园连锁）"
+                    title="撤回你的本次行动"
                     aria-label="撤回当前操作"
                     onClick={() => undo(true)}
                     aria-disabled={!!currentUndoReason}
@@ -1444,7 +1438,7 @@ function App() {
                     aria-label="回放"
                     onClick={() => {
                       setReceipt(null);
-                      setFlights([]);
+                      motionLayer.current?.clear();
                       setHistoryIndex(historyIndex === null ? 0 : null);
                       setSelected(null);
                     }}
@@ -1454,12 +1448,7 @@ function App() {
                   </button>
                 </nav>{" "}
                 <div className="sidebar-bottom">
-                  <span>
-                    AI：{DIFFICULTY[shown.config.difficulty].split(" · ")[0]}
-                    {shown.config.aiEngine && shown.config.aiEngine !== "baseline" &&
-                      shown.config.difficulty !== "easy" &&
-                      " · " + SEARCH_ENGINES[shown.config.aiEngine].name}
-                  </span>
+                  <span>AI · {DIFFICULTY[shown.config.difficulty]}</span>
                   <label>
                     播放速度{" "}
                     <select
@@ -1475,36 +1464,38 @@ function App() {
                   </label>
                 </div>
               </section>
-              <section className="exchange-panel">
-                <div className="section-mini-title">
-                  <span>印章兑换</span>
-                  <small>随时可用</small>
-                </div>
-                <div>
-                  {(["coin", "food", "iron", "pearl"] as const).map((r) => (
-                    <button
-                      key={r}
-                      disabled={
-                        !playable ||
-                        !options.some(
-                          (o) =>
-                            o.action.type === "trade" &&
-                            o.action.resource === r,
-                        )
-                      }
-                      aria-label={`兑换${LABEL[r]}`}
-                      onClick={() => act({ type: "trade", resource: r })}
-                    >
-                      <span>
-                        {r === "coin" ? 1 : 2}
-                        <Glyph kind="seal" size={12} />
-                      </span>
-                      <ArrowRight size={10} />
-                      <Glyph kind={r} size={18} />
-                    </button>
-                  ))}
-                </div>
-              </section>
+              {shown.phase !== "draft" && (
+                <section className="exchange-panel">
+                  <div className="section-mini-title">
+                    <span>印章兑换</span>
+                    <small>随时可用</small>
+                  </div>
+                  <div>
+                    {(["coin", "food", "iron", "pearl"] as const).map((r) => (
+                      <button
+                        key={r}
+                        disabled={
+                          !playable ||
+                          !options.some(
+                            (o) =>
+                              o.action.type === "trade" &&
+                              o.action.resource === r,
+                          )
+                        }
+                        aria-label={`兑换${LABEL[r]}`}
+                        onClick={() => act({ type: "trade", resource: r })}
+                      >
+                        <span>
+                          {r === "coin" ? 1 : 2}
+                          <Glyph kind="seal" size={12} />
+                        </span>
+                        <ArrowRight size={10} />
+                        <Glyph kind={r} size={18} />
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              )}
               <div className="core-backend">
                 <span className="saved-dot" /> C++ / WebAssembly{" "}
                 <small>{aiReport}</small>
@@ -1547,83 +1538,61 @@ function App() {
       )}
       {modal === "score" && shown && (
         <Modal
-          title={shown.phase === "over" ? "最终计分" : "预计终局计分"}
+          title={shown.phase === "over" ? "终局计分" : "预计终局计分"}
           onClose={() => setModal(null)}
-          wide
         >
-          <div className="score-dialog">
-            <p className="eyebrow">CLAN PRESTIGE · 家族声望</p>
-            <h2>
-              {shown.phase === "over"
-                ? `${shown.players[ranking(shown)[0]].human ? "你赢了" : "AI 获胜"} · ${shown.players[ranking(shown)[0]].name}`
-                : "你的当前计分"}
-            </h2>
-            {shown.phase !== "over" && (
-              <p>按当前局面计算，尚未结束。武士得分会随城内家臣增加而变化。</p>
-            )}
-            <div className="score-player-totals">
-              {shown.players.map((player, index) => (
-                <div
-                  key={index}
-                  className={player.human ? "score-human" : "score-ai"}
+          <ScoreCard
+            game={shown}
+            onReturn={() => {
+              setHistoryIndex(null);
+              setModal(null);
+            }}
+            onMenu={returnToMenu}
+            onNew={() => setModal("new")}
+          />
+        </Modal>
+      )}
+      {modal === "domain" && shown && (
+        <Modal title="个人领地" onClose={() => setModal(null)} wide>
+          <div className="domain-detail">
+            <div className="domain-switch">
+              {shown.players.map((p, i) => (
+                <button
+                  key={i}
+                  aria-pressed={viewPlayer === i}
+                  onClick={() => setViewPlayer(i)}
                 >
-                  <span>{player.human ? "你的总分" : "AI 总分"}</span>
-                  <strong>{total(shown, index)}</strong>
-                  <small>{player.name}</small>
-                </div>
+                  <Crest size={20} red={!p.human} />
+                  {p.name} · {p.human ? "你" : "AI"}
+                </button>
               ))}
             </div>
-            <table aria-label="双方逐项计分明细">
-              <thead>
-                <tr>
-                  <th scope="col">得分来源</th>
-                  {shown.players.map((p, i) => (
-                    <th
-                      key={i}
-                      scope="col"
-                      className={p.human ? "score-human" : "score-ai"}
-                    >
-                      <strong>{p.human ? "你" : "AI"}</strong>
-                      <small>{p.name}</small>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {Object.keys(score(shown, 0)).map((k) => (
-                  <tr key={k}>
-                    <th scope="row">{k}</th>
-                    {shown.players.map((player, index) => (
-                      <td
-                        key={index}
-                        className={player.human ? "score-human" : "score-ai"}
-                      >
-                        {score(shown, index)[k]}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-              <tfoot>
-                <tr>
-                  <th scope="row">合计</th>
-                  {shown.players.map((player, index) => (
-                    <td
-                      key={index}
-                      className={player.human ? "score-human" : "score-ai"}
-                    >
-                      {total(shown, index)}
-                    </td>
-                  ))}
-                </tr>
-              </tfoot>
-            </table>
-            <p className="field-note">
-              同分时按第三轮结束后的先手顺序决定胜者。
-            </p>
-            {shown.phase === "over" && (
-              <p className="final-seed">本局种子：{shown.config.seed}</p>
-            )}
+            <OriginalDomain
+              game={shown}
+              player={viewPlayer}
+              selected={null}
+              playable={false}
+              onAction={act}
+              onInspect={inspect}
+            />
+          </div>
+        </Modal>
+      )}
+      {modal && typeof modal === "object" && shown && (
+        <Modal
+          title={`晋升至${modal.courtierRoom === "daimyo" ? "大名居室" : spaceName(shown, modal.courtierRoom)} · 选择家臣`}
+          onClose={() => setModal(null)}
+        >
+          <div className="courtier-origins">
+            {roomClimbs(options, modal.courtierRoom).map(({ action, detail }) => {
+              const from = shown.players[shown.actor].courtiers[action.courtier].room;
+              return (
+                <button key={action.courtier} onClick={() => { setModal(null); act(action); }}>
+                  <strong>家臣 {action.courtier + 1} · {from === "gate" ? "城门" : spaceName(shown, from)}</strong>
+                  <span>{detail}</span>
+                </button>
+              );
+            })}
           </div>
         </Modal>
       )}

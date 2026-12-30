@@ -3,6 +3,7 @@ export type Resource = "food" | "iron" | "pearl";
 export type Color = "coral" | "black" | "white";
 export type Clan = "courtier" | "gardener" | "warrior";
 export type Currency = Resource | "coin" | "seal" | "point";
+export type BlockedCost = { resource: Currency; required: number; exchangeSeals: number };
 export type Effect =
   | { kind: "gain"; resource: Currency; n: number }
   | { kind: "resource"; n: number }

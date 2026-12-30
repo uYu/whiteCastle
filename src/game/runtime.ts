@@ -4,6 +4,7 @@ import type { NativeCore } from "./wasm/bridge.ts";
 import type { Action, Color, Game, Option } from "./types.ts";
 import { placementReason as explainPlacementRejection } from "./engine.ts";
 import { formatAction } from "./action-labels.ts";
+import { singleRewardSelection } from "./tabletop.ts";
 import { setStorageEngine } from "./storage.ts";
 export {
   DEFAULT_CONFIG,
@@ -29,11 +30,21 @@ function native() {
 export function advance(s: Game, a: Action) {
   return native().advance(s, a);
 }
+// UI states are immutable. All board targets share one C++ query per state.
+const actionCache = new WeakMap<Game, Action[]>();
 export function legalActions(s: Game) {
-  return native().actions(s);
+  let actions = actionCache.get(s);
+  if (!actions) {
+    actions = native().actions(s);
+    actionCache.set(s, actions);
+  }
+  return actions;
 }
 export function rewardInteraction(s: Game) {
-  return native().rewardInteraction(s);
+  const reward = native().rewardInteraction(s);
+  if (reward.automatic || s.phase !== "resolve") return reward;
+  const automatic = singleRewardSelection(s, legalActions(s));
+  return automatic ? { ...reward, automatic, canSkip: false } : reward;
 }
 export function legalOptions(s: Game): Option[] {
   return legalActions(s).map(action => formatAction(s, action));

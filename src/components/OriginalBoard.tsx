@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import { Maximize2, Minus, Plus, Search } from "lucide-react";
-import type { Action, Card, Color, Effect, Game } from "../game/types.ts";
+import type { Action, Card, Clan, Color, Effect, Game } from "../game/types.ts";
 import {
   COLORS,
   COLOR_NAME,
@@ -27,7 +27,7 @@ import { DieFace, Glyph } from "./Art.tsx";
 import { useTabletop } from "./TabletopInteraction.tsx";
 import { reviewCardRows } from "../game/action-review.ts";
 import { cardRowBounds } from "../game/card-layout.ts";
-import { lanternHistory, pieceActions, roomRowActions } from "../game/tabletop.ts";
+import { lanternHistory, pieceActions, roomClimbs, roomRowActions } from "../game/tabletop.ts";
 import { yardFaceFor } from "../game/yards.ts";
 export type Inspection = {
   title: string;
@@ -46,6 +46,7 @@ const at = (
   ...(width ? { width: `${width}%` } : {}),
   ...(height ? { height: `${height}%` } : {}),
 });
+import { BoardLandscape, landscape } from "./BoardLandscape.tsx";
 import { Meeple } from "./Meeple.tsx";
 export { Meeple } from "./Meeple.tsx";
 function OriginalLanternBack({ name }: { name: string }) {
@@ -71,7 +72,7 @@ function PieceGroup({
   kind = "courtier",
 }: {
   counts: number[];
-  kind?: string;
+  kind?: Clan;
 }) {
   return (
     <span className="physical-piece-group">
@@ -87,6 +88,7 @@ export function OriginalCard({
   card,
   colors,
   compact = false,
+  climbTarget,
   onInspect,
   rowActions = [],
   activeRows = [],
@@ -95,12 +97,14 @@ export function OriginalCard({
   card: Card;
   colors?: Color[];
   compact?: boolean;
+  climbTarget?: Record<string, unknown>;
   onInspect?: (i: Inspection) => void;
   rowActions?: { row: number; action: Action; label: string }[];
   activeRows?: number[];
   reviewRows?: number[];
 }) {
   const table = useTabletop();
+  const preview = colors ? { card, colors } : undefined;
   const hasRows =
     activeRows.length > 0 || rowActions.length > 0 || reviewRows.length > 0;
   return (
@@ -121,8 +125,9 @@ export function OriginalCard({
           card.name,
           card.rows.map(describe).join("；"),
           cardArt(card.id),
+          preview,
         )}
-        title={`${card.name} · 点击放大`}
+        title={preview ? undefined : `${card.name} · 点击放大`}
         onClick={() =>
           onInspect?.({
             title: card.name,
@@ -132,9 +137,10 @@ export function OriginalCard({
           })
         }
         aria-label={`${card.name}，${card.rows.map(describe).join("；")}，点击放大`}
+        {...climbTarget}
       >
         <img src={cardArt(card.id)} alt={card.name} draggable={false} />
-        {onInspect && <Search className="card-magnify" size={13} />}
+        {onInspect && !climbTarget && <Search className="card-magnify" size={13} />}
       </button>
       {hasRows &&
         card.rows.map((effect, row) => {
@@ -150,8 +156,8 @@ export function OriginalCard({
               className={`original-row-target ${action ? "clickable-row" : ""}`}
               style={{ top: `${top}%`, height: `${height}%` }}
               {...(action
-                ? table.target(action.action, action.label, describe(effect))
-                : table.tip("本次骰子触发此行", describe(effect)))}
+                ? table.target(action.action, action.label, describe(effect), cardArt(card.id), preview && { ...preview, row })
+                : table.tip("本次骰子触发此行", describe(effect), cardArt(card.id), preview && { ...preview, row }))}
               disabled={!action}
               data-row={row}
               data-ai-review={reviewRows.includes(row) ? "true" : undefined}
@@ -178,8 +184,7 @@ export function OriginalCard({
           {colors.map((c, i) => (
             <span
               key={i}
-              {...table.tip(`${COLOR_NAME[c]}骰标`, describe(card.rows[i]))}
-              title={`${COLOR_NAME[c]}骰标：${describe(card.rows[i])}`}
+              {...table.tip(`${COLOR_NAME[c]}骰标`, describe(card.rows[i]), cardArt(card.id), { card, colors, row: i })}
               style={
                 card.tier === 2
                   ? {
@@ -257,6 +262,7 @@ export function OriginalBoard({
   playable,
   onSelect,
   onAction,
+  onChooseCourtier,
   onInspect,
 }: {
   game: Game;
@@ -266,6 +272,7 @@ export function OriginalBoard({
   playable: boolean;
   onSelect: (selection: { color: Color; side: "left" | "right" }) => void;
   onAction: (a: Action) => void;
+  onChooseCourtier: (room: string) => void;
   onInspect: (i: Inspection) => void;
 }) {
   const [zoom, setZoom] = useState(1);
@@ -275,52 +282,63 @@ export function OriginalBoard({
     reviewBefore && reviewAction
       ? reviewCardRows(reviewBefore, reviewAction)
       : null;
-  const currentActions = table.held
-    ? pieceActions(table.held, optionsFromGame())
-    : [];
-  function optionsFromGame() {
-    return table.options;
-  }
-  const matchingRows = (room: number) =>
-    playable ? roomRowActions(s, room, optionsFromGame()) : [];
-  const destinationRooms = [
-    { id: "room0", name: "松之间", x: 47.8, y: 66, w: 5.9, h: 15.9 },
-    { id: "room1", name: "竹之间", x: 70.0, y: 66, w: 5.8, h: 15.9 },
-    { id: "room2", name: "梅之间", x: 92.4, y: 66, w: 6.1, h: 15.9 },
-    { id: "room3", name: "鹤之间", x: 53.5, y: 45.5, w: 6.7, h: 15.9 },
-    { id: "room4", name: "月之间", x: 75.8, y: 45.5, w: 5.2, h: 15.9 },
-    { id: "daimyo", name: "大名居室", x: 57.3, y: 26.5, w: 10.9, h: 11.3 },
-  ];
-
   const options = table.options;
+  const currentActions = table.held ? pieceActions(table.held, options) : [];
+  function climbTarget(id: string, name: string, image: string, preview?: { card: Card; colors: Color[] }) {
+    if (!playable) return;
+    const choices = roomClimbs(options, id, table.held);
+    if (!choices.length) return;
+    if (choices.length === 1) {
+      const { action, label, detail } = choices[0];
+      return table.target(action, label, detail, image, preview);
+    }
+    return {
+      ...table.tip(name, "点击牌面选择要晋升的家臣。", image, preview),
+      "aria-label": `晋升至${name}，选择家臣`,
+      onClick: () => onChooseCourtier(id),
+    };
+  }
+  const daimyoTarget = climbTarget("daimyo", "大名居室", art(`daimyo-${s.daimyo.id}`));
+  const matchingRows = (room: number) =>
+    playable ? roomRowActions(s, room, options) : [];
   const find = (type: Action["type"], key: string, value: number) =>
     options.find(
       (o) =>
         o.action.type === type &&
         (o.action as unknown as Record<string, unknown>)[key] === value,
     );
-  const slots = [
-    { id: "room0", x: 36.3, y: 74.4 },
-    { id: "room1", x: 58.0, y: 74.4 },
-    { id: "room2", x: 80.7, y: 74.4 },
-    { id: "room3", x: 40.8, y: 53.8 },
-    { id: "room4", x: 63.2, y: 53.8 },
-    { id: "well", x: 28.0, y: 93.0 },
-    { id: "outside0", x: 83.5, y: 94.7 },
-    { id: "outside1", x: 94.1, y: 94.7 },
-  ];
+  const { track, bridges, upper, middle, lower, foot } = landscape;
   const roomCards = [
-    { x: 42.1, y: 65.3, w: 6.5, h: 17.5 },
-    { x: 64.1, y: 65.3, w: 6.5, h: 17.5 },
-    { x: 86.8, y: 65.3, w: 6.5, h: 17.5 },
-    { x: 46.7, y: 45.1, w: 6.5, h: 17.5 },
-    { x: 69.2, y: 45.1, w: 6.5, h: 17.5 },
+    { floor: lower, x: 678, y: 562, die: 584, width: 118 },
+    { floor: lower, x: 1030, y: 562, die: 936, width: 118 },
+    { floor: lower, x: 1382, y: 562, die: 1288, width: 118 },
+    { floor: middle, x: 748, y: 383, die: 654, width: 112 },
+    { floor: middle, x: 1100, y: 383, die: 1006, width: 112 },
   ];
+  const slots = [
+    ...roomCards.map(({floor, die, y}, i) => ({
+      id: "room" + i, style: floor.at(die, y + 81, 70),
+    })),
+    { id: "well", style: foot.at(448, 805, 68) },
+    { id: "outside0", style: foot.at(1336, 819, 68) },
+    { id: "outside1", style: foot.at(1506, 819, 68) },
+  ];
+  const destinationRooms = s.rooms.map((room, i) => {
+    const { x, y, floor, width } = roomCards[i];
+    return {
+      id: room.id, name: room.name, image: cardArt(room.card.id),
+      style: floor.at(x + width + 5, y + 6, 70, 148),
+    };
+  });
+  destinationRooms.push({
+    id: "daimyo", name: "大名居室", image: art(`daimyo-${s.daimyo.id}`),
+    style: upper.at(936, 233, 156, 113),
+  });
   const influenceX = [
     18.5, 21.9, 24.6, 27.3, 30, 32.7, 39.4, 42.1, 44.8, 47.5, 50.1, 56.9, 59.6,
     62.3, 65, 71.5, 74.2, 76.9, 79.6, 82.3, 85,
   ];
-  function Slot({ id, x, y }: { id: string; x: number; y: number }) {
+  function renderSlot({ id, style }: { id: string; style: CSSProperties }) {
     const placed = s.occupied[id],
       reason = selected
         ? placementReason(s, selected.color, selected.side, id)
@@ -331,6 +349,7 @@ export function OriginalBoard({
       : 0;
     return (
       <button
+        key={id}
         className={`physical-slot ${enabled ? "can-place" : ""} ${placed ? "has-die" : ""}`}
         data-motion-anchor={id}
         data-ai-review={
@@ -338,7 +357,7 @@ export function OriginalBoard({
             ? "true"
             : undefined
         }
-        style={at(x, y)}
+        style={style}
         disabled={!enabled}
         onClick={() =>
           selected && onAction({ type: "place", ...selected, space: id })
@@ -366,12 +385,12 @@ export function OriginalBoard({
   return (
     <section
       className={`original-table ${focused ? "interaction-focus" : ""} ${table.held ? "holding-piece" : ""}`}
-      aria-label="姬路城原版版图"
+      aria-label="姬路城主版图"
     >
       <div className="original-table-toolbar">
         <span>
           <i className="green-dot" />
-          姬路城 · 原版版图
+          姬路城 · 主版图
         </span>
         <div>
           <button
@@ -412,12 +431,7 @@ export function OriginalBoard({
           className="original-board-stage"
           style={{ width: `${zoom * 100}%` }}
         >
-          <img
-            className="original-board-background"
-            src={art("board-main")}
-            alt="姬路城主版图：三桥、庭园、城楼、演武场和岁时轨道"
-            draggable={false}
-          />
+          <BoardLandscape />
           {focused && <div className="tabletop-shade" aria-hidden="true" />}
           {destinationRooms.map((destination) => {
             const action = currentActions.find(
@@ -428,19 +442,16 @@ export function OriginalBoard({
               <button
                 key={destination.id}
                 className="meeple-room-target"
-                style={at(
-                  destination.x,
-                  destination.y,
-                  destination.w,
-                  destination.h,
-                )}
+                style={destination.style}
                 {...table.target(
                   action,
                   `放下家臣至${destination.name}`,
                   `晋升 ${action.steps} 层，支付 ${action.steps === 1 ? 2 : 5} 珍珠母`,
+                  destination.image,
                 )}
                 data-motion-anchor={destination.id}
               >
+                <Meeple player={s.actor} />
                 <span>
                   {destination.name}
                   <small>{action.steps === 1 ? 2 : 5} 珍珠母</small>
@@ -453,13 +464,14 @@ export function OriginalBoard({
             currentActions.some((a) => a.type === "gate") && (
               <button
                 className="meeple-gate-target"
-                style={at(56, 89, 18, 10)}
+                style={foot.at(995, 749, 215, 109)}
                 {...table.target(
                   { type: "gate" },
                   "放下家臣到城门",
                   "支付 2 钱币，之后仍可晋升一次。",
                 )}
               >
+                <Meeple player={s.actor} />
                 <span>城门 · 2 钱币</span>
               </button>
             )}
@@ -467,11 +479,11 @@ export function OriginalBoard({
             <span
               key={`score-${i}`}
               className={`board-score-token p${i}`}
-              style={at(
+              style={track.at(
                 p.point === 0
-                  ? 1 + i * 1.3
-                  : Math.max(1, ((p.point - 1) % 40) * 2.5 + 1),
-                2.1 + i * 0.3,
+                  ? 20 + i * 21
+                  : ((p.point - 1) % 40) * 40 + 20,
+                19 + i * 2,
               )}
               title={`${p.name} · 已得 ${p.point} 家族分`}
             >
@@ -483,7 +495,7 @@ export function OriginalBoard({
             <span
               key={player}
               className={`order-wood-token p${player}`}
-              style={at(3.1 + i * 3.4, 17.7 - i * 3.5)}
+              style={track.at(50 + i * 54, 154 - i * 30)}
               title={`第 ${i + 1} 手：${s.players[player].name}`}
             >
               <Glyph kind="influence" size={20} />
@@ -493,9 +505,9 @@ export function OriginalBoard({
             <span
               key={`inf-${i}`}
               className={`influence-wood-token p${i}`}
-              style={at(
-                influenceX[p.influence] + (i === 1 ? 0.6 : 0),
-                15.4 + (i === 1 ? -0.8 : 0),
+              style={track.at(
+                influenceX[p.influence] * 16 + i * 9,
+                133 - i * 7,
               )}
               title={`${p.name}影响力 ${p.influence}`}
             >
@@ -504,7 +516,7 @@ export function OriginalBoard({
           ))}
           <span
             className="board-round-marker"
-            style={at(94.3, 9.9 + (s.round - 1) * 4.8)}
+            style={track.at(1509, 86 + (s.round - 1) * 41)}
           >
             {["壱", "弐", "参"][s.round - 1]}
           </span>
@@ -512,7 +524,7 @@ export function OriginalBoard({
             <div
               key={color}
               className={`physical-bridge ${color}`}
-              style={at(2.25, 26.7 + bridge * 26.7, 15, 5.5)}
+              style={bridges.at(50, 231 + bridge * 230, 240, 48)}
             >
               {[0, 1, 2].map((pos) => {
                 const die = s.bridges[color].find((d) => d.position === pos);
@@ -521,6 +533,7 @@ export function OriginalBoard({
                 return (
                   <button
                     key={pos}
+                    data-bridge-die={die ? `${color}-${pos}` : undefined}
                     className={`physical-bridge-die ${selected?.color === color && selected.side === side && can ? "chosen" : ""} ${playable && s.phase === "turn" && can ? "pickable-die" : ""}`}
                     disabled={!playable || s.phase !== "turn" || !can}
                     onClick={() => onSelect({ color, side })}
@@ -548,13 +561,15 @@ export function OriginalBoard({
           {s.gardens.map((g, index) => {
             const bridge = COLORS.indexOf(g.bridge),
               isPlant = g.type === "plant",
-              option = find("garden", "index", index);
+              option = find("garden", "index", index),
+              owners = s.players.filter((p) => p.gardeners.includes(index)),
+              occupancy = owners.length ? ` · 园丁：${owners.map((p) => p.name).join("、")}` : "";
             return (
               <button
                 key={g.id}
                 className={`physical-garden ${option && playable ? "can-deploy" : ""}`}
                 style={{
-                  ...at(isPlant ? 8.9 : 0.9, 35.9 + bridge * 26.7, 7.05),
+                  ...bridges.at(isPlant ? 158 : 4, 307 + bridge * 230, 148),
                   aspectRatio: artAspect(
                     `garden-${g.type}-${g.id.replace(/\D/g, "")}`,
                   ),
@@ -570,11 +585,12 @@ export function OriginalBoard({
                   ? table.target(
                       option.action,
                       g.name,
-                      `${g.cost} 粮食；${describe(g.effect)}`,
+                      `${g.cost} 粮食；${describe(g.effect)}${occupancy}`,
+                      gardenArt(g.id),
                     )
                   : table.tip(
                       g.name,
-                      `${g.cost} 粮食 · 终局 ${g.points} 分`,
+                      `${g.cost} 粮食 · 终局 ${g.points} 分${occupancy}`,
                       gardenArt(g.id),
                     ))}
                 onClick={(event) =>
@@ -587,7 +603,7 @@ export function OriginalBoard({
                         description: `${isPlant ? "植栽庭园" : "枯山水庭园"} · 放置支付 ${g.cost} 粮食，终局 ${g.points} 分。桥上留骰时在前两轮轮末触发。`,
                       })
                 }
-                aria-label={`${g.name}，${g.cost} 粮食，终局 ${g.points} 分，${describe(g.effect)}`}
+                aria-label={`${g.name}，${g.cost} 粮食，终局 ${g.points} 分，${describe(g.effect)}${occupancy}`}
               >
                 <img src={gardenArt(g.id)} alt={g.name} draggable={false} />
                 <PieceGroup
@@ -606,16 +622,19 @@ export function OriginalBoard({
               ? { ...currentRoom, card: reviewBefore.rooms[i].card }
               : currentRoom;
             const pos = roomCards[i];
+            const target = climbTarget(room.id, room.name, cardArt(room.card.id), room);
             return (
               <div
                 key={room.id}
+                data-climb={target && true}
                 className={`physical-room-card ${(selected && s.phase === "turn" && room.colors.includes(selected.color) && placementReason(s, selected.color, selected.side, room.id) === null) || matchingRows(i).length ? "is-actionable" : ""}`}
-                style={at(pos.x, pos.y, pos.w)}
+                style={pos.floor.at(pos.x, pos.y, pos.width)}
               >
                 <OriginalCard
                   key={room.card.id}
                   card={room.card}
                   colors={room.colors}
+                  climbTarget={target}
                   onInspect={onInspect}
                   rowActions={matchingRows(i)}
                   reviewRows={review?.room === i ? review.rows : []}
@@ -655,10 +674,12 @@ export function OriginalBoard({
                 ? "true"
                 : undefined
             }
+            data-climb={daimyoTarget && true}
             className={`physical-daimyo ${options.some((option) => option.action.type === "favor") ? "is-actionable" : ""}`}
-            style={at(42.0, 26.4, 13.4, 12.6)}
+            style={upper.at(694, 199, 236, 165)}
           >
             <button
+              {...table.tip("大名居室", "晋升后触发灯笼，选择空余恩惠位。", art(`daimyo-${s.daimyo.id}`))}
               onClick={() =>
                 onInspect({
                   title: `大名 ${s.daimyo.id}`,
@@ -668,6 +689,7 @@ export function OriginalBoard({
                     "晋升至顶层先触发灯笼，再选择一个空的恩惠位。全部被占满仍可到顶层得 10 分。",
                 })
               }
+              {...daimyoTarget}
             >
               <img
                 src={art(`daimyo-${s.daimyo.id}`)}
@@ -699,7 +721,7 @@ export function OriginalBoard({
               ))}
             </div>
           </div>
-          <span className="top-floor-members" style={at(58, 34)}>
+          <span className="top-floor-members" style={upper.at(940, 290, 155)}>
             <PieceGroup
               counts={s.players.map((p) =>
                 Math.max(
@@ -711,14 +733,12 @@ export function OriginalBoard({
               )}
             />
           </span>
-          {slots.map((slot) => (
-            <Slot key={slot.id} {...slot} />
-          ))}
+          {slots.map(renderSlot)}
           {[
-            { x: 74.4, y: 28.3, yard: 2, effect: 0 },
-            { x: 80.8, y: 28.3, yard: 2, effect: 1 },
-            { x: 89.9, y: 28.3, yard: 1, effect: 0 },
-            { x: 89.9, y: 48.5, yard: 0, effect: 0 },
+            { floor: upper, x: 1190, y: 239, yard: 2, effect: 0 },
+            { floor: upper, x: 1280, y: 239, yard: 2, effect: 1 },
+            { floor: upper, x: 1454, y: 239, yard: 1, effect: 0 },
+            { floor: middle, x: 1406, y: 404, yard: 0, effect: 0 },
           ].map((slot) => {
             const yard = s.yards[slot.yard];
             const effect = yard.effects[slot.effect];
@@ -730,7 +750,7 @@ export function OriginalBoard({
                   className="physical-yard-tile"
                   data-yard={slot.yard}
                   data-yard-effect={slot.effect}
-                  style={at(slot.x, slot.y, 3.8, 7.0)}
+                  style={slot.floor.at(slot.x, slot.y, 64, 64)}
                   src={art(face.id)}
                   alt={`${yard.cost} 铁演武场板块：${describe(effect)}`}
                 />
@@ -738,9 +758,9 @@ export function OriginalBoard({
             );
           })}
           {[
-            { x: 81.6, y: 44.3, w: 17.6, h: 17.4 },
-            { x: 85.6, y: 24.5, w: 13.6, h: 16.7 },
-            { x: 73.0, y: 24.5, w: 12.5, h: 16.7 },
+            { floor: middle, x: 1337, y: 382, w: 208, h: 144 },
+            { floor: upper, x: 1385, y: 211, w: 204, h: 152 },
+            { floor: upper, x: 1168, y: 211, w: 201, h: 152 },
           ].map((pos, yard) => {
             const option = find("warrior", "yard", yard),
               y = s.yards[yard];
@@ -748,7 +768,7 @@ export function OriginalBoard({
               <button
                 key={yard}
                 className={`physical-yard-hit ${option && playable ? "can-deploy" : ""}`}
-                style={at(pos.x, pos.y, pos.w, pos.h)}
+                style={pos.floor.at(pos.x, pos.y, pos.w, pos.h)}
                 data-motion-anchor={`yard-${yard}`}
                 data-ai-review={
                   reviewAction?.type === "warrior" && reviewAction.yard === yard
@@ -788,7 +808,7 @@ export function OriginalBoard({
           })}
           <span
             className="physical-gate-members"
-            style={at(64.1, 96.0)}
+            style={foot.at(1100, 856)}
             title="城门家臣，每位终局 1 分"
             data-motion-anchor="gate"
             data-ai-review={reviewAction?.type === "gate" ? "true" : undefined}
@@ -800,7 +820,7 @@ export function OriginalBoard({
               key={index}
               type="button"
               className={`physical-well-tile ${playable && selected && s.phase === "turn" && !placementReason(s, selected.color, selected.side, "well") ? "well-available" : ""}`}
-              style={at(36.6, 89.7 + index * 5.45, 2.4)}
+              style={foot.at(585, 776 + index * 47, 39)}
               aria-label={`御菊井奖励板块 ${11 + index}：${describe(effect)}`}
               {...table.tip(
                 `御菊井 · ${describe(effect)}`,
@@ -930,6 +950,8 @@ export function OriginalDomain({
           return (
             <div key={color} className="domain-member-line">
               <button
+                data-motion-anchor={player === s.actor ? id : undefined}
+                data-ai-review={player === reviewBefore?.actor && reviewAction?.type === "place" && reviewAction.space === id ? "true" : undefined}
                 className={`physical-domain-die ${enabled || (player === s.actor && playable && bonus) ? "can-place" : ""}`}
                 {...(bonus && player === s.actor
                   ? table.target(
@@ -963,13 +985,14 @@ export function OriginalDomain({
               </button>
               <span
                 className="domain-role-tag"
-                style={at(43.4, 32.3 + row * 17.3)}
+                style={at(38.3, 33.1 + row * 17.3)}
               >
                 {CLAN_NAME[kind]}
                 <small>{5 - count} 待命</small>
               </span>
               {Array.from({ length: 5 - count }, (_, i) => (
                 <button
+                  data-reserve={i === 0 ? `${player}-${kind}` : undefined}
                   className={`domain-wood-member ${player === s.actor && i === 0 && playable && pieceActions({ kind, index: null }, table.options).length ? "can-pick" : ""}`}
                   {...(player === s.actor && i === 0
                     ? table.source(
@@ -1005,6 +1028,8 @@ export function OriginalDomain({
         </div>
         <div
           className="domain-lantern-display physical-lantern-cards"
+          role="group"
+          aria-label="灯笼区 · 底部奖励全部触发"
           style={at(45.5, 75.5, 51, 24)}
         >
           {history.starting && (
@@ -1091,9 +1116,6 @@ export function OriginalDomain({
               <OriginalLanternBack name={actionBack(card.tier)} />
             </button>
           ))}
-          <span className="physical-lantern-caption">
-            <Glyph kind="lantern" size={14} /> 灯笼区 · 底部奖励全部触发
-          </span>
         </div>
       </div>
       {children}

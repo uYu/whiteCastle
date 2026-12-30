@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   DEFAULT_CONFIG,
+  core,
   advance,
   legalActions,
   newGame,
@@ -12,16 +13,46 @@ import {
   confirmDiceReview,
   undoDiceReview,
   currentDiceStart,
-  currentRoundStart,
+  confirmationRows,
   trackOperation,
   undoOperation,
 } from "../src/game/turn-review.ts";
 import type { Action, Save } from "../src/game/types.ts";
+import { displayedProgress, roundLabel } from "../src/game/action-labels.ts";
 
-function fixture() {
+test("review and garden rewards keep the finished turn's number", () => {
+  const review = { start: 0, end: 1 };
+  assert.deepEqual(displayedProgress({ round: 1, turn: 2, phase: "turn" }, review),
+    { heading: "第一大轮 · 第一小轮", counter: "01" });
+  const garden = { heading: "第一大轮 · 轮末结算", counter: "03" };
+  assert.deepEqual(displayedProgress({ round: 1, turn: 6, phase: "resolve" }), garden);
+  assert.deepEqual(displayedProgress({ round: 2, turn: 0, phase: "turn" },
+    { ...review, kind: "round" }), garden);
+  assert.equal(displayedProgress({ round: 2, turn: 0, phase: "turn" }).counter, "04");
+});
+
+test("header groups each pair of completed dice actions into one small round", () => {
+  assert.equal(roundLabel(newGame(DEFAULT_CONFIG)), "开局选牌");
+  for (const phase of ["turn", "resolve"] as const) {
+    const labels = Array.from({ length: 6 }, (_, turn) =>
+      roundLabel({ round: 3, turn, phase }),
+    );
+    assert.deepEqual(labels, [
+      "第三大轮 · 第一小轮", "第三大轮 · 第一小轮",
+      "第三大轮 · 第二小轮", "第三大轮 · 第二小轮",
+      "第三大轮 · 第三小轮", "第三大轮 · 第三小轮",
+    ]);
+  }
+  for (const phase of ["round", "resolve"] as const) {
+    assert.equal(roundLabel({ round: 2, turn: 6, phase }), "第二大轮 · 轮末结算");
+  }
+  assert.equal(roundLabel({ round: 3, turn: 6, phase: "over" }), "第三大轮 · 终局");
+});
+
+function fixture(seed = 1761, humanFirst = true) {
   const config = {
     ...DEFAULT_CONFIG,
-    seed: 1761,
+    seed, humanFirst,
     difficulty: "easy" as const,
     confirmRewardsAfterStep: 0,
   };
@@ -120,13 +151,14 @@ test("import rejects confirmation ranges outside the latest completed dice actio
     );
 });
 
-function roundFixture() {
-  let { game, save } = fixture();
+function roundFixture(seed: number, humanFirst = true) {
+  let { game, save } = fixture(seed, humanFirst);
   for (let step = 0; game.phase !== "round"; step++) {
     assert.ok(step < 150);
     const options = legalActions(game);
     const action =
       options.find((a) => a.type === "place" && a.space === "outside0") ??
+      options.find((a) => a.type === "place" && a.space.startsWith("domain")) ??
       options.find((a) => a.type === "place") ??
       options.find((a) => a.type === "garden") ??
       options.find((a) => a.type === "resource" && a.resource === "food") ??
@@ -139,71 +171,64 @@ function roundFixture() {
   return { game, save };
 }
 
-test("the whole round-end garden chain can be found after reload and undone together", () => {
-  const original = roundFixture();
-  let { game, save } = original;
+function settleGardens(seed: number, humanFirst = true) {
+  let { game, save } = roundFixture(seed, humanFirst);
   const start = save.actions.length;
-  const next: Action = { type: "next" };
-  game = advance(game, next);
-  save = append(save, next);
-  assert.equal(game.phase, "resolve");
-  const loaded = parseSave(JSON.stringify(save));
-  assert.equal(currentRoundStart(loaded, replay(loaded)), start);
-  assert.deepEqual(
-    replay({ ...loaded, actions: loaded.actions.slice(0, start) }),
-    original.game,
-  );
-  for (let steps = 0; game.phase === "resolve"; steps++) {
-    assert.ok(steps < 30);
-    const options = legalActions(game);
-    const action =
-      options.find((a) => a.type === "choose") ??
-      options.find((a) => a.type === "resource") ??
-      options.find((a) => a.type === "stop") ??
-      options[0];
+  const reviews: Save[] = [];
+  for (let step = 0; game.round === 1; step++) {
+    assert.ok(step < 30);
+    const automatic = core.rewardInteraction(game).automatic;
+    const action = automatic ?? legalActions(game).find(a => a.type === "resource") ?? legalActions(game)[0];
+    const operation = trackOperation(save, game, action, !!automatic);
     const after = advance(game, action);
-    const pendingConfirmation = completedDiceReview(save, game, after, action);
-    save = {
-      ...append(save, action),
-      ...(pendingConfirmation ? { pendingConfirmation } : {}),
-    };
+    const review = completedDiceReview(operation, game, after, action);
+    save = append(operation, action);
+    if (review) {
+      assert.ok(game.players[game.actor].human);
+      const loaded = parseSave(JSON.stringify({ ...save, pendingConfirmation: review }));
+      reviews.push(loaded);
+      save = confirmDiceReview(loaded);
+    }
+    save = parseSave(JSON.stringify(save));
     game = after;
   }
-  assert.equal(game.round, original.game.round + 1);
-  assert.deepEqual(save.pendingConfirmation, {
-    start,
-    end: save.actions.length,
-    kind: "round",
+  assert.equal(save.undoStart, undefined);
+  assert.deepEqual(replay(save), game);
+  return { reviews, start, save };
+}
+
+for (const humanFirst of [true, false]) {
+  test(`garden review ends with the human's choices, human first = ${humanFirst}`, () => {
+    const { reviews, save } = settleGardens(17, humanFirst);
+    assert.equal(reviews.length, 1);
+    const review = reviews[0];
+    const end = replay(review);
+    assert.equal(end.phase, humanFirst ? "resolve" : "turn");
+    assert.equal(displayedProgress(end, review.pendingConfirmation).heading, "第一大轮 · 轮末结算");
+    assert.equal(review.pendingConfirmation?.kind, "round");
+    const rows = confirmationRows(review, advance);
+    assert.deepEqual(rows.map(row => row.owner), ["青岚家", "青岚家"]);
+    const restored = undoDiceReview(review);
+    const before = replay(restored);
+    assert.equal(before.actor, 0);
+    assert.equal(before.pending[0].kind, "resource");
+    assert.equal(restored.actions.filter(a => a.type === "resource").length,
+      save.actions.filter(a => a.type === "resource").length - (humanFirst ? 4 : 2));
+    assert.throws(() => parseSave(JSON.stringify({
+      ...review, pendingConfirmation: { ...review.pendingConfirmation, kind: undefined },
+    })), /行动确认/);
   });
-  const confirmed = confirmDiceReview(save);
-  assert.deepEqual(replay(confirmed), game);
-  const restored = undoDiceReview(parseSave(JSON.stringify(save)));
-  assert.deepEqual(restored, original.save);
-  assert.deepEqual(replay(restored), original.game);
-  assert.equal(currentRoundStart(confirmed, game), null);
-  assert.throws(
-    () =>
-      parseSave(
-        JSON.stringify({
-          ...save,
-          pendingConfirmation: { ...save.pendingConfirmation, kind: undefined },
-        }),
-      ),
-    /行动确认/,
-  );
+}
+
+test("no garden, automatic rewards and AI-only choices need no review", () => {
+  for (const seed of [1, 10, 8]) assert.deepEqual(settleGardens(seed).reviews, []);
 });
 
-test("a round with no garden choices still receives a reversible completion boundary", () => {
-  const { game, save } = roundFixture();
-  // A legal next action may normalize all the way into the new round.
-  const withoutGardens = structuredClone(game);
-  withoutGardens.players.forEach((p) => (p.gardeners = []));
-  const after = advance(withoutGardens, { type: "next" });
-  assert.equal(after.phase, "turn");
-  assert.deepEqual(
-    completedDiceReview(save, withoutGardens, after, { type: "next" }),
-    { start: save.actions.length, end: save.actions.length + 1, kind: "round" },
-  );
+test("reloading an old shared garden review keeps rewards without asking to approve the AI", () => {
+  const { save, start } = settleGardens(17);
+  const legacy = { ...save, undoStart: start,
+    pendingConfirmation: { start, end: save.actions.length, kind: "round" } };
+  assert.deepEqual(parseSave(JSON.stringify(legacy)), save);
 });
 
 test("quick seal exchanges can be undone repeatedly before placing a die, including after reload", () => {

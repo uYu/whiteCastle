@@ -1,6 +1,71 @@
-import type { Action, Game, Option } from "./types.ts";
+import type { Action, BlockedCost, Game, Option, Save } from "./types.ts";
 import { CLAN_NAME, COLOR_NAME, LABEL, describe, domainRow } from "./data.ts";
 import { getDie, spaceName, spaceValue, visibleDomain } from "./engine.ts";
+
+const roundNames = ["一", "二", "三"];
+
+export function blockedGuidance(game: Game, costs: BlockedCost[]) {
+  const task = game.pending[0];
+  const player = game.players[game.actor];
+  const lines: string[] = [];
+  function shortage(prefix: string, cost: BlockedCost) {
+    const { resource, required, exchangeSeals } = cost;
+    const have = player[resource];
+    const name = LABEL[resource];
+    lines.push(`${prefix}需要 ${required} ${name}，现有 ${have}，还差 ${required - have}。`);
+    if (exchangeSeals)
+      lines.push(`可在下方用 ${exchangeSeals} 枚印章兑换 ${required - have} ${name}。`);
+  }
+  switch (task?.kind) {
+    case "gardener":
+    case "warrior":
+      if (costs.length) shortage(task.kind === "gardener" ? "可去的庭园至少" : "派武士至少", costs[0]);
+      else lines.push(`没有待命的${CLAN_NAME[task.kind]}，已全部派出。`);
+      break;
+    case "court": {
+      const gate = costs.find(c => c.resource === "coin");
+      const climb = costs.find(c => c.resource === "pearl");
+      if (gate) shortage("谒见", gate);
+      else if (task.gate) lines.push("没有待命家臣可派往城门。");
+      if (climb) shortage("晋升至少", climb);
+      else if (task.climb) lines.push(player.courtiers.length
+        ? "已派出的家臣都在大名居室，无法继续晋升。"
+        : "还没有家臣入城，须先谒见才能晋升。");
+      break;
+    }
+    case "pay":
+      if (costs.length) shortage(describe(task.effect), costs[0]);
+      break;
+    case "domain": lines.push("本次行动已用过所有领地行，不能重复激活。"); break;
+    case "castle": lines.push(`城内没有符合条件的${task.color ? COLOR_NAME[task.color] + "骰标" : ""}${task.light ? "浅色" : ""}牌行。`); break;
+    case "favor": lines.push("大名居室的恩惠位已满。"); break;
+  }
+  return lines.length ? lines : ["当前没有可执行的选项。"];
+}
+
+// The core already advanced when the player is still reviewing an action.
+export function displayedProgress(
+  game: Pick<Game, "round" | "turn" | "phase">,
+  review?: Save["pendingConfirmation"],
+) {
+  const round = game.round - (review?.kind === "round" && game.phase === "turn" ? 1 : 0);
+  const turn = review?.kind === "round" ? 6 : game.turn - (review ? 1 : 0);
+  const phase = review ? "resolve" : game.phase;
+  const dice = (round - 1) * 3 + Math.min(3, Math.floor(turn / 2) + 1);
+  return {
+    heading: roundLabel({ round, turn, phase }),
+    counter: phase === "over" ? "終" : String(dice).padStart(2, "0"),
+  };
+}
+
+export function roundLabel(s: Pick<Game, "round" | "turn" | "phase">) {
+  if (s.phase === "draft") return "开局选牌";
+  const round = `第${roundNames[s.round - 1]}大轮`;
+  if (s.phase === "over") return `${round} · 终局`;
+  if (s.phase === "round" || s.turn === 6) return `${round} · 轮末结算`;
+  // The C++ turn counter advances after each player's entire action chain.
+  return `${round} · 第${roundNames[Math.floor(s.turn / 2)]}小轮`;
+}
 
 // Presentation only: the caller supplies an action already accepted by C++.
 // This formatter never generates or filters legal actions.
@@ -52,7 +117,10 @@ export function formatAction(s: Game, action: Action): Option {
         return option(cost ? `支付 ${cost} 印章，跨过季节关卡` : "影响力前进 1 格", `剩余 ${task.n} 步`);
       }
       return option("确认支付");
-    case "stop": return option(task?.kind === "court" ? "完成家臣行动" : task?.kind === "group" ? "跳过剩余效果" : "跳过此效果");
+    case "stop":
+      if (task?.kind === "court") return option("完成家臣行动");
+      if (task?.kind === "influence") return option("停止本次前进");
+      return option(task?.kind === "group" ? "放弃本组全部剩余效果" : "跳过此效果");
     case "next": return option("结算庭园，进入下一轮");
   }
 }

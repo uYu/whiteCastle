@@ -6,6 +6,7 @@ import {
   newGame,
   total,
 } from "./native-runtime.ts";
+import { searchRequest } from "../src/game/search-engines.ts";
 import { instantiateCore } from "../src/game/wasm/bridge.ts";
 import { readFileSync } from "node:fs";
 const core = await instantiateCore(
@@ -15,6 +16,13 @@ import { replay } from "../src/game/storage.ts";
 import type { Action, Config } from "../src/game/types.ts";
 const count = Number(process.argv[2] ?? "12"),
   difficulty = (process.argv[3] ?? "easy") as Config["difficulty"];
+const load = (file: string) => instantiateCore(
+  readFileSync(new URL("../src/game/wasm/" + file + ".wasm", import.meta.url)),
+);
+const advanced = difficulty === "hard" ? {
+  speed10: await load("speed10"),
+  speed10Draft: await load("speed10-draft"),
+} : null;
 const started = performance.now();
 for (let i = 0; i < count; i++) {
   const config = { ...DEFAULT_CONFIG, seed: 1770 + i, difficulty };
@@ -23,10 +31,13 @@ for (let i = 0; i < count; i++) {
   while (s.phase !== "over") {
     if (actions.length > 1500)
       throw Error(`action chain stuck seed ${config.seed}`);
+    const request = searchRequest(s);
+    const ai = request.engine === "speed10" || request.engine === "speed10Draft"
+      ? advanced![request.engine] : core;
     const a =
       s.phase === "round"
         ? ({ type: "next" } as Action)
-        : core.choose(s).action;
+        : ai.choose(request.game).action;
     assert.ok(
       legalActions(s).some((x) => JSON.stringify(x) === JSON.stringify(a)),
     );

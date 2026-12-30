@@ -316,6 +316,12 @@ bool dark(int id) {
   return e.k == Courtier || e.k == Gardener || e.k == Warrior ||
          (e.k == Pay && e.a == 4);
 }
+int influenceCost(int next) {
+  return next == 6 ? 1 : next == 11 ? 2 : next == 15 ? 3 : 0;
+}
+constexpr int gateCost = 2;
+constexpr int climbCost(int steps) { return steps == 1 ? 2 : 5; }
+constexpr int tradeCost(int resource) { return resource == 3 ? 1 : 2; }
 vector<Action> legal(const State &s, bool trades = true) {
   vector<Action> out;
   const auto &p = s.players[s.actor];
@@ -363,13 +369,13 @@ vector<Action> legal(const State &s, bool trades = true) {
             out.push_back({WarriorA, i});
       break;
     case Court:
-      if (t.a && p.res[3] >= 2 && p.court.size() < 5)
+      if (t.a && p.res[3] >= gateCost && p.court.size() < 5)
         out.push_back({GateA});
       if (t.b)
         for (int i = 0; i < int(p.court.size()); i++)
           for (int steps = 1; steps <= 2; steps++) {
             int floor = p.court[i].floor + steps;
-            if (floor > 3 || p.res[2] < (steps == 1 ? 2 : 5))
+            if (floor > 3 || p.res[2] < climbCost(steps))
               continue;
             for (int room = 0; room < 6; room++)
               if ((floor == 1 && room < 3) ||
@@ -398,11 +404,7 @@ vector<Action> legal(const State &s, bool trades = true) {
         }
       break;
     case Influence: {
-      int next = p.influence + 1, cost = next == 6    ? 1
-                                         : next == 11 ? 2
-                                         : next == 15 ? 3
-                                                      : 0;
-      if (p.influence < 20 && p.res[4] >= cost)
+      if (p.influence < 20 && p.res[4] >= influenceCost(p.influence + 1))
         out.push_back({PayA});
       break;
     }
@@ -570,7 +572,7 @@ State advance(State s, const Action &a) {
   auto &p = s.players[s.actor];
   s.steps++;
   if (a.t == TradeA) {
-    p.res[4] -= a.a == 3 ? 1 : 2;
+    p.res[4] -= tradeCost(a.a);
     p.res[a.a]++;
     emit(6, s, a.a);
     return s;
@@ -658,7 +660,7 @@ State advance(State s, const Action &a) {
       emit(9, s);
     } else if (t.k == Influence) {
       int next = ++p.influence;
-      p.res[4] -= next == 6 ? 1 : next == 11 ? 2 : next == 15 ? 3 : 0;
+      p.res[4] -= influenceCost(next);
       p.arrival = ++s.clock;
       s.pending[0].a--;
       emit(10, s, next);
@@ -685,14 +687,14 @@ State advance(State s, const Action &a) {
     push(s, groupOf(yards[a.a].effects));
     break;
   case GateA:
-    p.res[3] -= 2;
+    p.res[3] -= gateCost;
     p.court.push_back({0, -1});
     s.pending[0].a = 0;
     emit(14, s);
     break;
   case ClimbA: {
     s.pending[0].b = 0;
-    p.res[2] -= a.b == 1 ? 2 : 5;
+    p.res[2] -= climbCost(a.b);
     auto &c = p.court[a.a];
     c.floor += a.b;
     c.room = a.c;
@@ -2403,11 +2405,13 @@ bool fixedReward(const Effect &e, int depth = 0) {
   return std::all_of(e.kids.begin(), e.kids.end(),
                     [&](int id) { return fixedReward(effects[id], depth + 1); });
 }
-std::pair<vector<Action>, bool> rewardInteraction(const State &s) {
+std::pair<vector<Action>, bool> rewardInteraction(const State &s, bool &blocked) {
   if (s.phase != Resolve || s.pending.empty()) return {{}, true};
   const auto &t = s.pending.front();
   const auto &p = s.players[s.actor];
   const auto actions = legal(s, false);
+  blocked = std::none_of(actions.begin(), actions.end(),
+                         [](Action a) { return a.t != StopA; });
   auto automatic = [&](Action a) -> std::pair<vector<Action>, bool> {
     if (std::find(actions.begin(), actions.end(), a) != actions.end())
       return {{a}, false};
@@ -2420,6 +2424,23 @@ std::pair<vector<Action>, bool> rewardInteraction(const State &s) {
       if (fixedReward(child) && (allFixed || rewardHasRoom(child, p)))
         return automatic({ChooseA, i});
     }
+    // A free track reward can be inside the lantern's ordering step.
+    // Leave a paid crossing in the list if a sibling could supply seals.
+    for (int i = 0; i < int(t.kids.size()); ++i) {
+      const auto &child = effects[t.kids[i]];
+      if (child.k != Influence) continue;
+      bool free = true;
+      for (int step = 1; step <= child.a && p.influence + step <= 20; ++step)
+        if (influenceCost(p.influence + step)) free = false;
+      if (free) return automatic({ChooseA, i});
+    }
+    if (t.kids.size() > 1 && std::any_of(t.kids.begin(), t.kids.end(),
+        [](int id) { return effects[id].k == Influence || effects[id].k == Resource; }))
+      return {{}, false};
+  }
+  if ((t.k == Group || t.k == Choice) && t.kids.size() == 1) {
+    const int kind = effects[t.kids[0]].k;
+    if (kind == Influence || kind == Resource) return automatic({ChooseA, 0});
   }
   if (t.k == Choice) {
     if (t.kids.size() == 1 && fixedReward(effects[t.kids[0]]))
@@ -2437,8 +2458,10 @@ std::pair<vector<Action>, bool> rewardInteraction(const State &s) {
   if (t.k == Pay && t.b == 0 && t.kids.size() == 1 && fixedReward(effects[t.kids[0]]))
     return automatic({PayA});
   if (t.k == Influence) {
-    const int next = p.influence + 1;
-    if (next != 6 && next != 11 && next != 15) return automatic({PayA});
+    const int cost = influenceCost(p.influence + 1);
+    if (!cost) return automatic({PayA});
+    // Stop only this track movement. Its parent group stays pending.
+    if (p.res[4] < cost) return automatic({StopA});
   }
   if (t.k == Overflow) {
     // Keep the exchange opportunity before discarding excess seals.
@@ -2446,6 +2469,39 @@ std::pair<vector<Action>, bool> rewardInteraction(const State &s) {
     return {{}, false};
   }
   return {{}, true};
+}
+// Optional UI diagnostics. Ask the usual legality check which destinations
+// would open up with full supplies, preserving occupancy and piece limits.
+void writeBlockedCosts(const State &s) {
+  const auto &t = s.pending.front();
+  const auto &p = s.players[s.actor];
+  std::array<int, 5> costs{};
+  if (t.k == Pay && (t.a == 3 || t.a == 4)) {
+    costs[t.a] = t.b;
+  } else if (t.k == Gardener || t.k == Warrior || t.k == Court) {
+    State preview = s;
+    auto &res = preview.players[s.actor].res;
+    res[0] = res[1] = res[2] = 7;
+    res[3] = gateCost;
+    auto minimum = [&](int resource, int value) {
+      if (!costs[resource] || value < costs[resource]) costs[resource] = value;
+    };
+    for (const auto &a : legal(preview, false)) {
+      if (a.t == GardenA) minimum(0, gardens[a.a].cost);
+      if (a.t == WarriorA) minimum(1, yards[a.a].cost);
+      if (a.t == ClimbA) minimum(2, climbCost(a.b));
+      if (a.t == GateA) minimum(3, gateCost);
+    }
+  }
+  // A negative marker distinguishes this tail from resource picker capacity.
+  put(-1);
+  for (int r = 0; r < 5; ++r) {
+    if (!costs[r]) continue;
+    const int seals = (costs[r] - p.res[r]) * tradeCost(r);
+    put(r);
+    put(costs[r]);
+    put(r != 4 && seals <= p.res[4] ? seals : 0);
+  }
 }
 extern "C" {
 int abi_version() { return 1; }
@@ -2502,10 +2558,14 @@ int run(int op, int length, int difficulty) {
       for (int n : score(s, i))
         put(n);
   } else if (op == 4) {
-    const auto [automatic, canSkip] = rewardInteraction(s);
+    bool blocked = false;
+    const auto [automatic, canSkip] = rewardInteraction(s, blocked);
     put(canSkip);
     put(automatic.size());
     for (const auto &a : automatic) writeAction(a);
+    if (s.phase == Resolve && !s.pending.empty() && s.pending.front().k == Resource) {
+      for (int r = 0; r < 3; ++r) put(7 - s.players[s.actor].res[r]);
+    } else if (blocked && automatic.empty()) writeBlockedCosts(s);
   } else {
     int nodes = 0;
     double start = wc_now();

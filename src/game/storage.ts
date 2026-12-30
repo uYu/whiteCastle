@@ -17,6 +17,9 @@ export function replay(save: Save, limit = save.actions.length): Game {
     state = storageAdvance(state, action);
   return state;
 }
+export function isGardenSettlement(game: Game) {
+  return game.phase === "resolve" && game.turn === 6;
+}
 export function parseSave(raw: string): Save {
   if (raw.length > 5_000_000) throw Error("存档文件过大");
   const v = JSON.parse(raw);
@@ -36,9 +39,7 @@ export function parseSave(raw: string): Save {
       pending.start >= v.actions.length ||
       pending.end !== v.actions.length ||
       (pending.kind !== undefined && pending.kind !== "round") ||
-      !(pending.kind === "round" ? ["next"] : ["place", "trade"]).includes(
-        v.actions[pending.start]?.type,
-      ))
+      (pending.kind !== "round" && !["place", "trade"].includes(v.actions[pending.start]?.type)))
   )
     throw Error("行动确认记录无效");
   const state = replay(v);
@@ -54,16 +55,16 @@ export function parseSave(raw: string): Save {
     const validStart =
       first.type === "next"
         ? before.phase === "round"
-        : ["trade", "place"].includes(first.type) &&
-          before.phase === "turn" &&
-          before.players[before.actor].human;
+        : before.players[before.actor].human &&
+          (isGardenSettlement(before) ||
+            (before.phase === "turn" && ["trade", "place"].includes(first.type)));
     const validEnd = pending
       ? pending.start === v.undoStart
       : before.round === state.round &&
         before.turn === state.turn &&
         (first.type === "next"
           ? state.phase === "resolve"
-          : before.actor === state.actor);
+          : before.actor === state.actor && (!isGardenSettlement(before) || isGardenSettlement(state)));
     if (!validStart || !validEnd) throw Error("行动撤回范围无效");
   }
   if (pending) {
@@ -73,13 +74,19 @@ export function parseSave(raw: string): Save {
     const placeIndex = diceActions.findIndex(
       (action) => action.type === "place",
     );
-    const validRound =
-      pending.kind === "round" &&
-      before.phase === "round" &&
+    const advancedRound =
       state.phase === "turn" &&
       state.round === before.round + 1 &&
       state.turn === 0 &&
-      last.round === before.round &&
+      last.round === before.round;
+    const oldRound = before.phase === "round" && diceActions[0].type === "next";
+    const validRound =
+      (oldRound
+        ? advancedRound
+        : isGardenSettlement(before) && before.players[before.actor].human &&
+          before.actor === last.actor && last.round === before.round &&
+          (advancedRound || (isGardenSettlement(state) && state.round === before.round &&
+            state.actor !== before.actor))) &&
       !v.actions
         .slice(pending.start + 1)
         .some(
@@ -101,6 +108,13 @@ export function parseSave(raw: string): Save {
             .some((action) => action.type !== "trade")
     )
       throw Error("行动确认范围无效");
+  }
+  // Older saves tracked both players from "next". Keep all settled actions
+  // but retire that shared confirmation and undo window on reload.
+  const start = pending?.start ?? v.undoStart;
+  if (v.actions[start]?.type === "next") {
+    delete v.pendingConfirmation;
+    delete v.undoStart;
   }
   return v as Save;
 }

@@ -1,4 +1,10 @@
-import { useEffect, useRef } from "react";
+import {
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type Ref,
+} from "react";
 import type { CSSProperties } from "react";
 import type { Action, Currency, Game } from "../game/types.ts";
 import { LABEL } from "../game/data.ts";
@@ -12,6 +18,7 @@ export type ResourceFlight = {
   from: { x: number; y: number };
   to: { x: number; y: number };
   delay: number;
+  duration: number;
 };
 export type ResourceReceiptData = {
   id: number;
@@ -38,36 +45,29 @@ export function ResourceReceipt({
     return () => clearTimeout(timer);
   }, [receipt.id, duration]);
   return (
-    <aside
-      className="tabletop-action-guide resource-receipt"
-      aria-label="资源到账动画"
-      role="status"
-      style={{ "--receipt-duration": `${duration}ms` } as CSSProperties}
-    >
-      <div className="action-guide-heading">
-        <strong>获得资源</strong>
-        <p>正在收入家族储备…</p>
-      </div>
-      <div className="resource-receipt-grid">
-        {receipt.rewards.map((reward) => (
-          <div
-            className="resource-receipt-item"
-            key={reward.id}
-            data-reward-resource={reward.resource}
-          >
-            <small>{players[reward.player]}</small>
-            <span className="resource-receipt-token">
-              <Glyph kind={reward.resource} size={64} />
-              <b>+{reward.amount}</b>
-            </span>
-            <span>{LABEL[reward.resource]}</span>
+    <aside className="resource-receipt" role="status" aria-label="资源到账">
+      {players.map((name, index) => {
+        const rewards = receipt.rewards.filter(
+          (reward) => reward.player === index,
+        );
+        if (!rewards.length) return null;
+        return (
+          <div className="resource-receipt-item" key={index}>
+            <strong>{name}获得</strong>
+            {rewards.map((reward) => (
+              <span
+                className="resource-receipt-token"
+                key={reward.id}
+                data-reward-resource={reward.resource}
+              >
+                <Glyph kind={reward.resource} size={28} />
+                <b>+{reward.amount}</b>
+                {LABEL[reward.resource]}
+              </span>
+            ))}
           </div>
-        ))}
-      </div>
-      <div className="resource-receipt-progress" aria-hidden="true">
-        <span />
-      </div>
-      <p className="resource-receipt-note">动画结束后自动继续</p>
+        );
+      })}
     </aside>
   );
 }
@@ -86,6 +86,7 @@ export function resourceFlights(
   before: Game,
   after: Game,
   action: Action,
+  speed: number,
 ): ResourceFlight[] {
   const old = before.players[before.actor],
     costs: Partial<Record<Currency, number>> = {};
@@ -143,6 +144,12 @@ export function resourceFlights(
       "point",
       "influence",
     ] as const) {
+      const cost =
+          resource === "influence" || player !== before.actor
+            ? 0
+            : (costs[resource] ?? 0),
+        gain = next[resource] - oldPlayer[resource] + cost;
+      if (!cost && !gain) continue;
       const resourceElement =
         document.querySelector(
           `[data-resource-motion-target="${player}-${resource}"]`,
@@ -152,14 +159,9 @@ export function resourceFlights(
         ) ??
         document.querySelector(`.player-summary.p${player}`);
       const endpoint = center(resourceElement, {
-          x: 80 + sequence * 35,
-          y: window.innerHeight - 35,
-        }),
-        cost =
-          resource === "influence" || player !== before.actor
-            ? 0
-            : (costs[resource] ?? 0),
-        gain = next[resource] - oldPlayer[resource] + cost;
+        x: 80 + sequence * 35,
+        y: window.innerHeight - 35,
+      });
       for (const amount of [-cost, gain]) {
         if (amount === 0) continue;
         flights.push({
@@ -169,7 +171,8 @@ export function resourceFlights(
           amount,
           from: amount > 0 ? origin : endpoint,
           to: amount > 0 ? endpoint : origin,
-          delay: sequence++ * 70,
+          delay: (sequence++ * 55) / speed,
+          duration: Math.max(220, 760 / speed),
         });
       }
     }
@@ -186,9 +189,12 @@ function FlightToken({
   const finish = useRef(onFinish);
   finish.current = onFinish;
   useEffect(() => {
-    const timer = setTimeout(() => finish.current(f.id), 1300 + f.delay);
+    const timer = setTimeout(
+      () => finish.current(f.id),
+      f.duration + f.delay + 100,
+    );
     return () => clearTimeout(timer);
-  }, [f.id, f.delay]);
+  }, [f.id, f.delay, f.duration]);
   return (
     <div
       className={`resource-flight ${f.amount < 0 ? "pay-flight" : "gain-flight"}`}
@@ -198,6 +204,7 @@ function FlightToken({
           top: f.from.y,
           "--flight-x": `${f.to.x - f.from.x}px`,
           "--flight-y": `${f.to.y - f.from.y}px`,
+          animationDuration: `${f.duration}ms`,
           animationDelay: `${f.delay}ms`,
         } as CSSProperties
       }
@@ -212,13 +219,25 @@ function FlightToken({
     </div>
   );
 }
-export function ResourceMotion({
-  flights,
-  onFinish,
-}: {
-  flights: ResourceFlight[];
-  onFinish: (id: string) => void;
-}) {
+export type MotionHandle = {
+  play: (batch: ResourceFlight[]) => void;
+  clear: () => void;
+};
+
+// A token finishing should never rerender the entire board or its controls.
+export function ResourceMotion({ ref }: { ref: Ref<MotionHandle> }) {
+  const [flights, setFlights] = useState<ResourceFlight[]>([]);
+  useImperativeHandle(
+    ref,
+    () => ({
+      play: (batch) =>
+        setFlights((current) => [...current, ...batch].slice(-24)),
+      clear: () => setFlights([]),
+    }),
+    [],
+  );
+  const onFinish = (id: string) =>
+    setFlights((current) => current.filter((flight) => flight.id !== id));
   return (
     <div className="resource-motion-layer" aria-hidden="true">
       {flights.map((flight) => (

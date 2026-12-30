@@ -1,5 +1,6 @@
 import type {
   Action,
+  BlockedCost,
   Card,
   Die,
   Effect,
@@ -612,7 +613,21 @@ export class NativeCore {
     const { reader: r } = this.run(s, 4);
     const canSkip = !!r.n();
     const automatic = r.n() ? decodeAction(r) : null;
-    return { canSkip, automatic };
+    // Archived cores return only the original two fields.
+    const resourceRoom =
+      r.index + 3 === r.values.length
+        ? { food: r.n(), iron: r.n(), pearl: r.n() }
+        : undefined;
+    // A marked, possibly empty list means that only skipping or trading remains.
+    const blockedCosts: BlockedCost[] = [];
+    if (r.values[r.index] === -1) {
+      r.n();
+      while (r.index < r.values.length) {
+        blockedCosts.push({ resource: currencies[r.n()], required: r.n(), exchangeSeals: r.n() });
+      }
+      return { canSkip, automatic, blockedCosts, resourceRoom };
+    }
+    return { canSkip, automatic, ...(resourceRoom && { resourceRoom }) };
   }
   advance(s: Game, a: Action) {
     const { codec, reader } = this.run(s, 1, a);

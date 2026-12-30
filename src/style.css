@@ -2416,8 +2416,7 @@ small {
   line-height: 1.9;
   color: #839477;
 }
-.rules-content table,
-.score-dialog table {
+.rules-content table {
   border-collapse: collapse;
   width: 100%;
   margin: 20px 0;
@@ -2425,9 +2424,7 @@ small {
   color: #75856a;
 }
 .rules-content th,
-.rules-content td,
-.score-dialog th,
-.score-dialog td {
+.rules-content td {
   border-bottom: 1px solid #dfe3d0;
   padding: 13px 10px;
   line-height: 1.7;
@@ -2446,37 +2443,6 @@ small {
   margin-top: 25px;
   color: #969e87 !important;
   line-height: 1.9;
-}
-.score-dialog > p {
-  font-size: 11px;
-  color: #8b977e;
-  line-height: 1.9;
-}
-.score-dialog table {
-  text-align: right;
-  margin: 25px 0;
-}
-.score-dialog th {
-  font-weight: 400;
-}
-.score-dialog td {
-  text-align: right;
-  font-size: 17px;
-  font-family: Georgia, serif;
-  color: #526c48;
-}
-.score-dialog thead th:not(:first-child) {
-  text-align: right;
-  font-family: serif;
-}
-.score-dialog tfoot th {
-  font-family: serif;
-  font-size: 16px;
-}
-.score-dialog tfoot td {
-  font-size: 31px;
-  color: #3f6546;
-  padding-top: 18px;
 }
 .over-summary {
   text-align: center;
@@ -4951,12 +4917,6 @@ small {
   .replay-bar > span {
     font-size: 7px;
     white-space: nowrap;
-  }
-  .score-dialog td {
-    font-size: 16px;
-  }
-  .score-dialog th {
-    font-size: 11px;
   }
   .over-summary h3 {
     font-size: 15px;
